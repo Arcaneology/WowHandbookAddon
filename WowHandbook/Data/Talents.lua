@@ -1011,8 +1011,8 @@ ns.Data.talents = {
                             zhCN = "基础法力值的8% | 40码射程 | 瞬发",
                         },
                         ranks = {
-                            enUS = { "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 229. Only one Oath of Light may be sworn by the Paladin at any one time." },
-                            zhCN = { "立誓守护一名友方目标，持续5分钟。你对其施放圣光术的治疗量最多提高400点，圣光闪现的治疗量最多提高115点，神圣震击的治疗量最多提高229点。每名圣骑士同一时间只能立下一个圣光誓约。" },
+                            enUS = { "Swear an Oath to protect target ally for 1 hr, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 175, and your Holy Shock by up to 345. Only one Oath of Light may be sworn by the Paladin at any one time." },
+                            zhCN = { "立誓守护一名友方目标，持续1小时。你对其施放圣光术的治疗量最多提高600点，圣光闪现的治疗量最多提高175点，神圣震击的治疗量最多提高345点。每名圣骑士同一时间只能立下一个圣光誓约。" },
                         },
                     },
                     {
@@ -1043,8 +1043,8 @@ ns.Data.talents = {
                             zhCN = "160点法力值 | 20码射程 | 瞬发 | 10秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Blasts the target with Holy energy, causing 129 Holy damage to an enemy, or 110 healing to an ally." },
-                            zhCN = { "以神圣能量冲击目标，对一个敌人造成129点神圣伤害，或者为一个友方目标恢复110点生命值。" },
+                            enUS = { "Blasts the target with Holy energy, causing 129 Holy damage to an enemy, or 132 healing to an ally." },
+                            zhCN = { "以神圣能量冲击目标，对一个敌人造成129点神圣伤害，或者为一个友方目标恢复132点生命值。" },
                         },
                     },
                     {
@@ -1250,7 +1250,7 @@ ns.Data.talents = {
                         },
                         ranks = {
                             enUS = { "Unleash the energy of a Seal spell upon an enemy. Does not consume the Seal. Refer to individual Seals for Judgement effect. Does not share a cooldown with your Judgement ability." },
-                            zhCN = { "向一名敌人释放圣印法术的能量。不会消耗圣印。审判效果请参考各个圣印的说明。与你的审判技能不共享冷却时间。" },
+                            zhCN = { "对敌人释放圣印法术的能量。不会消耗圣印。有关审判效果，请参阅各个圣印的说明。该技能与审判不共用冷却时间。" },
                         },
                     },
                     {
@@ -1263,8 +1263,8 @@ ns.Data.talents = {
                         row = 4,
                         col = 2,
                         ranks = {
-                            enUS = { "While Righteous Fury is active, all damage taken is reduced by 3%.", "While Righteous Fury is active, all damage taken is reduced by 6%.", "While Righteous Fury is active, all damage taken is reduced by 9%." },
-                            zhCN = { "当正义之怒处于激活状态时，你所承受的一切伤害降低3%。", "当正义之怒处于激活状态时，你所承受的一切伤害降低6%。", "当正义之怒处于激活状态时，你所承受的一切伤害降低9%。" },
+                            enUS = { "While Righteous Fury is active, all damage taken is reduced by 4%.", "While Righteous Fury is active, all damage taken is reduced by 8%.", "While Righteous Fury is active, all damage taken is reduced by 12%." },
+                            zhCN = { "当正义之怒处于激活状态时，你所承受的一切伤害降低4%。", "当正义之怒处于激活状态时，你所承受的一切伤害降低8%。", "当正义之怒处于激活状态时，你所承受的一切伤害降低12%。" },
                         },
                     },
                     {
@@ -1309,8 +1309,8 @@ ns.Data.talents = {
                             zhCN = "100点法力值 | 瞬发 | 10秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Increases chance to block by 30% for 10 sec, and deals 75 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges." },
-                            zhCN = { "使你的格挡几率提高30%，持续10秒。在此期间每次成功格挡都会对攻击者造成75点神圣伤害。神圣之盾造成的伤害额外产生20%的威胁值。每次格挡消耗一层充能。共4层。" },
+                            enUS = { "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges." },
+                            zhCN = { "使你的格挡几率提高30%，持续10秒。在此期间每次成功格挡都会对攻击者造成62点神圣伤害。神圣之盾造成的伤害额外产生20%的威胁值。每次格挡消耗一层充能。共4层。" },
                         },
                     },
                     {
@@ -1353,7 +1353,7 @@ ns.Data.talents = {
                         req = 14,
                         ranks = {
                             enUS = { "Reduces the cooldown of your Holy Strike ability by 4 sec. Additionally, Holy Strike now strikes with your shield, triggering your active Holy Shield and Shield Specialization talents without consuming their charges or triggering their cooldowns, and allowing you to Block spells for 6 sec." },
-                            zhCN = { "使你的神圣打击技能的冷却时间缩短4秒。此外，神圣打击现在会用你的盾牌发动攻击，触发你当前激活的神圣之盾和盾牌专精天赋，而不会消耗其层数或触发其冷却时间，并使你在6秒内可以格挡法术。" },
+                            zhCN = { "使你的神圣打击的冷却时间缩短4秒。此外，神圣打击会改用盾牌发动攻击，使你能够格挡法术，持续6秒，并触发你已激活的神圣之盾和盾牌专精天赋的效果，且不会消耗其充能或触发其冷却时间。" },
                         },
                     },
                 },
@@ -1445,8 +1445,8 @@ ns.Data.talents = {
                         row = 3,
                         col = 1,
                         ranks = {
-                            enUS = { "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 68 for 30 sec.", "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 136 for 30 sec.", "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 204 for 30 sec." },
-                            zhCN = { "使你的伤害性近战攻击有几率令目标的攻击强度降低68点，持续30秒。", "使你的伤害性近战攻击有几率令目标的攻击强度降低136点，持续30秒。", "使你的伤害性近战攻击有几率令目标的攻击强度降低204点，持续30秒。" },
+                            enUS = { "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 67 for 30 sec.", "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 133 for 30 sec.", "Gives your damaging melee attacks a chance to reduce the target's Attack Power by 200 for 30 sec." },
+                            zhCN = { "使你的伤害性近战攻击有几率令目标的攻击强度降低67点，持续30秒。", "使你的伤害性近战攻击有几率令目标的攻击强度降低133点，持续30秒。", "使你的伤害性近战攻击有几率令目标的攻击强度降低200点，持续30秒。" },
                         },
                     },
                     {
@@ -1548,7 +1548,7 @@ ns.Data.talents = {
                         col = 1,
                         ranks = {
                             enUS = { "Reduces the cast time of your Turn Undead spell by 0.5 sec, its cooldown by 5 sec, and allows it to affect Demons.", "Reduces the cast time of your Turn Undead spell by 1.0 sec, its cooldown by 10 sec, and allows it to affect Demons." },
-                            zhCN = { "使你的超度亡灵法术的施法时间缩短0.5秒，冷却时间缩短5秒，并使其能够作用于恶魔。", "使你的超度亡灵法术的施法时间缩短1.0秒，冷却时间缩短10秒，并使其能够作用于恶魔。" },
+                            zhCN = { "使你的超度亡灵法术的施法时间缩短0.5秒，冷却时间缩短5秒，并使其可以对恶魔生效。", "使你的超度亡灵法术的施法时间缩短1.0秒，冷却时间缩短10秒，并使其可以对恶魔生效。" },
                         },
                     },
                     {
@@ -1779,12 +1779,12 @@ ns.Data.talents = {
                         row = 4,
                         col = 4,
                         cost = {
-                            enUS = "80 Mana | 35 yd range | Instant | 6 sec cooldown",
-                            zhCN = "80点法力值 | 35码射程 | 瞬发 | 6秒冷却时间",
+                            enUS = "11% of base mana | 35 yd range | Instant | 6 sec cooldown",
+                            zhCN = "基础法力值的11% | 35码射程 | 瞬发 | 6秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Command a hawk to dive-bomb your targeted enemy, dealing (32 + 5% of your ranged attack power) Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot." },
-                            zhCN = { "命令一只雄鹰俯冲轰炸目标敌人，造成（32 + 远程攻击强度的5%）点物理伤害并继续攻击18秒。同时最多只能激活2只雄鹰。召唤雄鹰与奥术射击共享冷却时间。" },
+                            enUS = { "Command a hawk to dive-bomb your targeted enemy, dealing (24 + 4% of your ranged attack power) Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot." },
+                            zhCN = { "命令一只雄鹰俯冲轰炸目标敌人，造成（24 + 远程攻击强度的4%）点物理伤害并继续攻击18秒。同时最多只能激活2只雄鹰。召唤雄鹰与奥术射击共享冷却时间。" },
                         },
                     },
                     {
@@ -1999,8 +1999,8 @@ ns.Data.talents = {
                         row = 3,
                         col = 4,
                         ranks = {
-                            enUS = { "You deal 20% increased damage with all attacks while you do not have an active pet." },
-                            zhCN = { "没有激活的宠物时，你的所有攻击造成的伤害提高20%。" },
+                            enUS = { "You deal 15% increased damage with all attacks while you do not have an active pet." },
+                            zhCN = { "没有激活的宠物时，你的所有攻击造成的伤害提高15%。" },
                         },
                     },
                     {
@@ -2017,8 +2017,8 @@ ns.Data.talents = {
                             zhCN = "180点法力值 | 瞬发",
                         },
                         ranks = {
-                            enUS = { "Increases the Ranged Attack Power of party or raid members within 45 yds by 20." },
-                            zhCN = { "使45码内的小队或团队成员的远程攻击强度提高20点。" },
+                            enUS = { "Increases the Ranged Attack Power of party or raid members within 45 yds by 15." },
+                            zhCN = { "使45码内的小队或团队成员的远程攻击强度提高15点。" },
                         },
                     },
                     {
@@ -2358,8 +2358,8 @@ ns.Data.talents = {
                             zhCN = "基础法力值的5.81% | 瞬发 | 8秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec." },
-                            zhCN = { "一记强力踢击，造成100%近战武器伤害，并使移动速度提高30%，持续3秒。" },
+                            enUS = { "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot." },
+                            zhCN = { "一记强力踢击，造成100%近战武器伤害，并使移动速度提高30%，持续3秒。陆行鸟踢击与瞄准射击和多重射击共享冷却时间。" },
                         },
                     },
                     {
@@ -2516,7 +2516,7 @@ ns.Data.talents = {
                         col = 2,
                         ranks = {
                             enUS = { "Increases the duration of your Rupture ability by 6 sec and your Garrote ability by 9 sec." },
-                            zhCN = { "Increases the duration of your Rupture ability by 6 sec and your Garrote ability by 9 sec." },
+                            zhCN = { "使你的割裂持续时间延长6秒，绞喉持续时间延长9秒。" },
                         },
                     },
                     {
@@ -2605,7 +2605,7 @@ ns.Data.talents = {
                         col = 2,
                         ranks = {
                             enUS = { "Causes your Shank ability to increase your Poison damage by 30% and your chance to apply Poisons by 20% for 6 sec." },
-                            zhCN = { "Causes your Shank ability to increase your Poison damage by 30% and your chance to apply Poisons by 20% for 6 sec." },
+                            zhCN = { "你的刺击会使你造成的毒药伤害提高30%，施加毒药的几率提高20%，持续6秒。" },
                         },
                     },
                     {
@@ -2651,8 +2651,8 @@ ns.Data.talents = {
                             zhCN = "60点能量 | 瞬发",
                         },
                         ranks = {
-                            enUS = { "Instantly attacks with both weapons for 90% weapon damage plus an additional 39.6 with each weapon. Damage increased by 20% against Poisoned targets. Awards 2 Combo Points." },
-                            zhCN = { "立即用两把武器攻击，每把武器造成90%武器伤害，外加39.6点伤害。对中毒目标造成的伤害提高20%。奖励2个连击点。" },
+                            enUS = { "Instantly attacks with both weapons for 100% weapon damage plus an additional 44 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points." },
+                            zhCN = { "立即用两把武器攻击，每把武器造成100%武器伤害，外加44点伤害。对中毒目标造成的伤害提高50%。奖励2个连击点。" },
                         },
                     },
                 },
@@ -2862,8 +2862,8 @@ ns.Data.talents = {
                         row = 4,
                         col = 4,
                         ranks = {
-                            enUS = { "Increases the damage of your Sinister Strike and Eviscerate abilities by 5%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 10%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 15%." },
-                            zhCN = { "使你的邪恶攻击和刺骨技能的伤害提高5%。", "使你的邪恶攻击和刺骨技能的伤害提高10%。", "使你的邪恶攻击和刺骨技能的伤害提高15%。" },
+                            enUS = { "Increases the damage of your Sinister Strike and Eviscerate abilities by 10%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 20%.", "Increases the damage of your Sinister Strike and Eviscerate abilities by 30%." },
+                            zhCN = { "使你的邪恶攻击和刺骨技能的伤害提高10%。", "使你的邪恶攻击和刺骨技能的伤害提高20%。", "使你的邪恶攻击和刺骨技能的伤害提高30%。" },
                         },
                     },
                     {
@@ -2876,8 +2876,8 @@ ns.Data.talents = {
                         row = 5,
                         col = 1,
                         ranks = {
-                            enUS = { "Increases the damage done by your off-hand weapon by 25%.", "Increases the damage done by your off-hand weapon by 50%." },
-                            zhCN = { "使你的副手武器造成的伤害提高25%。", "使你的副手武器造成的伤害提高50%。" },
+                            enUS = { "Increases the damage done by your off-hand weapon by 50%.", "Increases the damage done by your off-hand weapon by 100%." },
+                            zhCN = { "使你的副手武器造成的伤害提高50%。", "使你的副手武器造成的伤害提高100%。" },
                         },
                     },
                     {
@@ -2915,7 +2915,7 @@ ns.Data.talents = {
                     {
                         name = {
                             enUS = "Flash of Steel",
-                            zhCN = "刀光闪现",
+                            zhCN = "刃光乍现",
                         },
                         icon = "ability_rogue_restlessblades",
                         max = 5,
@@ -2923,7 +2923,7 @@ ns.Data.talents = {
                         col = 3,
                         ranks = {
                             enUS = { "Increases the Energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 sec.", "Increases the Energy generated by your Shank ability by 6 and reduces its cooldown by 0.8 sec.", "Increases the Energy generated by your Shank ability by 9 and reduces its cooldown by 1.2 sec.", "Increases the Energy generated by your Shank ability by 12 and reduces its cooldown by 1.6 sec.", "Increases the Energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 sec." },
-                            zhCN = { "Increases the Energy generated by your Shank ability by 3 and reduces its cooldown by 0.4 sec.", "Increases the Energy generated by your Shank ability by 6 and reduces its cooldown by 0.8 sec.", "Increases the Energy generated by your Shank ability by 9 and reduces its cooldown by 1.2 sec.", "Increases the Energy generated by your Shank ability by 12 and reduces its cooldown by 1.6 sec.", "Increases the Energy generated by your Shank ability by 15 and reduces its cooldown by 2.0 sec." },
+                            zhCN = { "使你的刺击产生的能量增加3点，冷却时间缩短0.4秒。", "使你的刺击产生的能量增加6点，冷却时间缩短0.8秒。", "使你的刺击产生的能量增加9点，冷却时间缩短1.2秒。", "使你的刺击产生的能量增加12点，冷却时间缩短1.6秒。", "使你的刺击产生的能量增加15点，冷却时间缩短2.0秒。" },
                         },
                     },
                     {
@@ -3192,8 +3192,8 @@ ns.Data.talents = {
                             zhCN = "35点能量 | 瞬发",
                         },
                         ranks = {
-                            enUS = { "An instant strike that deals 100% weapon damage (145% if a Dagger is equipped) and causes the target to take 15% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point." },
-                            zhCN = { "发动瞬发打击，造成100%武器伤害（装备匕首时为145%），并使目标受到来自潜行者的割裂和绞喉伤害提高15%，持续15秒。奖励1个连击点数。" },
+                            enUS = { "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point." },
+                            zhCN = { "发动瞬发打击，造成145%武器伤害（装备匕首时为210%），并使目标受到来自潜行者的割裂和绞喉伤害提高40%，持续15秒。奖励1个连击点数。" },
                         },
                     },
                     {
@@ -3206,8 +3206,8 @@ ns.Data.talents = {
                         row = 6,
                         col = 3,
                         ranks = {
-                            enUS = { "Grants your Shank ability a 20% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 40% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 60% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 80% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 100% chance to add 2 Combo Points to the target." },
-                            zhCN = { "Grants your Shank ability a 20% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 40% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 60% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 80% chance to add 2 Combo Points to the target.", "Grants your Shank ability a 100% chance to add 2 Combo Points to the target." },
+                            enUS = { "Grants your Shank ability a 20% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.", "Grants your Shank ability a 40% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.", "Grants your Shank ability a 60% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.", "Grants your Shank ability a 80% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.", "Grants your Shank ability a 100% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy." },
+                            zhCN = { "使你的刺击有20%的几率为目标增加2个连击点数，并使你的下一个终结技少消耗10点能量。", "使你的刺击有40%的几率为目标增加2个连击点数，并使你的下一个终结技少消耗10点能量。", "使你的刺击有60%的几率为目标增加2个连击点数，并使你的下一个终结技少消耗10点能量。", "使你的刺击有80%的几率为目标增加2个连击点数，并使你的下一个终结技少消耗10点能量。", "使你的刺击有100%的几率为目标增加2个连击点数，并使你的下一个终结技少消耗10点能量。" },
                         },
                     },
                     {
@@ -3225,8 +3225,8 @@ ns.Data.talents = {
                             zhCN = "25点能量 | 20码射程 | 瞬发 | 10秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (165 + 4% of your attack power) damage cap\n2 points: 24% stored, (267 + 8% of your attack power) damage cap\n3 points: 36% stored, (369 + 12% of your attack power) damage cap\n4 points: 48% stored, (471 + 16% of your attack power) damage cap\n5 points: 60% stored, (573 + 20% of your attack power) damage cap" },
-                            zhCN = { "终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\n1点：储存12%伤害，伤害上限为（165 + 攻击强度的4%）点。\n2点：储存24%伤害，伤害上限为（267 + 攻击强度的8%）点。\n3点：储存36%伤害，伤害上限为（369 + 攻击强度的12%）点。\n4点：储存48%伤害，伤害上限为（471 + 攻击强度的16%）点。\n5点：储存60%伤害，伤害上限为（573 + 攻击强度的20%）点。" },
+                            enUS = { "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored, (247.5 + 6% of your attack power) damage cap\n2 points: 24% stored, (400.5 + 12% of your attack power) damage cap\n3 points: 36% stored, (553.5 + 18% of your attack power) damage cap\n4 points: 48% stored, (706.5 + 24% of your attack power) damage cap\n5 points: 60% stored, (859.5 + 30% of your attack power) damage cap" },
+                            zhCN = { "终结技，标记目标，每有一个连击点数，储存一部分你的攻击对该目标造成的伤害。绞喉和割裂伤害的储存比例翻倍。6秒后，对目标造成储存的伤害，但伤害不超过由攻击强度和爆击几率决定的上限：\n1点：储存12%伤害，伤害上限为（247.5 + 攻击强度的6%）点。\n2点：储存24%伤害，伤害上限为（400.5 + 攻击强度的12%）点。\n3点：储存36%伤害，伤害上限为（553.5 + 攻击强度的18%）点。\n4点：储存48%伤害，伤害上限为（706.5 + 攻击强度的24%）点。\n5点：储存60%伤害，伤害上限为（859.5 + 攻击强度的30%）点。" },
                         },
                     },
                 },
@@ -3691,7 +3691,7 @@ ns.Data.talents = {
                         col = 4,
                         ranks = {
                             enUS = { "Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat." },
-                            zhCN = { "每当你使用快速治疗治疗除自己以外的目标时，你自己也会受到相当于其50%的治疗。该治疗不产生威胁值。" },
+                            zhCN = { "每当你用快速治疗为自己以外的目标恢复生命值时，你也会获得相当于该次治疗量50%的治疗。该治疗不会产生威胁值。" },
                         },
                     },
                     {
@@ -3906,8 +3906,8 @@ ns.Data.talents = {
                         col = 4,
                         req = 8,
                         ranks = {
-                            enUS = { "Each instance of damage of Mind Flay deals 10% more damage than its previous instance of damage.", "Each instance of damage of Mind Flay deals 20% more damage than its previous instance of damage." },
-                            zhCN = { "精神鞭笞每次造成的伤害都比前一次提高10%。", "精神鞭笞每次造成的伤害都比前一次提高20%。" },
+                            enUS = { "Each instance of damage of Mind Flay deals 18% more damage than its previous instance of damage.", "Each instance of damage of Mind Flay deals 35% more damage than its previous instance of damage." },
+                            zhCN = { "精神鞭笞每次造成的伤害都比前一次提高18%。", "精神鞭笞每次造成的伤害都比前一次提高35%。" },
                         },
                     },
                     {
@@ -3938,8 +3938,8 @@ ns.Data.talents = {
                             zhCN = "40点法力值 | 30码射程 | 瞬发 | 30秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 30 sec." },
-                            zhCN = { "暗影魔法的能量笼罩你的目标，使你对其造成的暗影伤害总量的20%转而治疗所有队友。效果持续30秒。" },
+                            enUS = { "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect." },
+                            zhCN = { "暗影能量笼罩你的目标，使所有小队成员获得治疗，治疗量相当于你造成的暗影法术伤害的10%。效果持续30秒。此效果对你自身的治疗量提高100%。" },
                         },
                     },
                     {
@@ -3952,8 +3952,8 @@ ns.Data.talents = {
                         row = 4,
                         col = 3,
                         ranks = {
-                            enUS = { "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.", "Your Shadow damage spells have a 67% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times.", "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 2% for 15 sec, stacking up to 5 times." },
-                            zhCN = { "你的暗影伤害法术有33%的几率使目标受到的来自你的暗影伤害提高2%，持续15秒，最多叠加5次。", "你的暗影伤害法术有67%的几率使目标受到的来自你的暗影伤害提高2%，持续15秒，最多叠加5次。", "你的暗影伤害法术有100%的几率使目标受到的来自你的暗影伤害提高2%，持续15秒，最多叠加5次。" },
+                            enUS = { "Your Shadow damage spells have a 33% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.", "Your Shadow damage spells have a 67% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.", "Your Shadow damage spells have a 100% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times." },
+                            zhCN = { "你的暗影伤害法术有33%的几率使目标受到的来自你的暗影伤害提高3%，持续15秒，最多叠加5次。", "你的暗影伤害法术有67%的几率使目标受到的来自你的暗影伤害提高3%，持续15秒，最多叠加5次。", "你的暗影伤害法术有100%的几率使目标受到的来自你的暗影伤害提高3%，持续15秒，最多叠加5次。" },
                         },
                     },
                     {
@@ -4229,8 +4229,8 @@ ns.Data.talents = {
                         row = 5,
                         col = 2,
                         ranks = {
-                            enUS = { "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%." },
-                            zhCN = { "使你的闪电箭和闪电链的爆击几率提高5%。" },
+                            enUS = { "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%." },
+                            zhCN = { "使你的闪电箭和闪电链的爆击几率提高5%，法力消耗降低50%。" },
                         },
                     },
                     {
@@ -4274,8 +4274,8 @@ ns.Data.talents = {
                         col = 2,
                         req = 13,
                         cost = {
-                            enUS = "Instant | 3 min cooldown",
-                            zhCN = "瞬发 | 3分钟冷却时间",
+                            enUS = "Instant | 2 min cooldown",
+                            zhCN = "瞬发 | 2分钟冷却时间",
                         },
                         ranks = {
                             enUS = { "Gain mastery over Lightning, reducing the cast time of your Lightning Bolt spell by 0.5 sec, and removing the cooldown from your Chain Lightning spell. Lasts 15 sec." },
@@ -4357,8 +4357,8 @@ ns.Data.talents = {
                         row = 2,
                         col = 2,
                         ranks = {
-                            enUS = { "Increases your Attack Power by an amount equal to 50% of your Intellect.", "Increases your Attack Power by an amount equal to 100% of your Intellect.", "Increases your Attack Power by an amount equal to 150% of your Intellect." },
-                            zhCN = { "使你的攻击强度提高，数值相当于你智力的50%。", "使你的攻击强度提高，数值相当于你智力的100%。", "使你的攻击强度提高，数值相当于你智力的150%。" },
+                            enUS = { "Increases your Attack Power by an amount equal to 33% of your Intellect.", "Increases your Attack Power by an amount equal to 66% of your Intellect.", "Increases your Attack Power by an amount equal to 100% of your Intellect." },
+                            zhCN = { "使你的攻击强度提高，数值相当于你智力的33%。", "使你的攻击强度提高，数值相当于你智力的66%。", "使你的攻击强度提高，数值相当于你智力的100%。" },
                         },
                     },
                     {
@@ -4456,12 +4456,12 @@ ns.Data.talents = {
                         row = 4,
                         col = 3,
                         cost = {
-                            enUS = "8% of base mana | Instant | 6 sec cooldown",
-                            zhCN = "基础法力值的8% | 瞬发 | 6秒冷却时间",
+                            enUS = "8% of base mana | Instant | 8 sec cooldown",
+                            zhCN = "基础法力值的8% | 瞬发 | 8秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Instantly strike for 150% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec." },
-                            zhCN = { "立即打击，造成150%武器伤害，并使你下一次用闪电箭、闪电链或大地震击对该目标造成的伤害提高20%，持续12秒。" },
+                            enUS = { "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec." },
+                            zhCN = { "立即打击，造成100%武器伤害，并使你下一次用闪电箭、闪电链或大地震击对该目标造成的伤害提高20%，持续12秒。" },
                         },
                     },
                     {
@@ -4531,8 +4531,8 @@ ns.Data.talents = {
                         row = 6,
                         col = 3,
                         ranks = {
-                            enUS = { "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 4%. Stacks up to 5 times. Lasts 30 sec.", "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 8%. Stacks up to 5 times. Lasts 30 sec.", "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 12%. Stacks up to 5 times. Lasts 30 sec.", "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 16%. Stacks up to 5 times. Lasts 30 sec.", "When you deal damage with a melee attack, you have a chance to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec." },
-                            zhCN = { "近战攻击造成伤害时，你有几率使下一个闪电箭的施法时间和法力消耗降低4%。最多叠加5次。持续30秒。", "近战攻击造成伤害时，你有几率使下一个闪电箭的施法时间和法力消耗降低8%。最多叠加5次。持续30秒。", "近战攻击造成伤害时，你有几率使下一个闪电箭的施法时间和法力消耗降低12%。最多叠加5次。持续30秒。", "近战攻击造成伤害时，你有几率使下一个闪电箭的施法时间和法力消耗降低16%。最多叠加5次。持续30秒。", "近战攻击造成伤害时，你有几率使下一个闪电箭的施法时间和法力消耗降低20%。最多叠加5次。持续30秒。" },
+                            enUS = { "Increases your chance to hit with spells by 1% and when you deal damage with a melee attack, you have a (main-hand weapon speed × 10%) chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 3%. Stacks up to 5 times. Lasts 30 sec.", "Increases your chance to hit with spells by 3% and when you deal damage with a melee attack, you have a (main-hand weapon speed × 11.7%) chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 6%. Stacks up to 5 times. Lasts 30 sec.", "Increases your chance to hit with spells by 5% and when you deal damage with a melee attack, you have a (main-hand weapon speed × 13.3%) chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 9%. Stacks up to 5 times. Lasts 30 sec.", "Increases your chance to hit with spells by 7% and when you deal damage with a melee attack, you have a (main-hand weapon speed × 15%) chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 12%. Stacks up to 5 times. Lasts 30 sec.", "Increases your chance to hit with spells by 9% and when you deal damage with a melee attack, you have a (main-hand weapon speed × 16.7%) chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20% and to increase its damage by 15%. Stacks up to 5 times. Lasts 30 sec." },
+                            zhCN = { "使你的法术命中几率提高1%。近战攻击造成伤害时，你有主手武器速度×10%的几率（取决于武器速度）使下一个闪电箭的施法时间和法力消耗降低20%，伤害提高3%。最多叠加5次，持续30秒。", "使你的法术命中几率提高3%。近战攻击造成伤害时，你有主手武器速度×11.7%的几率（取决于武器速度）使下一个闪电箭的施法时间和法力消耗降低20%，伤害提高6%。最多叠加5次，持续30秒。", "使你的法术命中几率提高5%。近战攻击造成伤害时，你有主手武器速度×13.3%的几率（取决于武器速度）使下一个闪电箭的施法时间和法力消耗降低20%，伤害提高9%。最多叠加5次，持续30秒。", "使你的法术命中几率提高7%。近战攻击造成伤害时，你有主手武器速度×15%的几率（取决于武器速度）使下一个闪电箭的施法时间和法力消耗降低20%，伤害提高12%。最多叠加5次，持续30秒。", "使你的法术命中几率提高9%。近战攻击造成伤害时，你有主手武器速度×16.7%的几率（取决于武器速度）使下一个闪电箭的施法时间和法力消耗降低20%，伤害提高15%。最多叠加5次，持续30秒。" },
                         },
                     },
                     {
@@ -5022,8 +5022,8 @@ ns.Data.talents = {
                             zhCN = "140点法力值 | 30码射程 | 3.5秒施法时间 | 6秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Launches a projectile of pure Arcane energy at the enemy target, causing 120 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana." },
-                            zhCN = { "向敌方目标发射一枚由纯粹奥术能量构成的飞弹，造成120点奥术伤害。此法术额外获得相当于你法力值上限5%的法术伤害加成。" },
+                            enUS = { "Launches a projectile of pure Arcane energy at the enemy target, causing 121 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana." },
+                            zhCN = { "向敌方目标发射一枚由纯粹奥术能量构成的飞弹，造成121点奥术伤害。此法术额外获得相当于你法力值上限5%的法术伤害加成。" },
                         },
                     },
                     {
@@ -5420,7 +5420,7 @@ ns.Data.talents = {
                     {
                         name = {
                             enUS = "Frostbite",
-                            zhCN = "霜寒刺骨",
+                            zhCN = "冰霜撕咬",
                         },
                         icon = "spell_frost_frostarmor",
                         max = 3,
@@ -5516,7 +5516,7 @@ ns.Data.talents = {
                         col = 1,
                         ranks = {
                             enUS = { "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 10%.", "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 20%." },
-                            zhCN = { "使你的冰霜新星和冰锥术的有效半径以及寒冰箭、冰枪术和暴风雪的射程提高10%。", "使你的冰霜新星和冰锥术的有效半径以及寒冰箭、冰枪术和暴风雪的射程提高20%。" },
+                            zhCN = { "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 10%.", "Increases the range of your Frostbolt, Ice Lance, and Blizzard spells and the radius of your Frost Nova and Cone of Cold spells by 20%." },
                         },
                     },
                     {
@@ -5866,8 +5866,8 @@ ns.Data.talents = {
                         row = 5,
                         col = 3,
                         ranks = {
-                            enUS = { "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 4% per each of your other Affliction effects active on the target, up to a maximum increase of 12%.", "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 8% per each of your other Affliction effects active on the target, up to a maximum increase of 24%.", "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 12% per each of your other Affliction effects active on the target, up to a maximum increase of 36%." },
-                            zhCN = { "目标身上每有一个你的其他痛苦系效果，你的吸取生命、吸取灵魂和折磨法术造成的伤害或吸取的生命值提高4%，最多提高12%。", "目标身上每有一个你的其他痛苦系效果，你的吸取生命、吸取灵魂和折磨法术造成的伤害或吸取的生命值提高8%，最多提高24%。", "目标身上每有一个你的其他痛苦系效果，你的吸取生命、吸取灵魂和折磨法术造成的伤害或吸取的生命值提高12%，最多提高36%。" },
+                            enUS = { "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 4% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 12%.", "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 8% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 24%.", "Increases the damage done or health drained by your Drain Life, Drain Soul, and Wrack spells by 12% per each of your Corruption, Siphon Life, and Bane of Agony effects active on the target, up to a maximum increase of 36%." },
+                            zhCN = { "目标身上每有一个由你施加的腐蚀术、生命虹吸或痛苦灾祸效果，你的吸取生命、吸取灵魂和折磨造成的伤害或吸取的生命值提高4%，最多提高12%。", "目标身上每有一个由你施加的腐蚀术、生命虹吸或痛苦灾祸效果，你的吸取生命、吸取灵魂和折磨造成的伤害或吸取的生命值提高8%，最多提高24%。", "目标身上每有一个由你施加的腐蚀术、生命虹吸或痛苦灾祸效果，你的吸取生命、吸取灵魂和折磨造成的伤害或吸取的生命值提高12%，最多提高36%。" },
                         },
                     },
                     {
@@ -5899,8 +5899,8 @@ ns.Data.talents = {
                             zhCN = "200点法力值 | 30码射程 | 引导",
                         },
                         ranks = {
-                            enUS = { "Tears the target apart from within, inflicting 86 Shadow damage every 1 sec and increasing the damage they take from your other Shadow damage over time effects by 10% for 6 sec." },
-                            zhCN = { "从内部撕裂目标，每1秒造成86点暗影伤害，并使其从你的其他持续性暗影伤害效果中受到的伤害提高10%，持续6秒。" },
+                            enUS = { "Tears the target apart from within for 6 sec, inflicting 60 Shadow damage every 1 sec. While channeling, your Siphon Life, Corruption, and Bane of Agony effects on the target deal their periodic damage 100% faster." },
+                            zhCN = { "从内部撕裂目标，在6秒内每1秒造成60点暗影伤害。引导期间，你施加在目标身上的生命虹吸、腐蚀术和痛苦灾祸造成周期性伤害的频率提高100%。" },
                         },
                     },
                 },
@@ -6463,16 +6463,16 @@ ns.Data.talents = {
                 talents = {
                     {
                         name = {
-                            enUS = "Improved Wrath",
-                            zhCN = "强化愤怒",
+                            enUS = "Starlight Wrath",
+                            zhCN = "星光之怒",
                         },
                         icon = "spell_nature_abolishmagic",
                         max = 5,
                         row = 1,
                         col = 2,
                         ranks = {
-                            enUS = { "Reduces the cast time of your Wrath spell by 0.1 sec and its Mana cost by 10%.", "Reduces the cast time of your Wrath spell by 0.2 sec and its Mana cost by 20%.", "Reduces the cast time of your Wrath spell by 0.3 sec and its Mana cost by 30%.", "Reduces the cast time of your Wrath spell by 0.4 sec and its Mana cost by 40%.", "Reduces the cast time of your Wrath spell by 0.5 sec and its Mana cost by 50%." },
-                            zhCN = { "使你的愤怒法术的施法时间缩短0.1秒，法力值消耗降低10%。", "使你的愤怒法术的施法时间缩短0.2秒，法力值消耗降低20%。", "使你的愤怒法术的施法时间缩短0.3秒，法力值消耗降低30%。", "使你的愤怒法术的施法时间缩短0.4秒，法力值消耗降低40%。", "使你的愤怒法术的施法时间缩短0.5秒，法力值消耗降低50%。" },
+                            enUS = { "Reduces the cast time of your Wrath and Starfire spells by 0.1 sec and the Mana cost of your Wrath spell by 10%.", "Reduces the cast time of your Wrath and Starfire spells by 0.2 sec and the Mana cost of your Wrath spell by 20%.", "Reduces the cast time of your Wrath and Starfire spells by 0.3 sec and the Mana cost of your Wrath spell by 30%.", "Reduces the cast time of your Wrath and Starfire spells by 0.4 sec and the Mana cost of your Wrath spell by 40%.", "Reduces the cast time of your Wrath and Starfire spells by 0.5 sec and the Mana cost of your Wrath spell by 50%." },
+                            zhCN = { "使你的愤怒和星火术的施法时间缩短0.1秒，并使愤怒的法力值消耗降低10%。", "使你的愤怒和星火术的施法时间缩短0.2秒，并使愤怒的法力值消耗降低20%。", "使你的愤怒和星火术的施法时间缩短0.3秒，并使愤怒的法力值消耗降低30%。", "使你的愤怒和星火术的施法时间缩短0.4秒，并使愤怒的法力值消耗降低40%。", "使你的愤怒和星火术的施法时间缩短0.5秒，并使愤怒的法力值消耗降低50%。" },
                         },
                     },
                     {
@@ -6505,16 +6505,16 @@ ns.Data.talents = {
                     },
                     {
                         name = {
-                            enUS = "Improved Moonfire",
-                            zhCN = "强化月火术",
+                            enUS = "Moon and Stars",
+                            zhCN = "明月繁星",
                         },
                         icon = "spell_nature_starfall",
                         max = 2,
                         row = 2,
                         col = 2,
                         ranks = {
-                            enUS = { "Increases the damage and critical strike chance of your Moonfire spell by 5%.", "Increases the damage and critical strike chance of your Moonfire spell by 10%." },
-                            zhCN = { "使你的月火术的伤害和爆击几率提高5%。", "使你的月火术的伤害和爆击几率提高10%。" },
+                            enUS = { "Increases the damage and critical strike chance of your Moonfire spell by 5% and gives your Starfire spell a 50% chance not to lose casting time from taking damage.", "Increases the damage and critical strike chance of your Moonfire spell by 10% and gives your Starfire spell a 100% chance not to lose casting time from taking damage." },
+                            zhCN = { "使你的月火术的伤害和爆击几率提高5%，并使你在施放星火术时有50%的几率不会因受到伤害而延长施法时间。", "使你的月火术的伤害和爆击几率提高10%，并使你在施放星火术时有100%的几率不会因受到伤害而延长施法时间。" },
                         },
                     },
                     {
@@ -6612,12 +6612,12 @@ ns.Data.talents = {
                             zhCN = "强化星火术",
                         },
                         icon = "spell_arcane_starfire",
-                        max = 5,
+                        max = 2,
                         row = 4,
                         col = 3,
                         ranks = {
-                            enUS = { "Reduces the cast time of Starfire by 0.1 sec and Starfire has a 3% chance to stun its target for 3 sec.", "Reduces the cast time of Starfire by 0.2 sec and Starfire has a 6% chance to stun its target for 3 sec.", "Reduces the cast time of Starfire by 0.3 sec and Starfire has a 9% chance to stun its target for 3 sec.", "Reduces the cast time of Starfire by 0.4 sec and Starfire has a 12% chance to stun its target for 3 sec.", "Reduces the cast time of Starfire by 0.5 sec and Starfire has a 15% chance to stun its target for 3 sec." },
-                            zhCN = { "使你的星火术的施法时间缩短0.1秒，并有3%的几率使目标昏迷3秒。", "使你的星火术的施法时间缩短0.2秒，并有6%的几率使目标昏迷3秒。", "使你的星火术的施法时间缩短0.3秒，并有9%的几率使目标昏迷3秒。", "使你的星火术的施法时间缩短0.4秒，并有12%的几率使目标昏迷3秒。", "使你的星火术的施法时间缩短0.5秒，并有15%的几率使目标昏迷3秒。" },
+                            enUS = { "Your Starfire spell has a 8% chance to stun its target for 3 sec.", "Your Starfire spell has a 15% chance to stun its target for 3 sec." },
+                            zhCN = { "你的星火术有8%的几率使目标昏迷3秒。", "你的星火术有15%的几率使目标昏迷3秒。" },
                         },
                     },
                     {
@@ -6658,22 +6658,22 @@ ns.Data.talents = {
                         row = 5,
                         col = 3,
                         ranks = {
-                            enUS = { "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.", "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.", "Your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
-                            zhCN = { "你的愤怒使接下来2次星火术的施法时间缩短0.17秒。最多储存4层。持续15秒。", "你的愤怒使接下来2次星火术的施法时间缩短0.33秒。最多储存4层。持续15秒。", "你的愤怒使接下来2次星火术的施法时间缩短0.50秒。最多储存4层。持续15秒。" },
+                            enUS = { "Increases the critical strike chance of your Wrath spell by 7%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.17 sec. Stores up to 4 charges. Lasts 15 sec.", "Increases the critical strike chance of your Wrath spell by 13%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.33 sec. Stores up to 4 charges. Lasts 15 sec.", "Increases the critical strike chance of your Wrath spell by 20%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by 0.50 sec. Stores up to 4 charges. Lasts 15 sec." },
+                            zhCN = { "使你的愤怒法术的爆击几率提高7%。你的愤怒使接下来2次星火术的施法时间缩短0.17秒。最多储存4层。持续15秒。", "使你的愤怒法术的爆击几率提高13%。你的愤怒使接下来2次星火术的施法时间缩短0.33秒。最多储存4层。持续15秒。", "使你的愤怒法术的爆击几率提高20%。你的愤怒使接下来2次星火术的施法时间缩短0.50秒。最多储存4层。持续15秒。" },
                         },
                     },
                     {
                         name = {
-                            enUS = "Moonfury",
-                            zhCN = "月怒",
+                            enUS = "Dreamstate",
+                            zhCN = "迷梦",
                         },
-                        icon = "spell_nature_moonglow",
+                        icon = "ability_druid_dreamstate",
                         max = 5,
                         row = 6,
                         col = 2,
                         ranks = {
-                            enUS = { "Increases the damage done by your Arcane and Nature spells by 2%.", "Increases the damage done by your Arcane and Nature spells by 4%.", "Increases the damage done by your Arcane and Nature spells by 6%.", "Increases the damage done by your Arcane and Nature spells by 8%.", "Increases the damage done by your Arcane and Nature spells by 10%." },
-                            zhCN = { "使你的奥术和自然法术造成的伤害提高2%。", "使你的奥术和自然法术造成的伤害提高4%。", "使你的奥术和自然法术造成的伤害提高6%。", "使你的奥术和自然法术造成的伤害提高8%。", "使你的奥术和自然法术造成的伤害提高10%。" },
+                            enUS = { "When you cast Innervate on a target other than yourself, you gain 20% of the effect as well.", "When you cast Innervate on a target other than yourself, you gain 40% of the effect as well.", "When you cast Innervate on a target other than yourself, you gain 60% of the effect as well.", "When you cast Innervate on a target other than yourself, you gain 80% of the effect as well.", "When you cast Innervate on a target other than yourself, you gain 100% of the effect as well." },
+                            zhCN = { "当你对自己以外的目标施放激活时，你也会获得该效果的20%。", "当你对自己以外的目标施放激活时，你也会获得该效果的40%。", "当你对自己以外的目标施放激活时，你也会获得该效果的60%。", "当你对自己以外的目标施放激活时，你也会获得该效果的80%。", "当你对自己以外的目标施放激活时，你也会获得该效果的100%。" },
                         },
                     },
                     {
@@ -6690,8 +6690,8 @@ ns.Data.talents = {
                             zhCN = "基础法力值的35% | 瞬发",
                         },
                         ranks = {
-                            enUS = { "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects." },
-                            zhCN = { "进入枭兽形态，使清晰预兆触发的几率提高100%，物品提供的护甲值提高360%，并使45码内所有队伍或团队成员的爆击几率提高3%。免疫变形效果，枭兽形态下无法施放治疗法术。\n\n变形可解除施法者身上的变形术和移动限制效果。" },
+                            enUS = { "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects." },
+                            zhCN = { "进入枭兽形态，使造成的奥术和自然伤害提高10%，清晰预兆触发的几率提高100%，物品提供的护甲值提高360%，并使45码内所有队伍或团队成员的爆击几率提高3%。免疫变形效果，枭兽形态下无法施放治疗法术。\n\n变形可解除施法者身上的变形术和移动限制效果。" },
                         },
                     },
                 },
@@ -6783,8 +6783,8 @@ ns.Data.talents = {
                         row = 2,
                         col = 4,
                         ranks = {
-                            enUS = { "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 0.67 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.", "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 2 additional base Armor per level and another 1.33 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.", "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms." },
-                            zhCN = { "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得1点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供0.67点基础护甲。该数值可进一步受到这些形态的倍率加成。", "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得2点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供1.33点基础护甲。该数值可进一步受到这些形态的倍率加成。", "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得3点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供2.00点基础护甲。该数值可进一步受到这些形态的倍率加成。" },
+                            enUS = { "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 1 additional base Armor per level and another 1.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.", "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 2 additional base Armor per level and another 2.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms.", "While in Bear Form, Cat Form, Dire Bear Form, or Moonkin Form, you gain 3 additional base Armor per level and another 3.00 base Armor for each point of defense skill beyond five times your level. This amount can be further increased by multipliers from those forms." },
+                            zhCN = { "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得1点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供1.00点基础护甲。该数值可进一步受到这些形态的倍率加成。", "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得2点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供2.00点基础护甲。该数值可进一步受到这些形态的倍率加成。", "处于熊形态、猎豹形态、巨熊形态或枭兽形态时，你每级获得3点额外基础护甲；防御技能超过你等级五倍后，每一点还会提供3.00点基础护甲。该数值可进一步受到这些形态的倍率加成。" },
                         },
                     },
                     {
@@ -6876,14 +6876,14 @@ ns.Data.talents = {
                             zhCN = "15点怒气 | 瞬发",
                         },
                         ranks = {
-                            enUS = { "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 10% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target." },
-                            zhCN = { "割伤敌方目标并使其流血，在15秒内受到20点伤害，目标身上的每层割伤额外附加10%的武器伤害。造成高额威胁值。该效果对同一个目标最多叠加5次。" },
+                            enUS = { "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target." },
+                            zhCN = { "割伤敌方目标并使其流血，在15秒内受到20点伤害，目标身上的每层割伤额外附加20%的武器伤害。造成高额威胁值。该效果对同一个目标最多叠加5次。" },
                         },
                     },
                     {
                         name = {
                             enUS = "Predatory Discipline",
-                            zhCN = "猛兽戒律",
+                            zhCN = "掠食戒律",
                         },
                         icon = "spell_druid_savagery",
                         max = 1,
@@ -6891,7 +6891,7 @@ ns.Data.talents = {
                         col = 3,
                         ranks = {
                             enUS = { "Your Ferocious Bite ability no longer converts extra Energy into damage, but still deals extra damage based on your excess Energy." },
-                            zhCN = { "你的凶猛撕咬不再将额外能量转化为伤害，但仍会根据你的多余能量造成额外伤害。" },
+                            zhCN = { "你的凶猛撕咬不再将额外能量转化为伤害，但额外伤害仍取决于你的额外能量。" },
                         },
                     },
                     {
@@ -6962,8 +6962,8 @@ ns.Data.talents = {
                         row = 6,
                         col = 4,
                         ranks = {
-                            enUS = { "Increases your dodge chance by 1%, and gives you a 20% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 2%, and gives you a 40% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 3%, and gives you a 60% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 4%, and gives you a 80% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 5%, and gives you a 100% chance to gain 5 Rage each time you dodge." },
-                            zhCN = { "使你的躲闪几率提高1%，并且每次躲闪有20%的几率获得5点怒气。", "使你的躲闪几率提高2%，并且每次躲闪有40%的几率获得5点怒气。", "使你的躲闪几率提高3%，并且每次躲闪有60%的几率获得5点怒气。", "使你的躲闪几率提高4%，并且每次躲闪有80%的几率获得5点怒气。", "使你的躲闪几率提高5%，并且每次躲闪有100%的几率获得5点怒气。" },
+                            enUS = { "Increases your dodge chance by 2%, and gives you a 20% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 4%, and gives you a 40% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 6%, and gives you a 60% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 8%, and gives you a 80% chance to gain 5 Rage each time you dodge.", "Increases your dodge chance by 10%, and gives you a 100% chance to gain 5 Rage each time you dodge." },
+                            zhCN = { "使你的躲闪几率提高2%，并且每次躲闪有20%的几率获得5点怒气。", "使你的躲闪几率提高4%，并且每次躲闪有40%的几率获得5点怒气。", "使你的躲闪几率提高6%，并且每次躲闪有60%的几率获得5点怒气。", "使你的躲闪几率提高8%，并且每次躲闪有80%的几率获得5点怒气。", "使你的躲闪几率提高10%，并且每次躲闪有100%的几率获得5点怒气。" },
                         },
                     },
                     {
@@ -7122,7 +7122,7 @@ ns.Data.talents = {
                         col = 4,
                         ranks = {
                             enUS = { "When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to 100% of your Spirit. If either spell expires due to being dispelled, the target is healed for 50% of your Spirit instead." },
-                            zhCN = { "当你的回春术或愈合因持续时间结束而消失时，立即为目标恢复相当于你精神的100%的生命值。如果二者因被驱散而消失，则改为恢复相当于你精神的50%的生命值。" },
+                            zhCN = { "当你施放的回春术或愈合持续时间结束时，立即为目标恢复相当于你精神值100%的生命值。若效果被驱散，则改为恢复相当于你精神值50%的生命值。" },
                         },
                     },
                     {
@@ -7167,8 +7167,8 @@ ns.Data.talents = {
                             zhCN = "基础法力值的20% | 40码射程 | 瞬发 | 15秒冷却时间",
                         },
                         ranks = {
-                            enUS = { "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect of the consumed spell." },
-                            zhCN = { "立即为一个带有你施放的回春术或愈合效果的目标恢复生命值，数值等于被消耗法术完整持续时间的周期性治疗效果。" },
+                            enUS = { "Instantly heals a target with your active Rejuvenation or Regrowth effect for an amount equal to the full duration of the periodic effect." },
+                            zhCN = { "立即为一个带有你施放的回春术或愈合效果的目标恢复生命值，数值等于该效果在完整持续时间内的周期性治疗总量。" },
                         },
                     },
                     {

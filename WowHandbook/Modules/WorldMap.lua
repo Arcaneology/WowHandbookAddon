@@ -39,7 +39,18 @@ local function FactionEnum()
     return Enum and Enum.FlightPathFaction or { Neutral = 0, Horde = 1, Alliance = 2 }
 end
 
+-- 客户端列表里有、但不该当作飞行点标出的节点：84–87 是东瘟疫之地四座哨塔（争夺哨塔的野外玩法临时开放，
+-- 塔下没有飞行管理员）；62、63 是永夜港只给德鲁伊的航线
+local TOWER_NODES = { [84] = true, [85] = true, [86] = true, [87] = true }
+local DRUID_NODES = { [62] = true, [63] = true }
+
 local function NodeVisible(node)
+    if TOWER_NODES[node.nodeID] then
+        return false
+    end
+    if DRUID_NODES[node.nodeID] and select(2, UnitClass("player")) ~= "DRUID" then
+        return false
+    end
     local faction, enum = UnitFactionGroup("player"), FactionEnum()
     if node.faction == enum.Horde then
         return faction == "Horde"

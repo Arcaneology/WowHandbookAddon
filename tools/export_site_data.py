@@ -20,7 +20,7 @@
   以游戏内为准；天裔的吉恩·晴风是采集插件 2026-11-22 记到的；阵营、种族、地图与坐标）
 - TalentPlans.lua：网站推荐的天赋方案（src/data/builds.ts 与 buildCopy.ts，经 tools/dump_talent_plans.mjs 用网站自己的
   replayPlan 逐级重放）：每个方案从 10 级起每一级的分享码、洗天赋的等级、定位、方案名与一句话用途（中英）
-- BisGear.lua：网站 BiS 页的装备推荐（src/data/classLeveling.ts 的 classBands，经 tools/dump_bis_gear.mjs 调用）：
+- WowHandbook_BisData/BisGear.lua（按需加载的数据包）：网站 BiS 页的装备推荐（src/data/classLeveling.ts 的 classBands，经 tools/dump_bis_gear.mjs 调用）：
   各职业各天赋 1–60 级逐级的首选装备变化、网站 10 级一段的备选与 60 级 PvP 组（物品 ID、获取途径），两个阵营合在一个列表里
 - HunterPets.lua：稀有宠物追踪（网站 hunter-pets.json 与 src/data/hunterPetCopy.ts，后者经 tools/dump_hunter_pet_copy.mjs
   读取）：家族（名称、图标、专属技能 ID、定位）、稀有与精英稀有的可驯服野兽加上网站的重点宠物（家族、等级、稀有、
@@ -99,6 +99,15 @@ def lua_value(value, indent: int = 0) -> str:
             parts.append(f"{inner}{lua_key} = {lua_value(item, indent + 1)},\n")
         return "{\n" + "".join(parts) + pad + "}"
     raise TypeError(f"unsupported value: {value!r}")
+
+
+def write_data_pack(folder: str, name: str, table_name: str, value) -> None:
+    """按需加载的数据包：独立插件目录，加载时把数据交给主插件（主插件的 ns.LoadData）。"""
+    text = (
+        "-- 自动生成的数据文件，请勿手工编辑。\n"
+        f'WowHandbookAPI.AddData("{table_name}", {lua_value(value)})\n'
+    )
+    (REPO_ROOT / folder / name).write_text(text, encoding="utf-8")
 
 
 def write_lua(name: str, table_name: str, value, notice: str | None = None) -> None:
@@ -214,6 +223,15 @@ def money_copper(value) -> int | None:
     return total or None
 
 
+def reference_rewards(ref: dict) -> dict | None:
+    """参照任务的奖励：分不清固定还是任选，物品都放进 extraItems。"""
+    rewards = ref.get("rewards") or {}
+    return {k: v for k, v in {
+        "xp": rewards.get("experience"), "money": rewards.get("money"),
+        "extraItems": [{"id": i} for i in rewards.get("itemIds") or []],
+    }.items() if v} or None
+
+
 def build_rewards(rewards: dict | None, zh_rewards: dict | None, reference: dict | None = None) -> dict | None:
     """任务奖励。网站没有经验、金钱时用参照值；参照独有的奖励物品放进 extraItems（插件显示为“其他可能的奖励”）。"""
     if not rewards:
@@ -233,6 +251,9 @@ def build_rewards(rewards: dict | None, zh_rewards: dict | None, reference: dict
         "extraItems": [{"id": i} for i in reference.get("rewardItemIds") or []]
                           + [{"id": i, "followUp": True} for i in reference.get("followUpRewardItemIds") or []],
     }
+    # 网站已列为固定或任选奖励的，不再作为“其他可能的奖励”重复列出
+    listed = {i["id"] for i in result["items"] + result["choices"]}
+    result["extraItems"] = [i for i in result["extraItems"] if i["id"] not in listed]
     return {k: v for k, v in result.items() if v} or None
 
 
@@ -290,12 +311,39 @@ def merge_ids(*groups) -> list:
 PREREQUISITE_FIXES: dict[int, tuple[list[int], list[list[int]]]] = {
     6566: ([4974], []),  # 风吹来的消息 ← 为部落而战！
     6567: ([6566], []),  # 部落的勇士 ← 风吹来的消息（服务器任务缓存同）
+    7066: ([], [[7064, 7065]]),  # 生命之种 ← 大地与种子的污染（部落 / 联盟各一个）
+    7483: ([], [[7481, 7482]]),  # 急速圣典 ← 精灵的传说（部落 / 联盟各一个）
+    7484: ([], [[7481, 7482]]),  # 专注圣典 ← 精灵的传说（部落 / 联盟各一个）
+    7485: ([], [[7481, 7482]]),  # 防护圣典 ← 精灵的传说（部落 / 联盟各一个）
     8181: ([4788], []),  # 面对叶基亚 ← 最后的石板
     8945: ([], [[8929, 8930]]),  # 死人的请求 ← 寻找安泰恩（联盟 / 部落各一个）
     8994: ([], [[8989, 8990, 8991, 8992]]),  # 最后的准备 ← 瓦塔拉克饰品的右瓣（四个副本各一个版本）
     # 高地兽皮 ← 日常供货：网站按服务器缓存“两者都通往小鳄鱼皮”把这条前置当成平行任务删掉了，
     # 用户与无限副本手册确认有这个前置（2026-11-13）
     98815: ([469], []),
+    # 奥卡兹监狱：依据无限副本手册 2.1.88 的任务链（2026-11-30，用户指出监狱任务链不对）
+    95196: ([95194], []),  # 当心背后！ ← 塞拉摩的内线
+    95198: ([95196], []),  # 国王归来？ ← 当心背后！
+    95262: ([95198], []),  # 秘密监狱 ← 国王归来？
+    96381: ([95198], []),  # 一趟湿活 ← 国王归来？
+    95263: ([], [[95262, 96335]]),  # 沉重的噩耗：秘密监狱或铁链囚徒完成后自动转来，二选一
+    95264: ([95263], []),  # 事关重大 ← 沉重的噩耗
+    96337: ([96335], []),  # 可贵胜金 ← 铁链囚徒
+    96377: ([96337], []),  # 国家机密（联盟，交给雷吉克）← 可贵胜金
+    96376: ([96337], []),  # 国家机密（部落）← 可贵胜金
+    96379: ([96337], []),  # 国家机密（热砂港中立版，藏宝海湾的力克希·希基克斯）← 可贵胜金
+    95285: ([95284], []),  # 阴差阳错 ← 精锐中的精锐
+    95309: ([95285], []),  # 一个兽人都不能少 ← 阴差阳错
+    96332: ([95285], []),  # 有仇必报 ← 阴差阳错
+    96334: ([95285], []),  # 血红头巾 ← 阴差阳错
+    95454: ([95309], []),  # 库卡隆的荣耀 ← 一个兽人都不能少
+}
+
+# 网站与参照数据都没有的任务链步骤：只作链上节点（chainOnly + extra），名称运行时向客户端取，这里的中文名仅作回退。
+# 来源：无限副本手册 2.1.88 的 Data_DungeonQuests / Data_QuestStartLoc（2026-11-30；其余 4 个奥卡兹步骤已于 2026-12-01 进入网站 quest-chains.json）。
+CHAIN_SUPPLEMENTS = {
+    95264: {"zh": "事关重大", "faction": "A", "level": 53, "min": 48, "xp": 1300, "money": 8000,
+            "start": (260271, "Sully McCleary", "萨利·麦克利里", 1445, 63.4, 42.4)},
 }
 
 
@@ -303,6 +351,12 @@ PREREQUISITE_FIXES: dict[int, tuple[list[int], list[list[int]]]] = {
 # 导出为 extra：不计入推荐与可接数量，只在已接时追踪；否则去掉前置以后它会单独显示成“现在可接”。
 BREADCRUMB_QUESTS = {
     95737,  # 寻访凯特林：灰谷的蓝纳指路到米奈希尔港，迷失在灌木丛中（95647）直接找凯特林接（2026-11-13）
+}
+
+
+# 网站写成别的任务的链上步骤、但本身是另一个副本的任务：照样列在自己的副本里（按 extra，不计入推荐）
+CHAIN_STEPS_IN_DUNGEON = {
+    93404,  # 腐朽与懊悔：玛拉顿的任务，也是剃刀高地《阿迦玛甘之血》（93604）的前置
 }
 
 
@@ -358,6 +412,11 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
             "after": flatten(chain.get("after")),
             "chainOnly": True,
         }
+        reference = references.get(qid, {})
+        if qid in CHAIN_STEPS_IN_DUNGEON and reference.get("instanceSlugs"):
+            quests[qid].update(chainOnly=None, extra=True, instances=reference["instanceSlugs"],
+                               sectionSlugs=reference.get("sectionSlugs") or None,
+                               rewards=reference_rewards(reference))
     # 网站未单独发布的参照任务：导出为 extra（不计入推荐与可接数量），名称优先运行时向客户端获取
     for ref in reference_quests or []:
         qid = int(ref["id"])
@@ -365,7 +424,6 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
             continue
         giver = ref.get("giver") or {}
         coords = giver.get("coordinates") or [None, None]
-        rewards = ref.get("rewards") or {}
         entry = {
             "name": {"enUS": ref.get("name")} if ref.get("name") else None,
             "level": ref.get("level"),
@@ -380,10 +438,7 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
             "inside": ref.get("inside") or None,
             "before": ref.get("prerequisites") or [],
             "after": [],
-            "rewards": {k: v for k, v in {
-                "xp": rewards.get("experience"), "money": rewards.get("money"),
-                "extraItems": [{"id": i} for i in rewards.get("itemIds") or []],
-            }.items() if v} or None,
+            "rewards": reference_rewards(ref),
             "extra": True,
         }
         if ref.get("role") == "dungeon":
@@ -399,11 +454,69 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
                 if qid in quests:
                     quests[qid]["before"] = merge_ids(quests[qid].get("before"), [int(owner)])
                     quests[qid]["newInForeverChain"] = True
+    for qid, info in CHAIN_SUPPLEMENTS.items():
+        if qid in quests:
+            continue
+        start = info.get("start")
+        quests[qid] = {
+            "name": {"zhCN": info["zh"]},
+            "level": info["level"],
+            "min": info["min"],
+            "faction": info["faction"],
+            "start": {"kind": "npc", "id": start[0], "name": {"enUS": start[1], "zhCN": start[2]},
+                      "map": start[3], "x": start[4], "y": start[5]} if start else None,
+            "before": [],
+            "after": [],
+            "rewards": {k: v for k, v in {"xp": info.get("xp"), "money": info.get("money")}.items() if v} or None,
+            "extra": True,
+            "chainOnly": True,
+        }
+    # 无限副本手册的其余任务链节点与前置（tools/data/chain-supplements.json）：节点只补网站没有的，
+    # 已有任务只在自己没有任何前置时才套用，不覆盖网站或下面 PREREQUISITE_FIXES 的结论
+    supplement = load(REPO_ROOT / "tools" / "data" / "chain-supplements.json") if (REPO_ROOT / "tools" / "data" / "chain-supplements.json").exists() else {}
+    for key, info in (supplement.get("quests") or {}).items():
+        qid = int(key)
+        if qid in quests:
+            continue
+        start = info.get("start")
+        quests[qid] = {
+            "name": {k: v for k, v in {"enUS": info.get("en"), "zhCN": info.get("zh")}.items() if v} or None,
+            "level": info.get("level"),
+            "min": info.get("min"),
+            "faction": info.get("faction"),
+            "start": {"kind": start.get("kind") or "npc", "id": start["id"],
+                      "name": {"enUS": start["en"], "zhCN": start["zh"]} if start.get("en")
+                      else {("zhCN" if re.search(r"[\u4e00-\u9fff]", start["zh"]) else "enUS"): start["zh"]},
+                      "map": start.get("map"), "x": start.get("x"), "y": start.get("y")} if start else None,
+            "before": [],
+            "after": [],
+            "rewards": {k: v for k, v in {"xp": info.get("xp"), "money": info.get("money")}.items() if v} or None,
+            "extra": True,
+            "chainOnly": True,
+        }
+    for key, pres in (supplement.get("prereq") or {}).items():
+        quest = quests.get(int(key))
+        if quest is not None and not quest.get("before") and not quest.get("beforeAny") and int(key) not in PREREQUISITE_FIXES:
+            quest["before"] = list(pres)
+    # 插件自己补充过、网站后来收录但还缺前置、交任务人或奖励的副本任务：缺的部分继续用补充数据
+    path = REPO_ROOT / "tools" / "data" / "dungeon-quest-supplements.json"
+    for key, info in (load(path)["quests"] if path.exists() else {}).items():
+        quest = quests.get(int(key))
+        for field in ("before", "start", "finish", "rewards"):
+            if quest is not None and not quest.get(field) and info.get(field):
+                quest[field] = info[field]
     # 网站不作为前置发布的任务链步骤与参照任务：按 QuestieDB 的前置字段改正（见 PREREQUISITE_FIXES）
     for qid, (required, any_of) in PREREQUISITE_FIXES.items():
         if qid in quests:
             quests[qid]["before"] = list(required)
             quests[qid]["beforeAny"] = [list(group) for group in any_of] or None
+    # 三个同名《国家机密》是可贵胜金之后的三选一交付点：给出接任务人，界面上才分得清
+    for qid, start in {
+        96377: {"kind": "npc", "id": 6946, "name": {"zhCN": "“剃刀”雷吉克"}, "map": 1453, "x": 78.3, "y": 70.7},
+        96379: {"kind": "npc", "name": {"zhCN": "力克希·希基克斯"}, "map": 1434},
+    }.items():
+        if qid in quests and not quests[qid].get("start"):
+            quests[qid]["start"] = start
     for qid in BREADCRUMB_QUESTS:
         if qid in quests:
             quests[qid]["extra"] = True
@@ -450,9 +563,38 @@ def ordered_bosses(slug: str, names: list) -> list:
     return [name for name in order if name in names] + [name for name in names if name not in order]
 
 
+def load_boss_names(site: Path, boss_loot: dict, zones: list) -> dict:
+    """首领与掉落行的中文名：{英文名: 中文名}，调用网站的 placeName（客户端名表加术语表），与网站副本页同名；没有中文的不收。"""
+    names = set()
+
+    def collect(table: dict) -> None:
+        names.update(table.get("bosses") or [])
+        names.update(row["name"] for row in table.get("extra") or [])
+        for section in (table.get("sections") or {}).values():
+            collect(section)
+
+    for table in boss_loot.values():
+        collect(table)
+    for entry in zones:
+        for part in [entry, *(entry.get("sections") or [])]:
+            names.update(part.get("bosses") or [])
+    module = site / "src" / "data" / "zones.ts"
+    if not module.exists():
+        return {}
+    script = ("const { placeName } = await import(process.argv[1]);"
+              "let text = ''; for await (const part of process.stdin) text += part;"
+              "process.stdout.write(JSON.stringify(Object.fromEntries("
+              "JSON.parse(text).map((name) => [name, placeName(name, 'zh')]))));")
+    result = subprocess.run(["node", "--input-type=module", "-e", script, module.as_uri()],
+                            input=json.dumps(sorted(names)), check=True, capture_output=True, text=True)
+    return {name: zh for name, zh in json.loads(result.stdout).items() if re.search(r"[\u4e00-\u9fff]", zh)}
+
+
 def build_dungeons(zones: list, zh_names: dict, boss_loot: dict, quests: dict, zone_slug_to_map: dict,
-                   drop_details: dict | None = None, boss_details: dict | None = None) -> list:
+                   drop_details: dict | None = None, boss_details: dict | None = None,
+                   boss_names_zh: dict | None = None) -> list:
     dungeons = []
+    boss_names_zh = boss_names_zh or {}
     drop_details = drop_details or {}
     boss_details = boss_details or {}
     for entry in zones:
@@ -500,7 +642,7 @@ def build_dungeons(zones: list, zh_names: dict, boss_loot: dict, quests: dict, z
                     "y": entrance.get("y"),
                 } if entrance.get("zone") else None,
                 "bosses": [
-                    {"name": {"enUS": name, "zhCN": zh_names.get(name)},
+                    {"name": {"enUS": name, "zhCN": zh_names.get(name) or boss_names_zh.get(name)},
                      "level": (facts.get(name) or {}).get("level"),
                      "npcID": npc_ids[name] if name in npc_ids else (facts.get(name) or {}).get("npcId"),
                      "displayID": (facts.get(name) or {}).get("displayId"),
@@ -1188,16 +1330,48 @@ def build_library_books(data: dict, zone_slug_to_map: dict) -> dict:
     return {"books": books, "librarians": librarians, "charm": data.get("charm"), "milestones": milestones}
 
 
+CRATE_FAVOR_DEFAULT = {
+    ("Apprentice", False): 5, ("Apprentice", True): 10,
+    ("Journeyman", False): 10, ("Journeyman", True): 20,
+    ("Expert", False): 15, ("Expert", True): 30,
+    ("Artisan", False): 20, ("Artisan", True): 40,
+}
+
+
 def build_merchant_crates(data: dict) -> dict:
-    """{crates = {[板条箱物品 ID] = {{物品 ID, 件数}, …}}}：已辨认的板条箱，每个任选一种捆绑包装满（网站顺序）。
+    """{crates = {[板条箱物品 ID] = {{物品 ID, 件数}, …}}, crateMeta = {[板条箱物品 ID] = {tier, crafted, favor, level}},
+    writs = {{id, item, count, rep, tier, profession}, …}}：已辨认的板条箱与工匠文书。
     未辨认的通用板条箱（genericCrate）要先阅读标签才知道是哪种，不导出。"""
     crates = {}
+    crate_meta = {}
     for crate in data.get("crates", []):
         bundles = [[b["id"], b["count"]] for b in crate.get("bundles", []) if b.get("id") and b.get("count")]
         if not bundles:
             raise ValueError(f"merchant crate {crate['id']} has no bundles")
-        crates[int(crate["id"])] = bundles
-    return {"crates": crates}
+        cid = int(crate["id"])
+        tier = crate.get("tier") or "Apprentice"
+        crafted = bool(crate.get("crafted"))
+        favor = int(crate.get("favor") or CRATE_FAVOR_DEFAULT.get((tier, crafted), 5))
+        crates[cid] = bundles
+        crate_meta[cid] = {
+            "tier": tier,
+            "crafted": crafted,
+            "favor": favor,
+            "level": int(crate.get("requiredLevel") or 10),
+        }
+    writs = []
+    for writ in data.get("writs", []):
+        if not (writ.get("id") and writ.get("itemId") and writ.get("reputation")):
+            continue
+        writs.append({
+            "id": int(writ["id"]),
+            "item": int(writ["itemId"]),
+            "count": int(writ.get("count") or 1),
+            "rep": int(writ["reputation"]),
+            "tier": writ.get("tier") or "Journeyman",
+            "profession": writ.get("profession") or "other",
+        })
+    return {"crates": crates, "crateMeta": crate_meta, "writs": writs}
 
 
 BEAST_SPOTS_PER_MAP = 6
@@ -1399,7 +1573,7 @@ def build_plan_orders(plan: dict, sizes: list) -> list:
 
 
 def build_talent_plans(raw: dict, talents: dict) -> dict:
-    """推荐天赋方案：{职业: {default, plans: [{id, role, first, last, respecs, codes, name, use}]}}。
+    """推荐天赋方案：{职业: {default, plans: [{id, role, endgame, first, last, respecs, codes, name, use}]}}。
 
     codes[n] 是第 first + n - 1 级（Lua 从 1 起）的分享码，与插件天赋模拟器、网站模拟器的分享码一致；
     respecs 是洗天赋的等级（这一级把点数全部重置后按新方案重新分配）；orders 是各阶段的加点顺序，
@@ -1425,6 +1599,8 @@ def build_talent_plans(raw: dict, talents: dict) -> dict:
             plans.append({
                 "id": plan["id"],
                 "role": plan["role"],
+                # 只给 60 级用的方案（网站的 PvE / PvP 毕业方案）：插件菜单里与练级方案分开列
+                "endgame": True if plan["levels"][0] >= 60 else None,
                 "first": 10,
                 "last": plan["levels"][1],
                 "respecs": plan.get("respecs") or None,
@@ -1442,7 +1618,8 @@ def build_talent_plans(raw: dict, talents: dict) -> dict:
 
 BIS_SLOTS = {"Head", "Neck", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet",
              "Finger", "Trinket", "Weapon", "Off Hand", "Ranged", "Relic"}
-BIS_SOURCE_ARGS = {"drop": 2, "quest": 1, "vendor": 2, "mob": 2, "trash": 1, "crafted": 2}
+BIS_SOURCE_ARGS = {"drop": 2, "quest": 1, "vendor": 2, "mob": 2, "trash": 1, "crafted": 2, "t05": 3,
+                   "raid-drop": 2, "raid-quest": 3, "raid-rep": 2, "t1": 1}
 
 
 def load_bis_gear(site: Path) -> dict:
@@ -1491,21 +1668,25 @@ def bis_timeline(levels: list) -> list:
     return changes
 
 
-def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, npc_zh: dict) -> dict:
+def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, npc_zh: dict,
+                   zone_maps: dict | None = None) -> dict:
     """BiS 装备：{npcs = {NPC ID: 名字}, siteSets = 网站 BiS 页开放的组, restricted = {物品 ID: 所需专业 slug},
     classes = {职业: {default, specs}}}。
 
     每个天赋：timeline 是网站算法逐级（1–60）的首选装备变化，每项 {等级, 格子键, 阵营, 物品 ID（0 表示这格空出来）,
     获取途径, 参数…}，从这一级起生效，直到同一格子的下一项；bands 是网站原来的 10 级一段（range、alts 各栏备选，好的在前）；
-    pvp 是 60 级 PvP 组（range、gear、alts）。gear / alts 每项是 {物品 ID, 装备栏, 阵营, 获取途径, 参数…}。
-    timeline 与 pvp.gear 不含专业装备（拾取绑定的制造装备、需要专业才能装备的物品）；professions 是学了某个或某两个
+    raid 是 60 级 P1 团本组（含 T1），pvp 是 60 级 PvP 组（各有 range、gear、alts）；60 级团本前（含 T0.5）就是 timeline 的 60 级。
+    gear / alts 每项是 {物品 ID, 装备栏, 阵营, 获取途径, 参数…}。
+    timeline、raid.gear 与 pvp.gear 不含专业装备（拾取绑定的制造装备、需要专业才能装备的物品）；professions 是学了某个或某两个
     专业时的不同之处，键是排好序、用 + 连接的专业 slug，值 {cut = {格子键: 等级}, timeline = 这些格子从该等级起的变化,
-    pvp = 整组 PvP 首选（和基础组相同时省略）}：cut 里的格子在该等级之前用基础组的变化，从该等级起只用这里的。
+    raid / pvp = 整组首选（和基础组相同时省略）}：cut 里的格子在该等级之前用基础组的变化，从该等级起只用这里的。
     两个专业的组合和把两个单专业合起来一样时不导出，插件合并两个单专业（这时它们改的格子不重叠）。
     备选含全部专业装备，插件按 restricted 筛掉没学的专业。
     阵营 "" 两边都有，"A" 联盟，"H" 部落：两个阵营合在一个列表里，按阵营筛出来与各自的原列表一致。
     获取途径：drop 副本 slug 与首领英文名（插件按副本数据取本地化名字）、quest 任务 ID、vendor / mob NPC ID、
-    trash 副本 slug、crafted 专业 slug 与配方技能 ID。物品名称、图标、属性一律运行时向客户端取。
+    trash 副本 slug、crafted 专业 slug 与配方技能 ID、t05 / raid-quest 任务中英名与地点、raid-drop 团本 slug 与首领英文名、
+    raid-rep 团本 slug 与声望等级、t1 套装 ID；raids / raidBosses / bosses 是团本、团本首领与副本首领的中英名。
+    npcs / quests 带中英名与地点 place（uiMapID，或副本 / 团本 slug；不知道时没有）。物品名称、图标、属性一律运行时向客户端取。
     tree 是天赋树序号（从 1 起，对应 Data/Talents.lua）；slug 是网站 BiS 页的天赋路径。"""
     dungeon_bosses = {}
     for dungeon in dungeons:
@@ -1513,6 +1694,27 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
         names.update(boss["name"]["enUS"] for boss in dungeon.get("bosses") or [])
     profession_slugs = {profession["slug"] for profession in professions}
     npcs, classes = {}, {}
+    zone_maps = zone_maps or {}
+
+    def place(key: str | None):
+        """网站的地点“zone:slug”“dungeon:slug”“raid:slug” -> uiMapID 或副本 slug。"""
+        if not key:
+            return None
+        kind, slug = key.split(":", 1)
+        if kind == "raid" or slug in dungeon_bosses:
+            return slug
+        return zone_maps.get(slug)
+
+    def npc_entry(npc_id: int, name: str) -> dict:
+        known = (raw.get("npcs") or {}).get(str(npc_id)) or {}
+        where = place(known.get("place"))
+        if where is None:
+            # 没有地点的怪物：恰好是某一个副本掉落表里的首领或稀有时用那个副本
+            inside = [slug for slug, names in dungeon_bosses.items() if name in names]
+            where = inside[0] if len(inside) == 1 else None
+        return {"enUS": name, "zhCN": known.get("zhCN") or npc_zh.get(name) or npc_zh.get(str(npc_id)), "place": where}
+
+    raids, raid_bosses = raw.get("raids") or {}, raw.get("raidBosses") or {}
 
     def source(pick: dict) -> list:
         if pick["slot"] not in BIS_SLOTS or not isinstance(pick["id"], int) or pick["id"] <= 0:
@@ -1522,12 +1724,16 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             raise ValueError(f"bad BiS source {pick['source']}")
         if kind in ("drop", "trash") and args[0] not in dungeon_bosses:
             raise ValueError(f"BiS source in unknown dungeon {args[0]}")
+        if kind in ("raid-drop", "raid-rep") and args[0] not in raids:
+            raise ValueError(f"BiS source in unknown raid {args[0]}")
         if kind == "crafted" and args[0] not in profession_slugs:
             raise ValueError(f"BiS source with unknown profession {args[0]}")
         if kind in ("vendor", "mob"):
             npc_id, name = args
-            npcs[npc_id] = {"enUS": name, "zhCN": npc_zh.get(name)}
+            npcs[npc_id] = npc_entry(npc_id, name)
             args = [npc_id]
+        if kind in ("t05", "raid-quest"):
+            args[2] = place(args[2])
         return [kind, *args]
 
     def merged(alliance: list, horde: list) -> list:
@@ -1554,7 +1760,7 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             grouped.setdefault(row[1], []).append(row)
         return grouped
 
-    def variants(alliance: dict, horde: dict, base_timeline: list, base_pvp: list) -> dict:
+    def variants(alliance: dict, horde: dict, base_timeline: list, base_sets: dict) -> dict:
         """学了专业时的不同之处；某个阵营没有这个组合时，那个阵营就用基础组。"""
         out = {}
         base_keys = by_key(base_timeline)
@@ -1564,7 +1770,7 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             for key in [combo, *combo.split("+")]:
                 if key in found:
                     return found[key]
-            return {"levels": side["levels"], "pvp": side["pvp"]["gear"]}
+            return {"levels": side["levels"], **{name: side[name]["gear"] for name in base_sets}}
 
         combos = set(alliance.get("variants") or {}) | set(horde.get("variants") or {})
         singles = sorted(c for c in combos if "+" not in c)
@@ -1579,22 +1785,24 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             entry = {}
             if changed:
                 entry["timeline"] = changed
-            pvp = merged(a["pvp"], h["pvp"])
-            if pvp != base_pvp:
-                entry["pvp"] = pvp
+            for name, base in base_sets.items():
+                gear = merged(a[name], h[name])
+                if gear != base:
+                    entry[name] = gear
             if entry or "+" in combo:
                 out[combo] = entry
-        # 两个专业的结果和把两个单专业合起来一样时（改的格子不重叠，PvP 最多一边有变化），不必另存，插件运行时合并
+        # 两个专业的结果和把两个单专业合起来一样时（改的格子不重叠，团本与 PvP 各最多一边有变化），不必另存，插件运行时合并
         for combo in [c for c in out if "+" in c]:
             parts = [out.get(slug) for slug in combo.split("+")]
             if not all(parts):
                 continue
             first, second = (by_key(part.get("timeline") or []) for part in parts)
-            pvps = [part["pvp"] for part in parts if "pvp" in part]
-            if set(first) & set(second) or len(pvps) > 1:
+            changed_sets = {name: [part[name] for part in parts if name in part] for name in base_sets}
+            if set(first) & set(second) or any(len(gears) > 1 for gears in changed_sets.values()):
                 continue
             union = {**first, **second}
-            if union == by_key(out[combo].get("timeline") or []) and (pvps[0] if pvps else None) == out[combo].get("pvp"):
+            if union == by_key(out[combo].get("timeline") or []) and all(
+                    (gears[0] if gears else None) == out[combo].get(name) for name, gears in changed_sets.items()):
                 del out[combo]
         # 每个改了的格子只存从第一处不同的那一级起的变化：cut 记这一级，插件取基础组在它之前的变化
         for entry in out.values():
@@ -1623,18 +1831,19 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             if [b["range"] for b in alliance["bands"]] != [b["range"] for b in horde["bands"]]:
                 raise ValueError(f"{class_slug} {spec['tree']}: faction bands differ")
             base_timeline = timeline(alliance["levels"], horde["levels"])
-            base_pvp = merged(alliance["pvp"]["gear"], horde["pvp"]["gear"])
+            base_sets = {name: merged(alliance[name]["gear"], horde[name]["gear"]) for name in ("raid", "pvp")}
             entry_spec = {
                 "tree": trees.index(spec["tree"]) + 1,
                 "slug": spec["slug"],
+                "name": spec.get("name"),
                 "timeline": base_timeline,
                 "bands": [{"range": a["range"], "alts": merged(a["alts"], h["alts"])}
                           for a, h in zip(alliance["bands"], horde["bands"])],
-                "pvp": {"range": alliance["pvp"]["range"],
-                        "gear": base_pvp,
-                        "alts": merged(alliance["pvp"]["alts"], horde["pvp"]["alts"])},
+                **{name: {"range": alliance[name]["range"], "gear": gear,
+                          "alts": merged(alliance[name]["alts"], horde[name]["alts"])}
+                   for name, gear in base_sets.items()},
             }
-            spec_variants = variants(alliance, horde, base_timeline, base_pvp)
+            spec_variants = variants(alliance, horde, base_timeline, base_sets)
             if spec_variants:
                 entry_spec["professions"] = spec_variants
             specs.append(entry_spec)
@@ -1648,7 +1857,10 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
         if slug not in profession_slugs:
             raise ValueError(f"BiS item {item_id} needs unknown profession {slug}")
         restricted[int(item_id)] = slug
-    return {"npcs": npcs, "siteSets": raw.get("siteSets") or [], "restricted": restricted, "classes": classes}
+    quests = {int(quest_id): {**quest, "place": place(quest.get("place"))}
+              for quest_id, quest in (raw.get("quests") or {}).items()}
+    return {"npcs": npcs, "quests": quests, "bosses": raw.get("bosses") or {}, "raids": raids, "raidBosses": raid_bosses, "siteSets": raw.get("siteSets") or [],
+            "restricted": restricted, "classes": classes}
 
 
 def export(site: Path) -> dict:
@@ -1669,7 +1881,8 @@ def export(site: Path) -> dict:
     quests = build_quests(dungeon_quests, zh_quests, chains, zh_chains.get("steps", {}), zone_by_name,
                           dungeon_quests_data.get("referenceQuests"))
     dungeons = build_dungeons(zones, zh_names, boss_loot, quests, zone_slug_to_map,
-                              boss_loot_data.get("dropDetails"), boss_loot_data.get("bossDetails"))
+                              boss_loot_data.get("dropDetails"), boss_loot_data.get("bossDetails"),
+                              load_boss_names(site, boss_loot, zones))
     spells = build_spells(load(generated / "spellbook.json"), load(generated / "zh" / "spellbook.json"),
                           load_grimoires(site), load_spell_ids(site))
     return {"zones": zone_table, "dungeons": dungeons, "quests": quests, "spells": spells,
@@ -1712,7 +1925,11 @@ def main() -> int:
     data["talentPlans"] = build_talent_plans(load_talent_plans(args.site), data["talents"])
     npc_names = args.site / "src" / "data" / "generated" / "zh" / "npc-names.json"
     data["bisGear"] = build_bis_gear(load_bis_gear(args.site), data["talents"], data["dungeons"],
-                                     data["professions"], load(npc_names)["names"] if npc_names.exists() else {})
+                                     data["professions"], {
+                                         **(load(npc_names)["names"] if npc_names.exists() else {}),
+                                         **load(REPO_ROOT / "tools" / "data" / "bis-npc-names.json")["names"]},
+                                     {entry["slug"]: entry.get("uiMapId") for entry in
+                                      load(args.site / "src" / "data" / "generated" / "zones.json")["maps"]})
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     write_lua("Zones.lua", "zones", data["zones"])
     write_lua("Dungeons.lua", "dungeons", data["dungeons"])
@@ -1749,7 +1966,7 @@ def main() -> int:
     write_lua("MerchantCrates.lua", "merchantCrates", data["merchantCrates"])
     write_lua("Talents.lua", "talents", data["talents"])
     write_lua("TalentPlans.lua", "talentPlans", data["talentPlans"])
-    write_lua("BisGear.lua", "bisGear", data["bisGear"])
+    write_data_pack("WowHandbook_BisData", "BisGear.lua", "bisGear", data["bisGear"])
     # 野兽刷新位置来自 Questie 项目的 QuestieDB（GPL-3.0），按许可保留署名
     write_lua("HunterPets.lua", "hunterPets", data["hunterPets"],
               "Beast spawn locations from QuestieDB (https://github.com/Questie/QuestieDB), the Questie project, GPL-3.0.")

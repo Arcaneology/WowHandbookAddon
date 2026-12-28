@@ -7256,9 +7256,9 @@ ns.Data.spells = {
             icon = "spell_nature_reincarnation",
             ranks = {
                 {
-                    rank = "",
+                    rank = "Passive",
                     level = 30,
-                    id = 21169,
+                    id = 20608,
                 },
             },
         },

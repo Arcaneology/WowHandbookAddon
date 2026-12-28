@@ -5,10 +5,10 @@ set -e
 cd "$(dirname "$0")/.."
 
 echo "== luac -p"
-find WowHandbook -name '*.lua' -not -path '*/Libs/*' -exec luac -p {} +
+find WowHandbook WowHandbook_BisData -name '*.lua' -not -path '*/Libs/*' -exec luac -p {} +
 
 echo "== luacheck"
-luacheck WowHandbook
+luacheck WowHandbook WowHandbook_BisData
 
 echo "== smoke tests"
 lua tools/tests/core_smoke.lua enUS

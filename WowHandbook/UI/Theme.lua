@@ -51,6 +51,15 @@ Theme.colors = {
     actionUsable = Hex("ffffff", 1),
     actionNoMana = Hex("8080ff", 1),
     actionUnusable = Hex("666666", 1),
+    -- 艾泽拉斯连连看 4 组难度色（固定含义，不随配色方案变化）：黄、绿、蓝、紫的暗底与亮边
+    connGroup1Bg = Hex("3b3116", 0.94),
+    connGroup1Border = Hex("e0b458", 0.9),
+    connGroup2Bg = Hex("163322", 0.94),
+    connGroup2Border = Hex("46bf72", 0.9),
+    connGroup3Bg = Hex("182940", 0.94),
+    connGroup3Border = Hex("6f95d6", 0.9),
+    connGroup4Bg = Hex("2d1e3e", 0.94),
+    connGroup4Border = Hex("b482e0", 0.9),
 }
 
 -- 文字里内嵌颜色用的十六进制（|cffXXXXXX）
@@ -90,6 +99,7 @@ local FONT_SPECS = {
     Small = { "GameFontHighlightSmall", "textDim" },
     Muted = { "GameFontHighlightSmall", "muted" },
     Accent = { "GameFontNormalSmall", "gold" },
+    IconValue = { "NumberFontNormalSmall", "text" }, -- 叠在图标上的数字，带描边
 }
 
 Theme.fonts = {}

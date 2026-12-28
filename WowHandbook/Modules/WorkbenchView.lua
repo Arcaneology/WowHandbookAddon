@@ -45,6 +45,8 @@ local HEAD_HEIGHT = 56 -- 右栏标题区
 local SKILLBAR_HEIGHT = 56 -- 难度色条：上方当前技能、中间色条、下方各档技能
 local DIFFICULTY_BAR_TOP, DIFFICULTY_BAR_HEIGHT = 20, 10
 local ACTION_HEIGHT = 36 -- 右栏底部按钮区
+local TREND_HEIGHT = 186 -- 右栏底部的价格走势图区（范围按钮行 + 走势图）
+local CHART_MARGIN = 78 -- 走势图纵轴刻度文字的宽度
 local STRIP_HEIGHT = 92 -- 路线总览的选项与四个数字
 local ROW_HEIGHT = 20
 local TOTAL_HEIGHT = 26 -- 成本表、卖出表的合计行
@@ -519,6 +521,60 @@ local function SourceLabel(kind)
     end
     return L["Auction house"]
 end
+R.SourceLabel = SourceLabel
+
+local function PlayerFactionLabel()
+    local group = UnitFactionGroup and UnitFactionGroup("player")
+    if group == "Alliance" then
+        return L["Alliance"]
+    elseif group == "Horde" then
+        return L["Horde"]
+    end
+    return L["Faction"]
+end
+
+-- 走势图纵轴用的紧凑金额（与拍卖行工作台一致，不带金币图标，最多两级单位）
+local function ShortMoney(copper)
+    copper = floor((copper or 0) + 0.5)
+    local sign = copper < 0 and "-" or ""
+    copper = math.abs(copper)
+    local g = _G["GOLD_AMOUNT_SYMBOL"] or "g"
+    local si = _G["SILVER_AMOUNT_SYMBOL"] or "s"
+    local c = _G["COPPER_AMOUNT_SYMBOL"] or "c"
+    local gold, silver, rest = floor(copper / 10000), floor(copper / 100) % 100, copper % 100
+    if gold >= 100 then
+        return ("%s%d%s"):format(sign, gold, g)
+    elseif gold > 0 then
+        return ("%s%d%s %02d%s"):format(sign, gold, g, silver, si)
+    elseif silver > 0 then
+        return ("%s%d%s %02d%s"):format(sign, silver, si, rest, c)
+    end
+    return ("%s%d%s"):format(sign, rest, c)
+end
+
+-- 两条走势序列（本阵营金色、中立蓝色），只取最近 range 天（nil 为全部）。
+-- 非当日取每日最低价（low），当日取现价（m），与上方当前价格保持一致
+local function TrendSeries(itemID, range)
+    local series = {}
+    if not (Prices and itemID) then
+        return series
+    end
+    local today = Prices.Today()
+    local from = range and (today - range + 1) or -math.huge
+    for _, spec in ipairs({ { "faction", "gold" }, { "neutral", "blue" } }) do
+        local points = {}
+        local current = Prices.Own(itemID, spec[1])
+        for _, point in ipairs(Prices.History(itemID, spec[1])) do
+            if point.day >= from then
+                local y = (point.day == today and current) or point.low
+                tinsert(points, { x = point.day, y = y })
+            end
+        end
+        tinsert(series, { kind = spec[1], color = spec[2], points = points })
+    end
+    return series
+end
+R.TrendSeries = TrendSeries -- 供测试使用
 
 -- 自己做时一种下层材料是在哪买的：本阵营按商人与拍卖行取低，中立按商人与中立拍卖行取低
 local function PartTag(part, market)
@@ -1799,6 +1855,7 @@ local function SetHead(icon, name, sub, big, caption)
     SetHeadStats(icon, name, sub, { { big, caption } })
 end
 R.SetHead = SetHead
+R.SetHeadStats = SetHeadStats
 
 -- 难度色条：学习 → 变黄 → 变绿 → 变灰，再留一段灰色；白色竖线是当前技能
 local function ShowDifficulty(recipe, skill)
@@ -1962,11 +2019,42 @@ local function ShowStrip(route)
     tiles.net:Set(plan.net >= 0 and Brief(plan.net) or Color("+" .. Brief(-plan.net), "green"))
 end
 
--- 正文区的上边：标题区之下，有难度色条或路线选项时再往下
-local function PlaceBody(top)
+-- 右栏底部的价格走势图：仅在选中单个物品（渔获、配方成品或图纸）且价格库可用时显示
+local function ShowTrend(itemID, label)
+    if not (bench and bench.trend) then
+        return false
+    end
+    if not (Prices and itemID) then
+        bench.trendItem = nil
+        bench.trend:Hide()
+        return false
+    end
+    bench.trendItem = itemID
+    local panel = Settings("panel")
+    local range = panel.trendRange
+    if range == nil then
+        range = 30
+    end
+    bench.trendRange:Select(range)
+    local prefix = label and (label .. "  ·  ") or ""
+    bench.trendTitle:SetText(prefix .. Color(PlayerFactionLabel(), "gold") .. " / " .. Color(L["Neutral"], "blue") .. "  "
+        .. L["daily lowest buyout from your scans"])
+    bench.trend:Show()
+    bench.trendChart:SetSeries(TrendSeries(itemID, range > 0 and range or nil), {
+        x = function(day)
+            return date("%m-%d", Prices.DayTime(day))
+        end,
+        y = ShortMoney,
+    })
+    return true
+end
+
+-- 正文区的上边：标题区之下，有难度色条或路线选项时再往下；下边在有走势图时让出走势图区域
+local function PlaceBody(top, hasTrend)
     bench.body:ClearAllPoints()
     bench.body:SetPoint("TOPLEFT", bench.right, "TOPLEFT", 6, -top)
-    bench.body:SetPoint("BOTTOMRIGHT", bench.right, "BOTTOMRIGHT", -14, ACTION_HEIGHT + 4)
+    bench.body:SetPoint("BOTTOMRIGHT", bench.right, "BOTTOMRIGHT", -14,
+        ACTION_HEIGHT + (hasTrend and TREND_HEIGHT or 0) + 4)
 end
 
 local function ModeLabel()
@@ -1996,6 +2084,7 @@ function RefreshDetail()
     local entry = Selected(profession)
     local side = Side()
     local top = HEAD_HEIGHT
+    local trendItem, trendLabel
     bench.detailEntry = entry
     if not entry then
         SetHead(nil, "", "", "", "")
@@ -2050,6 +2139,9 @@ function RefreshDetail()
         bench.difficulty:Hide()
         ShowStrip(nil)
         R.FishingDetail(t, entry, skill)
+        if entry.fishing == "item" then
+            trendItem = entry.item
+        end
         ShowActions(nil, side)
     elseif entry.formula then
         local formula = entry.formula
@@ -2062,6 +2154,7 @@ function RefreshDetail()
         end
         t:Detail(FavorPrice({ cost = formula.favor, standing = formula.standing, side = formula.side }, side))
         t:Detail(Color(L["Bought from the Merchant's Favor vendors: trade the currency for it"], "muted"))
+        trendItem = formula.item
         ShowActions(nil, side)
     else
         local recipe = entry.recipe
@@ -2112,9 +2205,16 @@ function RefreshDetail()
             RouteSection(t, step, index, byRecipe, not entry.step)
         end
         LearnSection(t, recipe, side)
+        if recipe.makes then
+            trendItem = recipe.makes
+        elseif recipe.learnedFrom then
+            trendItem = recipe.learnedFrom
+            trendLabel = ItemLink(recipe.learnedFrom)
+        end
         ShowActions(recipe, side)
     end
-    PlaceBody(top)
+    local hasTrend = ShowTrend(trendItem, trendLabel)
+    PlaceBody(top, hasTrend)
     t:Finish()
 end
 
@@ -2587,6 +2687,36 @@ local function CreateRight()
     bench.body = UI:ScrollArea(right)
     bench.rows, bench.expanded, bench.collapsed, bench.pick = {}, {}, {}, {}
     bench.entries, bench.byID = {}, {}
+
+    -- 右栏底部价格走势图（参考拍卖行工作台：7 / 30 / 180 天 / 全部，本阵营金色 + 中立蓝色）
+    local trend = CreateFrame("Frame", nil, right)
+    trend:SetPoint("BOTTOMLEFT", 0, ACTION_HEIGHT)
+    trend:SetPoint("BOTTOMRIGHT", 0, ACTION_HEIGHT)
+    trend:SetHeight(TREND_HEIGHT)
+    trend:Hide()
+    local trendLine = Line(trend, true)
+    trendLine:SetPoint("TOPLEFT", 1, 0)
+    trendLine:SetPoint("TOPRIGHT", -1, 0)
+    bench.trendRange = UI:Segmented(trend, {
+        { id = 7, label = (L["%d days"]):format(7) },
+        { id = 30, label = (L["%d days"]):format(30) },
+        { id = 180, label = (L["%d days"]):format(180) },
+        { id = 0, label = L["All"] },
+    }, function(range)
+        Settings("panel").trendRange = range
+        RefreshDetail()
+    end, 56)
+    bench.trendRange:SetPoint("TOPLEFT", 12, -8)
+    bench.trendTitle = UI:Text(trend, "Muted")
+    bench.trendTitle:SetPoint("LEFT", bench.trendRange, "RIGHT", 10, 0)
+    bench.trendTitle:SetPoint("RIGHT", trend, "RIGHT", -12, 0)
+    bench.trendTitle:SetJustifyH("LEFT")
+    bench.trendTitle:SetWordWrap(false)
+    bench.trendChart = UI:TrendChart(trend, CHART_MARGIN)
+    bench.trendChart:SetPoint("TOPLEFT", 12, -34)
+    bench.trendChart:SetPoint("BOTTOMRIGHT", -12, 8)
+    bench.trendChart:SetEmptyText(L["No history yet: scan the auction house on different days to build a trend."])
+    bench.trend = trend
 
     -- 底部按钮
     local line = Line(right, true)

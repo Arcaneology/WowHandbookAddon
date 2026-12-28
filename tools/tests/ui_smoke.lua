@@ -8,6 +8,7 @@
 
 unpack = unpack or table.unpack
 tinsert = table.insert
+tremove = table.remove
 floor = math.floor
 wipe = function(t) for k in pairs(t) do t[k] = nil end return t end
 strtrim = function(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
@@ -32,6 +33,7 @@ local altDown = false
 IsAltKeyDown = function() return altDown end
 GetCursorPosition = function() return 0, 50 end
 GetInstanceInfo = function() return "Ragefire Chasm", "party", 1, "", 5, 0, false, 389 end
+GetRealZoneText = function() return "Orgrimmar" end
 UnitGUID = function() return nil end
 -- 模拟客户端的秘密值：不能转成文字、不能拼接、不能比较大小
 local SECRET = setmetatable({}, {
@@ -312,6 +314,24 @@ end
 frameMethods.GetValue = function(self) return rawget(self, "sliderValue") or 0 end
 frameMethods.Click = function(self) if self.scripts.OnClick then self.scripts.OnClick(self, "LeftButton") end end
 
+-- 动画组：只记下是否在播放，不推进时间
+frameMethods.CreateAnimationGroup = function(self)
+    local group = newObject("AnimationGroup")
+    group.parent = self
+    group.Play = function(g) g.playing = true end
+    group.Stop = function(g) g.playing = false end
+    group.CreateAnimation = function() return newObject("Animation") end
+    return group
+end
+-- 客户端的拾取与掷骰格式串（英文客户端的写法；记录编号前缀见测试里的例子）
+LOOT_ITEM_SELF, LOOT_ITEM_SELF_MULTIPLE = "You receive loot: %s.", "You receive loot: %sx%d."
+LOOT_ITEM, LOOT_ITEM_MULTIPLE = "%s receives loot: %s.", "%s receives loot: %sx%d."
+LOOT_ROLL_NEED, LOOT_ROLL_PASSED = "%s has selected Need for: %s", "%s passed on: %s"
+LOOT_ROLL_GREED_SELF = "|HlootHistory:%d|h[Loot]|h: You have selected Greed for: %s"
+LOOT_ROLL_ROLLED_NEED, LOOT_ROLL_WON = "Need Roll - %d for %s by %s", "%s won: %s"
+GOLD_AMOUNT, SILVER_AMOUNT, COPPER_AMOUNT = "%d Gold", "%d Silver", "%d Copper"
+C_LootHistory = { GetAllEncounterInfos = function() return {} end } -- 掷骰记录；战利品测试里换成有内容的
+
 local allFrames = {}
 -- 暴雪模板的子框架与方法（按 forever 分支界面源码的结构）：游戏里由模板自动创建，桩里按模板名补上
 local TEMPLATE_PARTS
@@ -375,6 +395,9 @@ TEMPLATE_PARTS = {
         actor.TryOn = function(self, link) tinsert(self.tried, link) end
         f.GetPlayerActor = function() return actor end
         f.actor = actor
+    end,
+    DefaultPanelFlatTemplate = function(f)
+        Child(Child(f, "TitleContainer"), "TitleText", "FontString")
     end,
     CharacterStatFrameCategoryTemplate = function(f)
         Child(f, "Title", "FontString")
@@ -500,6 +523,15 @@ local function loadAddon(folder)
     return ns
 end
 
+-- 按需加载的数据包：C_AddOns.LoadAddOn 读它的 TOC 并执行；disabledPack 模拟玩家停用
+local packLoads, disabledPack = 0, false
+C_AddOns.LoadAddOn = function(folder)
+    if disabledPack then return false, "DISABLED" end
+    packLoads = packLoads + 1
+    loadAddon(folder)
+    return true
+end
+
 local failures = 0
 local function check(name, fn)
     local ok, err = pcall(fn)
@@ -537,6 +569,10 @@ check("addon loaded events", function()
     fireAll("ADDON_LOADED", "WowHandbook")
     fireAll("ADDON_LOADED", "WowHandbook_Collector")
     fireAll("PLAYER_LOGIN")
+    -- 采集插件的“鼠标提示显示 ID”会往物品提示里多加一行，这里关掉，主插件的提示断言只数自己的行
+    if WowHandbookCollectorDB and WowHandbookCollectorDB.settings then
+        WowHandbookCollectorDB.settings.tooltipIds = false
+    end
 end)
 check("item source index and tooltip callback", function()
     local sourceModule = main.modules.ItemSource
@@ -701,7 +737,28 @@ check("/wh opens main window with nav", function()
     assert(WowHandbookMainFrame and WowHandbookMainFrame.shown, "main frame not shown")
 end)
 collectorCheck("open collected page via /whc show", function()
+    local f = WowHandbookMainFrame
+    local w, h = f:GetWidth(), f:GetHeight()
     SlashCmdList.WOWHANDBOOKCOLLECTOR("show")
+    assert(f:GetWidth() > w and f:GetHeight() > h, "collector did not expand")
+    main.MainFrame:SelectTab("home")
+    assert(f:GetWidth() == w and f:GetHeight() == h, "collector size leaked into another tab")
+    SlashCmdList.WOWHANDBOOKCOLLECTOR("show")
+    local p = f.pages.collected
+    collector:StopUpdate()
+    collector.Browser:Refresh()
+    assert(not rawget(p, "fullButton") and not rawget(p, "targetsButton"), "redundant update actions")
+    local saved, build = collector.targets.items, collector.targets.itemBuild
+    collector.targets.itemBuild = nil
+    collector.targets.items = { [901] = 1, [902] = 1 }
+    SlashCmdList.WOWHANDBOOKCOLLECTOR("update full")
+    assert(not collector.Items:IsRunning(), "already handled items queued again")
+    collector.targets.items[903] = 1
+    p.updateButton.scripts.OnClick()
+    assert(collector.Items:IsRunning(), "missing target did not start")
+    collector.targets.items, collector.targets.itemBuild = saved, build
+    p.updateButton.scripts.OnClick()
+    assert(not collector:IsUpdating(), "stop button did not stop target refresh")
 end)
 collectorCheck("switch categories and filters", function()
     local B = collector.Browser
@@ -821,6 +878,34 @@ check("sections use their own range; unassigned quests stay visible outside reco
     table.remove(dungeons)
     table.remove(dungeons)
     assert(ok, err)
+end)
+check("every prerequisite is in the quest data", function()
+    for id, quest in pairs(main.Data.quests) do
+        for _, before in ipairs(quest.before or {}) do
+            assert(main.Data.quests[before], ("quest %d needs unknown quest %d"):format(id, before))
+        end
+        for _, group in ipairs(quest.beforeAny or {}) do
+            for _, before in ipairs(group) do
+                assert(main.Data.quests[before], ("quest %d needs unknown quest %d"):format(id, before))
+            end
+        end
+    end
+end)
+check("supplement quests are listed in their dungeons", function()
+    local expected = { [93604] = "razorfen-downs", [95056] = "kroldok-stronghold", [96776] = "maraudon" }
+    for id, slug in pairs(expected) do
+        local found = false
+        for _, dungeon in ipairs(main.Data.dungeons) do
+            if dungeon.slug == slug then
+                for _, questID in ipairs(dungeon.quests) do found = found or questID == id end
+            end
+        end
+        assert(found and main.Data.quests[id], "missing quest " .. id)
+    end
+    -- 腐朽与懊悔（玛拉顿）→ 推卸责任 → 阿迦玛甘之血
+    local before = {}
+    for _, id in ipairs(main.Data.quests[93604].before) do before[id] = true end
+    assert(before[93601] and main.Data.quests[93601].before[1] == 93404, "the Blood of Agamaggan chain lost a step")
 end)
 check("quest table classifies chain states", function()
     local Classify = main.modules.Dungeons.Classify
@@ -3225,6 +3310,133 @@ check("fishing workbench: zones, catches and your own rates beside the standard 
     main.charDB.fishing = nil
     GetSubZoneText, GetLootSourceInfo, GetNumLootItems, GetLootSlotLink, IsFishingLoot = unpack(saved, 1, 5)
 end)
+check("workbench fishing pricing, expected value per 100 catches, price ranks and trend charts", function()
+    local L = main.L
+    local R = main.modules.Workbench
+    local F = R.Fishing
+    local P = main.Prices
+    local today = P.Today()
+    local key = P.MarketKey("faction")
+    local nkey = P.MarketKey("neutral")
+    local savedPrices = main.db.auctionPrices
+    main.db.auctionPrices = {
+        __dbversion = 6,
+        [key] = {
+            ["6303"] = { m = 1000, h = { [tostring(today - 2)] = 800, [tostring(today)] = 1000 }, l = {}, a = {} },
+            ["6291"] = { m = 5000, h = { [tostring(today - 5)] = 4200, [tostring(today)] = 5000 }, l = {}, a = {} },
+            ["6289"] = { m = 2000, h = { [tostring(today)] = 2000 }, l = {}, a = {} },
+        },
+        [nkey] = {
+            ["6303"] = { m = 1200, h = { [tostring(today - 2)] = 1100, [tostring(today)] = 1200 }, l = {}, a = {} },
+            ["6291"] = { m = 4500, h = { [tostring(today - 1)] = 4500 }, l = {}, a = {} },
+        },
+    }
+    -- 每 100 钓期望收益：普通鱼按平均件数计价，任务/季节鱼不计入
+    local ev, covered = F.ExpectedPer100({
+        { 6291, 50, "", 1, 1 },
+        { 6289, 25, "", 1, 3 }, -- 平均 2 件 -> 25 * 2 * 2000 = 100000
+        { 6303, 10, "winter", 1, 1 }, -- 季节鱼排除
+    })
+    assert(ev == 350000 and covered == 75, "expected value per 100 catches wrong: " .. tostring(ev))
+    local noEv = F.ExpectedPer100({ { 999999, 100, "", 1, 1 } })
+    assert(noEv == nil, "unpriced table should return nil expected value")
+
+    -- 价格排名：6291 (50s) 第 1，6289 (20s) 第 2，6303 (10s) 第 3
+    local ranks, total = F.PriceRanks()
+    assert(total == 3 and ranks[6291] == 1 and ranks[6289] == 2 and ranks[6303] == 3,
+        "fishing price ranks wrong")
+
+    -- 钓鱼地区页：显示拍卖行价格列、表尾期望收益，隐藏走势图
+    R.OpenStandalone("fishing")
+    local bench = R.bench
+    main.db.modules.Workbench.fishing.view = "zones"
+    R.Refresh()
+    -- 地区左栏行尾展示主水域每 100 钓期望收益（丹莫罗：58.8 * 5000 + 40 * 2000 = 374000 = 37g 40s）
+    local dmEntry = bench.byID["fz:dun-morogh"]
+    assert(dmEntry and dmEntry.tags and dmEntry.tags:find(R.Brief(374000), 1, true),
+        "fishing zone list entry missing expected value per 100 catches")
+    R.Select("fz:dun-morogh")
+    assert(not bench.trend:IsShown(), "fishing zone page should not show single-item trend chart")
+    local function bodyHas(text)
+        for _, row in ipairs(bench.rows) do
+            if row.shown ~= false then
+                for _, cell in pairs(row.cells) do
+                    local value = cell:GetText()
+                    if value and value:find(text, 1, true) then return true end
+                end
+            end
+        end
+        return false
+    end
+    assert(bodyHas(L["AH price"]) and bodyHas(L["Expected per 100 catches"]),
+        "fishing zone detail missing AH price column or expected per 100 catches")
+
+    -- 钓鱼渔获页：按价格排名在前，右侧显示价格排名与走势图
+    main.db.modules.Workbench.fishing.view = "fish"
+    R.Refresh()
+    local fishOrder = {}
+    for _, entry in ipairs(bench.entries) do
+        if entry.item == 6291 or entry.item == 6289 or entry.item == 6303 then
+            fishOrder[#fishOrder + 1] = entry.item
+        end
+    end
+    assert(fishOrder[1] == 6291 and fishOrder[2] == 6289 and fishOrder[3] == 6303,
+        "fish list not sorted by AH price rank")
+    R.Select("ff:6291")
+    assert(bench.trend:IsShown() and bench.trendItem == 6291, "fish detail should show trend chart for selected fish")
+    assert(bench.stats[2].value:GetText():find("#1 / 3", 1, true), "fish detail header missing price rank #1 / 3")
+    assert(bench.trendChart.drawnDots and bench.trendChart.drawnDots >= 3, "fish trend chart did not plot history points")
+
+    -- 其他专业的练级、图纸、赚钱视角：选中配方显示走势图，选中路线总览或训练师隐藏走势图
+    local tailor
+    for _, prof in ipairs(main.Data.recipes or {}) do
+        if prof.slug == "tailoring" then tailor = prof break end
+    end
+    local sampleRecipe
+    for _, recipe in ipairs(tailor and tailor.recipes or {}) do
+        if recipe.makes and recipe.skill and not recipe.nip then
+            sampleRecipe = recipe
+            break
+        end
+    end
+    assert(sampleRecipe, "tailoring sample recipe not found")
+    main.db.auctionPrices[key][tostring(sampleRecipe.makes)] = {
+        m = 3000, h = { [tostring(today - 3)] = 2500, [tostring(today)] = 3000 }, l = {}, a = {},
+    }
+    R.OpenStandalone("tailoring")
+    for _, view in ipairs({ "route", "sources", "profit" }) do
+        main.db.modules.Workbench.panel.view = view
+        if view == "profit" then
+            main.db.modules.Workbench.profit.unlearned = true
+        end
+        R.Refresh()
+        if view == "route" then
+            R.Select("overview")
+            assert(not bench.trend:IsShown(), "route overview should hide trend chart")
+        end
+        bench.pick[view] = "r:" .. sampleRecipe.id
+        R.Refresh()
+        assert(bench.trend:IsShown() and bench.trendItem == sampleRecipe.makes,
+            "recipe detail in " .. view .. " view should show trend chart")
+        assert(bench.trendChart.drawnDots and bench.trendChart.drawnDots >= 2,
+            "recipe trend chart in " .. view .. " did not plot history")
+    end
+    -- 切换时间范围按钮（7 天 / 全部）
+    bench.trendRange.buttons[7].scripts.OnClick(bench.trendRange.buttons[7])
+    assert(main.db.modules.Workbench.panel.trendRange == 7, "trend range did not update to 7 days")
+    bench.trendRange.buttons[0].scripts.OnClick(bench.trendRange.buttons[0])
+    assert(main.db.modules.Workbench.panel.trendRange == 0, "trend range did not update to all")
+    -- 训练师视角隐藏走势图
+    main.db.modules.Workbench.panel.view = "trainers"
+    R.Refresh()
+    assert(not bench.trend:IsShown(), "trainers view should hide trend chart")
+
+    bench.close.scripts.OnClick(bench.close)
+    main.db.modules.Workbench.panel.view = "route"
+    main.db.modules.Workbench.panel.trendRange = nil
+    main.db.modules.Workbench.profit.unlearned = false
+    main.db.auctionPrices = savedPrices
+end)
 check("catch window: pops up with a fishing pole, splits trips, compares these waters with yours", function()
     local R = main.modules.Workbench
     local F = R.Fishing
@@ -3703,6 +3915,27 @@ check("world map: native-style flight pins", function()
     assert(pins[1].template == "WowHandbookFlightPinTemplate" and pins[1].poiInfo.name == "Crossroads")
     assert(pins[2].poiInfo.isUndiscovered and pins[2].poiInfo.description == "Undiscovered flight point")
 end)
+check("world map: tower and druid-only flight nodes are not drawn", function()
+    local savedTaxi, savedClass = C_TaxiMap.GetTaxiNodesForMap, playerClass
+    local function node(id)
+        return { nodeID = id, faction = 0, position = { GetXY = function() return 0.5, 0.5 end } }
+    end
+    C_TaxiMap.GetTaxiNodesForMap = function() return { node(62), node(68), node(84), node(85), node(86), node(87) } end
+    local function drawn()
+        WorldMapFrame.provider:RefreshAllData()
+        local ids = {}
+        for _, pin in ipairs(pins) do
+            if pin.template == "WowHandbookFlightPinTemplate" then tinsert(ids, pin.poiInfo.nodeID) end
+        end
+        return table.concat(ids, ",")
+    end
+    playerClass = { "Warrior", "WARRIOR" }
+    assert(drawn() == "68", "warrior sees " .. drawn())
+    playerClass = { "Druid", "DRUID" }
+    assert(drawn() == "62,68", "druid sees " .. drawn())
+    C_TaxiMap.GetTaxiNodesForMap, playerClass = savedTaxi, savedClass
+    WorldMapFrame.provider:RefreshAllData()
+end)
 check("world map: full map draws only unexplored areas", function()
     local overlays = main.Data.mapOverlays[1413]
     assert(overlays and #overlays > 1, "no overlay data for 1413")
@@ -3980,6 +4213,60 @@ check("quest view: expand a chain and select a step", function()
         end
     end
     error("no chained quest found")
+end)
+check("gear info: item level and durability on equipped slots", function()
+    local Module = main.modules.GearInfo
+    local saved = { GetInventoryItemLink, GetInventoryItemDurability, C_Item.GetDetailedItemLevelInfo }
+    GetInventoryItemLink = function(_, id) return id == 1 and "item:1" or nil end
+    GetInventoryItemDurability = function(id) if id == 1 then return 3, 20 end end
+    C_Item.GetDetailedItemLevelInfo = function() return 42 end
+    local oldFrame = CharacterFrame
+    CharacterFrame = CreateFrame("Frame", "CharacterFrame", UIParent)
+    local head = CreateFrame("Button", "CharacterHeadSlot", CharacterFrame)
+    head.GetID = function() return 1 end
+    CharacterFrame.shown = true
+    Module.Refresh()
+    local seen = {}
+    for _, f in ipairs(allFrames) do
+        if f.parent == head and f.level and f.durability then seen = { f.level.text, f.durability.text } end
+    end
+    assert(seen[1] == "42" and seen[2] == "15%", tostring(seen[1]) .. " " .. tostring(seen[2]))
+    GetInventoryItemDurability = function(id) if id == 1 then return 20, 20 end end
+    Module.Refresh()
+    for _, f in ipairs(allFrames) do
+        if f.parent == head and f.durability then assert(f.durability.text == "", "full durability should be hidden") end
+    end
+    assert(Module.DurabilityColor(15) == "red" and Module.DurabilityColor(40) == "gold")
+    main:DisableModule(Module)
+    main:EnableModule(Module)
+    CharacterFrame, CharacterHeadSlot = oldFrame, nil
+    GetInventoryItemLink, GetInventoryItemDurability, C_Item.GetDetailedItemLevelInfo = unpack(saved, 1, 3)
+end)
+check("gear info: item level on equipment flyout buttons", function()
+    local Module = main.modules.GearInfo
+    local saved = { GetInventoryItemLink, C_Item.GetDetailedItemLevelInfo, C_Container, EquipmentFlyout_DisplayButton }
+    GetInventoryItemLink = function() return nil end
+    C_Item.GetDetailedItemLevelInfo = function(link) return link == "bag:1:3" and 37 or nil end
+    C_Container = { GetContainerItemLink = function(bag, slot) return "bag:" .. bag .. ":" .. slot end }
+    EquipmentManager_GetLocationData = function() return { isBags = true, isPlayer = true, bag = 1, slot = 3 } end
+    EQUIPMENTFLYOUT_FIRST_SPECIAL_LOCATION = 1000
+    EquipmentFlyout_DisplayButton = function() end
+    main:DisableModule(Module)
+    main:EnableModule(Module)
+    local button = CreateFrame("Button", "TestFlyoutButton", UIParent)
+    local function Overlay()
+        for _, f in ipairs(allFrames) do
+            if f.parent == button and f.level then return f end
+        end
+    end
+    button.location = 5
+    EquipmentFlyout_DisplayButton(button)
+    assert(Overlay() and Overlay().level.text == "37", "flyout item level missing")
+    button.location = 1001
+    EquipmentFlyout_DisplayButton(button)
+    assert(not Overlay().shown, "special button should show no level")
+    GetInventoryItemLink, C_Item.GetDetailedItemLevelInfo, C_Container, EquipmentFlyout_DisplayButton = unpack(saved, 1, 4)
+    EquipmentManager_GetLocationData, EQUIPMENTFLYOUT_FIRST_SPECIAL_LOCATION = nil, nil
 end)
 check("level-up notice lists spells", function()
     fireAll("PLAYER_LEVEL_UP", 14)
@@ -4563,6 +4850,23 @@ check("game windows: our tabs join the game's own tab bars and open native-looki
     assert(shown == count, ("%d nodes for %d talents"):format(shown, count))
     assert(view.headers[1].template == "ClassTalentTreeHeaderTemplate" and view.headers[1].Name:GetText() ~= "", "tree header wrong")
     assert(view.planDropdown.template == "WowStyle1DropdownTemplate" and view.planDropdown.generator, "plan dropdown missing")
+    -- 菜单：我的加点、练级方案、分隔线后是 60 级毕业方案
+    do
+        local entries = {}
+        view.planDropdown.generator(nil, {
+            CreateRadio = function(_, _, _, _, value) tinsert(entries, value) end,
+            CreateDivider = function() tinsert(entries, "|") end,
+        })
+        local text = table.concat(entries, ",")
+        assert(entries[1] == "" and text:find("mage%-arcane%-frost%-leveling.-|,mage%-arcane%-raid"), "plan menu not grouped: " .. text)
+        for index, value in ipairs(entries) do
+            local plan = value ~= "" and value ~= "|" and Talents.FindPlan(value)
+            if plan and plan.endgame then
+                local last = entries[index - 1]
+                assert(last == "|" or Talents.FindPlan(last).endgame, "endgame plan listed among leveling plans")
+            end
+        end
+    end
     assert(view.slider.template == "MinimalSliderWithSteppersTemplate", "level slider missing")
     -- 选方案、拖等级：这一级点的天赋带“可学”加号
     local plan = Talents.FindPlan("mage-arcane-frost-leveling")
@@ -5047,7 +5351,9 @@ check("game-window pages only use templates confirmed in the forever client sour
         WowStyle1DropdownTemplate = true, MinimalSliderWithSteppersTemplate = true, UIPanelButtonTemplate = true,
         -- 角色窗口（Camelot 版 CharacterFrame.xml 与 SharedUIPanelTemplates.xml）
         LargeSideTabButtonTemplate = true, CharacterStatFrameCategoryTemplate = true, MinimalScrollBar = true,
-        ModelSceneMixinTemplate = true,
+        ModelSceneMixinTemplate = true, BackdropTemplate = true,
+        -- 战利品窗口（LootHistory.xml 用的同一套面板；标签见 SharedUIPanelTemplates.xml）
+        DefaultPanelFlatTemplate = true, PanelTabButtonTemplate = true,
     }
     local xml = assert(io.open("WowHandbook/UI/NativeTemplates.xml")):read("a")
     local defined = {}
@@ -5057,7 +5363,8 @@ check("game-window pages only use templates confirmed in the forever client sour
             assert(CLIENT_TEMPLATES[parent], "inherits a template not confirmed in the client: " .. parent)
         end
     end
-    for _, file in ipairs({ "NativeSpellList", "NativeTalentView", "NativeTabs", "InstanceMap", "BisGear" }) do
+    for _, file in ipairs({ "NativeSpellList", "NativeTalentView", "NativeTabs", "InstanceMap", "BisGear", "Mail",
+        "LootView" }) do
         local lua = assert(io.open("WowHandbook/Modules/" .. file .. ".lua")):read("a")
         for name in lua:gmatch('"([%w_]+Template)"') do
             assert(CLIENT_TEMPLATES[name] or defined[name], file .. " uses an unconfirmed template: " .. name)
@@ -5248,6 +5555,11 @@ end)
 check("BiS page: a side tab on the character window opens native-looking BiS gear slots", function()
     local Module = main.modules.BisGear
     assert(Module and Module.enabled, "BiS module not enabled")
+    assert(main.Data.bisGear == nil and packLoads == 0, "BiS data must not load at login")
+    disabledPack = true
+    assert(not main.LoadData("bisGear"), "a disabled data pack should report failure")
+    disabledPack = false
+    assert(main.LoadData("bisGear") and main.LoadData("bisGear") and packLoads == 1, "the data pack should load once")
     local data = main.Data.bisGear
     assert(data and data.classes.mage and #data.classes.mage.specs == 3, "no BiS data for mages")
     assert(not Module.host(), "the page was built before the character window existed")
@@ -5298,14 +5610,21 @@ check("BiS page: a side tab on the character window opens native-looking BiS gea
     assert(not host.view, "the page should only be built when opened")
 
     -- 打开：19 个装备栏按原生布局，20 级的角色看 20 级组；部落角色看不到联盟独有的装备
+    -- 数据包被停用时点标签不打开页面也不报错；启用后点标签才加载
+    main.Data.bisGear, disabledPack = nil, true
     host.tab.customMouseUpHandler(host.tab, "LeftButton", true)
+    assert(not host.selected and not host.view, "the page opened without its data")
+    disabledPack = false
+    host.tab.customMouseUpHandler(host.tab, "LeftButton", true)
+    assert(main.Data.bisGear and packLoads == 2, "clicking the tab did not load the data pack")
+    main.Data.bisGear = data
     local view = host.view
     assert(view and view.shown and host.tab.checked, "BiS page not shown")
     assert(not CharacterModelScene.shown, "the game's character model should hide under the BiS page")
     local count = 0
     for _ in pairs(view.slots) do count = count + 1 end
     assert(count == 19, "expected 19 gear slots, got " .. count)
-    assert(view.set and view.set.id == "20" and not view.set.pvp, "level 20 set not chosen by default")
+    assert(view.set and view.set.id == "20" and not view.set.kind, "level 20 set not chosen by default")
     for _, entry in pairs(view.filled) do
         assert(entry[3] ~= "A", "alliance-only pick shown to a horde character")
     end
@@ -5495,22 +5814,124 @@ check("BiS page: a side tab on the character window opens native-looking BiS gea
         main.ProfessionSkills = savedSkills
         view.levelSlider.onValue(7)
     end
-    -- 天赋菜单：三个天赋与 60 级 PvP 开关；天赋按职业记在存档里
+    -- 天赋菜单：三个天赋与 60 级三套；天赋按职业记在存档里
     local function Menu(dropdown)
         local radios, checks = {}, {}
         dropdown.generator(nil, {
-            CreateRadio = function(_, label, _, set, value) tinsert(radios, { label = label, set = set, value = value }) end,
+            CreateRadio = function(_, label, isSelected, set, value)
+                tinsert(radios, { label = label, set = set, value = value, isSelected = isSelected })
+            end,
             CreateCheckbox = function(_, label, isChecked, toggle) tinsert(checks, { label = label, isChecked = isChecked, toggle = toggle }) end,
             CreateDivider = function() end,
         })
         return radios, checks
     end
     local specs, checks = Menu(view.specDropdown)
-    assert(#specs == 3 and specs[2].label ~= "" and #checks == 1, "expected 3 specs and a PvP switch")
-    checks[1].toggle()
-    assert(view.set.id == "60-pvp" and view.set.pvp and checks[1].isChecked() and view.title.text:find("PvP"), "PvP set not chosen")
+    assert(#specs == 6 and specs[2].label ~= "", "expected 3 specs and 3 level 60 sets")
+    -- 勾选项只来自接入数值的插件（装了本地扩展时有一个），默认不勾
+    assert(#checks <= 1 and not (checks[1] and checks[1].isChecked()), "unexpected switch in the spec menu")
+    -- 60 级三套：团本前（T0.5）、P1 团本（T1）、PvP；拖动等级条离开团本与 PvP 组
+    local function Selected(radio) return radio.isSelected(radio.value) end
+    assert(not Selected(specs[4]), "a level 60 set marked at a lower level")
+    for i, id in ipairs({ "60", "60-raid", "60-pvp" }) do
+        specs[i + 3].set(specs[i + 3].value)
+        assert(view.set.id == id and view.set.level == 60 and view.set.site and next(view.filled), "set not chosen: " .. id)
+        for j = 1, 3 do assert(Selected(specs[j + 3]) == (i == j), "wrong set marked for " .. id) end
+    end
+    view.levelSlider.onValue(30)
+    assert(view.set.id == "30" and not view.set.kind and not Selected(specs[6]), "level bar did not leave the PvP set")
+    -- 副本手册的首领与掉落分组都有中文名
+    for _, dungeon in ipairs(main.Data.dungeons) do
+        for _, boss in ipairs(dungeon.bosses or {}) do
+            assert(boss.name.zhCN, "no Chinese name: " .. dungeon.slug .. " " .. boss.name.enUS)
+        end
+    end
+    assert(main.BossName({ name = { enUS = "Plans" } }) == main.L["Plans and patterns"], "Plans should read as a loot group")
+    -- 获取途径写清是谁、在哪里：中文客户端不出现英文名，知道地点的都带地点
+    do
+        local savedLocale, savedHyperlink = main.locale, C_TooltipInfo.GetHyperlink
+        main.locale = "zhCN"
+        C_TooltipInfo.GetHyperlink = nil
+        local function Source(...)
+            return Module.SourceText({ 1, "Head", "", ... })
+        end
+        local known, total = 0, 0
+        for id, npc in pairs(data.npcs) do
+            total, known = total + 1, known + (npc.place and 1 or 0)
+            local text = Source("mob", id)
+            assert(text:find(main.Name(npc), 1, true), "mob source lacks its name: " .. text)
+            assert(not npc.place or text ~= (main.L["Drop: %s"]):format(main.Name(npc)), "mob source lacks its place: " .. text)
+        end
+        assert(known > total * 0.95, "too few NPC sources know their place")
+        for name, boss in pairs(data.bosses) do
+            assert(boss.zhCN or name == "Trash mobs", "boss without a Chinese name: " .. name)
+        end
+        assert(Source("quest", 1503):find("锻造好的钢锭", 1, true) and Source("quest", 1503):find(main.MapName(1413), 1, true),
+            "class quest source lacks its name or zone: " .. Source("quest", 1503))
+        C_TooltipInfo.GetHyperlink = function() return { lines = { { leftText = "客户端名字" } } } end
+        assert(Source("vendor", 14581):find("客户端名字", 1, true), "the client's NPC name should win")
+        main.locale, C_TooltipInfo.GetHyperlink = savedLocale, savedHyperlink
+    end
+    -- 每个职业、天赋、等级与两个阵营：首选与备选的获取途径都能写出来
+    do
+        local savedClass, savedFaction, savedCurrent = main.PlayerClass, main.PlayerFaction, main:GetModuleSettings(Module).specs
+        for class, classData in pairs(data.classes) do
+            main.PlayerClass = function() return class end
+            for _, item in ipairs(classData.specs) do
+                main:GetModuleSettings(Module).specs = { [class] = item.slug }
+                for _, faction in ipairs({ "A", "H" }) do
+                    main.PlayerFaction = function() return faction end
+                    local function Check()
+                        local set = Module.CurrentSet()
+                        for _, list in ipairs({ set.gear, set.alts }) do
+                            for _, entry in ipairs(list) do
+                                local where = class .. "/" .. item.slug .. " " .. set.id .. " level " .. set.level .. " item " .. entry[1]
+                                assert(Module.SourceText(entry) ~= "", "no source text: " .. where)
+                            end
+                        end
+                    end
+                    for level = 1, 60 do
+                        Module.SetState(level, nil)
+                        Check()
+                    end
+                    Module.SetState(nil, "raid")
+                    Check()
+                    Module.SetState(nil, "pvp")
+                    Check()
+                end
+            end
+        end
+        main.PlayerClass, main.PlayerFaction = savedClass, savedFaction
+        main:GetModuleSettings(Module).specs = savedCurrent
+        Module.SetState(nil, nil)
+    end
+    -- 装备格角上默认是装等；其他插件可以接入另一种数值，菜单里多一个勾选项
+    do
+        local savedLevel = C_Item.GetDetailedItemLevelInfo
+        C_Item.GetDetailedItemLevelInfo = function() return 66 end
+        specs[5].set(specs[5].value)
+        local chest = view.slots.ChestSlot
+        assert(chest.value.text == "66" and view.slots.ShirtSlot.value.text == "", "item level not shown")
+        local on, asked = false, nil
+        WowHandbookAPI.BisGear.SetItemValues({ label = "Score", isOn = function() return on end, setOn = function(v) on = v end,
+            value = function(item) asked = item return item.slot == "Chest" and 12.6 or nil end })
+        runTimers(1)
+        assert(chest.value.text == "66", "provided values shown before they are turned on")
+        local _, boxes = Menu(view.specDropdown)
+        assert(#boxes == 1 and boxes[1].label == "Score" and not boxes[1].isChecked(), "no switch for the provided values")
+        boxes[1].toggle()
+        assert(on and chest.value.text == "13" and view.slots.LegsSlot.value.text == "", "provided values not shown")
+        assert(asked.class == "mage" and asked.level == 60 and asked.set == "raid" and asked.spec and asked.id, "bad provider input")
+        boxes[1].toggle()
+        assert(chest.value.text == "66", "did not switch back to item level")
+        WowHandbookAPI.BisGear.SetItemValues(nil)
+        runTimers(1)
+        C_Item.GetDetailedItemLevelInfo = savedLevel
+        specs[6].set(specs[6].value)
+        assert(view.title.text:find("PvP"), "PvP title missing")
+    end
     specs[2].set(specs[2].value)
-    assert(main:GetModuleSettings(Module).specs.mage == 2, "spec choice not saved")
+    assert(main:GetModuleSettings(Module).specs.mage == specs[2].value, "spec choice not saved")
 
     -- 网站链接：职业/天赋与装备组，中文客户端走 /zh/
     local savedCopy, copied = main.Links.ShowCopyDialog, nil
@@ -5560,7 +5981,14 @@ end)
 
 check("auction house: searches and a full scan record prices, the corner scan button, tooltip price", function()
     local Module = main.modules.AuctionHouse
+    -- 之前的用例在没有服务器名时记下的价格（空服务器名的键）会并进 Test Realm；这里要从空库开始，先清掉
+    for _, field in ipairs({ "auctionPrices", "auctionDepth", "auctionScanDays", "auctionScans" }) do
+        for key in pairs(main.db[field] or {}) do
+            if type(key) == "string" and key:sub(1, 1) == " " then main.db[field][key] = nil end
+        end
+    end
     GetRealmName = function() return "Test Realm" end
+    main.Prices.ResetRealm()
     -- 模拟按需加载的拍卖行：浏览结果、商品与物品报价、全量扫描（下标从 0 开始，共 2500 条）
     local replicateRequests = 0
     local replicate = {}
@@ -5683,18 +6111,149 @@ check("auction house: searches and a full scan record prices, the corner scan bu
     assert(entry and entry.m == 200 and entry.h[today] == 200 and entry.a[today] == 834 * 5,
         "Auctionator-format entry wrong")
     assert(main.Prices.Auction(2589) == 200 and select(2, main.Prices.Auction(2589)) == 0, "age in days wrong")
-    assert(status.text == main.L["Next full scan in %s"]:format(main.Prices.FormatAge(15 * 60)), "status does not show the cooldown: " .. tostring(status.text))
+    -- 冷却中写上次成功扫描的时刻与还要多久
+    assert(status.text == main.L["Last successful scan %s"]:format(main.Prices.FormatStamp(main.Prices.LastScan()))
+        .. " · " .. main.L["Next full scan in %s"]:format(main.Prices.FormatAge(15 * 60)),
+        "status does not show the last scan and the cooldown: " .. tostring(status.text))
     button:Click()
     assert(replicateRequests == 1, "scan allowed during the cooldown")
 
-    -- 扫描中关闭拍卖行：中止，不写入
+    -- 测试里清掉冷却：上次全量扫描，以及最近一次全量请求（改成一小时前，保留发起者供日志诊断断言）
+    local function ClearCooldown()
+        main.Prices.SetLastScan(nil)
+        local request = main.db.auctionLastRequest
+        if type(request) == "table" then request.t = time() - 3600 end
+    end
+    -- 冷却从请求发出时算，没等到数据也算：刚请求过就不能再发
     main.Prices.SetLastScan(nil)
+    button:Click()
+    assert(replicateRequests == 1, "scan allowed right after a request")
+    -- 扫描中关闭拍卖行：中止，不写入
+    ClearCooldown()
     replicate[0] = { itemID = 2600, count = 1, buyout = 10 }
     button:Click()
     fireAll("REPLICATE_ITEM_LIST_UPDATE")
     fireAll("AUCTION_HOUSE_CLOSED")
     runTimers(1)
     assert(Module.ScanState() == "idle" and main.Prices.Auction(2600) == nil, "closed scan still wrote prices")
+
+    -- 扫描日志：发请求、等待中的状态、超时、迟到的数据、读完与中止各记一条，/wh scanlog 列出
+    local log = main.db.auctionScanLog
+    local function codes(from)
+        local list = {}
+        for index = from, #log do tinsert(list, log[index].code) end
+        return table.concat(list, ",")
+    end
+    assert(type(log) == "table" and codes(1):find("request,data,done", 1, true)
+        and codes(1):find("closedReading", 1, true), "scan log missing steps: " .. codes(1))
+    local doneEntry
+    for _, entry in ipairs(log) do if entry.code == "done" then doneEntry = entry end end
+    assert(doneEntry[1] == 2500 and doneEntry[5] == 1 and doneEntry[6] == 0, "done entry counts wrong")
+    assert(Module.LogLine(doneEntry):find("2500", 1, true), "done line not formatted")
+    -- 超时：每 30 秒记一次请求通道与现有数据，2 分钟后超时并提示看日志；之后才到的数据记为迟到、照样读
+    ClearCooldown()
+    local mark = #log + 1
+    C_AuctionHouse.IsThrottledMessageSystemReady = function() return true end
+    fireAll("AUCTION_HOUSE_SHOW") -- 上面关过拍卖行，重新打开
+    button:Click()
+    fireAll("AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED")
+    runTimers(100)
+    assert(Module.ScanState() == "waiting", "timed out too early")
+    runTimers(21)
+    assert(Module.ScanState() == "idle", "scan did not time out")
+    assert(codes(mark) == "request,dropped,waiting,waiting,waiting,timeout", "timeout log wrong: " .. codes(mark))
+    -- 超时没数据也进冷却：服务器收到请求就开始算
+    local requestsAfterTimeout = replicateRequests
+    button:Click()
+    assert(replicateRequests == requestsAfterTimeout and Module.ScanState() == "idle",
+        "scan sent right after an unanswered request")
+    assert(log[#log][1] >= 120 and log[#log][2] == true and log[#log][3] == 2500, "timeout entry fields wrong")
+    assert(Module.LogLine(log[mark]):find(main.L["yes"], 1, true), "request line lacks channel state")
+    assert(log[mark][2] == "faction", "request entry lacks the auction house kind")
+    -- 诊断：拍卖行打开了多久、请求前的条数、上一次请求（上一次是关拍卖行中止的那次，数据已经到过）
+    assert(type(log[mark][4]) == "number" and log[mark][5] == 2500 and type(log[mark][6]) == "number"
+        and log[mark][7] == "WowHandbook" and log[mark][8] == true, "request entry lacks diagnostics")
+    assert(log[#log][4] == 0 and main.db.auctionLastRequest.answered == nil, "timeout entry lacks empty events")
+    runTimers(60)
+    -- 迟到的数据只放一条（第 0 条，2600），免得改动上面已经验证过的价格
+    local fullRows = C_AuctionHouse.GetNumReplicateItems
+    C_AuctionHouse.GetNumReplicateItems = function() return 1 end
+    fireAll("REPLICATE_ITEM_LIST_UPDATE")
+    assert(log[#log].code == "lateRead" and log[#log][1] >= 180 and log[#log][2] == 1 and Module.ScanState() == "processing",
+        "late data not logged and read: " .. tostring(log[#log].code))
+    assert(main.db.auctionLastRequest.answered == true, "late data not marked as answered")
+    runTimers(1)
+    assert(Module.ScanState() == "idle" and main.Prices.Auction(2600) == 10 and log[#log].code == "done",
+        "late data not recorded")
+    C_AuctionHouse.GetNumReplicateItems = fullRows
+    fireAll("REPLICATE_ITEM_LIST_UPDATE") -- 条数变回 2500：记一条 stray
+    -- 同一份数据接连触发的事件（别的插件补物品信息）不刷日志；条数变了才记一条
+    local before = #log
+    for _ = 1, 50 do fireAll("REPLICATE_ITEM_LIST_UPDATE") end
+    assert(#log == before, "repeated events on the same data flooded the log")
+    local savedRows = C_AuctionHouse.GetNumReplicateItems
+    C_AuctionHouse.GetNumReplicateItems = function() return 2600 end
+    for _ = 1, 5 do fireAll("REPLICATE_ITEM_LIST_UPDATE") end
+    assert(#log == before + 1 and log[#log].code == "stray" and log[#log][1] == 2600, "new stray data not logged once")
+    -- 别的插件 100 秒前发过请求（没跟着读）：扫描按钮照样在冷却中
+    local savedScans = main.db.auctionScans
+    main.db.auctionScans = {}
+    main.db.auctionLastRequest = { t = time() - 100, by = "Auctionator" }
+    local requestsBeforeOther = replicateRequests
+    button:Click()
+    assert(replicateRequests == requestsBeforeOther and Module.ScanState() == "idle",
+        "scan sent right after another addon's full scan request")
+    main.db.auctionLastRequest = { t = time() - 3600, by = "WowHandbook", answered = true }
+    main.db.auctionScans = savedScans
+    -- 等待中来了事件却没有数据：不算收到，接着等，超时日志里记下次数
+    C_AuctionHouse.GetNumReplicateItems = function() return 0 end
+    ClearCooldown()
+    button:Click()
+    for _ = 1, 3 do fireAll("REPLICATE_ITEM_LIST_UPDATE") end
+    assert(Module.ScanState() == "waiting", "an empty data event ended the wait")
+    runTimers(121)
+    assert(log[#log].code == "timeout" and log[#log][4] == 3, "empty data events not counted")
+    C_AuctionHouse.GetNumReplicateItems = savedRows
+    -- 通道忙时不发请求，也记一条
+    ClearCooldown()
+    C_AuctionHouse.IsThrottledMessageSystemReady = function() return false end
+    button:Click()
+    assert(log[#log].code == "busy" and Module.ScanState() == "idle", "busy channel not logged")
+    C_AuctionHouse.IsThrottledMessageSystemReady = nil
+    -- 冷却不分拍卖行：中立拍卖行 3 分 46 秒前扫过，在阵营拍卖行也不能再发请求
+    local neutralKey = main.Prices.MarketKey("neutral")
+    local savedNeutral = main.db.auctionScans[neutralKey]
+    main.db.auctionScans[neutralKey] = time() - 226
+    local requestsBefore = replicateRequests
+    fireAll("AUCTION_HOUSE_SHOW")
+    assert(main.Prices.AuctionHouseKind() == "faction", "not at the faction auction house")
+    button:Click()
+    assert(replicateRequests == requestsBefore and Module.ScanState() == "idle", "scan sent during the neutral cooldown")
+    assert(status.text == main.L["Not scanned yet"] .. " · " .. main.L["Next full scan in %s"]:format(main.Prices.FormatAge(15 * 60 - 226)),
+        "status does not show the shared cooldown: " .. tostring(status.text))
+    main.db.auctionScans[neutralKey] = savedNeutral
+    -- 别的插件发的请求：从调用栈认出插件名
+    local savedStack = debugstack
+    debugstack = function() return "[string \"@Interface/AddOns/Auctionator/Source/Scan.lua\"]:10: in function" end
+    Module.OnAnyReplicateRequest()
+    debugstack = savedStack
+    assert(log[#log].code == "external" and log[#log][1] == "Auctionator", "external caller not logged")
+    assert(log[#log][6] == "WowHandbook" and log[#log][7] == false, "external entry lacks the previous request")
+    -- 等待中别的插件又发一次请求：记下来，不重新开始等待
+    Module.OnAnyReplicateRequest()
+    assert(log[#log].code == "externalBusy" and Module.ScanState() == "waiting", "second external request not logged")
+    fireAll("AUCTION_HOUSE_CLOSED")
+    assert(log[#log].code == "closedWaiting", "closing while waiting not logged")
+    -- /wh scanlog 列出最近的日志；日志最多留 200 条
+    local printed = {}
+    local savedAdd = DEFAULT_CHAT_FRAME.AddMessage
+    DEFAULT_CHAT_FRAME.AddMessage = function(_, text) tinsert(printed, text) end
+    SlashCmdList.WOWHANDBOOK("scanlog")
+    DEFAULT_CHAT_FRAME.AddMessage = savedAdd
+    assert(#printed >= 2 and printed[#printed]:find(Module.LogLine(log[#log]), 1, true), "scanlog command printed nothing")
+    for _ = 1, 250 do Module.Log("combat") end
+    assert(#log == 200, "scan log not capped: " .. #log)
+    main.db.auctionScanLog = nil
 
     -- 鼠标提示：有价格的物品加一行拍卖价，同一次提示不重复
     GameTooltip.doubleLines = {}
@@ -5753,21 +6312,103 @@ check("auction house: searches and a full scan record prices, the corner scan bu
     GameTooltip.AddDoubleLine = nil
 end)
 
+check("auction house: price keys of one realm spelled differently or left blank are merged", function()
+    local P = main.Prices
+    local fields = { "auctionPrices", "auctionDepth", "auctionScanDays", "auctionScans" }
+    local saved = {}
+    for _, field in ipairs(fields) do saved[field] = main.db[field] end
+    local savedRealm, savedCharRealm = GetRealmName, main.charDB.auctionRealm
+    local function reset(db)
+        for _, field in ipairs(fields) do main.db[field] = db[field] end
+        main.charDB.auctionRealm = db.charRealm
+        P.ResetRealm()
+    end
+    -- 客户端现在报空服务器名；之前报过 "CN5 Realm 1 PvP" 与 "CN5Realm1PvP"
+    GetRealmName = function() return "" end
+    reset({
+        auctionPrices = { __dbversion = 6,
+            ["CN5 Realm 1 PvP Horde"] = { ["1"] = { m = 1049, h = { ["2514"] = 1149, ["2515"] = 1049 }, l = {}, a = { ["2515"] = 229 } } },
+            ["CN5Realm1PvP Horde"] = { ["1"] = { m = 1900, h = { ["2508"] = 1900 }, l = {}, a = {} },
+                ["2"] = { m = 5, h = { ["2508"] = 5 }, l = {}, a = {} } },
+            [" Horde"] = { ["1"] = { m = 2500, h = { ["2518"] = 15700, ["2519"] = 2500 }, l = { ["2519"] = 2400 },
+                a = { ["2519"] = 422 } } },
+            [" Neutral"] = { ["1"] = { m = 1500, h = { ["2518"] = 1500 }, l = {}, a = {} } },
+        },
+        auctionDepth = { [" Horde"] = { [1] = { 2519, 2500, 68 } }, ["CN5 Realm 1 PvP Horde"] = { [1] = { 2515, 1049, 144 } } },
+        auctionScanDays = { [" Horde"] = { ["2518"] = true, ["2519"] = true }, ["CN5 Realm 1 PvP Horde"] = { ["2515"] = true } },
+        auctionScans = { ["CN5 Realm 1 PvP Horde"] = 100, ["CN5Realm1PvP Horde"] = 50, [" Horde"] = 200, [" Neutral"] = 150 },
+    })
+    assert(P.Realm() == "CN5 Realm 1 PvP" and main.charDB.auctionRealm == "CN5 Realm 1 PvP",
+        "the only realm in the price database not used for a blank client realm name")
+    local prices = main.db.auctionPrices
+    assert(prices[" Horde"] == nil and prices["CN5Realm1PvP Horde"] == nil and prices[" Neutral"] == nil,
+        "merged keys left behind")
+    local entry = prices["CN5 Realm 1 PvP Horde"]["1"]
+    assert(entry.m == 2500 and entry.h["2508"] == 1900 and entry.h["2515"] == 1049 and entry.h["2519"] == 2500
+        and entry.l["2519"] == 2400 and entry.a["2519"] == 422, "item history not merged")
+    assert(prices["CN5 Realm 1 PvP Horde"]["2"].m == 5, "item only under the other spelling lost")
+    assert(prices["CN5 Realm 1 PvP Neutral"]["1"].m == 1500, "neutral auction house not moved")
+    assert(main.db.auctionDepth["CN5 Realm 1 PvP Horde"][1][1] == 2519, "newer depth record not kept")
+    local days = main.db.auctionScanDays["CN5 Realm 1 PvP Horde"]
+    assert(days["2515"] and days["2518"] and days["2519"], "scan days not merged")
+    assert(main.db.auctionScans["CN5 Realm 1 PvP Horde"] == 200 and main.db.auctionScans["CN5 Realm 1 PvP Neutral"] == 150,
+        "last full scan time not merged")
+    assert(P.Own(1) == 2500 and P.LastScan("faction") == 200, "reads do not use the merged key")
+    -- 几个服务器都出现过、角色又没记过时不猜：空名单独一个键
+    reset({ auctionPrices = { __dbversion = 6, ["A Horde"] = {}, ["B Horde"] = {}, [" Horde"] = { ["1"] = { m = 7, h = { ["2519"] = 7 } } } },
+        auctionDepth = {}, auctionScanDays = {}, auctionScans = {} })
+    assert(P.Realm() == "" and main.db.auctionPrices[" Horde"]["1"].m == 7, "guessed between several realms")
+    -- 角色记过自己的服务器：用它，并把空名的键并进去
+    reset({ auctionPrices = { __dbversion = 6, ["A Horde"] = {}, ["B Horde"] = {}, [" Horde"] = { ["1"] = { m = 7, h = { ["2519"] = 7 } } } },
+        auctionDepth = {}, auctionScanDays = {}, auctionScans = {}, charRealm = "B" })
+    assert(P.Realm() == "B" and main.db.auctionPrices["B Horde"]["1"].m == 7 and main.db.auctionPrices[" Horde"] == nil,
+        "character's remembered realm not used")
+    -- 客户端给出服务器名时记进角色存档
+    GetRealmName = function() return "C Realm" end
+    reset({ auctionPrices = { __dbversion = 6 }, auctionDepth = {}, auctionScanDays = {}, auctionScans = {} })
+    assert(P.Realm() == "C Realm" and main.charDB.auctionRealm == "C Realm", "client realm name not remembered")
+    GetRealmName = savedRealm
+    for _, field in ipairs(fields) do main.db[field] = saved[field] end
+    main.charDB.auctionRealm = savedCharRealm
+    P.ResetRealm()
+end)
+
 check("auction house: neutral and faction auction houses, bait listings, history retention", function()
     local Module, P, L = main.modules.AuctionHouse, main.Prices, main.L
     GetRealmName = function() return "Test Realm" end
     local today = P.Today()
     local savedExists, savedFaction = UnitExists, UnitFactionGroup
-    -- 诱饵低价：一件 1 银混在一堆 5 银里是诱饵；逐档往上的正常挂单不滤；只有一个价位时和近几天的行情比
+    local savedInstant, savedQuality = C_Item.GetItemInfoInstant, C_Item.GetItemQualityByID
+    -- 诱饵低价：从最低档起逐档比较，价差超过 10%（当前 < 下一档 * 0.9）就跳过，否则停止，最多跳 3 次；不限数量
     local trusted, raw, skipped = P.FilterBait({ [100] = 1, [500] = 20, [520] = 10 })
     assert(trusted == 500 and raw == 100 and skipped == 1, "bait listing not skipped")
+    -- 1 铜或 ≤10% 价差合理，直接停在最低价
     trusted, raw, skipped = P.FilterBait({ [480] = 3, [500] = 20, [520] = 10 })
     assert(trusted == 480 and skipped == 0, "normal cheapest listing treated as bait")
-    trusted = P.FilterBait({ [100] = 2, [500] = 20 }, nil, 120)
-    assert(trusted == 100, "low price in line with recent days filtered")
-    assert(P.FilterBait(nil, 100, 500) == nil and P.FilterBait(nil, 300, 500) == 300, "single price not checked against history")
-    -- 一大半货都是低价时那就是行情，不滤
-    assert(P.FilterBait({ [100] = 30, [500] = 5 }) == 100, "bulk low price filtered")
+    trusted, raw, skipped = P.FilterBait({ [9999] = 1, [10000] = 20 })
+    assert(trusted == 9999 and skipped == 0, "1 copper undercut should not be filtered")
+    -- 50 银 vs 1 金（差 50% > 10%）：跳过；不限数量
+    trusted, raw, skipped = P.FilterBait({ [5000] = 30, [10000] = 5 })
+    assert(trusted == 10000 and raw == 5000 and skipped == 30, "gap over 10% not skipped")
+    -- 最多循环 3 次：连续 4 次断档只跳过前 3 档
+    trusted, raw, skipped = P.FilterBait({ [100] = 1, [200] = 1, [400] = 1, [800] = 1, [2000] = 1 })
+    assert(trusted == 800 and raw == 100 and skipped == 3, "should stop after 3 bait steps")
+    -- 单一价位不跳过
+    trusted, raw, skipped = P.FilterBait(nil, 100)
+    assert(trusted == 100 and raw == 100 and skipped == 0, "single price should not be filtered")
+    -- 仅对白色普通品质的布、皮、矿、烹饪(肉/鱼)、草药等基础高流动性商品生效，背包/装备与绿装以上稀有材料不过滤
+    C_Item.GetItemInfoInstant = function(id)
+        if id == 3002 then return id, nil, nil, nil, nil, 7, 5 end -- 布料
+        if id == 3010 then return id, nil, nil, nil, nil, 1, 0 end -- 容器/背包
+        return id, nil, nil, nil, nil, 7, 7 -- 矿石
+    end
+    C_Item.GetItemQualityByID = function(id)
+        return id == 3011 and 2 or 1 -- 3011 模拟绿色稀有矿/草，其余为白色普通
+    end
+    assert(P.IsBaitTarget(3002) and not P.IsBaitTarget(3010) and not P.IsBaitTarget(3011),
+        "bait target classification wrong")
+    P.RecordAuction({ [3010] = { 100, 21, { [100] = 1, [500] = 20 } } }, { filter = true })
+    assert(P.Own(3010) == 100 and P.BaitPrice(3010) == nil, "non-basic item should not be bait-filtered")
 
     -- 中立拍卖行：拍卖师没有阵营；记下的价格进“服务器 Neutral”，本阵营价格不受影响
     C_AuctionHouse.GetBrowseResults = function()
@@ -5792,6 +6433,7 @@ check("auction house: neutral and faction auction houses, bait listings, history
         return nil, nil, r[2], 1, true, 1, nil, 0, 0, r[3], 0, nil, nil, nil, nil, 0, r[1], true
     end
     P.SetLastScan(nil)
+    if type(main.db.auctionLastRequest) == "table" then main.db.auctionLastRequest.t = time() - 3600 end
     local button = Module.Button()
     button:Click()
     fireAll("REPLICATE_ITEM_LIST_UPDATE")
@@ -5832,6 +6474,20 @@ check("auction house: neutral and faction auction houses, bait listings, history
     assert(math.abs(turnover - 0.5) < 1e-6 and presence == 1, "liquidity estimate wrong")
     local history = P.History(3002, "neutral")
     assert(#history == 2 and history[1].day == today - 1 and history[2].price == 500, "history not sorted by day")
+    -- 折线图：非当日取每日最低价（low），当日取现价（m）
+    neutral.l[tostring(today - 1)] = 460
+    neutral.h[tostring(today)] = 580
+    neutral.l[tostring(today)] = 490
+    neutral.m = 510
+    local series = main.modules.AuctionBench.Series(3002, 30)
+    local neutralPts = series[2].points
+    assert(#neutralPts == 2 and neutralPts[1].y == 460 and neutralPts[2].y == 510,
+        "trend chart should use daily low for past days and current price for today")
+    neutral.l[tostring(today - 1)] = nil
+    neutral.h[tostring(today)] = 500
+    neutral.l[tostring(today)] = nil
+    neutral.m = 500
+    C_Item.GetItemInfoInstant, C_Item.GetItemQualityByID = savedInstant, savedQuality
 
     -- 保留期：默认 30 天；缩短到 7 天时滚动删掉更早的日子，每件物品留最近一天
     assert(P.HistoryDays() == 30, "default history should be 30 days")
@@ -5923,6 +6579,52 @@ check("auction house: neutral and faction auction houses, bait listings, history
         assert(byNeutral[1].neutral >= byNeutral[2].neutral, "descending sort wrong")
         local series = Bench.Series(3004, 30)
         assert(#series == 2 and #series[1].points == 1 and series[2].color == "blue", "trend series wrong")
+        -- 全部物品照选的方向算利润：中立买（默认）与本阵营买
+        local all = ids(Bench.BuildRows("all", "profit", "", false, { direction = "neutral" }))
+        assert(all[3005].profit == 300 * 0.95 - 400 and all[3004].profit == 1000 * 0.95 - 600,
+            "buy-neutral direction should not switch to the better side")
+        all = ids(Bench.BuildRows("all", "profit", "", false, { direction = "faction" }))
+        assert(all[3004].profit == 600 * 0.85 - 1000 and all[3005].profit == 400 * 0.85 - 300
+            and math.abs(all[3005].margin - (400 * 0.85 - 300) / 300) < 1e-9, "buy-faction direction wrong")
+        -- 物品大类多选：3004、3005 是商品（7），3006 是材料（5）
+        local savedInstant, savedClassInfo = C_Item.GetItemInfoInstant, C_Item.GetItemClassInfo
+        C_Item.GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, id == 3006 and 5 or 7 end
+        C_Item.GetItemClassInfo = function(classID) return classID == 5 and "Reagent" or classID == 7 and "Trade Goods" or nil end
+        local byClass = ids(Bench.BuildRows("all", "profit", "", false, { classes = { [5] = true } }))
+        assert(byClass[3006] and not byClass[3004] and not byClass[3005], "single item class filter wrong")
+        byClass = ids(Bench.BuildRows("all", "profit", "", false, { classes = { [5] = true, [7] = true } }))
+        assert(byClass[3006] and byClass[3004] and byClass[3005], "multi-select item class filter wrong")
+        local classCounts = Bench.ClassCounts()
+        local countOf = {}
+        for _, class in ipairs(classCounts) do countOf[class.id] = class.count end
+        assert(countOf[5] and countOf[7] and countOf[7] >= 2, "item class counts wrong")
+        -- 价格异常：联盟价之前 7 天在 7–15 铜（中位数 8），今天 21 银 01 铜（截图里的刺鼻的天空切达奶酪）；
+        -- 中立只有一天之前的记录，不判断；3008 之前三天 100、今天 30，低于三分之一
+        local today = P.Today()
+        local function put(kind, id, m, days)
+            local market = main.db.auctionPrices[P.MarketKey(kind)]
+            local h = {}
+            for offset, price in pairs(days) do h[tostring(today - offset)] = price end
+            market[tostring(id)] = { m = m, h = h, l = {}, a = {} }
+        end
+        put("faction", 3007, 2101, { [0] = 2101, [1] = 7, [2] = 100, [3] = 8, [4] = 8, [5] = 8, [6] = 9, [7] = 15 })
+        put("neutral", 3007, 100, { [0] = 100, [1] = 100 })
+        put("faction", 3008, 30, { [0] = 30, [1] = 100, [2] = 100, [3] = 100 })
+        put("neutral", 3008, 20, { [0] = 20, [1] = 20, [2] = 20 })
+        local ratio, reference, unusual = P.Deviation(3007, "faction")
+        assert(reference == 8 and unusual and math.abs(ratio - 2101 / 8) < 1e-9, "spike not flagged as unusual")
+        assert(P.Deviation(3007, "neutral") == nil, "judged a price with only one earlier day")
+        assert(select(3, P.Deviation(3008, "faction")) == true and select(3, P.Deviation(3008, "neutral")) == false,
+            "drop to under a third not flagged, or a steady price flagged")
+        assert(select(3, P.Deviation(3004, "faction")) == nil, "judged a price with no earlier days")
+        local unfiltered = ids(Bench.BuildRows("all", "profit", ""))
+        assert(unfiltered[3007] and unfiltered[3007].anomaly and unfiltered[3007].factionAnomaly
+            and not unfiltered[3007].neutralAnomaly and not unfiltered[3004].anomaly, "row anomaly flags wrong")
+        local kept, excluded = Bench.BuildRows("all", "profit", "", false, { anomaly = "exclude" })
+        kept = ids(kept)
+        assert(not kept[3007] and not kept[3008] and kept[3004] and excluded == 2, "exclude unusual wrong")
+        local only = ids(Bench.BuildRows("all", "profit", "", false, { anomaly = "only" }))
+        assert(only[3007] and only[3008] and not only[3004] and not only[3006], "unusual only wrong")
         -- 独立窗口：导航里点它不切主窗口的页面，而是关掉主窗口、打开自己的窗口；/wh auction 开关
         main.MainFrame:Open("home")
         main.MainFrame:Open("auctionbench")
@@ -5949,6 +6651,64 @@ check("auction house: neutral and faction auction houses, bait listings, history
         assert(benchPage.sort == nil, "sort dropdown should be gone")
         benchPage.lens.buttons.faction.scripts.OnClick(benchPage.lens.buttons.faction)
         assert(Bench.State.lens == "faction", "lens switch failed")
+        -- 方向只在全部物品视角出现；切换后列表按它算
+        assert(not benchPage.direction:IsShown(), "direction shown outside the all-items lens")
+        benchPage.lens.buttons.all.scripts.OnClick(benchPage.lens.buttons.all)
+        assert(benchPage.direction:IsShown(), "direction missing in the all-items lens")
+        benchPage.direction.buttons.faction.scripts.OnClick(benchPage.direction.buttons.faction)
+        assert(Bench.State.direction == "faction", "direction switch failed")
+        -- 3005 本阵营 300、中立 400：本阵营买、中立卖赚钱（绿色），中立买亏钱
+        local function profitCell(id)
+            for _, entry in ipairs(benchPage.list.data) do
+                if entry.id == id then return entry.columns[3] end
+            end
+        end
+        local green = main.Theme.code.green
+        assert(profitCell(3005):sub(1, #green) == green, "buy-faction direction not applied to the list")
+        benchPage.direction.buttons.neutral.scripts.OnClick(benchPage.direction.buttons.neutral)
+        assert(profitCell(3005):sub(1, #green) ~= green, "buy-neutral direction not applied to the list")
+        -- 物品大类菜单：勾一类只列这一类，按钮写它的名字；勾两类写“2 个大类”；“全部物品大类”清空
+        benchPage.classButton.scripts.OnClick(benchPage.classButton)
+        local entries = Bench.ClassMenuEntries()
+        local reagentEntry
+        for _, entry in ipairs(entries) do
+            if entry.text and entry.text:find("Reagent", 1, true) then reagentEntry = entry end
+        end
+        assert(entries[1].checked and reagentEntry, "item class menu entries wrong")
+        reagentEntry.onClick(true)
+        assert(#benchPage.list.data == 1 and benchPage.list.data[1].id == 3006
+            and benchPage.classButton.label:GetText() == "Reagent", "picking an item class did not filter the list")
+        Bench.State.classes[7] = true
+        reagentEntry.onClick(true)
+        assert(benchPage.classButton.label:GetText() == L["%d item classes"]:format(2), "two picked classes label wrong")
+        Bench.ClassMenuEntries()[1].onClick(true)
+        assert(next(Bench.State.classes) == nil and benchPage.classButton.label:GetText() == L["All item classes"],
+            "all item classes did not clear the filter")
+        Bench.ToggleClassMenu(benchPage.classButton)
+        C_Item.GetItemInfoInstant, C_Item.GetItemClassInfo = savedInstant, savedClassInfo
+        -- 价格异常筛选：默认不筛选，异常的价格标红；排除异常时列表下方写排除了几件；只看异常只列它们；详情写出几倍
+        assert(Bench.State.anomaly == "all" and benchPage.anomaly, "unusual price filter missing or not off by default")
+        local function cellOf(id, column)
+            for _, entry in ipairs(benchPage.list.data) do
+                if entry.id == id then return entry.columns[column] end
+            end
+        end
+        local red = main.Theme.code.red
+        assert(cellOf(3007, 2):sub(1, #red) == red and cellOf(3007, 1):sub(1, #red) ~= red, "unusual price not marked red")
+        benchPage.anomaly.buttons.exclude.scripts.OnClick(benchPage.anomaly.buttons.exclude)
+        assert(Bench.State.anomaly == "exclude" and not cellOf(3007, 1)
+            and benchPage.countText.text:find(L["%d with unusual prices hidden"]:format(2), 1, true), "exclude mode not applied")
+        benchPage.anomaly.buttons.only.scripts.OnClick(benchPage.anomaly.buttons.only)
+        assert(#benchPage.list.data == 2, "unusual-only mode not applied")
+        Bench.Select(3007)
+        assert(benchPage.detailText.text:find(L["Unusual price: %s times the median of the previous %d days (%s)"]
+            :sub(1, 8), 1, true), "detail does not explain the unusual price")
+        benchPage.anomaly.buttons.all.scripts.OnClick(benchPage.anomaly.buttons.all)
+        for _, kind in ipairs({ "faction", "neutral" }) do
+            local market = main.db.auctionPrices[P.MarketKey(kind)]
+            market["3007"], market["3008"] = nil, nil
+        end
+        Bench.Select(nil)
         benchPage.lens.buttons.neutral.scripts.OnClick(benchPage.lens.buttons.neutral)
         SlashCmdList.WOWHANDBOOK("auction")
         assert(not benchPage:IsShown(), "/wh auction did not close the window")
@@ -5971,6 +6731,85 @@ check("auction house: neutral and faction auction houses, bait listings, history
         Bench:Refresh()
         assert(benchPage.list.data[1].text == "Copper Bar" or benchPage.list.data[2].text == "Copper Bar"
             or benchPage.list.data[3].text == "Copper Bar", "item name flipped back after the client cache dropped it")
+        -- Shift 点击物品：拍卖行没开时插入聊天链接；开着时没装 Auctionator 用游戏搜索栏，装了先用它的购物页；
+        -- 都照常选中这一行
+        do
+            local savedAH, savedAuctionator, savedShopping = AuctionHouseFrame, Auctionator, AuctionatorShoppingFrame
+            local savedItem, savedFocus = C_Item.GetItemInfo, GetCurrentKeyBoardFocus
+            local savedModified, savedInsert = IsModifiedClick, ChatEdit_InsertLink
+            C_Item.GetItemInfo = function(id) return "Item " .. id, "item:" .. id end
+            GetCurrentKeyBoardFocus = function() return nil end
+            local linked
+            ChatEdit_InsertLink = function(link) linked = link end
+            IsModifiedClick = function(action) return action == "CHATLINK" end
+            AuctionHouseFrame, Auctionator, AuctionatorShoppingFrame = nil, nil, nil
+            Bench.Select(3005)
+            assert(linked == "item:3005" and Bench.State.selected == 3005, "shift-click without the auction house did not link")
+            local native = {}
+            local bar = { IsVisible = function() return true end,
+                SetSearchText = function(_, text) native.text = text end,
+                StartSearch = function() native.started = (native.started or 0) + 1 end }
+            AuctionHouseFrame = { IsShown = function() return true end, SearchBar = bar }
+            linked = nil
+            Bench.Select(3004)
+            assert(native.text == "Item 3004" and native.started == 1 and not linked and Bench.State.selected == 3004,
+                "shift-click did not search the native auction house")
+            local tipLines = {}
+            local savedAddLine = GameTooltip.AddLine
+            GameTooltip.AddLine = function(_, text) tinsert(tipLines, text) end
+            benchPage.list.onEntryEnter(benchPage.list.rows[1], 3004)
+            GameTooltip.AddLine = savedAddLine
+            assert(tipLines[1] == L["Shift-click to search the auction house"], "tooltip lacks the shift-click hint")
+            local shoppingTerm
+            Auctionator = { API = { v1 = {} } }
+            AuctionatorShoppingFrame = { IsVisible = function() return true end,
+                DoSearch = function(_, terms) shoppingTerm = terms[1] end,
+                SearchOptions = { SetSearchTerm = function() end } }
+            native.text = nil
+            Bench.Select(3004)
+            assert(shoppingTerm == "\"Item 3004\"" and not native.text, "shift-click did not prefer Auctionator")
+            IsModifiedClick = function() return false end
+            shoppingTerm = nil
+            Bench.Select(3005)
+            assert(not shoppingTerm and Bench.State.selected == 3005, "plain click searched the auction house")
+            AuctionHouseFrame, Auctionator, AuctionatorShoppingFrame = savedAH, savedAuctionator, savedShopping
+            C_Item.GetItemInfo, GetCurrentKeyBoardFocus = savedItem, savedFocus
+            IsModifiedClick, ChatEdit_InsertLink = savedModified, savedInsert
+        end
+        -- 价格库有新记录时，窗口开着就稍后重算列表（之前只在打开窗口时算，扫描完列表还是旧价格）
+        local function factionCell(id)
+            for _, entry in ipairs(benchPage.list.data) do
+                if entry.id == id then return entry.columns[2] end
+            end
+        end
+        local before = factionCell(3004)
+        P.RecordAuction({ [3004] = 900 })
+        assert(factionCell(3004) == before, "list recomputed synchronously on every price write")
+        runTimers(3)
+        assert(factionCell(3004) ~= before, "list not refreshed after new prices were recorded")
+        -- 底部写两边最近一次全量扫描的时间；没扫过写“尚未扫描”
+        local savedNeutralScan = P.LastScan("neutral")
+        P.SetAuctionHouse("neutral")
+        P.SetLastScan(nil)
+        P.SetAuctionHouse(nil)
+        P.SetLastScan(time() - 120)
+        Bench:Refresh()
+        local scanLine = benchPage.scanText:GetText()
+        assert(scanLine:find(L["Last full scan: %s"]:gsub("%%s", ""), 1, true) and scanLine:find(date("%H:%M", time() - 120), 1, true)
+            and scanLine:find(L["Not scanned yet"], 1, true), "last full scan time not shown")
+        P.SetLastScan(nil)
+        P.SetAuctionHouse("neutral")
+        P.SetLastScan(savedNeutralScan)
+        P.SetAuctionHouse(nil)
+        -- 当天早先当成诱饵的价格，后来价格在 10% 范围内认可了它：去掉诱饵记录，不再同时写现价与“跳过诱饵”
+        local savedInstantBait, savedQualityBait = C_Item.GetItemInfoInstant, C_Item.GetItemQualityByID
+        C_Item.GetItemInfoInstant = function(id) return id, nil, nil, nil, nil, 7, 5 end
+        C_Item.GetItemQualityByID = function() return 1 end
+        P.RecordAuction({ [3009] = { 100, 101, { [100] = 1, [1000] = 100 } } }, { filter = true })
+        assert(P.BaitPrice(3009, "faction") == 100 and P.Own(3009) == 1000, "bait listing not skipped")
+        P.RecordAuction({ [3009] = { 100, 200, { [100] = 100, [105] = 100 } } }, { filter = true })
+        assert(P.Own(3009) == 100 and P.BaitPrice(3009, "faction") == nil, "confirmed price still reported as bait")
+        C_Item.GetItemInfoInstant, C_Item.GetItemQualityByID = savedInstantBait, savedQualityBait
         benchPage.close.scripts.OnClick(benchPage.close)
         assert(not benchPage:IsShown(), "close button did not close the window")
 
@@ -6203,46 +7042,281 @@ collectorCheck("spell efficiency (collector): reads damage from the description 
     assert(direct == 0 and dot == 500 and duration == 5, "chinese per-second channel: " .. dot)
     direct, dot, duration = Module.Parse("Launches missiles, causing 24 Arcane damage every 1 sec for 3 sec.", false)
     assert(direct == 0 and dot == 72 and duration == 3, "english every/for channel")
+    direct, dot, duration = Module.Parse("Launches Arcane Missiles at the enemy, causing 209 Arcane damage each second for 5 sec.", false)
+    assert(direct == 0 and dot == 1045 and duration == 5, "english each-second channel")
+    direct, dot, duration = Module.Parse("向目标射出一支寒冰箭，对其造成457至493点冰霜伤害并使其移动速度降低40%，持续9秒。", true)
+    assert(direct == 475 and dot == 0 and duration == 0, "chinese 至 range")
+    direct, dot, duration = Module.Parse("从内部撕裂目标，在6秒内每1秒造成60点暗影伤害。", true)
+    assert(direct == 0 and dot == 360 and duration == 6, "chinese in-sec-every-sec channel")
+    direct, dot, duration = Module.Parse("Tears the target apart from within for 6 sec, inflicting 60 Shadow damage every 1 sec.", false)
+    assert(direct == 0 and dot == 360 and duration == 6, "english for-sec-every-sec channel")
+    direct, dot, duration = Module.Parse("向目标释放圣光能量，立即对一名敌人造成44点神圣伤害，或为一名盟友恢复133点生命值，并在接下来的2秒内每1秒重复一次效果。", true)
+    assert(direct == 0 and dot == 132 and duration == 2, "chinese penance ticks")
+    direct, dot, duration = Module.Parse("Launches a volley of holy light at the target, causing 44 Holy damage to an enemy, or 133 healing to an ally, instantly and every 1 sec for 2 sec.", false)
+    assert(direct == 0 and dot == 132 and duration == 2, "english penance ticks")
+    direct, dot, duration = Module.Parse("点燃施法者身边的区域，对他自身造成210点火焰伤害，并对周围的所有敌人每1秒造成210点火焰伤害。持续15秒。", true)
+    assert(direct == 0 and dot == 3150 and duration == 15, "chinese hellfire skips self damage")
+    direct = Module.Parse("从目标身上吸取746点法力值，每吸取1点法力值，目标就受到0.5点伤害。", true)
+    assert(direct == 373, "chinese mana burn")
+    direct = Module.Parse("Drains 746 mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.", false)
+    assert(direct == 373, "english mana burn")
+    direct, dot = Module.Parse("吸收920点暗影伤害，持续30秒。", true)
+    assert(direct == 0 and dot == 0, "chinese absorb shield ignored")
+    direct, dot = Module.Parse("Heals the target of 830 damage over 15 sec.", false)
+    assert(direct == 0 and dot == 0, "english heal ignored")
+    -- 奥术愤怒：额外获得相当于法力值上限 5% 的法术伤害加成
+    local manaPct
+    direct, dot, duration, manaPct = Module.Parse("向敌方目标发射一枚由纯粹奥术能量构成的飞弹，造成108到132点奥术伤害。此法术额外获得相当于你法力值上限5%的法术伤害加成。", true)
+    assert(direct == 120 and dot == 0 and duration == 0 and manaPct == 5, "chinese arcane wrath parse")
+    direct, dot, duration, manaPct = Module.Parse("Launches a projectile of pure Arcane energy at the enemy target, causing 108 to 132 Arcane damage. This spell gains additional Spell Damage equal to 5% of your maximum Mana.", false)
+    assert(direct == 120 and dot == 0 and duration == 0 and manaPct == 5, "english arcane wrath parse")
     direct = Module.Parse("使目标的移动速度降低30%，并恢复50点生命值。", true)
     assert(direct == 0, "chinese non-damage read as damage")
     -- 计算：读帧长短、瞬发按公共冷却、引导按持续时间、没有法力消耗或伤害时不适用
     local r = Module.Compute(17, 2, 4, 2.5, 38, false)
-    assert(r.total == 19 and r.seconds == 2.5 and r.dps == 19 / 2.5 and r.dpm == 19 / 38 and not r.instant, "compute cast")
+    assert(r.total == 19 and r.seconds == 2.5 and r.lasting == 4 and r.dps == 17 / 2.5 + 2 / 4 and r.dpm == 19 / 38
+        and not r.instant, "compute direct plus over time")
+    r = Module.Compute(0, 40, 12, 0, 35, false)
+    assert(r.dps == 40 / 12 and r.seconds == 12 and r.lasting == 12, "pure dot uses the debuff duration")
+    r = Module.Compute(1021, 994, 21, 2, 880, false, "heal")
+    assert(math.abs(r.hps - (1021 / 2 + 994 / 21)) < 1e-9, "regrowth adds the hot rate to the direct rate")
     r = Module.Compute(30, 0, 0, 0, 30, false)
     assert(r.seconds == 1.5 and r.dps == 20 and r.instant, "instant uses the global cooldown")
     r = Module.Compute(0, 60, 3, 0, 20, true)
     assert(r.seconds == 3 and r.dps == 20 and r.channeled, "channeled uses its duration")
     assert(Module.Compute(0, 0, 0, 2, 20) == nil and Module.Compute(10, 0, 0, 2, 0) == nil, "compute should not apply")
 
-    -- 鼠标提示：伤害技能加 DPS / DPM，不耗法力或不造成伤害的技能不加
-    local savedSpell, savedGlobal = C_Spell, GetSpellPowerCost
+    -- 鼠标提示：伤害技能加 DPS / DPM，治疗与护盾加 HPS / HPM，双效技能两者都加，纯增益不加
+    local savedSpell, savedGlobal, savedAddLine = C_Spell, GetSpellPowerCost, GameTooltip.AddLine
     local costs = { { type = 0, cost = 38 } }
     C_Spell = { GetSpellInfo = function() return { castTime = 2500 } end,
         GetSpellDescription = function() return "造成14到20点火焰伤害。" end,
         GetSpellPowerCost = function() return costs end }
     GameTooltip.doubleLines, GameTooltip.lines = {}, {}
     GameTooltip.AddDoubleLine = function(self, left, right) tinsert(self.doubleLines, { left, right }) end
+    GameTooltip.AddLine = function(self, text) tinsert(self.lines, text) end
     Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 901 })
     Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 901 })
     assert(#GameTooltip.doubleLines == 2, "dps/dpm lines missing or repeated: " .. #GameTooltip.doubleLines)
     assert(GameTooltip.doubleLines[1][2] == "6.8" and GameTooltip.doubleLines[2][2] == "0.4", "dps/dpm values: "
         .. GameTooltip.doubleLines[1][2] .. " " .. GameTooltip.doubleLines[2][2])
-    costs = { { type = 1, cost = 10 } }
+    costs = {}
     Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 902 })
-    assert(#GameTooltip.doubleLines == 2, "non-mana spell got dps/dpm")
+    assert(#GameTooltip.doubleLines == 2, "spell without a cost got dps/dpm")
     costs = { { type = 0, cost = 38 } }
-    C_Spell.GetSpellDescription = function() return "恢复100点生命值。" end
+    C_Spell.GetSpellDescription = function() return "使目标的智力提高31点，持续30分钟。" end
     Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 903 })
-    assert(#GameTooltip.doubleLines == 2, "non-damage spell got dps/dpm")
+    assert(#GameTooltip.doubleLines == 2, "non-damage/non-heal buff got efficiency lines")
+    -- 治疗与护盾解析（中英文）
+    local hd, hh, hdur, hkind, hextra = Module.ParseHealing("治疗友方目标，恢复965到1077点生命值，并在21秒内恢复额外的994点生命值。", true)
+    assert(hd == 1021 and hh == 994 and hdur == 21 and hkind == "heal", "chinese regrowth parse")
+    hd, hh, hdur, hkind = Module.ParseHealing("Heals a friendly target for 965 to 1077 and another 994 over 21 sec.", false)
+    assert(hd == 1021 and hh == 994 and hdur == 21 and hkind == "heal", "english regrowth parse")
+    hd, hh, hdur, hkind = Module.ParseHealing("Heals the target of 830 damage over 15 sec.", false)
+    assert(hd == 0 and hh == 830 and hdur == 15 and hkind == "heal", "english renew parse")
+    hd, hh, hdur, hkind = Module.ParseHealing("施法缓慢的法术，可以为单一目标治疗1853到2067点伤害。", true)
+    assert(hd == 1960 and hh == 0 and hkind == "heal", "chinese greater heal parse")
+    -- 治疗链（3目标衰减 1.75x）与愈合祷言（5跳）
+    hd = Module.ParseHealing("为友方目标回复473到539点生命值。治疗链每次跳跃后的治疗效果是上一个目标的50%。总共可治疗3个目标。", true)
+    assert(math.abs(hd - 506 * 1.75) < 0.01, "chinese chain heal full jumps: " .. hd)
+    hd = Module.ParseHealing("Heals the friendly target for 473 to 539. Each jump is 50% as effective as the previous target. Heals 3 total targets.", false)
+    assert(math.abs(hd - 506 * 1.75) < 0.01, "english chain heal full jumps: " .. hd)
+    hd = Module.ParseHealing("在该目标下一次受到伤害或获得非周期性治疗时为其恢复172点生命值。最多可以转移5次，每次转移之后持续30秒。", true)
+    assert(hd == 860, "chinese prayer of mending 5 jumps")
+    hd = Module.ParseHealing("Places a spell on the target that heals them for 172 the next time they take damage. Jumps up to 5 times and lasts 30 sec after each jump.", false)
+    assert(hd == 860, "english prayer of mending 5 jumps")
+    -- 护盾类：真言术：盾、带法强公式的寒冰护体、法力护盾（计入每点耗蓝）、圣殿骑士壁垒（最大生命值百分比）
+    hd, hh, hdur, hkind = Module.ParseHealing("汲取一名队伍成员的灵魂力量，为其施加护盾，吸收928点伤害。持续30秒。", true)
+    assert(hd == 928 and hh == 0 and hkind == "absorb", "chinese power word shield")
+    hd, _, _, hkind, hextra = Module.ParseHealing("为自己施加护盾，吸收（537 + 法术强度的10%）点伤害，并使你的冰霜伤害提高15%，持续1分钟。", true)
+    assert(hd == 537 and hkind == "absorb" and hextra and hextra.spellPowerPct == 10, "chinese ice barrier formula")
+    hd, _, _, hkind, hextra = Module.ParseHealing("Absorbs 570 physical damage, draining mana instead. Drains 2 mana per damage absorbed. Lasts 1 min.", false)
+    assert(hd == 570 and hkind == "absorb" and hextra and hextra.manaPerPoint == 2, "english mana shield")
+    hd, _, _, hkind, hextra = Module.ParseHealing("吸收570点物理伤害，同时消耗法力值。每吸收1点物理伤害，就消耗2点法力值。持续1分钟。", true)
+    assert(hd == 570 and hkind == "absorb" and hextra and hextra.manaPerPoint == 2, "chinese mana shield")
+    -- 鼠标提示：纯治疗、法力护盾、双效苦修
+    C_Spell.GetSpellInfo = function() return { castTime = 1500 } end
+    costs = { { type = 0, cost = 150 } }
+    C_Spell.GetSpellDescription = function() return "治疗友方目标，恢复300点生命值。" end
+    Module.AddTooltip(GameTooltip, { id = 19750, dataInstanceID = 905 })
+    assert(#GameTooltip.doubleLines == 4 and GameTooltip.doubleLines[3][1] == "HPS" and GameTooltip.doubleLines[3][2] == "200"
+        and GameTooltip.doubleLines[4][1] == "HPM" and GameTooltip.doubleLines[4][2] == "2.0", "heal hps/hpm lines")
+    assert(GameTooltip.lines[#GameTooltip.lines]:find("治疗 300", 1, true), "heal summary line")
+    C_Spell.GetSpellInfo = function() return { castTime = 0 } end
+    costs = { { type = 0, cost = 140 } }
+    C_Spell.GetSpellDescription = function() return "吸收570点物理伤害，同时消耗法力值。每吸收1点物理伤害，就消耗2点法力值。持续1分钟。" end
+    Module.AddTooltip(GameTooltip, { id = 10193, dataInstanceID = 906 })
+    assert(#GameTooltip.doubleLines == 6 and GameTooltip.doubleLines[5][2] == "380" and GameTooltip.doubleLines[6][2] == "0.4",
+        "mana shield hps/hpm with total mana cost")
+    assert(GameTooltip.lines[#GameTooltip.lines]:find("吸收 570", 1, true)
+        and GameTooltip.lines[#GameTooltip.lines]:find("1280", 1, true), "mana shield summary line")
+    costs = { { type = 0, cost = 150 } }
+    C_Spell.GetSpellDescription = function() return "向目标释放圣光能量，立即对一名敌人造成44点神圣伤害，或为一名盟友恢复133点生命值，并在接下来的2秒内每1秒重复一次效果。" end
+    Module.AddTooltip(GameTooltip, { id = 402174, dataInstanceID = 907 })
+    assert(#GameTooltip.doubleLines == 10 and GameTooltip.doubleLines[7][1] == "DPS" and GameTooltip.doubleLines[9][1] == "HPS",
+        "dual damage+heal spell shows both DPS/DPM and HPS/HPM")
+    -- 圣殿骑士壁垒（最大生命值）与防护冰霜结界（法伤加成）
+    local savedHealthMax, savedBonusDmg = UnitHealthMax, GetSpellBonusDamage
+    UnitHealthMax = function() return 5000 end
+    GetSpellBonusDamage = function(school) return school == 5 and 370 or 200 end
+    C_Spell.GetSpellDescription = function() return "激活后，获得相当于你最大生命值100%的吸收护盾，持续8秒。" end
+    costs = { { type = 0, cost = 110 } }
+    local _, bulwark = Module.Evaluate(1311015, false)
+    assert(bulwark and bulwark.kind == "absorb" and bulwark.total == 5000, "templar bulwark uses max health")
+    C_Spell.GetSpellDescription = function() return "吸收（913 + 法术强度的10%）点冰霜伤害。持续30秒。" end
+    costs = { { type = 0, cost = 320 } }
+    local _, frostWard = Module.Evaluate(28609, false)
+    assert(frostWard and frostWard.kind == "absorb" and frostWard.total == 950, "frost ward adds frost spell power")
+    UnitHealthMax, GetSpellBonusDamage = savedHealthMax, savedBonusDmg
+
+    -- 动作条宏（TooltipDataType.Macro，如 #showtooltips /cast [noharm]恢复）与 GetSpellDescription 返回空串时从提示行回退
+    Enum.TooltipDataType.Macro = 10
+    C_Spell.GetSpellDescription = function() return "" end
+    C_Spell.GetSpellPowerCost = function() return nil end
+    C_Spell.GetSpellInfo = function() return nil end
+    local macroData = {
+        type = 10,
+        dataInstanceID = 909,
+        lines = {
+            { leftText = "恢复", rightText = "等级 3", tooltipID = 6075, tooltipType = 1 },
+            { leftText = "105法力值", rightText = "40码距离" },
+            { leftText = "瞬发" },
+            { leftText = "治疗目标，在15秒内恢复总计291点生命值。" },
+        },
+    }
+    Module.AddTooltip(GameTooltip, macroData)
+    assert(#GameTooltip.doubleLines == 12 and GameTooltip.doubleLines[11][1] == "HPS" and GameTooltip.doubleLines[11][2] == "19.4"
+        and GameTooltip.doubleLines[12][1] == "HPM" and GameTooltip.doubleLines[12][2] == "2.8",
+        "macro heal tooltip fallback failed")
+    assert(GameTooltip.lines[#GameTooltip.lines]:find("持续 15.0 秒", 1, true)
+        or GameTooltip.lines[#GameTooltip.lines]:find("持续 15 秒", 1, true), "hot summary shows its duration")
+    -- 指向物品的宏不误当法术算效率
+    Module.AddTooltip(GameTooltip, {
+        type = 10,
+        dataInstanceID = 910,
+        lines = { { leftText = "治疗石", tooltipID = 5512, tooltipType = 0 }, { leftText = "恢复291点生命值。" } },
+    })
+    assert(#GameTooltip.doubleLines == 12, "item macro should not add spell efficiency")
+    Enum.TooltipDataType.Macro = nil
+    C_Spell.GetSpellPowerCost = function() return costs end
+
+    C_Spell.GetSpellDescription = function() return "向敌方目标发射一枚由纯粹奥术能量构成的飞弹，造成108到132点奥术伤害。此法术额外获得相当于你法力值上限5%的法术伤害加成。" end
+    C_Spell.GetSpellInfo = function() return { castTime = 3500 } end
+    costs = { { type = 0, cost = 140 } }
+    local savedPowerMax = UnitPowerMax
+    UnitPowerMax = function(_, powerType) return powerType == 0 and 4000 or 0 end
+    local wrath = Module.Evaluate(1326079, false)
+    UnitPowerMax = savedPowerMax
+    assert(wrath and wrath.total == 320 and wrath.seconds == 3.5, "arcane wrath adds max mana scaling")
+    C_Spell.GetSpellInfo = function() return { castTime = 2500 } end
+    costs = { { type = 0, cost = 38 } }
     C_Spell.GetSpellDescription = function() return "造成14到20点火焰伤害。" end
     SlashCmdList.WOWHANDBOOKCOLLECTOR("dps")
     assert(not Module.IsOn(), "/whc dps did not turn it off")
-    Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 904 })
-    assert(#GameTooltip.doubleLines == 2, "turned-off spell efficiency still adds lines")
-    SlashCmdList.WOWHANDBOOKCOLLECTOR("dps")
-    assert(Module.IsOn(), "/whc dps did not turn it back on")
+    Module.AddTooltip(GameTooltip, { id = 133, dataInstanceID = 911 })
+    assert(#GameTooltip.doubleLines == 12, "turned-off spell efficiency still adds lines")
+    SlashCmdList.WOWHANDBOOKCOLLECTOR("hps")
+    assert(Module.IsOn(), "/whc hps did not turn it back on")
     C_Spell, GetSpellPowerCost = savedSpell, savedGlobal
-    GameTooltip.AddDoubleLine = nil
+    GameTooltip.AddDoubleLine, GameTooltip.AddLine = nil, savedAddLine
+end)
+
+-- 物理技能：按当前武器、攻速与攻击强度换算，每点怒气 / 能量伤害，战斗中用战斗外的读数
+collectorCheck("spell efficiency (collector): converts weapon, attack power and combo point abilities", function()
+    local Module, Physical = collector.SpellEfficiency, collector.PhysicalDamage
+    local names = { "C_Spell", "UnitDamage", "UnitAttackSpeed", "UnitRangedDamage", "UnitAttackPower", "UnitRangedAttackPower",
+        "GetInventoryItemID", "GetShapeshiftForm", "GetSpellBaseCooldown", "issecretvalue" }
+    local saved, savedInstant, savedAddLine = {}, C_Item.GetItemInfoInstant, GameTooltip.AddLine
+    for _, name in ipairs(names) do saved[name] = _G[name] end
+    local text, castTime, costs, gcd = "", 0, {}, 1500
+    local mainID, subclass, damage, secret = 1001, 7, { 150, 250, 60, 100 }, false
+    C_Spell = { GetSpellInfo = function() return { castTime = castTime } end,
+        GetSpellDescription = function() return text end, GetSpellPowerCost = function() return costs end }
+    UnitDamage = function() return damage[1], damage[2], damage[3], damage[4], 0, 0, 1 end
+    UnitAttackSpeed = function() return 2.5, 1.8 end
+    UnitRangedDamage = function() return 3, 250, 350, 0, 0, 1 end
+    UnitAttackPower = function() return 900, 150, -50 end
+    UnitRangedAttackPower = function() return 1200, 0, 0 end
+    GetInventoryItemID = function(_, slot) return slot == 16 and mainID or nil end
+    GetShapeshiftForm = function() return 0 end
+    GetSpellBaseCooldown = function() return 0, gcd end
+    C_Item.GetItemInfoInstant = function() return nil, nil, nil, nil, nil, 2, subclass end
+    issecretvalue = function(value) return secret and (value == damage[1] or value == damage[2]) end
+    local function Use(description, powerType, amount)
+        text, costs = description, powerType and { { type = powerType, cost = amount } } or {}
+        return (Module.Evaluate(1, false))
+    end
+
+    local r = Use("一次邪恶的攻击，对目标造成150%的武器伤害外加85点伤害，并使任何形式的治疗对其产生的效果降低50%，持续10秒。", 1, 30)
+    assert(r.total == 385 and r.seconds == 1.5 and r.dpm == 385 / 30, "mortal strike")
+    damage[1], damage[2] = 250, 350
+    r = Use("一次邪恶的攻击，对目标造成150%的武器伤害外加85点伤害。", 1, 30)
+    assert(r.total == 535, "a stronger weapon should raise the damage")
+    damage[1], damage[2] = 150, 250
+    -- 下次挥击：客户端给的公共冷却为 0 时按武器速度，否则按公共冷却
+    gcd = 0
+    local heroic = "强力的攻击，使近战攻击所造成的伤害提高157点，并造成大量的威胁。"
+    r = Use(heroic, 1, 15)
+    assert(r.total == 357 and r.swing and r.seconds == 2.5, "heroic strike uses the weapon speed")
+    gcd = 1500
+    r = Use(heroic, 1, 15)
+    assert(not r.swing and r.seconds == 1.5, "a global cooldown means it is not a next-swing attack")
+    -- 能量技能公共冷却 1 秒；按武器类型取匕首的百分比；副手与双持
+    gcd = 1000
+    local hemo = "发动瞬发打击，造成145%武器伤害（装备匕首时为210%），并使目标受到来自潜行者的割裂和绞喉伤害提高40%，持续15秒。"
+    r = Use(hemo, 3, 35)
+    assert(r.total == 290 and r.seconds == 1, "hemorrhage without a dagger")
+    mainID, subclass = 1002, 15
+    assert(Use(hemo, 3, 35).total == 420, "hemorrhage with a dagger")
+    mainID, subclass = 1001, 7
+    r = Use("立即用两把武器攻击，每把武器造成100%武器伤害，外加44点伤害。对中毒目标造成的伤害提高50%。", 3, 60)
+    assert(r.total == 368, "mutilate uses both hands")
+    r = Use("立即用副手武器攻击，造成50%武器伤害，并产生25点能量。", 3, 5)
+    assert(r.total == 40, "shank uses the off hand")
+    r = Use("终结技，造成持续伤害。1点：186点伤害，持续8秒 5点：551点伤害，持续16秒", 3, 25)
+    assert(r.dps == 551 / 16 and r.total == 551, "rupture at five points")
+    r = Use("终结技：1点：249-369点伤害 5点：1005-1125点伤害", 3, 35)
+    assert(r.dps == 1065, "eviscerate at five points")
+    r = Use("割伤敌方目标并使其流血，在15秒内受到20点伤害，目标身上的每层割伤额外附加20%的武器伤害。", 1, 15)
+    assert(r.total == 20 and r.lasting == 15, "lacerate counts the bleed only")
+    -- 攻击强度；没有消耗的只给每秒伤害；斩杀只算基础伤害
+    gcd = 1500
+    r = Use("立即攻击目标，造成相当于攻击强度45%外加30点的伤害，并使移动速度提高10%，持续10秒。", 1, 30)
+    assert(r.total == 480, "bloodthirst")
+    r = Use("立即攻击目标，造成（1 + 攻击强度的15%）点伤害，并为你恢复最大生命值的10%。")
+    assert(r.total == 151 and r.dpm == nil, "victory rush has no cost")
+    r = Use("对其造成600点基础伤害，并将每一个额外的怒气点数转化为15点额外伤害。", 1, 15)
+    assert(r.total == 600, "execute base damage")
+    -- 猎人：耗法力的武器技能，远程武器
+    castTime = 2000
+    r = Use("瞄准射击，使远程伤害提高350点。瞄准射击与多重射击共享冷却时间。", 0, 310)
+    assert(r.total == 650 and r.dps == 325 and r.dpm == 650 / 310, "aimed shot")
+    castTime = 0
+    assert(Use("战士发出怒吼，使近战攻击强度提高139点，持续3分钟。", 1, 10) == nil, "battle shout has no damage")
+    assert(Use("对其造成100到120点火焰伤害。") == nil, "free non-physical spells stay out")
+
+    -- 战斗中读不到数值：同一把武器用战斗外的读数，换成没读过的武器就不显示
+    secret = true
+    local slam = "猛击敌人，对其造成武器伤害再加上87点伤害。"
+    assert(Use(slam, 1, 15).total == 287, "combat falls back to the last reading")
+    mainID = 1003
+    assert(Use(slam, 1, 15) == nil, "unknown weapon in combat should show nothing")
+    mainID, secret = 1001, false
+
+    GameTooltip.doubleLines, GameTooltip.lines = {}, {}
+    GameTooltip.AddDoubleLine = function(self, left, right) tinsert(self.doubleLines, { left, right }) end
+    GameTooltip.AddLine = function(self, line) tinsert(self.lines, line) end
+    text, costs = slam, {}
+    Module.AddTooltip(GameTooltip, { id = 11605, dataInstanceID = 950, lines = {
+        { leftText = "猛击" }, { leftText = "15点怒气", rightText = "近战范围" }, { leftText = "瞬发" }, { leftText = slam } } })
+    assert(#GameTooltip.doubleLines == 2 and GameTooltip.doubleLines[1][2] == "191"
+        and GameTooltip.doubleLines[2][1] == "每点怒气伤害" and GameTooltip.doubleLines[2][2] == "19.1", "rage tooltip lines")
+    assert(GameTooltip.lines[#GameTooltip.lines] == "按当前武器：主手 200 × 100% + 87", GameTooltip.lines[#GameTooltip.lines])
+    assert(GameTooltip.lines[#GameTooltip.lines - 1]:find("怒气 15", 1, true), "rage summary line")
+
+    for _, name in ipairs(names) do _G[name] = saved[name] end
+    C_Item.GetItemInfoInstant = savedInstant
+    GameTooltip.AddDoubleLine, GameTooltip.AddLine = nil, savedAddLine
 end)
 
 check("enchant all: native button and count on the crafting page, one enchant per click, confirms replacing", function()
@@ -6463,6 +7537,13 @@ check("secrets helper: epic quest lines follow quests, parallel stages and merge
         assert(byID[id] and byID[id].site and L[byID[id].title] ~= nil, "epic chain missing: " .. id)
     end
     assert(not byID.diplomat, "the Alliance-only chain must not show for a Horde character")
+    for _, id in ipairs({ "princess", "skull", "bloodmaster" }) do
+        assert(byID[id] and byID[id].site and L[byID[id].title] ~= nil, "epic chain missing: " .. id)
+    end
+    for _, id in ipairs({ "dartol", "stalvan", "morladim", "sven", "embalmer" }) do
+        assert(not byID[id], "Alliance-only chain shown to a Horde character: " .. id)
+    end
+    assert(byID.princess.steps[1].quest == 3906, "Horde princess line should start with Disharmony of Flame")
     -- 每一步都有任务 ID，阶段都存在，after 只指向本链的步骤
     for _, chain in pairs(byID) do
         local ids, groups = {}, {}
@@ -6507,6 +7588,68 @@ check("secrets helper: epic quest lines follow quests, parallel stages and merge
     completedQuests, activeQuests = savedCompleted, savedActive
 end)
 
+check("secrets helper: riddle trails (Stone Key, Highway Robbery, Bloody Map) follow items and quests", function()
+    local M, L = main.modules.Secrets, main.L
+    local byID = {}
+    for _, chain in ipairs(main.SecretChains) do byID[chain.id] = chain end
+    for _, id in ipairs({ "stoneKey", "highwayRobbery", "bloodyMap" }) do
+        assert(byID[id] and byID[id].site and L[byID[id].title] ~= nil, "riddle chain missing: " .. id)
+    end
+    local savedCount = C_Item.GetItemCount
+    local savedCompleted, savedActive = completedQuests, activeQuests
+    completedQuests, activeQuests = {}, {}
+    -- 石刻钥匙在包里：书页、碎片都算完成，两条待解线索同时是下一步
+    C_Item.GetItemCount = function(itemID) return itemID == 281358 and 1 or 0 end
+    local result = M.Evaluate(byID.stoneKey)
+    assert(result.byID.page.done and result.byID.fragment.done and result.byID.key.done
+        and result.next.blasted and result.next.stash and result.total == 5, "stone key progress wrong")
+    C_Item.GetItemCount = savedCount
+    -- 交了最后一环，前三环都算完成
+    completedQuests = { [79242] = true }
+    result = M.Evaluate(byID.highwayRobbery)
+    assert(result.complete and result.done == 4, "highway robbery not complete")
+    completedQuests, activeQuests = {}, { [95682] = true }
+    result = M.Evaluate(byID.bloodyMap)
+    assert(not result.byID.maw.done and result.byID.maw.state == "active", "open the maw should be active")
+    completedQuests, activeQuests = savedCompleted, savedActive
+end)
+
+check("quest rewards: chain quests have reward data and steps send quest links to chat", function()
+    local M = main.modules.Secrets
+    -- 补充数据：末日颅骨最后一环给末日颅骨；副本任务数据自带的奖励优先
+    local rewards = main.QuestRewards(737)
+    assert(rewards and rewards.items and rewards.items[1].id == 4984, "skull reward missing")
+    assert(main.QuestRewards(6564) == main.Data.quests[6564].rewards, "dungeon quest rewards should win")
+    local savedItem, savedOpen, savedActive, savedModified = C_Item.GetItemInfo, ChatFrame_OpenChat,
+        ChatEdit_GetActiveWindow, IsModifiedClick
+    local opened
+    ChatFrame_OpenChat = function(text) opened = text end
+    ChatEdit_GetActiveWindow = function() return nil end
+    -- 物品没缓存时不把占位文字发出去，只发任务链接
+    C_Item.GetItemInfo = function() return nil end
+    main.InsertChat(main.QuestChatText(737))
+    assert(opened and opened:find("|Hquest:737:", 1, true) and not opened:find("item", 1, true), "quest link wrong: " .. tostring(opened))
+    C_Item.GetItemInfo = function(id) return "Item" .. id, ("|cff1eff00|Hitem:%d|h[Item%d]|h|r"):format(id, id) end
+    main.InsertChat(main.QuestChatText(737))
+    assert(opened:find("|Hitem:4984|h", 1, true), "reward link missing: " .. opened)
+    assert(main.RewardSummary(rewards):find("[Item4984]", 1, true), "reward summary missing item")
+    -- 解谜小窗：Shift 点击步骤行发到聊天
+    IsModifiedClick = function(action) return action == "CHATLINK" end
+    opened = nil
+    local frame = _G.WowHandbookSecretsFrame
+    local clicked = false
+    for _, row in ipairs(frame and frame.listRows or {}) do
+        if row.row then
+            row:GetScript("OnClick")(row, "LeftButton")
+            clicked = true
+            break
+        end
+    end
+    assert(not clicked or opened, "shift-click on a step should open chat")
+    C_Item.GetItemInfo, ChatFrame_OpenChat, ChatEdit_GetActiveWindow, IsModifiedClick = savedItem, savedOpen,
+        savedActive, savedModified
+end)
+
 check("secrets helper: Alliance characters get the Alliance attunement and the Missing Diplomat", function()
     local savedFaction = UnitFactionGroup
     UnitFactionGroup = function() return "Alliance" end
@@ -6518,6 +7661,10 @@ check("secrets helper: Alliance characters get the Alliance attunement and the M
     local byID = {}
     for _, chain in ipairs(main.SecretChains) do byID[chain.id] = chain end
     assert(byID.diplomat and byID.onyxia.steps[1].quest == 4182, "Alliance lines missing")
+    assert(byID.princess.steps[1].quest == 3702 and not byID.bloodmaster, "Alliance princess line wrong")
+    for _, id in ipairs({ "dartol", "stalvan", "morladim", "sven", "embalmer" }) do
+        assert(byID[id], "Alliance chain missing: " .. id)
+    end
     local M = main.modules.Secrets
     local savedCompleted, savedActive = completedQuests, activeQuests
     completedQuests, activeQuests = { [1264] = true }, {}
@@ -6525,6 +7672,12 @@ check("secrets helper: Alliance characters get the Alliance attunement and the M
     assert(result.byID.q1243.done and result.byID.q1250.done and result.next.q1266, "diplomat legs not implied")
     completedQuests, activeQuests = {}, { [1244] = true }
     assert(M.Evaluate(byID.diplomat).byID.q1245.state == "active", "middle quest not active")
+    -- 末日颅骨按阵营取任务：联盟交铁炉堡的 735，做完即三件遗物这一步完成，前两步也算完成
+    completedQuests, activeQuests = { [735] = true }, {}
+    local skull = M.Evaluate(byID.skull)
+    assert(skull.byID.relics.done and skull.byID.digest.done and skull.byID.q709.done and skull.next.q737, "skull legs wrong")
+    completedQuests, activeQuests = { [1046] = true }, {}
+    assert(M.Evaluate(byID.dartol).complete, "Raene's Cleansing not complete")
     completedQuests, activeQuests = savedCompleted, savedActive
     for index = #main.SecretChains, 1, -1 do main.SecretChains[index] = nil end
     for index, chain in ipairs(saved) do main.SecretChains[index] = chain end
@@ -6813,11 +7966,669 @@ check("home: trainer button, map button and shortcuts to the other pages", funct
     assert(f.pages[first.tab] and f.pages[first.tab]:IsVisible(), "shortcut did not open its page")
     main.MainFrame:Hide()
 end)
+check("flight timer estimates shortest path, prefers measured times, and prompts mini-game", function()
+    local ft = main.modules.FlightTimer
+    assert(ft and ft.enabled, "FlightTimer module not enabled")
+    main.db.flightTimes = {}
+    -- 暴风城(2) -> 铁炉堡(6) 未飞过：按航段长度估时，measured 为 false
+    local est, measured = ft.EstimateDuration(2, 6, "Stormwind, Elwynn", "Ironforge, Dun Morogh", 1, { [2] = true, [6] = true })
+    assert(est and est > 30 and not measured, "expected estimated flight time > 30s")
+    -- 写入实测耗时后，优先采用实测且 measured 为 true
+    main.db.flightTimes["2|6"] = 185
+    local exact, isExact = ft.EstimateDuration(2, 6, nil, nil, 1, { [2] = true, [6] = true })
+    assert(exact == 185 and isExact, "expected measured flight time 185s")
+    -- UTF-8 中文不能按单字节字符类截断（“行”的尾字节为 0x8C，与中文逗号尾字节相同）
+    assert(ft.ShortNodeName("飞行中") == "飞行中", "ShortNodeName must not split UTF-8 characters")
+    assert(ft.ShortNodeName("暴风城，艾尔文森林") == "暴风城", "ShortNodeName should split on Chinese comma")
+    assert(ft.ShortNodeName("Stormwind, Elwynn") == "Stormwind", "ShortNodeName should split on ASCII comma")
+    -- 预览超过 30 秒的飞行，计时条和底部小游戏轻提示都应显示
+    ft.StartPreview("Ironforge", 95)
+    local bar = _G.WowHandbookFlightTimerFrame
+    assert(bar and bar:IsShown(), "flight timer bar did not show")
+    assert(bar.promptBox and bar.promptBox:IsShown(), "mini-game prompt should show for 95s flight")
+    ft.FinishFlight(false)
+    assert(not bar:IsShown(), "flight timer bar did not hide on finish")
+    -- 正常落地记下实测耗时；中途提前降落的不记
+    local savedOnTaxi, savedGetTime = _G.UnitOnTaxi, _G.GetTime
+    local onTaxi, clock = true, 1000
+    _G.UnitOnTaxi = function() return onTaxi end
+    _G.GetTime = function() return clock end
+    local function Fly(early)
+        main.db.flightTimes = {}
+        onTaxi = true
+        ft.OnTakeTaxi(1)
+        ft.OnTick()
+        clock = clock + 40
+        if early then
+            ft.OnEarlyLanding()
+        end
+        onTaxi = false
+        ft.OnTick()
+        return next(main.db.flightTimes)
+    end
+    local savedTaxiName = _G.TaxiNodeName
+    _G.TaxiNodeName = function() return "Ironforge, Dun Morogh" end
+    local scanType, scanNum = _G.TaxiNodeGetType, _G.NumTaxiNodes
+    _G.NumTaxiNodes = function() return 2 end
+    _G.TaxiNodeGetType = function(idx) return idx == 2 and "CURRENT" or "REACHABLE" end
+    ft.ScanTaxiMap()
+    assert(Fly(false), "completed flight should be recorded")
+    assert(not Fly(true), "early landing must not be recorded as a measured time")
+    _G.TaxiNodeName, _G.TaxiNodeGetType, _G.NumTaxiNodes = savedTaxiName, scanType, scanNum
+    _G.UnitOnTaxi, _G.GetTime = savedOnTaxi, savedGetTime
+    main.db.flightTimes = { ["2|6"] = 185 }
+    -- 悬停飞行地图上的可飞达站点，应在鼠标提示末尾展示预计/实测飞行时间
+    local savedType, savedName, savedNum = _G.TaxiNodeGetType, _G.TaxiNodeName, _G.NumTaxiNodes
+    _G.NumTaxiNodes = function() return 2 end
+    _G.TaxiNodeGetType = function(idx) return idx == 1 and "CURRENT" or "REACHABLE" end
+    _G.TaxiNodeName = function(idx) return idx == 1 and "Stormwind, Elwynn" or "Ironforge, Dun Morogh" end
+    ft.ScanTaxiMap()
+    local addedLines = {}
+    local savedAddLine = _G.GameTooltip.AddLine
+    _G.GameTooltip.AddLine = function(_, text) tinsert(addedLines, text) end
+    ft.OnTaxiButtonEnter({ GetID = function() return 2 end })
+    _G.GameTooltip.AddLine = savedAddLine
+    local expectedLine = main.L["Flight time: %s"]:format(main.L["%dm %ds"]:format(3, 5))
+    assert(#addedLines == 1 and addedLines[1] == expectedLine, "taxi button hover should append flight time line")
+    _G.TaxiNodeGetType, _G.TaxiNodeName, _G.NumTaxiNodes = savedType, savedName, savedNum
+end)
+check("azeroth connections gameplay, hints, stars, and level map", function()
+    local game = main.modules.Connections
+    assert(game and game.enabled, "Connections module not enabled")
+    local board = main.Data.connections.chapters[1].levels[1]
+    assert(board and #board.groups == 4, "connections level 1 data missing")
+    local st = game.NewGameState(board)
+    assert(#st.order == 16 and st.status == "playing", "new game should have 16 cards")
+    -- 3 张同组 + 1 张异组 -> one-away 且扣 1 次机会
+    st.selected = {
+        board.groups[1].terms[1].id,
+        board.groups[1].terms[2].id,
+        board.groups[1].terms[3].id,
+        board.groups[2].terms[1].id,
+    }
+    assert(game.SubmitSelection(st) == "one-away" and st.mistakes == 1, "expected one-away")
+    -- 重复提交同一组不扣机会
+    st.selected = {
+        board.groups[1].terms[1].id,
+        board.groups[1].terms[2].id,
+        board.groups[1].terms[3].id,
+        board.groups[2].terms[1].id,
+    }
+    assert(game.SubmitSelection(st) == "repeat" and st.mistakes == 1, "repeat guess should not cost a mistake")
+    -- 使用提示
+    assert(game.RevealHint(st) and st.hintGroup == 1, "hint should reveal first unsolved group")
+    -- 依次解出 4 组 -> 通关并记录 2 星（失误 1 次且用过提示上限 2 星）
+    for gIdx = 1, 4 do
+        st.selected = {}
+        for _, term in ipairs(board.groups[gIdx].terms) do
+            tinsert(st.selected, term.id)
+        end
+        assert(game.SubmitSelection(st) == "correct", "group " .. gIdx .. " should solve")
+    end
+    assert(st.status == "won" and st.earnedStars == 2, "expected win with 2 stars")
+    assert(main.db.connections.stars[board.id] == 2, "stars should be saved")
+    -- 打开界面并切换选关视图
+    game:Open()
+    local win = _G.WowHandbookConnectionsFrame
+    assert(win and win:IsShown(), "connections window did not open")
+    win.modeBtn.scripts.OnClick(win.modeBtn)
+    assert(win.levelsView:IsShown(), "levels view should show")
+    win.modeBtn.scripts.OnClick(win.modeBtn)
+    assert(win.boardView:IsShown(), "board view should show")
+    game:Toggle()
+    assert(not win:IsShown(), "connections window did not close on toggle")
+end)
+check("auction bench merchant's favor tab: crates and craftsman's writs", function()
+    local Bench = main.modules.AuctionBench
+    local Favor = main.AuctionFavor
+    assert(Bench and Favor, "AuctionBench or AuctionFavor missing")
+    local P = main.Prices
+    -- 写入板条箱本体与捆绑包材料价格（248683 初级矿石箱：5 青睐，2770 铜矿石 x20 / 2771 锡矿石 x20）
+    -- 以及工匠文书价格（264037 精制实心弹丸：75 声望，8069 x200）
+    P.RecordAuction({ [248683] = 1000, [2770] = 50, [2771] = 80, [264037] = 5000, [8069] = 10 }, { kind = "faction" })
+    local withSelf = Favor.EvaluateCrate(248683, true)
+    assert(withSelf and withSelf.favor == 5, "expected Apprentice raw crate favor = 5")
+    assert(withSelf.best and withSelf.best.itemID == 2770 and withSelf.fillCost == 1000, "cheapest bundle should be 2770")
+    assert(withSelf.total == 2000 and withSelf.perFavor == 400, "expected total 2000, perFavor 400")
+    assert(withSelf.per100Rep == 12000, "expected per100Rep 12000 (30 favor)")
+    local fillOnly = Favor.EvaluateCrate(248683, false)
+    assert(fillOnly.total == 1000 and fillOnly.perFavor == 200, "fill-only total should be 1000, perFavor 200")
+    local writRows = Favor.BuildWritRows("264037", "175", true, "perRep", true)
+    assert(#writRows == 1 and writRows[1].count == 200, "expected Crafted Solid Shot writ with count 200")
+    assert(writRows[1].total == 7000 and math.abs(writRows[1].per100Rep - 7000 * 100 / 175) < 0.01, "writ cost mismatch")
+    -- 打开窗口并切换到商人青睐标签页
+    Bench:Toggle(true)
+    Bench:SetMode("favor")
+    local page = Bench.Page()
+    assert(page and page:IsShown() and page.favorPane:IsShown() and not page.arbitragePane:IsShown(), "favor pane should show")
+    assert(page.favorPane.list.data and #page.favorPane.list.data == 30, "expected 30 crates in list")
+    -- 切到工匠文书子视图
+    page.favorPane.viewSeg.buttons.writs.scripts.OnClick(page.favorPane.viewSeg.buttons.writs)
+    assert(#page.favorPane.list.data == 150, "expected 150 writs in list")
+    -- 切回跨行套利并关闭
+    Bench:SetMode("arbitrage")
+    assert(page.arbitragePane:IsShown() and not page.favorPane:IsShown(), "arbitrage pane should show")
+    Bench:Toggle()
+end)
+check("mail helper: native dropdown, full two-part names, unlimited templates, subject-as-name, equipped items", function()
+    local Mail = main.modules.Mail
+    assert(Mail and Mail.enabled, "Mail module should be enabled")
+
+    -- 模拟原生邮箱框架与收发 API
+    local oldUnitName, oldUnitFullName = UnitName, UnitFullName
+    local oldRealm, oldNormRealm = GetRealmName, GetNormalizedRealmName
+    local oldBags, oldBagInfo = C_Container.GetContainerNumSlots, C_Container.GetContainerItemInfo
+    local oldPickup, oldSplit = C_Container.PickupContainerItem, C_Container.SplitContainerItem
+    local oldClearCursor = ClearCursor
+    local oldInvID, oldInvLocked, oldPickupInv = GetInventoryItemID, IsInventoryItemLocked, PickupInventoryItem
+    local oldIsBound, oldItemLocation = C_Item.IsBound, ItemLocation
+
+    -- 无限版双名角色：UnitFullName("player") 返回 (名, 姓)
+    UnitName = function(u) return u == "player" and "影" or nil end
+    UnitFullName = function(u) return u == "player" and "影", "无双" or nil end
+    GetRealmName = function() return "CN5 Realm 1 PvP" end
+    GetNormalizedRealmName = function() return "CN5Realm1PvP" end
+
+    MailFrame = CreateFrame("Frame", "MailFrame", UIParent)
+    SendMailFrame = CreateFrame("Frame", "SendMailFrame", MailFrame)
+    SendMailNameEditBox = CreateFrame("EditBox", "SendMailNameEditBox", SendMailFrame)
+    SendMailSubjectEditBox = CreateFrame("EditBox", "SendMailSubjectEditBox", SendMailFrame)
+    SendMailMoney = CreateFrame("Frame", "SendMailMoney", SendMailFrame)
+    local sendMoney = 0
+    MoneyInputFrame_SetCopper = function(_, c) sendMoney = c end
+    MoneyInputFrame_GetCopper = function() return sendMoney end
+
+    local attachments = {}
+    local picked
+    ATTACHMENTS_MAX_SEND = 12
+    NUM_BAG_SLOTS = 4
+    GetSendMailItem = function(i)
+        local a = attachments[i]
+        if a then return "Item" .. a.itemID, a.itemID, 134400, a.count, 1 end
+        return nil
+    end
+    ClickSendMailItemButton = function(i, clearItem)
+        if clearItem then
+            attachments[i] = nil
+        elseif picked then
+            attachments[i] = { itemID = picked.itemID, count = picked.count }
+            picked = nil
+        end
+    end
+    ClearCursor = function() picked = nil end
+
+    -- 模拟背包：2770 铜矿石两堆（5 + 20）、2771 锡矿石（10 未绑定 + 3 已绑定）
+    local bags = {
+        [0] = {
+            { itemID = 2770, stackCount = 5, isLocked = false, isBound = false },
+            { itemID = 2770, stackCount = 20, isLocked = false, isBound = false },
+            { itemID = 2771, stackCount = 10, isLocked = false, isBound = false },
+            { itemID = 2771, stackCount = 3, isLocked = false, isBound = true },
+        },
+    }
+    C_Container.GetContainerNumSlots = function(b) return bags[b] and #bags[b] or 0 end
+    C_Container.GetContainerItemInfo = function(b, s) return bags[b] and bags[b][s] end
+    C_Container.PickupContainerItem = function(b, s)
+        local info = bags[b] and bags[b][s]
+        if info then
+            picked = { itemID = info.itemID, count = info.stackCount }
+            bags[b][s] = nil
+        end
+    end
+    C_Container.SplitContainerItem = function(b, s, amount)
+        local info = bags[b] and bags[b][s]
+        if info and info.stackCount > amount then
+            info.stackCount = info.stackCount - amount
+            picked = { itemID = info.itemID, count = amount }
+        end
+    end
+
+    -- 模拟玩家身上穿戴的装备：槽位 5 为未绑定可邮寄装备 9001，槽位 6 为已绑定装备 9002
+    local equipped = { [5] = { itemID = 9001, bound = false }, [6] = { itemID = 9002, bound = true } }
+    GetInventoryItemID = function(unit, slot)
+        return unit == "player" and equipped[slot] and equipped[slot].itemID or nil
+    end
+    IsInventoryItemLocked = function() return false end
+    ItemLocation = { CreateFromEquipmentSlot = function(_, slot) return { slot = slot } end }
+    C_Item.IsBound = function(loc) return equipped[loc.slot] and equipped[loc.slot].bound == true end
+    PickupInventoryItem = function(slot)
+        local eq = equipped[slot]
+        if eq then
+            picked = { itemID = eq.itemID, count = 1 }
+            equipped[slot] = nil
+        end
+    end
+
+    -- 模拟账号已有旧版残缺单名 "影" 与同服小号 "云 无双" + 游戏好友 + 战网好友
+    main.db.mailChars = {
+        ["CN5Realm1PvP|H"] = {
+            ["影"] = { class = "PRIEST", level = 17, lastSeen = 50 },
+            ["云 无双"] = { class = "PALADIN", level = 3, lastSeen = 100 },
+        },
+    }
+    local showedFriends = 0
+    C_FriendList = {
+        ShowFriends = function() showedFriends = showedFriends + 1 end,
+        GetNumFriends = function() return 2 end,
+        GetFriendInfoByIndex = function(i)
+            if i == 1 then return { name = "仓-无双-CN5Realm1PvP", level = 45, connected = true, notes = "Herb" } end
+            return { name = "冥-无双", level = 30, connected = false }
+        end,
+    }
+    C_BattleNet = {
+        GetNumFriends = function() return 1 end,
+        GetFriendAccountInfo = function()
+            return {
+                accountName = "BNetPal",
+                gameAccountInfo = {
+                    isOnline = true,
+                    clientProgram = "WoW",
+                    characterName = "剑 无双",
+                    realmName = "CN5 Realm 1 PvP",
+                    factionName = "Horde",
+                    characterLevel = 60,
+                },
+            }
+        end,
+    }
+
+    -- 打开邮箱：自动记入完整双名 "影 无双" 并清理旧单名 "影"
+    MailFrame:Show()
+    SendMailFrame:Show()
+    fireAll("MAIL_SHOW")
+    assert(showedFriends >= 1, "ShowFriends should be called automatically on MAIL_SHOW")
+    assert(main.db.mailChars["CN5Realm1PvP|H"]["影 无双"] ~= nil, "full two-part name should be recorded")
+    assert(main.db.mailChars["CN5Realm1PvP|H"]["影"] == nil, "legacy partial single-word name should be cleaned")
+
+    local alts, friends, bnet = Mail.CollectRecipients()
+    assert(#alts == 1 and alts[1].name == "云 无双", "should list own alt with two-part name excluding self")
+    assert(#friends == 2 and friends[1].name == "仓 无双" and friends[2].name == "冥 无双", "friend names should convert hyphen to space and strip realm")
+    assert(#bnet == 1 and bnet[1].name == "剑 无双", "bnet friend two-part name should be preserved")
+
+    -- 验证暴雪原生下拉按钮模板与菜单构建
+    local btn = Mail.GetRecipientButton()
+    assert(btn and btn:IsShown() and btn.template == "WowStyle1DropdownTemplate" and btn.generator,
+        "recipient picker should use Blizzard native WowStyle1DropdownTemplate")
+    local menuButtons = {}
+    local fakeRoot = {
+        CreateTitle = function() end,
+        CreateDivider = function() end,
+        CreateButton = function(_, label, onClick)
+            local item = { label = label, onClick = onClick, sub = {}, SetEnabled = function() end, SetTooltip = function() end }
+            item.CreateButton = function(_, subLabel, subClick)
+                local sub = { label = subLabel, onClick = subClick }
+                tinsert(item.sub, sub)
+                return sub
+            end
+            tinsert(menuButtons, item)
+            return item
+        end,
+    }
+    btn.generator(btn, fakeRoot)
+    local clickedAlt, removedAlt, clearedRec = false, false, false
+    for _, item in ipairs(menuButtons) do
+        if item.label and item.label:find("云 无双", 1, true) then
+            item.onClick()
+            clickedAlt = true
+            -- 通过子菜单删除已保存收件人
+            if item.sub[1] then
+                item.sub[1].onClick()
+                removedAlt = true
+            end
+        elseif item.label and item.label:find("清空收件人", 1, true) then
+            clearedRec = true
+        end
+    end
+    assert(clickedAlt and SendMailNameEditBox:GetText() == "云 无双", "clicking native dropdown alt should fill recipient")
+    assert(removedAlt and main.db.mailChars["CN5Realm1PvP|H"]["云 无双"] == nil, "submenu remove should delete saved character")
+    assert(clearedRec, "menu should include clear recipient button")
+    -- 测试清空收件人
+    menuButtons[#menuButtons].onClick()
+    assert(SendMailNameEditBox:GetText() == "", "clear recipient should empty SendMailNameEditBox")
+    -- 恢复测试数据供后续捕获使用
+    SendMailNameEditBox:SetText("云 无双")
+
+    -- 从当前寄信栏捕获（以邮件标题作为模板名）
+    SendMailSubjectEditBox:SetText("Daily Ore")
+    MoneyInputFrame_SetCopper(SendMailMoney, 12345)
+    attachments[1] = { itemID = 2770, count = 12 }
+    local snap = Mail.CaptureCurrentMail()
+    assert(snap.recipient == "云 无双" and snap.subject == "Daily Ore" and snap.money == 12345, "capture mismatch")
+    assert(#snap.items == 1 and snap.items[1].itemID == 2770 and snap.items[1].count == 12, "captured item mismatch")
+
+    -- 模板不设上限：保存 6 个模板（3 共享 + 3 独立）全部成功
+    main.db.mailTemplates = {}
+    main.charDB.mailTemplates = {}
+    assert(Mail.SaveTemplate({ recipient = "云 无双", subject = "OreAndGear", money = 5000,
+        items = { { itemID = 2770, count = 12 }, { itemID = 2771, count = 0 }, { itemID = 9001, count = 1 }, { itemID = 9002, count = 1 } } }, true))
+    assert(Mail.SaveTemplate({ subject = "NoRec", money = 0, items = {} }, true))
+    assert(Mail.SaveTemplate({ subject = "T3", money = 0, items = {} }, true))
+    assert(Mail.SaveTemplate({ subject = "Char1", money = 0, items = {} }, false))
+    assert(Mail.SaveTemplate({ subject = "Char2", money = 0, items = {} }, false))
+    assert(Mail.SaveTemplate({ subject = "Char3", money = 0, items = {} }, false), "templates should have no cap")
+    assert(#Mail.ListTemplates() == 6, "should have 6 templates total")
+
+    -- 切换作用域（把第 1 个共享模板改成仅本角色）
+    local first = Mail.ListTemplates()[1]
+    assert(Mail.SaveTemplate(first.data, false, first.shared, first.index))
+    assert(#main.db.mailTemplates == 2 and #main.charDB.mailTemplates == 4, "scope migration failed")
+
+    -- 一键应用模板：背包 12 个 2770（整组 5 + 拆堆 7）+ 全部 2771（10 未绑定）+ 身上未绑定装备 9001（脱下寄出）；已绑定装备 9002 跳过并报缺少
+    SendMailNameEditBox:SetText("SomeoneElse")
+    local applied, attachedSlots, missing = Mail.ApplyTemplate(first.data)
+    assert(applied and attachedSlots == 4 and #missing == 1, "expected 4 attached slots (3 bag + 1 equipped) and 1 missing bound item")
+    assert(SendMailNameEditBox:GetText() == "云 无双", "recipient should be filled")
+    assert(SendMailSubjectEditBox:GetText() == "OreAndGear" and sendMoney == 5000, "subject/money should be filled")
+    assert(attachments[1].itemID == 2770 and attachments[1].count == 5, "slot 1 should be 5 copper ore")
+    assert(attachments[2].itemID == 2770 and attachments[2].count == 7, "slot 2 should be split 7 copper ore")
+    assert(attachments[3].itemID == 2771 and attachments[3].count == 10, "slot 3 should be 10 unbound tin ore")
+    assert(attachments[4].itemID == 9001 and attachments[4].count == 1 and equipped[5] == nil, "slot 4 should attach unbound equipped item 9001")
+    assert(equipped[6] ~= nil, "bound equipped item 9002 must not be unequipped")
+
+    -- 留空收件人的模板不覆盖已有收件人
+    local noRec = Mail.ListTemplates()[1].data
+    assert(Mail.ApplyTemplate(noRec))
+    assert(SendMailNameEditBox:GetText() == "云 无双", "empty recipient should keep current recipient")
+    assert(SendMailSubjectEditBox:GetText() == "NoRec" and sendMoney == 0, "subject/money should update")
+
+    -- 战斗中拒绝应用
+    inCombat = true
+    assert(not Mail.ApplyTemplate(first.data), "must not apply template in combat")
+    inCombat = false
+
+    -- 删除模板
+    local listBefore = Mail.ListTemplates()
+    assert(Mail.DeleteTemplate(listBefore[1].shared, listBefore[1].index))
+    assert(#Mail.ListTemplates() == 5, "delete should leave 5 templates")
+
+    -- 编辑中拖入物品或物品信息到达会刷新面板：没保存的文字要留着
+    SendMailFrame:Show()
+    Mail.UpdateVisibility()
+    Mail.BeginEdit(nil, { subject = "Old", items = { { itemID = 1, count = 1 }, { itemID = 2, count = 2 },
+        { itemID = 3, count = 3 } } })
+    local ed = Mail.GetPanel().editor
+    ed.subjectBox:SetText("Typed")
+    Mail.OnItemLoaded()
+    assert(ed.subjectBox:GetText() == "Typed", "item load must not discard typed subject")
+    local savedCursor = GetCursorInfo
+    GetCursorInfo = function() return "item", 4 end
+    ed.recipientBox:SetText("Someone")
+    assert(Mail.AcceptCursorItem() and ed.recipientBox:GetText() == "Someone", "dropping an item must keep typed recipient")
+    GetCursorInfo = savedCursor
+    -- 删掉第一件后行会复用：填数量触发的回调不能改到别的物品
+    local firstRow
+    for _, row in ipairs(ed.scroll.child.children or {}) do
+        if row.countBox and not firstRow then
+            firstRow = row
+        end
+    end
+    local savedSetText = frameMethods.SetText
+    frameMethods.SetText = function(self, text)
+        savedSetText(self, text)
+        if self.scripts and self.scripts.OnTextChanged then
+            self.scripts.OnTextChanged(self)
+        end
+    end
+    assert(firstRow, "item row missing")
+    firstRow.removeBtn.scripts.OnClick(firstRow.removeBtn)
+    frameMethods.SetText = savedSetText
+    local items = Mail.GetDraft().items
+    assert(#items == 3 and items[1].count == 2 and items[2].count == 3 and items[3].count == 0, "row reuse corrupted counts")
+
+    -- 禁用模块后隐藏按钮与面板
+    main:DisableModule(Mail)
+    assert(not btn:IsShown() and not Mail.GetPanel():IsShown(), "disabling Mail should hide UI")
+    main:EnableModule(Mail)
+
+    -- 还原全局桩
+    UnitName, UnitFullName = oldUnitName, oldUnitFullName
+    GetRealmName, GetNormalizedRealmName = oldRealm, oldNormRealm
+    C_Container.GetContainerNumSlots, C_Container.GetContainerItemInfo = oldBags, oldBagInfo
+    C_Container.PickupContainerItem, C_Container.SplitContainerItem = oldPickup, oldSplit
+    ClearCursor = oldClearCursor
+    GetInventoryItemID, IsInventoryItemLocked, PickupInventoryItem = oldInvID, oldInvLocked, oldPickupInv
+    C_Item.IsBound, ItemLocation = oldIsBound, oldItemLocation
+    C_FriendList, C_BattleNet = nil, nil
+    MailFrame:Hide()
+end)
+check("loot: rolls show who rolled what and who has not rolled; loot popups", function()
+    local Module = main.modules.Loot
+    local View, Rolls, Feed = Module.View, Module.Rolls, Module.Feed
+    local names = { "C_LootHistory", "UnitFullName", "UnitClass", "GetNumSubgroupMembers", "GetLootRollItemLink",
+        "PanelTemplates_SetNumTabs", "PanelTemplates_SetTab", "ScrollUtil", "SOUNDKIT", "PlaySound", "ColorManager",
+        "C_TradeSkillUI" }
+    local saved = {}
+    for _, name in ipairs(names) do saved[name] = _G[name] end
+    -- 推进时间会带出前面测试排的专业窗口定时器，给它一个空接口
+    C_TradeSkillUI = C_TradeSkillUI or { GetProfessionChildSkillLineID = function() end,
+        GetChildProfessionInfo = function() end, GetBaseProfessionInfo = function() end }
+    local savedCount, savedDraw = C_Item.GetItemCount, Enum.EncounterLootDropRollState
+    C_Item.GetItemCount = function() return 9 end
+    PanelTemplates_SetNumTabs, PanelTemplates_SetTab, PlaySound = function() end, function() end, function() end
+    ScrollUtil = { InitScrollFrameWithScrollBar = function() end }
+    SOUNDKIT = SOUNDKIT or {}
+    ColorManager = { GetAtlasDataForLootBorderItemQuality = function(q) return q >= 2 and "border" .. q or nil end }
+    Enum.EncounterLootDropRollState = { NeedMainSpec = 0, NeedOffSpec = 1, Transmog = 2, Greed = 3, NoRoll = 4, Pass = 5 }
+    -- 队伍：自己、双名队友、另一人
+    local party = { player = { "Me", "MAGE" }, party1 = { "影", "ROGUE", "无双" }, party2 = { "Bob", "PRIEST" } }
+    UnitFullName = function(unit) return party[unit][1], party[unit][3] end
+    UnitClass = function(unit) return party[unit][2], party[unit][2] end
+    GetNumSubgroupMembers = function() return 2 end
+    local function Link(id, name) return "|cff0070dd|Hitem:" .. id .. "::::|h[" .. name .. "]|h|r" end
+
+    -- 一、小怪掉落：没有掷骰记录，靠聊天信息
+    local barb = Link(5191, "Cruel x2 Barb")
+    GetLootRollItemLink = function() return barb end
+    fireAll("START_LOOT_ROLL", 7, 60000)
+    local drop = Rolls.list[#Rolls.list]
+    assert(drop.source == "chat" and #drop.infos == 3 and View.frame.shown, "roll did not open the window")
+    assert(select(1, Rolls.Progress(drop)) == 0, "nobody rolled yet")
+    fireAll("CHAT_MSG_LOOT", "影 无双 has selected Need for: " .. barb)
+    fireAll("CHAT_MSG_LOOT", "Bob passed on: " .. barb)
+    assert(select(1, Rolls.Progress(drop)) == 2 and #drop.infos == 3, "choices not matched to members")
+    local waiting = View.NameList(drop, "waiting")
+    assert(waiting:find("Me", 1, true) and not waiting:find("Bob", 1, true), "waiting list wrong: " .. waiting)
+    fireAll("CHAT_MSG_LOOT", "|HlootHistory:3|h[Loot]|h: You have selected Greed for: " .. barb)
+    fireAll("CHAT_MSG_LOOT", "Need Roll - 87 for " .. barb .. " by 影 无双")
+    fireAll("CHAT_MSG_LOOT", "影 无双 won: " .. barb)
+    assert(drop.done and drop.winner.roll == 87 and drop.infos[1] == drop.winner and drop.infos[3].state == "pass",
+        "winner or order wrong")
+    runTimers(0)
+
+    -- 二、首领掉落：掷骰记录为准，替换按聊天拼的那条
+    local before = #Rolls.list
+    local clock = 100
+    local function Roll(name, state, roll, winner)
+        return { playerName = name, playerGUID = name, playerClass = "MAGE", isSelf = false, state = state,
+            isWinner = winner or false, roll = roll }
+    end
+    local info = { lootListKey = 1, itemHyperlink = Link(100, "Blade"), playerRollState = 4, isTied = false,
+        allPassed = false, startTime = 90, duration = 60, rollInfos = { Roll("A", 0, 55), Roll("B", 4) } }
+    C_LootHistory = { GetLootHistoryTime = function() return clock end, GetAllEncounterInfos = function() return {} end,
+        GetSortedDropsForEncounter = function() return { info } end, GetSortedInfoForDrop = function() return info end }
+    GetLootRollItemLink = function() return info.itemHyperlink end
+    fireAll("START_LOOT_ROLL", 8, 60000)
+    assert(Rolls.list[#Rolls.list].source == "chat")
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 1)
+    drop = Rolls.list[#Rolls.list]
+    assert(drop.source == "history" and #Rolls.list == before + 1, "history should replace the chat record")
+    fireAll("START_LOOT_ROLL", 8, 60000) -- 切换地图后会重读进行中的掷骰
+    assert(#Rolls.list == before + 1, "the same roll was added twice")
+    assert(drop.infos[2].state == "waiting" and Rolls.Leader(drop).name == "A", "history states wrong")
+    assert(math.abs(Rolls.TimeLeft(drop) - 5 / 6) < 0.001, "time left wrong")
+    -- 秘密值名字不报错
+    info.rollInfos[3] = Roll(SECRET, 4)
+    fireAll("LOOT_HISTORY_UPDATE_ENCOUNTER", 5)
+    runTimers(0)
+    assert(View.NameList(drop, "waiting"):find("(2)", 1, true), "secret name not counted")
+    -- 团队人数：没掷的并成名单
+    for index = 4, 20 do info.rollInfos[index] = Roll("R" .. index, index % 2 == 0 and 4 or 5) end
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 1)
+    runTimers(0)
+    info.rollInfos[1].isWinner, info.winner = true, info.rollInfos[1]
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 1)
+    runTimers(0)
+    assert(drop.done and drop.winner.name == "A" and #Rolls.list == before + 1, "history winner missing")
+    -- 全部有结果后窗口自动收起；玩家打开的不收
+    View.Tick()
+    assert(View.frame.shown, "closed too early")
+    runTimers(11)
+    View.Tick()
+    assert(not View.frame.shown, "window did not close by itself")
+    View.Toggle()
+    View.Tick()
+    assert(View.frame.shown, "a window the player opened must stay")
+
+    -- 三、获得的物品：件数、合并、队友、钱
+    View.HideAll()
+    local cloth = Link(2589, "Linen Cloth")
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. "x3.")
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. ".")
+    assert(#View.toasts == 1 and View.toasts[1].item.count == 4 and Feed.log[#Feed.log].count == 1, "counts not merged")
+    runTimers(1)
+    assert(View.toasts[1].item.total == 9, "bag total missing")
+    fireAll("CHAT_MSG_LOOT", "Bob receives loot: " .. barb .. ".")
+    assert(#View.toasts == 2 and View.toasts[2].item.owner == "Bob" and View.toasts[2].item.class == "PRIEST")
+    fireAll("CHAT_MSG_MONEY", "You loot 2 Silver, 35 Copper")
+    assert(View.toasts[3].item.money == 235, "money wrong")
+    fireAll("CHAT_MSG_LOOT", SECRET)
+    View.SelectTab(2)
+    Module.Demo()
+    runTimers(12)
+    drop = Rolls.list[#Rolls.list]
+    assert(drop.source == "demo" and drop.done and drop.winner.class == "WARRIOR", "demo did not finish")
+    -- 预览两个标签都有地区分组，假记录不进真实记录
+    local function visible(pool)
+        local n = 0
+        for _, widget in ipairs(pool) do if widget.shown then n = n + 1 end end
+        return n
+    end
+    local realLog = #Feed.log
+    Module.Demo()
+    local rollGroups, lootGroups = Rolls.Groups(), Feed.Groups()
+    assert(rollGroups[1].key == "rolls:demo:1" and rollGroups[2].key == "rolls:demo:2", "preview rolls not grouped")
+    assert(#lootGroups == 3 and lootGroups[1].key == "demo:1" and lootGroups[1].count == 4, "preview loot not grouped")
+    assert(#Feed.log == realLog, "preview written to the real records")
+    View.SelectTab(1)
+    assert(visible(View.heads) == #rollGroups and visible(View.cards) >= 1, "roll area headers missing")
+    local before1 = visible(View.cards)
+    View.heads[1]:Click()
+    assert(visible(View.cards) == before1 - 1, "folding a roll area should hide its cards")
+    View.SelectTab(2)
+    assert(visible(View.heads) == 3 and visible(View.logRows) == 3, "preview loot headers missing")
+    runTimers(22)
+    assert(#Feed.demo == 0 and Feed.Groups()[1].key ~= "demo:1", "preview loot kept after it finished")
+    -- 预览数据不留下来：真的掷骰一来、窗口一关、放完之后都清掉，也不与真获得的物品合并
+    local function HasDemo()
+        for _, other in ipairs(Rolls.list) do if other.source == "demo" then return true end end
+        return false
+    end
+    GetLootRollItemLink = function() return Link(200, "Real") end
+    fireAll("START_LOOT_ROLL", 9, 60000)
+    assert(not HasDemo() and Rolls.list[#Rolls.list].itemID == 200, "demo mixed with a real roll")
+    Module.Demo()
+    View.frame:Hide()
+    assert(not HasDemo(), "demo kept after closing the window")
+    -- 小地图按钮右键菜单里的“战利品窗口”：勾选状态跟着窗口走，点一下打开或关闭
+    local function menuEntry()
+        for _, entry in ipairs(main.modules.MinimapButton.MenuEntries()) do
+            if entry.kind == "check" and entry.text:find(main.L["Loot window"], 1, true) then return entry end
+        end
+    end
+    assert(menuEntry() and not menuEntry().checked, "loot window missing from the quick menu")
+    menuEntry().onClick(true)
+    assert(View.frame.shown and menuEntry().checked, "quick menu did not open the loot window")
+    menuEntry().onClick(false)
+    assert(not View.frame.shown and not menuEntry().checked, "quick menu did not close the loot window")
+    View.Toggle()
+    Module.Demo()
+    runTimers(22)
+    assert(not HasDemo(), "demo kept after it finished")
+    View.HideAll()
+    Module.Demo()
+    local count, logged = #View.toasts, #Feed.log
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. ".")
+    assert(#View.toasts == count + 1 and View.toasts[#View.toasts].item.count == 1 and #Feed.log == logged + 1,
+        "real loot merged into the preview")
+    assert(#Feed.demo == 0, "preview loot kept after real loot")
+    -- 清空记录：有结果的与已获得清掉，还在掷的留着；清过的客户端记录重新读到时不再出现
+    Module.ClearRecords()
+    for index = #Rolls.list, 1, -1 do table.remove(Rolls.list, index) end
+    local function HistoryInfo(startTime, winner)
+        return { lootListKey = 77, itemHyperlink = Link(300, "Old"), startTime = startTime, duration = 60000,
+            rollInfos = {}, winner = winner }
+    end
+    local historyInfo = HistoryInfo(1, {})
+    local savedInfo = C_LootHistory.GetSortedInfoForDrop
+    C_LootHistory.GetSortedInfoForDrop = function() return historyInfo end
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 77)
+    fireAll("START_LOOT_ROLL", 10, 60000)
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. ".")
+    assert(#Rolls.list == 2 and #Feed.log == 1 and Module.HasRecords(), "clear test setup")
+    View.Toggle()
+    View.frame.clear.scripts.OnClick(View.frame.clear)
+    assert(#Feed.log == 0 and #Rolls.list == 1 and not Rolls.list[1].done, "clear should keep only ongoing rolls")
+    assert(not Module.HasRecords(), "nothing left to clear")
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 77)
+    assert(#Rolls.list == 1, "a cleared roll came back from the client history")
+    historyInfo = HistoryInfo(2, {})
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 5, 77)
+    assert(#Rolls.list == 2, "a later roll with the same key was hidden")
+    C_LootHistory.GetSortedInfoForDrop = savedInfo
+    -- 已获得按地区分组：副本与大地图各一组，再回到同一处并进原来的组；只展开最近的一组，点标题切换
+    Module.ClearRecords()
+    local savedInstance, savedZone = GetInstanceInfo, GetRealZoneText
+    local zone = "Durotar"
+    GetRealZoneText = function() return zone end
+    local function Outside() return "Kalimdor", "none", 0, "", 0, 0, false, 1 end
+    GetInstanceInfo = Outside
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. "x3.")
+    GetInstanceInfo = function() return "Ragefire Chasm", "party", 1, "", 5, 0, false, 389 end
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. "x2.")
+    fireAll("CHAT_MSG_LOOT", "Bob receives loot: " .. barb .. ".")
+    fireAll("CHAT_MSG_MONEY", "You loot 2 Silver, 35 Copper")
+    local groups = Feed.Groups()
+    assert(#groups == 2 and groups[1].name == "Ragefire Chasm" and groups[2].name == "Durotar", "areas wrong")
+    assert(#groups[1].entries == 3 and groups[1].count == 2 and groups[1].money == 235, "area totals wrong")
+    View.frame:Show()
+    View.SelectTab(2)
+    local function shown(pool)
+        local n = 0
+        for _, widget in ipairs(pool) do if widget.shown then n = n + 1 end end
+        return n
+    end
+    assert(shown(View.heads) == 2 and shown(View.logRows) == 3, "only the latest area should be open")
+    View.heads[2]:Click()
+    assert(shown(View.logRows) == 4, "clicking a folded area should open it")
+    View.heads[1]:Click()
+    assert(shown(View.logRows) == 1, "clicking an open area should fold it")
+    GetInstanceInfo = Outside
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. ".")
+    groups = Feed.Groups()
+    assert(#groups == 2 and groups[1].name == "Durotar" and groups[1].count == 4, "revisited area not merged")
+    zone = ""
+    fireAll("CHAT_MSG_LOOT", "You receive loot: " .. cloth .. ".")
+    assert(Feed.Groups()[1].name == main.L["Unknown zone"], "missing zone name")
+    Module.ClearRecords()
+    assert(next(Feed.folded) == nil, "folded areas not reset")
+    GetInstanceInfo, GetRealZoneText = savedInstance, savedZone
+    -- 中文带次序的格式串
+    local compiled = Module.Compile("%2$s获得了%1$sx%3$d。")
+    assert(("甲获得了" .. cloth .. "x5。"):match(compiled.pattern) and #compiled.kinds == 3, "ordered format")
+
+    main:DisableModule(Module)
+    assert(#View.toasts == 0 and not View.frame.shown, "disabling should clear the screen")
+    main:EnableModule(Module)
+    for _, name in ipairs(names) do _G[name] = saved[name] end
+    C_Item.GetItemCount, Enum.EncounterLootDropRollState = savedCount, savedDraw
+end)
 check("no hardcoded inline colors in pages: they come from the theme", function()
     local Theme = main.Theme
     assert(Theme.code.muted == "|cff8a8374" and Theme.code.gold == "|c" .. Theme.hex.gold, "theme color codes wrong")
     for _, file in ipairs({ "UI/Home.lua", "Modules/Dungeons.lua", "Modules/Secrets.lua", "Modules/Spellbook.lua",
-        "Modules/InstanceTracker.lua", "Modules/Settings.lua", "Modules/HunterPets.lua" }) do
+        "Modules/InstanceTracker.lua", "Modules/Settings.lua", "Modules/HunterPets.lua",
+        "Modules/FlightTimer.lua", "Modules/Connections.lua", "Modules/AuctionFavor.lua", "Modules/Mail.lua",
+        "Modules/Loot.lua", "Modules/LootView.lua" }) do
         local text = assert(io.open("WowHandbook/" .. file)):read("a")
         assert(not text:find("|cff%x%x%x%x%x%x"), "hardcoded color in " .. file)
     end

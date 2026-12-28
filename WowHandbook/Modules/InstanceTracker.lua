@@ -729,7 +729,7 @@ local function QuestTooltip(row)
             GameTooltip:AddLine(("%s%d. %s|r"):format(color, index, ns.QuestTitle(id)), 1, 1, 1)
         end
     end
-    local rewards = quest.rewards
+    local rewards = ns.QuestRewards(questID)
     local money = rewards and ns.Money(rewards.money)
     local items = RewardItems(rewards)
     if (rewards and rewards.xp) or money or #items > 0 then
@@ -751,7 +751,7 @@ local function QuestTooltip(row)
         local hint = role == "finish" and L["Click: mark the turn-in NPC"]
             or (role == "entrance" and L["Click: mark the dungeon entrance"] or L["Click: mark the quest giver"])
         GameTooltip:AddLine(hint, 0.54, 0.51, 0.45)
-        GameTooltip:AddLine(L["Right-click: menu"], 0.54, 0.51, 0.45)
+        GameTooltip:AddLine(L["Shift-click: send to chat · Right-click: menu"], 0.54, 0.51, 0.45)
     end
     GameTooltip:Show()
 end
@@ -800,6 +800,9 @@ local function RowMenu(row)
         tinsert(entries, { kind = "title", text = ns.QuestTitle(row.questID) })
         tinsert(entries, { kind = "action", text = L["Mark on the map"], onClick = function()
             Track(row.trackID or row.questID)
+        end })
+        tinsert(entries, { kind = "action", text = L["Send to chat"], onClick = function()
+            ns.InsertChat(ns.QuestChatText(row.questID))
         end })
     end
     tinsert(entries, { kind = "action", text = L["Open in WoW Handbook"], onClick = function()
@@ -855,6 +858,8 @@ local function CreateRow(parent)
     row:SetScript("OnClick", function(self, button)
         if button == "RightButton" then
             RowMenu(self)
+        elseif self.questID and not test and IsModifiedClick and IsModifiedClick("CHATLINK") then
+            ns.InsertChat(ns.QuestChatText(self.questID))
         elseif self.questID then
             Track(self.trackID or self.questID)
         else

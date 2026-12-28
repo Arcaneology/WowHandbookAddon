@@ -779,7 +779,9 @@ local function RenderQuestDetail(view, questID, item)
     item = item or {}
     local kind = item.kind or Classify(questID)
     local group = GROUP_BY_KEY[kind]
-    stack:Text(ns.QuestTitle(questID), "Title", 0, 4)
+    stack:Row(ns.QuestTitle(questID), { { label = L["Send to chat"], variant = "ghost", onClick = function()
+        ns.InsertChat(ns.QuestChatText(questID))
+    end } }, "Title")
 
     -- 最低可接等级是给玩家的主要信息；任务等级（难度、经验）只作参考，放在后面并用暗色
     local meta = { ("|c%s%s|r"):format(group.color, L[group.tag]) }
@@ -870,7 +872,7 @@ local function RenderQuestDetail(view, questID, item)
 
     -- 奖励
     stack:Heading(L["Rewards"])
-    RewardsSection(stack, quest.rewards)
+    RewardsSection(stack, ns.QuestRewards(questID))
 
     view.scroll:SetContentHeight(stack:Finish())
 end
@@ -942,6 +944,12 @@ local function CreateQuestView(parent)
                 entry = e
                 break
             end
+        end
+        -- Shift 点击任务行：把任务和奖励发到聊天，不切换选中
+        local linkID = entry and (entry.step or (type(id) == "number" and id))
+        if linkID and IsModifiedClick and IsModifiedClick("CHATLINK") then
+            ns.InsertChat(ns.QuestChatText(linkID))
+            return
         end
         questState.selectedRow = id
         if entry and entry.step then

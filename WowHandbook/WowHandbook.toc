@@ -5,7 +5,7 @@
 ## Notes-zhCN: 魔兽世界：无限的副本任务与掉落、按等级学习的技能等游戏助手。
 ## Author: AntaresBuild
 ## X-Organization: ArcaneStudio
-## Version: 0.10.1
+## Version: 0.11.0
 ## SavedVariables: WowHandbookDB
 ## SavedVariablesPerCharacter: WowHandbookCharDB
 ## X-Website: https://wowhandbook.com
@@ -17,6 +17,7 @@ Locales\zhCN.lua
 Core\Init.lua
 Core\Util.lua
 Core\Prices.lua
+Core\AuctionSearch.lua
 Core\LevelingPlan.lua
 Core\SpellScan.lua
 Core\Waypoints.lua
@@ -31,6 +32,8 @@ UI\Home.lua
 Data\Zones.lua
 Data\Dungeons.lua
 Data\Quests.lua
+Data\QuestRewards.lua
+Data\QuestSupplements.lua
 Data\Spells.lua
 Data\MapOverlays.lua
 Data\Graveyards.lua
@@ -46,11 +49,12 @@ Data\GatheringNodes.lua
 Data\Fishing.lua
 Data\Talents.lua
 Data\TalentPlans.lua
-Data\BisGear.lua
 Data\HunterPets.lua
 Data\LibraryBooks.lua
 Data\MerchantCrates.lua
 Data\InstanceMaps.lua
+Data\FlightPaths.lua
+Data\Connections.lua
 Modules\Dungeons.lua
 Modules\ItemSource.lua
 Modules\MinimapButton.lua
@@ -64,8 +68,10 @@ Modules\BisGear.lua
 Modules\ActionBars.lua
 Modules\ActionBarRange.lua
 Modules\Vendor.lua
+Modules\Mail.lua
 Modules\AuctionHouse.lua
 Modules\AuctionBench.lua
+Modules\AuctionFavor.lua
 Modules\CraftingCost.lua
 Modules\Workbench.lua
 Modules\WorkbenchView.lua
@@ -82,5 +88,10 @@ Modules\InstanceTracker.lua
 Modules\SecretChains.lua
 Modules\EpicChains.lua
 Modules\Secrets.lua
+Modules\FlightTimer.lua
+Modules\Connections.lua
 UI\MapPins.xml
+Modules\GearInfo.lua
+Modules\Loot.lua
+Modules\LootView.lua
 Modules\Settings.lua

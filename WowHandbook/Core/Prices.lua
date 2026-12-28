@@ -10,7 +10,8 @@ local L = ns.L
 --                a = { ["天"] = 当天看到的最多在售数量 },
 --                r = { ["天"] = 当天看到的原始最低单价，只在它被当成诱饵低价滤掉时才存 } }（r 是本插件加的，Auctionator 不读）
 --   “天”是 2020-01-01 0 点（本地时间）起的天数，写成字符串。
--- 拍卖行分开存：阵营拍卖行的键是“服务器 Alliance / Horde”（与 Auctionator 旧版拍卖行的键相同），
+-- 拍卖行分开存：阵营拍卖行的键是“服务器 Alliance / Horde”（与 Auctionator 旧版拍卖行的键相同；
+-- 客户端报空服务器名时用角色记下的服务器名，同一服务器的不同写法登录后合并，见 Realm），
 -- 中立拍卖行（藏宝海湾、加基森、永望镇等地精拍卖行，两个阵营共用）的键是“服务器 Neutral”。
 -- 打开拍卖行时由拍卖行模块判断是哪一种（Prices.SetAuctionHouse），这期间记下的价格写进那个拍卖行；
 -- 制作成本、冲级路线等读的 Prices.Auction 只用本阵营拍卖行，中立拍卖行另由 Prices.Neutral 读。
@@ -43,12 +44,16 @@ local FULL_SCAN_SIZE = 1000 -- 一批写入超过这么多件物品视为全量�
 local PRUNE_CHUNK = 2000    -- 滚动清理时每帧处理的物品数
 local PRUNE_DELAY = 20      -- 登录后多久做一次滚动清理
 
--- 诱饵低价的判断（Prices.FilterBait）
-local BAIT_SHARE = 0.15     -- 最便宜的这一截数量占全部在售的比例不超过它才可能是诱饵
-local BAIT_GAP = 0.6        -- 诱饵价低于紧接着的正常价的这个比例（1 银对 5 银是 0.2）才算断档
-local HISTORY_OK = 0.75     -- 低价不低于近几天行情的这个比例时，认为是正常降价，不滤
-local SUSPICIOUS = 0.4      -- 只看到一个价位时，低于近几天行情的这个比例就当诱饵
+-- 诱饵低价的判断（Prices.FilterBait）：只对布、矿石、鱼、草药、皮革等低级高流动性基础材料生效
+local BAIT_GAP = 0.9        -- 当前档低于下一档的这个比例（价差超过 10%）就视为异常低价并跳过
+local BAIT_MAX_STEPS = 3    -- 最多连续跳过这么多档
+local BAIT_SUBCLASSES = {   -- 商品（classID = 7）里的基础原料子类别：布、皮、矿石/金属、烹饪/肉与鱼、草药
+    [5] = true, [6] = true, [7] = true, [8] = true, [9] = true,
+}
 local REFERENCE_DAYS = 7    -- 行情取之前这么多天的每日价格的中位数
+local ANOMALY_HIGH = 3      -- 最近一天的价格达到之前行情的这么多倍，算价格异常
+local ANOMALY_LOW = 1 / 3   -- 或者低于之前行情的这个比例，也算价格异常
+local ANOMALY_MIN_DAYS = 2  -- 之前至少有这么多天的记录才判断（只有一天时那一天本身可能就是异常）
 
 local dayZero -- 2020-01-01 0 点（本地时间），第一次用到时再算
 local CALLER_ID = ADDON_NAME -- 调用 Auctionator 接口时报的名字
@@ -78,9 +83,87 @@ end
 -- 拍卖行的键。无限版没有传统服务器：同一地区按四个规则集（普通、PvP、角色扮演等）
 -- 各有一个拍卖行，阵营分开；客户端报告的“服务器名”就是所在规则集共用的那个（同一规则集的角色都在它下面），
 -- 所以按“服务器名 阵营”分存即按“规则集 阵营”分存。中立拍卖行两个阵营共用，键是“服务器名 Neutral”。
--- 服务器名在登录后才取得到
+-- 服务器名在登录后才取得到。
+-- 客户端自 2026-11 下旬起 GetRealmName() 返回空字符串（同一个规则集之前报过 "CN5Realm1PvP" 与 "CN5 Realm 1 PvP"
+-- 两种写法），价格因此被拆进好几个键。现在：
+--   - 服务器名比较时去掉空格（两种写法算同一个）；
+--   - 客户端给出服务器名时记在角色存档（ns.charDB.auctionRealm，角色不会换规则集）；
+--   - 客户端给空名时，用这个角色记下的；角色没记过、价格库里也只出现过一个服务器时用那一个；
+--     出现过多个又不知道是哪个时不猜，用空名（单独一个键，等知道了再合并）；
+--   - 确定了服务器名后，把同一服务器其他写法与空名的键并进它（MergeRealm），每次登录只做一次。
+local resolvedRealm -- 本次登录确定下来的服务器名（键里的写法）
+local MergeRealm
+
+local function Normalize(name)
+    return (name:gsub("%s", ""))
+end
+
+local function ClientRealm()
+    local name = GetRealmName and GetRealmName()
+    if type(name) == "string" and not (ns.IsSecret and ns.IsSecret(name)) and name ~= "" then
+        return name
+    end
+    return nil
+end
+
+-- 键拆成服务器名与阵营（Alliance / Horde / Neutral）
+local function SplitKey(key)
+    if type(key) ~= "string" then
+        return nil
+    end
+    return key:match("^(.-) (%S+)$")
+end
+
+-- 价格库里出现过的非空服务器名：{ [去掉空格的写法] = 原写法 }（同一服务器多种写法时取带空格的，即最长的）
+local function KnownRealms(db)
+    local realms = {}
+    for key, market in pairs(db.auctionPrices or {}) do
+        local realm = SplitKey(key)
+        if realm and realm ~= "" and type(market) == "table" then
+            local normalized = Normalize(realm)
+            if not realms[normalized] or #realm > #realms[normalized] then
+                realms[normalized] = realm
+            end
+        end
+    end
+    return realms
+end
+
 local function Realm()
-    return (GetRealmName and GetRealmName()) or "?"
+    if resolvedRealm then
+        return resolvedRealm
+    end
+    local db, char = ns.db, ns.charDB
+    local realm = ClientRealm()
+    if not (db and char) then
+        return realm or ""
+    end
+    if realm then
+        char.auctionRealm = realm
+    elseif type(char.auctionRealm) == "string" and char.auctionRealm ~= "" then
+        realm = char.auctionRealm
+    else
+        -- 价格库里只出现过一个服务器：用它并记进角色存档
+        local count, only = 0, nil
+        for _, name in pairs(KnownRealms(db)) do
+            count, only = count + 1, name
+        end
+        if count == 1 then
+            realm = only
+            char.auctionRealm = realm
+        end
+    end
+    if not realm then
+        return ""
+    end
+    resolvedRealm = realm
+    MergeRealm(db, realm)
+    return realm
+end
+Prices.Realm = Realm -- 供其他插件导入价格时用，也供测试使用
+-- 供测试使用：忘掉本次登录确定的服务器名，下次用到时重新确定（并重新合并）
+function Prices.ResetRealm()
+    resolvedRealm = nil
 end
 
 local function FactionKey()
@@ -94,6 +177,11 @@ end
 
 local function KeyFor(kind)
     return kind == "neutral" and NeutralKey() or FactionKey()
+end
+
+-- 当前角色的拍卖行在价格库里的键（kind 为 "neutral" 或 "faction"），供其他插件导入价格时用
+function Prices.MarketKey(kind)
+    return KeyFor(kind)
 end
 
 -- 当前打开的拍卖行：kind 为 "neutral" 或 "faction"（关闭拍卖行时传 nil，回到阵营拍卖行）
@@ -227,6 +315,110 @@ local function PruneEntry(entry, cutoff)
     end
 end
 
+--------------------------------------------------------------------------------
+-- 同一服务器的几个键合并（见 Realm 的说明）
+--------------------------------------------------------------------------------
+
+local function MergeDays(target, source, field, keepHigher)
+    for day, value in pairs(source[field] or {}) do
+        if type(value) == "number" then
+            target[field] = target[field] or {}
+            local old = target[field][day]
+            if old == nil or (keepHigher and value > old) or (not keepHigher and value < old) then
+                target[field][day] = value
+            end
+        end
+    end
+end
+
+-- 一件物品的两份记录并成一份：每天的 h、a 取大，l、r 取小；m 取最近一天更新的那份（同一天时 sourceNewer 决定）
+local function MergeEntry(target, source, sourceNewer)
+    local _, targetLatest = LatestDayKey(target)
+    local _, sourceLatest = LatestDayKey(source)
+    if type(source.m) == "number" and source.m > 0 and (type(target.m) ~= "number" or target.m <= 0 or not targetLatest
+        or (sourceLatest and (sourceLatest > targetLatest or (sourceLatest == targetLatest and sourceNewer)))) then
+        target.m = source.m
+    end
+    MergeDays(target, source, "h", true)
+    MergeDays(target, source, "a", true)
+    MergeDays(target, source, "l", false)
+    MergeDays(target, source, "r", false)
+    for day, low in pairs(target.l or {}) do
+        local high = target.h and target.h[day]
+        if high and low >= high then
+            target.l[day] = nil
+        end
+    end
+end
+
+local function MergeStore(field, store, targetKey, from, sourceNewer)
+    local into = store[targetKey]
+    if into == nil then
+        store[targetKey] = from
+        return
+    end
+    if field == "auctionScans" then
+        if type(from) == "number" and (type(into) ~= "number" or from > into) then
+            store[targetKey] = from
+        end
+        return
+    end
+    if type(from) ~= "table" or type(into) ~= "table" then
+        return
+    end
+    for itemKey, value in pairs(from) do
+        local old = into[itemKey]
+        if field == "auctionScanDays" then
+            into[itemKey] = true
+        elseif old == nil then
+            into[itemKey] = value
+        elseif field == "auctionDepth" then
+            -- 阶梯价：留更新的一天
+            if type(value) == "table" and (type(old) ~= "table" or (value[1] or 0) > (old[1] or 0)
+                or ((value[1] or 0) == (old[1] or 0) and sourceNewer)) then
+                into[itemKey] = value
+            end
+        elseif type(value) == "table" and type(old) == "table" then
+            MergeEntry(old, value, sourceNewer)
+        end
+    end
+end
+
+-- 把同一服务器（去掉空格后相同）的其他写法与空服务器名的键并进“realm 阵营”的键。
+-- 几个来源按全量扫描时间从早到晚并入，同一天的 m 取扫描更晚的那份；全量扫描时间最后并（前面要按它排先后）
+MergeRealm = function(db, realm)
+    local normalized = Normalize(realm)
+    local scans = db.auctionScans or {}
+    for _, field in ipairs({ "auctionPrices", "auctionDepth", "auctionScanDays", "auctionScans" }) do
+        local store = db[field]
+        if type(store) == "table" then
+            local sources, recency = {}, {}
+            for key in pairs(store) do
+                local name, side = SplitKey(key)
+                if side and (name == "" or Normalize(name) == normalized) and key ~= realm .. " " .. side then
+                    tinsert(sources, { key = key, side = side })
+                end
+            end
+            table.sort(sources, function(a, b)
+                local x, y = scans[a.key] or 0, scans[b.key] or 0
+                if x ~= y then
+                    return x < y
+                end
+                return a.key < b.key
+            end)
+            for _, source in ipairs(sources) do
+                local targetKey = realm .. " " .. source.side
+                local sourceTime = scans[source.key] or 0
+                recency[targetKey] = recency[targetKey] or scans[targetKey] or 0
+                local from = store[source.key]
+                store[source.key] = nil
+                MergeStore(field, store, targetKey, from, sourceTime >= recency[targetKey])
+                recency[targetKey] = math.max(recency[targetKey], sourceTime)
+            end
+        end
+    end
+end
+
 local pruning, pruneAgain = false, false
 
 -- 全部拍卖行一起滚动清理：分帧处理，战斗中暂停。done 在清理完后调用（可省略）。
@@ -298,7 +490,7 @@ end
 -- 诱饵低价
 --------------------------------------------------------------------------------
 
--- 近几天（不含今天）的行情：每日价格（h）的中位数；不足一天的记录时为 nil
+-- 近几天（不含今天）的行情：每日价格（h）的中位数与参与计算的天数；不足一天的记录时为 nil
 local function Reference(entry, today)
     local values = {}
     for key, price in pairs(entry and entry.h or {}) do
@@ -312,17 +504,62 @@ local function Reference(entry, today)
     end
     table.sort(values)
     local middle = (#values + 1) / 2
-    return (values[floor(middle)] + values[math.ceil(middle)]) / 2
+    return (values[floor(middle)] + values[math.ceil(middle)]) / 2, #values
 end
 
--- 识别诱饵低价。buckets = { [单价] = 数量 }（可省略，只知道最低价 lowest 时传 nil），reference 为近几天行情（可省略）。
+local fishItems -- 懒加载：钓鱼表里的渔获物品 ID（补足部分归在“其他商品”或“食物”子类的生鱼）
+
+local function IsFishItem(itemID)
+    if not fishItems then
+        fishItems = {}
+        local fishing = ns.Data and ns.Data.fishing
+        for _, zone in ipairs(fishing and fishing.zones or {}) do
+            for _, water in ipairs(zone.waters or {}) do
+                for _, entry in ipairs(water.catch or {}) do
+                    if type(entry[1]) == "number" then
+                        fishItems[entry[1]] = true
+                    end
+                end
+            end
+            for _, school in ipairs(zone.schools or {}) do
+                for _, entry in ipairs(school.yields or {}) do
+                    if type(entry[1]) == "number" then
+                        fishItems[entry[1]] = true
+                    end
+                end
+            end
+        end
+    end
+    return fishItems[itemID] == true
+end
+
+-- 是否属于诱饵低价过滤的目标：布、矿石、鱼、草药、皮革等普通（白色）基础高流动性材料
+function Prices.IsBaitTarget(itemID)
+    if type(itemID) ~= "number" or not (C_Item and C_Item.GetItemInfoInstant) then
+        return false
+    end
+    local _, _, _, _, _, classID, subClassID = C_Item.GetItemInfoInstant(itemID)
+    local basic = (classID == 7 and BAIT_SUBCLASSES[subClassID])
+        or (IsFishItem(itemID) and (classID == 7 or (classID == 0 and subClassID == 5)))
+    if not basic then
+        return false
+    end
+    if C_Item.GetItemQualityByID then
+        local quality = C_Item.GetItemQualityByID(itemID)
+        if type(quality) == "number" and quality > 1 then
+            return false
+        end
+    end
+    return true
+end
+
+-- 识别诱饵低价。buckets = { [单价] = 数量 }（可省略，只知道最低价 lowest 时传 nil）。
 -- 规则：
---   1. 按单价从低到高看，最便宜的一截数量合计不超过在售的 BAIT_SHARE（至少允许 1 件），
---      且这一截里最贵的一档也低于下一档的 BAIT_GAP，就认为这一截是诱饵，跳过；
---   2. 有近几天行情时，这一截不低于行情的 HISTORY_OK 就当作正常降价，不跳过；
---   3. 只有一个价位（或只知道最低价）时没法比挂单，只和行情比：低于行情的 SUSPICIOUS 就当诱饵。
--- 返回：可信最低价（整个都可疑时为 nil）、原始最低价、被跳过的数量
-function Prices.FilterBait(buckets, lowest, reference)
+--   按单价从低到高排序，比较当前档与下一档：若当前档 < 下一档 * BAIT_GAP（价差超过 10%），
+--   则跳过当前档继续判断下一档，否则立即停止；最多跳过 BAIT_MAX_STEPS（3）档。
+--   不限制数量；不足两档时直接返回最低价。
+-- 返回：可信最低价、原始最低价、被跳过的数量
+function Prices.FilterBait(buckets, lowest)
     local levels = {}
     for price, quantity in pairs(buckets or {}) do
         if type(price) == "number" and price > 0 and type(quantity) == "number" and quantity > 0 then
@@ -338,28 +575,16 @@ function Prices.FilterBait(buckets, lowest, reference)
     end
     local raw = levels[1][1]
     if #levels == 1 then
-        if reference and raw < SUSPICIOUS * reference then
-            return nil, raw, levels[1][2]
-        end
         return raw, raw, 0
     end
-    local total = 0
-    for _, level in ipairs(levels) do
-        total = total + level[2]
-    end
-    local limit = math.max(1, total * BAIT_SHARE)
-    local cut, cumulative = 0, 0
-    for index = 1, #levels - 1 do
-        cumulative = cumulative + levels[index][2]
-        if cumulative > limit then
-            break
-        end
+    local cut = 0
+    local maxSteps = math.min(#levels - 1, BAIT_MAX_STEPS)
+    for index = 1, maxSteps do
         if levels[index][1] < BAIT_GAP * levels[index + 1][1] then
             cut = index
+        else
+            break
         end
-    end
-    if cut > 0 and reference and levels[cut][1] >= HISTORY_OK * reference then
-        cut = 0
     end
     local skipped = 0
     for index = 1, cut do
@@ -378,7 +603,9 @@ local function NewEntry(market, key)
     return entry
 end
 
--- 记一条价格（与 Auctionator 的 SetPrice 规则相同）；raw 为滤掉诱饵前的原始最低价（比 price 低时另存）
+-- 记一条价格（与 Auctionator 的 SetPrice 规则相同）；raw 为滤掉诱饵前的原始最低价（比 price 低时另存）。
+-- 当天早先当成诱饵跳过的价格，后来的记录（全量扫描、带各价位数量的搜索）认可了同样或更低的价格时，
+-- 说明那不是诱饵而是行情真的跌了，把那天的诱饵记录去掉（否则详情里会同时写“现价 25 银”和“跳过诱饵 25 银”）
 local function SetPrice(market, itemID, price, available, today, raw)
     local key = tostring(itemID)
     local entry = market[key] or NewEntry(market, key)
@@ -399,6 +626,8 @@ local function SetPrice(market, itemID, price, available, today, raw)
     if raw and (not price or raw < price) then
         entry.r = entry.r or {}
         entry.r[day] = math.min(entry.r[day] or raw, raw)
+    elseif price and entry.r and entry.r[day] and entry.r[day] >= price then
+        entry.r[day] = nil
     end
     if available then
         entry.a = entry.a or {}
@@ -463,9 +692,8 @@ function Prices.RecordAuction(batch, options)
         if type(itemID) == "number" and type(price) == "number" and price > 0 then
             price = floor(price + 0.5)
             local trusted, raw = price, nil
-            if options.filter then
-                local effective, lowest, skipped = Prices.FilterBait(buckets, price,
-                    Reference(market[tostring(itemID)], today))
+            if options.filter and type(buckets) == "table" and Prices.IsBaitTarget(itemID) then
+                local effective, lowest, skipped = Prices.FilterBait(buckets, price)
                 if skipped and skipped > 0 then
                     trusted, raw = effective and floor(effective + 0.5), lowest and floor(lowest + 0.5)
                     baited = baited + 1
@@ -522,6 +750,30 @@ function Prices.Own(itemID, kind)
         return nil
     end
     return OwnPrice(itemID, kind)
+end
+
+-- 价格偏离：最近一天的价格（m）与那天之前 REFERENCE_DAYS 天每日价格中位数之比。
+-- 返回 比值、之前的行情、是否异常（达到 ANOMALY_HIGH 倍或低于 ANOMALY_LOW）；之前不足 ANOMALY_MIN_DAYS 天时为 nil（不判断）。
+-- 例：刺鼻的天空切达奶酪联盟价之前 7 天在 7–15 铜（中位数 8 铜），2026-11-24 记成 21 银 01 铜，约 260 倍
+function Prices.Deviation(itemID, kind)
+    local entry = type(itemID) == "number" and EntryOf(itemID, kind)
+    if not (entry and type(entry.m) == "number" and entry.m > 0) then
+        return nil
+    end
+    local _, latest = LatestDayKey(entry)
+    if not latest then
+        return nil
+    end
+    local reference, days = Reference(entry, latest)
+    if not reference or days < ANOMALY_MIN_DAYS then
+        return nil
+    end
+    local ratio = entry.m / reference
+    return ratio, reference, ratio >= ANOMALY_HIGH or ratio <= ANOMALY_LOW
+end
+
+function Prices.AnomalyRule()
+    return ANOMALY_HIGH, REFERENCE_DAYS
 end
 
 -- 中立拍卖行的价格与距今天数；没有记录时返回 nil
@@ -811,6 +1063,21 @@ function Prices.LastScan(kind)
     return ns.db.auctionScans[KeyFor(kind or currentKind)]
 end
 
+-- 最近一次全量扫描（不分中立与阵营拍卖行、不分服务器与阵营）：服务器的 15 分钟冷却不按拍卖行分开算
+-- （2026-11-24 存档实证：中立拍卖行扫完 3 分 46 秒后再发的请求没有回应），扫描按钮的冷却用它
+function Prices.LatestScan()
+    if not Database() then
+        return nil
+    end
+    local latest
+    for _, when in pairs(ns.db.auctionScans) do
+        if type(when) == "number" and (not latest or when > latest) then
+            latest = when
+        end
+    end
+    return latest
+end
+
 function Prices.SetLastScan(when)
     if Database() then
         ns.db.auctionScans[KeyFor(currentKind)] = when
@@ -857,6 +1124,15 @@ function Prices.FormatDays(days)
         return L["today"]
     end
     return (L["%d days ago"]):format(days)
+end
+
+-- 某个时刻的简短写法：今天的写“时:分”，更早的写“月-日 时:分”（拍卖行状态与工作台的扫描时间共用）
+function Prices.FormatStamp(when)
+    local now = time()
+    if date("%Y%m%d", when) == date("%Y%m%d", now) then
+        return date("%H:%M", when)
+    end
+    return date("%m-%d %H:%M", when)
 end
 
 -- 给玩家看的拍卖行名字：规则集（客户端报告的服务器名）与阵营（中立拍卖行写“中立”）

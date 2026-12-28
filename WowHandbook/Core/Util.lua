@@ -17,6 +17,7 @@ local LOOT_GROUPS = {
     ["Trash mobs"] = "Trash mobs",
     ["Trash"] = "Trash mobs",
     ["Plans and patterns"] = "Plans and patterns",
+    ["Plans"] = "Plans and patterns",
     ["Books"] = "Books",
 }
 -- 客户端的“秘密值”：副本、战斗等场合加密的单位身份（GUID、名字）、战斗记录内容等。
@@ -420,6 +421,25 @@ ns:RegisterEvent("GET_ITEM_INFO_RECEIVED", function(event, itemID, success)
     end
 end)
 
+-- 按需加载的数据包：不随登录载入，第一次用到时才加载；数据包用 WowHandbookAPI.AddData 把数据交进 ns.Data
+local DATA_PACKS = { bisGear = "WowHandbook_BisData" }
+
+-- 确保 ns.Data[key] 可用。加载不了（玩家停用或缺少数据包）时在聊天里说明并返回 false，下次用到会再试
+function ns.LoadData(key)
+    ns.Data = ns.Data or {}
+    if ns.Data[key] then
+        return true
+    end
+    local pack = DATA_PACKS[key]
+    local loaded, reason = C_AddOns.LoadAddOn(pack)
+    if loaded and ns.Data[key] then
+        return true
+    end
+    ns:Print(ns.L["Could not load the addon %s (%s). Turn it on in the addon list and reload."], pack,
+        reason and _G["ADDON_" .. reason] or reason or "?")
+    return false
+end
+
 -- 物品链接（客户端还没缓存时显示占位文字，数据到了会在下一次刷新时补上）
 function ns.ItemLink(itemID)
     local _, link = C_Item.GetItemInfo(itemID)
@@ -463,4 +483,123 @@ function ns.QuestStatus(questID)
         end
     end
     return "available"
+end
+
+-- 任务奖励：副本任务数据自带的优先，没有时用补充数据（Data/QuestRewards.lua）。{ xp, money, items, choices } 或 nil
+function ns.QuestRewards(questID)
+    local quest = questID and ns.Data.quests[questID]
+    if quest and quest.rewards then
+        return quest.rewards
+    end
+    return questID and ns.Data.questRewards and ns.Data.questRewards[questID] or nil
+end
+
+-- 奖励里的物品 ID：固定奖励与任选奖励分开返回
+function ns.RewardItemIDs(rewards)
+    local items, choices = {}, {}
+    for _, item in ipairs(rewards and rewards.items or {}) do
+        tinsert(items, item.id)
+    end
+    for _, item in ipairs(rewards and rewards.choices or {}) do
+        tinsert(choices, item.id)
+    end
+    return items, choices
+end
+
+-- 任务链接：客户端给得出就用客户端的，否则按任务名自己拼（聊天里可点开看任务）
+function ns.QuestLink(questID)
+    local link = GetQuestLink and GetQuestLink(questID)
+    if link and link ~= "" then
+        return link
+    end
+    local quest = ns.Data.quests[questID]
+    local title = ns.QuestTitle(questID)
+    return ("|cffffff00|Hquest:%d:%d|h[%s]|h|r"):format(questID, quest and quest.level or 0, title)
+end
+
+-- 聊天用的物品链接：还没缓存的物品返回 nil（同时请求加载），不把占位文字发出去
+local function ChatItemLink(itemID)
+    local _, link = C_Item.GetItemInfo(itemID)
+    if not link then
+        ns.RequestItem(itemID)
+    end
+    return link
+end
+
+-- 聊天用的奖励文字：“奖励：[物品] [物品]  任选：[物品] / [物品]”；没有物品奖励时只给经验，什么都没有返回 nil
+function ns.RewardChatText(rewards)
+    if not rewards then
+        return nil
+    end
+    local parts = {}
+    local items, choices = ns.RewardItemIDs(rewards)
+    local fixed, pick = {}, {}
+    for _, id in ipairs(items) do
+        tinsert(fixed, ChatItemLink(id))
+    end
+    for _, id in ipairs(choices) do
+        tinsert(pick, ChatItemLink(id))
+    end
+    if #fixed > 0 then
+        tinsert(parts, L["Reward: %s"]:format(table.concat(fixed, " ")))
+    end
+    if #pick > 0 then
+        tinsert(parts, L["Choose one: %s"]:format(table.concat(pick, " / ")))
+    end
+    if #parts == 0 and rewards.xp then
+        tinsert(parts, (L["%d XP"]):format(rewards.xp))
+    end
+    return #parts > 0 and table.concat(parts, "  ") or nil
+end
+
+-- 把一段文字放进聊天输入框：输入框已打开就插在光标处，否则打开输入框带上这段文字。不自动发送
+function ns.InsertChat(text)
+    if not text or text == "" then
+        return
+    end
+    if ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow() and ChatEdit_InsertLink then
+        ChatEdit_InsertLink(text)
+    elseif ChatFrame_OpenChat then
+        ChatFrame_OpenChat(text)
+    end
+end
+
+-- 一条任务发到聊天：[任务] 加奖励
+function ns.QuestChatText(questID)
+    local reward = ns.RewardChatText(ns.QuestRewards(questID))
+    return ns.QuestLink(questID) .. (reward and ("  " .. reward) or "")
+end
+
+-- 界面上的一行奖励文字（物品没缓存时显示占位），物品奖励之外附经验与金钱；没有奖励返回 nil
+function ns.RewardSummary(rewards)
+    if not rewards then
+        return nil
+    end
+    local parts = {}
+    local items, choices = ns.RewardItemIDs(rewards)
+    local fixed, pick = {}, {}
+    for _, id in ipairs(items) do
+        tinsert(fixed, ns.ItemLink(id))
+    end
+    for _, id in ipairs(choices) do
+        tinsert(pick, ns.ItemLink(id))
+    end
+    if #fixed > 0 then
+        tinsert(parts, L["Reward: %s"]:format(table.concat(fixed, " ")))
+    end
+    if #pick > 0 then
+        tinsert(parts, L["Choose one: %s"]:format(table.concat(pick, " / ")))
+    end
+    local extra = {}
+    if rewards.xp then
+        tinsert(extra, (L["%d XP"]):format(rewards.xp))
+    end
+    local money = ns.Money(rewards.money)
+    if money then
+        tinsert(extra, money)
+    end
+    if #extra > 0 then
+        tinsert(parts, table.concat(extra, "  "))
+    end
+    return #parts > 0 and table.concat(parts, "\n") or nil
 end

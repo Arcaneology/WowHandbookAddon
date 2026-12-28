@@ -17,14 +17,17 @@ files["WowHandbook_Collector/"] = {
 
 -- 生成的目标清单每行一个条目，不限行长
 files["WowHandbook_Collector/Targets.lua"] = { max_line_length = false }
+files["WowHandbook_Collector/BisScores.lua"] = { max_line_length = false }
 
 -- 翻译表每行一条，不限行长
 files["WowHandbook_Collector/Locale.lua"] = { max_line_length = false }
 files["WowHandbook/Locales/"] = { max_line_length = false }
 -- 解谜步骤定义里的提示文字就是本地化键，每条一行，不限行长
 files["WowHandbook/Modules/SecretChains.lua"] = { max_line_length = false }
+files["WowHandbook/Modules/EpicChains.lua"] = { max_line_length = false }
 -- 生成的数据文件不限行长
 files["WowHandbook/Data/"] = { max_line_length = false }
+files["WowHandbook_BisData/"] = { max_line_length = false }
 
 ignore = {
     "212/self",        -- 方法未使用 self 参数
@@ -45,6 +48,7 @@ globals = {
 
 -- 只读引用的暴雪 API 与界面对象（用到新的就补进来）
 read_globals = {
+    "debugstack", -- 拍卖行扫描日志：找出发全量请求的插件
     "Auctionator", -- 可选：读 Auctionator 公开接口（Auctionator.API.v1）的价格
     "C_ActionBar",
     "GetPetActionInfo",
@@ -84,6 +88,7 @@ read_globals = {
     "CreateFromMixins",
     "Enum",
     "GetActionInfo",
+    "GetMacroSpell",
     "HandleModifiedItemClick",
     "ActionButton_UpdateRangeIndicator",
     "ActionButton_UpdateUsable",
@@ -100,6 +105,9 @@ read_globals = {
     "UnitFactionGroup",
     "UnitIsGhost",
     "GetZoneText",
+    "GetRealZoneText",
+    "GetMinimapZoneText",
+    "IsSwimming",
     "GetSubZoneText",
     "UnitRace",
     "GetNumSkillLines",
@@ -145,7 +153,7 @@ read_globals = {
     "IsPlayerSpell",
     "IsSpellKnown",
     "IsModifiedClick",
-    "ChatEdit_InsertLink",
+    "ChatEdit_InsertLink", "ChatEdit_GetActiveWindow", "ChatFrame_OpenChat", "GetQuestLink",
     "GetCurrentKeyBoardFocus",
     "Item",
     "AuctionHouseFrameDisplayMode",
@@ -175,6 +183,7 @@ read_globals = {
     "FauxScrollFrame_Update",
     "GameTooltip",
     "GameTooltip_Hide",
+    "ItemRefTooltip",
     "GetMaxPlayerLevel",
     "GetXPExhaustion",
     "RAID_CLASS_COLORS",
@@ -199,7 +208,7 @@ read_globals = {
     "GetBuildInfo",
     "GetCursorPosition",
     "GetInstanceInfo",
-    "GetInventoryItemID",
+    "GetInventoryItemID", "EquipmentFlyout_DisplayButton", "EQUIPMENTFLYOUT_FIRST_SPECIAL_LOCATION", "EquipmentManager_UnpackLocation", "EquipmentManager_GetLocationData", "GetDetailedItemLevelInfo", "GetInventoryItemDurability",
     "GetInventoryItemLink",
     "IsAltKeyDown",
     "ScrollUtil",
@@ -221,7 +230,15 @@ read_globals = {
     "GetFactionInfo",
     "C_Reputation",
     "GetNumTrainerServices",
+    "GetNumRoutes",
     "GetTaxiMapID",
+    "NumTaxiNodes",
+    "TakeTaxiNode",
+    "TaxiNodeGetType",
+    "TaxiNodeName",
+    "TaxiNodeOnButtonEnter",
+    "TaxiRequestEarlyLanding",
+    "UnitOnTaxi",
     "GetTrainerServiceCost",
     "GetTrainerServiceSkillReq",
     "GetTrainerServiceSkillLine",
@@ -294,7 +311,55 @@ read_globals = {
     "UnitClassification",
     "UnitIsPlayer",
     "UnitLevel",
+    "UnitHealthMax",
+    "UnitManaMax",
+    "GetShapeshiftForm",
+    "GetSpellBaseCooldown",
+    "UnitAttackPower",
+    "UnitAttackSpeed",
+    "UnitDamage",
+    "UnitRangedAttackPower",
+    "UnitRangedDamage",
+    "UnitPowerMax",
+    "GetSpellBonusDamage",
     "time",
     "tinsert",
+    "tremove",
     "wipe",
+    "ATTACHMENTS_MAX_SEND",
+    "C_BattleNet",
+    "C_FriendList",
+    "ClickSendMailItemButton",
+    "GetFriendInfo",
+    "GetNumFriends",
+    "GetSendMailItem",
+    "GetSendMailItemLink",
+    "GetSendMailMoney",
+    "MailFrame",
+    "MoneyInputFrame_GetCopper",
+    "MoneyInputFrame_SetCopper",
+    "NUM_BAG_SLOTS",
+    "SendMailFrame",
+    "SendMailMoney",
+    "SendMailMoneyCopper",
+    "SendMailMoneyGold",
+    "SendMailMoneySilver",
+    "SendMailNameEditBox",
+    "SendMailSubjectEditBox",
+    "SetSendMailMoney",
+    "ShowFriends",
+    "UnitFullName",
+    "ItemLocation",
+    "C_LootHistory",
+    "ColorManager",
+    "GetActiveLootRollIDs",
+    "GetLootRollItemLink",
+    "GetLootRollTimeLeft",
+    "GetNumGroupMembers",
+    "GetNumSubgroupMembers",
+    "IsInRaid",
+    "PanelTemplates_SetNumTabs",
+    "UnitIsUnit",
+    "IsInventoryItemLocked",
+    "PickupInventoryItem",
 }

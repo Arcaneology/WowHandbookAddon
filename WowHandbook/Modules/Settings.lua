@@ -82,6 +82,36 @@ local SECTIONS = {
         { key = "sellJunk", quick = "top", icon = "INV_Misc_Coin_01", label = "Sell gray items",
             tip = "Sell gray items automatically when I open a vendor" },
     } },
+    { module = "GearInfo", category = "general", title = "Gear info",
+        note = "Item level and durability on each equipped item in the character window", options = {} },
+    { module = "Loot", category = "general", title = "Loot and rolls",
+        note = "Who rolled what and who has not rolled yet, plus popups for everything you loot", options = {
+        { key = "window", menuOnly = true, quick = "top", icon = "INV_Box_01", label = "Loot window",
+            tip = "Show or hide the window with the group's rolls and everything I looted",
+            get = function() return ns.modules.Loot.View.IsShown() end,
+            set = function(on) ns.modules.Loot.View.SetShown(on) end },
+        { key = "rollWindow", quick = true, icon = "INV_Misc_Dice_01", label = "Roll window",
+            tip = "Open a window when the group rolls for an item: everyone's choice and roll, and who has not rolled yet" },
+        { key = "toasts", quick = true, icon = "INV_Misc_Bag_08", label = "Loot popups",
+            tip = "Show a small card for each item and the money you loot. /wh loot move changes where they appear" },
+        { key = "toastQuality", icon = "INV_Misc_Gem_01", label = "Popup quality", choices = {
+            { id = "all", label = "Everything", tip = "Show every item" },
+            { id = "uncommon", label = "Uncommon and up", tip = "Show uncommon (green) items and better" },
+            { id = "rare", label = "Rare and up", tip = "Show rare (blue) items and better" },
+        } },
+        { key = "groupLoot", icon = "INV_Misc_GroupNeedMore", label = "Group members' loot",
+            tip = "Also show uncommon and better items that group members receive" },
+    } },
+    { module = "Mail", category = "general", title = "Mail",
+        note = "Recipient picker for your characters and friends, plus one-click mail templates",
+        options = {} },
+    { module = "FlightTimer", category = "general", title = "Flight timer",
+        note = "Shows remaining flight time while flying and offers to play Azeroth Connections", options = {
+        { key = "promptGame", quick = true, icon = "Ability_Mount_Wyvern_01", label = "Offer mini-game on flights",
+            tip = "Ask whether to play Azeroth Connections when a flight is over 30 seconds" },
+    } },
+    { module = "Connections", category = "general", title = "Azeroth Connections",
+        note = "In-game 4x4 WoW word puzzle with 44 levels; playable while flying or via /wh game", options = {} },
     { module = "AuctionHouse", category = "general", title = "Auction house",
         note = "Remembers auction prices and adds a scan button; prices Auctionator knows fill in the gaps automatically", options = {
         { key = "recordSearches", quick = true, icon = "INV_Misc_Coin_02", label = "Record searches",
@@ -180,7 +210,8 @@ local SECTIONS = {
 }
 
 -- 设置定义共享给小地图按钮右键的快捷菜单：标了 quick 的选项会出现在菜单里。
--- quick = "top" 的直接列在菜单顶部（最常切换的几项），quick = true 的收在所属分类的折叠分组里
+-- quick = "top" 的直接列在菜单顶部（最常切换的几项），quick = true 的收在所属分类的折叠分组里；
+-- menuOnly 的只在菜单里出现、不进设置页（开关的是窗口当前是否显示，不写存档）
 ns.SettingsSections = SECTIONS
 
 -- 设置页的控件：{ check / dropdown, settings, option }，页面显示时按存档刷新（快捷菜单里改过的也能反映出来）
@@ -367,10 +398,21 @@ local function AddFeatures(list, y, width, category)
     return y + 14
 end
 
+-- 设置页上列出的选项（去掉只在快捷菜单里出现的）
+local function PageOptions(section)
+    local list = {}
+    for _, option in ipairs(section.options) do
+        if not option.menuOnly then
+            tinsert(list, option)
+        end
+    end
+    return list
+end
+
 -- 一个功能的选项段：功能名，下面是它的选项（没有选项的功能只在“功能”列表里）。返回下一段的纵坐标
 local function AddSection(list, y, width, section)
     local module = ns.modules[section.module]
-    if not module or #section.options == 0 then
+    if not module or #PageOptions(section) == 0 then
         return y
     end
     local settings = ns:GetModuleSettings(module)
@@ -386,7 +428,7 @@ local function AddSection(list, y, width, section)
             module:Refresh()
         end
     end
-    for _, option in ipairs(section.options) do
+    for _, option in ipairs(PageOptions(section)) do
         if option.group then
             local sub = UI:Text(block, "Accent", L[option.group])
             sub:SetPoint("TOPLEFT", 12, -y - 9)

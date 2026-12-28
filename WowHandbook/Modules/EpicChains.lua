@@ -1,6 +1,6 @@
 local ADDON_NAME, ns = ...
 
--- 解谜助手的史诗任务线：五条跨地图的经典长任务链，与 wowhandbook.com 上“经典史诗长线任务”的攻略一致。
+-- 解谜助手的史诗任务线：跨地图的经典长任务链（含黑石深渊拯救公主、末日颅骨、血领主之环、达图尔魔棒、斯塔文与暮色森林三线），与 wowhandbook.com 上“经典史诗长线任务”的攻略一致。
 -- 步骤用任务 ID 判断进度，步骤名运行时取客户端的任务名，这里只写阶段、提示与地点。
 -- 任务 ID 与前后顺序按 Questie 经典数据核对（QuestieDB 与 Forever 一致处沿用）。数据结构同 SecretChains.lua，另有：
 --   quests     { 任务 ID }：这一步中间还有同一条线的其他任务（例如名字相同的一串跑腿任务），
@@ -354,6 +354,387 @@ if faction ~= "H" then
             }),
         },
         ending = "Done! Jaina's Signet Ring is yours.",
+    }))
+end
+
+--------------------------------------------------------------------------------
+-- 黑石深渊拯救公主（两个阵营是两条不同的线）
+--------------------------------------------------------------------------------
+
+if faction == "H" then
+    tinsert(EPIC, Chain({
+        id = "princess",
+        title = "Save the Princess",
+        site = "save-the-princess-brd-quest-chain",
+        minLevel = 48,
+        groups = {
+            { id = "kargath", title = "Kargath" },
+            { id = "prison", title = "Blackrock Depths prison" },
+            { id = "rescue", title = "Thrall and the rescue" },
+        },
+        steps = {
+            Quest(3906, "kargath", {
+                todo = "Take Disharmony of Flame from Thunderheart in Kargath and slay Overmaster Pyron in the quarry outside Blackrock Depths.",
+                spots = { { 1418, 3.3, 48.3, "Thunderheart" } },
+            }),
+            Quest(3981, "prison", {
+                todo = "Galamav the Marksman in Kargath gives you this one. Loot the Prison Cell Key from High Interrogator Gerstahn to open the cells.",
+                spots = { { 1418, 6.0, 47.7, "Galamav the Marksman" } },
+            }),
+            Quest(3982, "prison", { todo = "Defend Commander Gor'shak from the Dark Iron wave." }),
+            Quest(4001, "prison", { todo = "Question Kharan Mighthammer in the next cell, then report to Thrall in Orgrimmar." }),
+            Quest(4002, "rescue", { spots = { { 1454, 31.7, 37.8, "Thrall" } } }),
+            Quest(4003, "rescue", {
+                todo = "Kill Emperor Dagran Thaurissan and keep Princess Moira alive: stop cleave and AoE as he gets low, then talk to her.",
+            }),
+            Quest(4004, "rescue", { spots = { { 1454, 31.7, 37.8, "Thrall" } } }),
+        },
+        ending = "Done! Choose Thrall's Resolve or the Eye of Orgrimmar.",
+    }))
+else
+    tinsert(EPIC, Chain({
+        id = "princess",
+        title = "Save the Princess",
+        site = "save-the-princess-brd-quest-chain",
+        minLevel = 50,
+        groups = {
+            { id = "ruins", title = "The Ruins of Thaurissan" },
+            { id = "prison", title = "Blackrock Depths prison" },
+            { id = "rescue", title = "Magni and the rescue" },
+        },
+        steps = {
+            Quest(3702, "ruins", {
+                todo = "Talk to Royal Historian Archesonus in Ironforge.",
+                spots = { { 1455, 38.4, 55.3, "Royal Historian Archesonus" } },
+            }),
+            Quest(3701, "ruins", {
+                todo = "Gather the intelligence from the Thaurissan Relics in the Burning Steppes.",
+                spots = { { 1428, 61.3, 39.1, "Ruins of Thaurissan" } },
+            }),
+            Quest(4341, "prison", {
+                todo = "King Magni Bronzebeard gives you this one. Loot the Prison Cell Key from High Interrogator Gerstahn to open Kharan's cell.",
+                spots = { { 1455, 39.1, 56.2, "King Magni Bronzebeard" } },
+            }),
+            Quest(4342, "prison"),
+            Quest(4361, "rescue", { spots = { { 1455, 39.1, 56.2, "King Magni Bronzebeard" } } }),
+            Quest(4362, "rescue", {
+                todo = "Kill Emperor Dagran Thaurissan and keep Princess Moira alive: stop cleave and AoE as he gets low, then talk to her.",
+            }),
+            Quest(4363, "rescue", { spots = { { 1455, 39.1, 56.2, "King Magni Bronzebeard" } } }),
+        },
+        ending = "Done! Choose Magni's Will or the Songstone of Ironforge.",
+    }))
+end
+
+--------------------------------------------------------------------------------
+-- 末日颅骨
+--------------------------------------------------------------------------------
+
+tinsert(EPIC, Chain({
+    id = "skull",
+    title = "Skull of Impending Doom",
+    site = "skull-of-impending-doom-quest-chain",
+    minLevel = 30,
+    reward = 4984,
+    groups = {
+        { id = "uldaman", title = "Badlands and Uldaman" },
+        { id = "capital", title = "Your capital" },
+        { id = "relics", title = "Three elite relics" },
+        { id = "finale", title = "Back to Theldurin" },
+    },
+    steps = {
+        Quest(709, "uldaman", {
+            todo = "Take Solution to Doom from Theldurin the Lost at Agmond's End, then loot the Tablet of Ryun'eh from the Ancient Chest in Uldaman.",
+            spots = { { 1418, 51.4, 76.9, "Theldurin the Lost" } },
+        }),
+        {
+            id = "digest", group = "capital", quest = { A = 727, H = 728 },
+            todo = "Theldurin the Lost gives you this one.",
+            spots = {
+                { 1455, 50.8, 5.6, "Gerrig Bonegrip", "A" },
+                { 1458, 53.7, 54.5, "Keeper Bel'dugar", "H" },
+            },
+        },
+        {
+            id = "relics", group = "relics", quest = { A = 735, H = 736 },
+            todo = "Your capital contact gives you this one.",
+            active = "Slay Grel'borg the Miser in Alterac, Dagun the Ravenous off northern Dustwallow Marsh and Mogh the Undying in Stranglethorn Vale. All three are level 44 elites.",
+            spots = {
+                { 1416, 35.6, 54.4, "Grel'borg the Miser" },
+                { 1434, 47.7, 44.3, "Mogh the Undying" },
+            },
+        },
+        Quest(737, "finale", { spots = { { 1418, 51.4, 76.9, "Theldurin the Lost" } } }),
+    },
+    ending = "Done! The Skull of Impending Doom is yours: its self-damage breaks Polymorph, Sap and Blind.",
+}))
+
+--------------------------------------------------------------------------------
+-- 河林血领主之环（部落）
+--------------------------------------------------------------------------------
+
+if faction ~= "A" then
+    local function Fight(id, title, extra)
+        local step = Quest(id, "arena", { ownTitle = true, title = title,
+            spots = { { 2548, 65.7, 20.2, "Bolder'ok Arena" } } })
+        for key, value in pairs(extra or {}) do
+            step[key] = value
+        end
+        return step
+    end
+    tinsert(EPIC, Chain({
+        id = "bloodmaster",
+        title = "Bloodmaster's Ring",
+        site = "bloodmasters-ring-riverglades-quest-chain",
+        minLevel = 36,
+        groups = {
+            { id = "rogmar", title = "Rog'mar and Sunnyglade" },
+            { id = "arena", title = "The Bolder'ok arena" },
+        },
+        steps = {
+            Quest(94727, "rogmar", {
+                todo = "Take the lead from Tran'gul at Rog'mar, meet Clubtoe at Sunnyglade and kill the level 41 elite two-headed ogre.",
+                spots = {
+                    { 2548, 59.46, 44.08, "Tran'gul" },
+                    { 2548, 49.9, 47.1, "Clubtoe" },
+                    { 2548, 44.9, 51.0, "Two-headed ogre" },
+                },
+            }),
+            Quest(95420, "rogmar", {
+                quests = { 95418 },
+                todo = "Back at Rog'mar, Tran'gul sends you north to Bolder'ok peak with the trophy.",
+                spots = { { 2548, 64.42, 14.65, "Clugfist" } },
+            }),
+            Quest(94668, "arena", {
+                ownTitle = true, title = "Meet Jezap Jinglesprocket",
+                spots = { { 2548, 65.6, 21.19, "Jezap Jinglesprocket" } },
+            }),
+            Quest(94669, "arena", { todo = "Bring 1 gold for the entry fee." }),
+            Fight(94670, "Arena: Buzzbeak"),
+            Fight(94739, "Arena: Kronk"),
+            Fight(94962, "Arena: Bonegnaw"),
+            Fight(94964, "Arena: Mog'thar"),
+            Quest(94733, "arena", { todo = "Gobam waits just east of Clugfist's camp." }),
+            Quest(94734, "arena", { todo = "Gather 8 Sweetberries near the coastal farms and 12 Riverweed from the river." }),
+            Quest(94737, "arena"),
+            Fight(94965, "Arena: Snufflesnout"),
+            Fight(95063, "Arena: Chub'chob", {
+                spots = {
+                    { 2548, 65.7, 20.2, "Bolder'ok Arena" },
+                    { 2548, 64.42, 14.65, "Clugfist" },
+                },
+            }),
+        },
+        ending = "Done! Pick one of three item level 45 rings from Clugfist.",
+    }))
+end
+
+--------------------------------------------------------------------------------
+-- 联盟的四条：达图尔魔棒、斯塔文的传说、暮色森林三线
+--------------------------------------------------------------------------------
+
+if faction ~= "H" then
+    local function Own(id, group, title, extra)
+        local step = Quest(id, group, extra)
+        step.ownTitle, step.title = true, title
+        return step
+    end
+
+    tinsert(EPIC, Chain({
+        id = "dartol",
+        title = "Raene's Cleansing",
+        site = "dartols-rod-replica-quest-chain",
+        minLevel = 18,
+        reward = 276242,
+        groups = {
+            { id = "lake", title = "Astranaar and Lake Falathim" },
+            { id = "rod", title = "Forging the rod" },
+            { id = "furbolg", title = "The furbolg finale" },
+        },
+        steps = {
+            Own(991, "lake", "Find Teronis' Corpse", {
+                todo = "Raene Wolfrunner in Astranaar starts the chain.",
+                spots = {
+                    { 1440, 36.6, 49.6, "Raene Wolfrunner" },
+                    { 1440, 20.3, 42.3, "Teronis' Corpse" },
+                },
+            }),
+            Own(1023, "lake", "Glowing Gem from the murlocs", {
+                todo = "Kill Saltspittle murlocs on the shore until the Glowing Gem drops, then return to Raene.",
+                spots = { { 1440, 20.4, 42.7, "Saltspittle murlocs" } },
+            }),
+            Own(1024, "rod", "Meet Shael'dryn", { spots = { { 1440, 53.5, 46.2, "Shael'dryn" } } }),
+            Own(1026, "rod", "Open the Worn Chest", {
+                todo = "Withered and Crazed Ancients drop the Wooden Key (about 5%). Open the Worn Chest with it.",
+                spots = { { 1440, 54.4, 35.4, "Worn Chest" } },
+            }),
+            Own(1027, "rod", "Open the Rusty Chest", {
+                todo = "Open the Rusty Chest among the slimes along the south-east road.",
+                spots = { { 1440, 70.0, 75.0, "Slimes" } },
+            }),
+            Own(1028, "rod", "Climb to the Hidden Shrine", {
+                todo = "Take the mountain trail to the Hidden Shrine. After turning in, click the shrine again for the next step.",
+                spots = {
+                    { 1440, 55.0, 51.0, "Mountain trail" },
+                    { 1440, 56.4, 49.2, "Hidden Shrine" },
+                },
+            }),
+            Own(1055, "rod", "Back to Shael'dryn", { spots = { { 1440, 53.5, 46.2, "Shael'dryn" } } }),
+            Own(1029, "rod", "Report to Raene", { spots = { { 1440, 36.6, 49.6, "Raene Wolfrunner" } } }),
+            Own(1030, "furbolg", "Talk to Krolg as a furbolg", {
+                todo = "Use Dartol's Rod of Transformation before you talk to Krolg above the waterfall.",
+                spots = { { 1440, 50.8, 75.1, "Krolg" } },
+            }),
+            Own(1045, "furbolg", "Slay Ran Bloodtooth", {
+                spots = {
+                    { 1440, 55.1, 77.5, "Bloodtooth Guards" },
+                    { 1440, 54.8, 79.6, "Ran Bloodtooth" },
+                },
+            }),
+            Own(1046, "furbolg", "Return to Raene", { spots = { { 1440, 36.6, 49.6, "Raene Wolfrunner" } } }),
+        },
+        ending = "Done! The Replica Dartol's Rod is yours to keep, along with the Ring of Pure Silver.",
+    }))
+
+    tinsert(EPIC, Chain({
+        id = "stalvan",
+        title = "The Legend of Stalvan",
+        site = "legend-of-stalvan-quest-chain",
+        minLevel = 22,
+        groups = {
+            { id = "moonbrook", title = "Darkshire and Moonbrook" },
+            { id = "elwynn", title = "Goldshire, Stormwind and Eastvale" },
+            { id = "manor", title = "Darkshire and Manor Mistmantle" },
+        },
+        steps = {
+            Own(66, "moonbrook", "Madame Eva's story", {
+                spots = {
+                    { 1431, 75.8, 45.3, "Madame Eva" },
+                    { 1431, 72.5, 46.9, "Clerk Daltry" },
+                },
+            }),
+            Own(67, "moonbrook", "The Moonbrook footlocker", { spots = { { 1436, 41.5, 66.7, "Old Footlocker" } } }),
+            Own(68, "moonbrook", "Back to Clerk Daltry", { spots = { { 1431, 72.5, 46.9, "Clerk Daltry" } } }),
+            Own(69, "elwynn", "Innkeeper Farley in Goldshire", { spots = { { 1429, 43.8, 65.8, "Innkeeper Farley" } } }),
+            Own(70, "elwynn", "The upstairs Storage Chest", { spots = { { 1429, 44.3, 65.8, "Storage Chest" } } }),
+            Own(72, "elwynn", "The Sealed Crate in Stormwind", { spots = { { 1453, 42.5, 72.0, "Sealed Crate" } } }),
+            Own(74, "elwynn", "Marshal Haggard in Eastvale", { spots = { { 1429, 84.6, 69.4, "Marshal Haggard" } } }),
+            Own(75, "elwynn", "Marshal Haggard's Chest", { spots = { { 1429, 85.7, 69.5, "Marshal Haggard's Chest" } } }),
+            Own(78, "manor", "Tavernkeep Smitts", { spots = { { 1431, 73.8, 44.5, "Tavernkeep Smitts" } } }),
+            Own(79, "manor", "Commander Althea Ebonlocke", { spots = { { 1431, 73.5, 46.8, "Commander Althea Ebonlocke" } } }),
+            Own(80, "manor", "Clerk Daltry once more", { spots = { { 1431, 72.5, 46.9, "Clerk Daltry" } } }),
+            Own(97, "manor", "Execution orders", { spots = { { 1431, 73.5, 46.8, "Commander Althea Ebonlocke" } } }),
+            Own(98, "manor", "Slay Stalvan Mistmantle", {
+                todo = "Clear the ground floor of Manor Mistmantle before pulling upstairs. Stalvan is level 35.",
+                spots = { { 1431, 77.3, 36.2, "Stalvan Mistmantle" } },
+            }),
+        },
+        ending = "Done! Pick the Ring of Ruin or a Forlorn Spirits reward from Madame Eva.",
+    }))
+
+    tinsert(EPIC, Chain({
+        id = "morladim",
+        title = "Mor'Ladim",
+        site = "morladim-and-svens-revenge-quest-chain",
+        minLevel = 28,
+        reward = 2000,
+        groups = {
+            { id = "grave", title = "The weathered grave" },
+        },
+        steps = {
+            Quest(225, "grave", {
+                todo = "Click A Weathered Grave at the Darkened Bank, then tell Sirra Von'Indi in Darkshire.",
+                spots = {
+                    { 1431, 17.7, 29.1, "A Weathered Grave" },
+                    { 1431, 72.6, 47.6, "Sirra Von'Indi" },
+                },
+            }),
+            Quest(227, "grave", { spots = { { 1431, 73.5, 46.8, "Commander Althea Ebonlocke" } } }),
+            Quest(228, "grave", {
+                todo = "Mor'Ladim is a level 35 elite patrolling Raven Hill Cemetery. Bring two or three players.",
+                spots = { { 1431, 16.7, 37.4, "Mor'Ladim" } },
+            }),
+            Quest(229, "grave", { spots = { { 1431, 74.0, 47.8, "Watcher Ladimore" } } }),
+            Quest(231, "grave", { spots = { { 1431, 17.7, 29.1, "A Weathered Grave" } } }),
+        },
+        ending = "Done! Archeus and the Ladimore Heirloom Ring are both yours.",
+    }))
+
+    tinsert(EPIC, Chain({
+        id = "sven",
+        title = "Sven's Revenge",
+        site = "morladim-and-svens-revenge-quest-chain",
+        minLevel = 20,
+        groups = {
+            { id = "figure", title = "The shadowy figure" },
+            { id = "worth", title = "Proving your worth" },
+            { id = "fel", title = "Morbent Fel" },
+        },
+        steps = {
+            Quest(95, "figure", {
+                todo = "Sven Yorgen waits at the Hushed Bank.",
+                spots = { { 1431, 7.8, 34.1, "Sven Yorgen" } },
+            }),
+            Quest(230, "figure", { spots = { { 1431, 49.9, 77.7, "Mound of loose dirt" } } }),
+            Quest(262, "figure", { spots = { { 1431, 75.8, 45.3, "Madame Eva" } } }),
+            Quest(265, "figure", { spots = { { 1431, 72.5, 46.9, "Clerk Daltry" } } }),
+            Quest(266, "figure", { spots = { { 1431, 73.8, 44.5, "Tavernkeep Smitts" } } }),
+            Quest(453, "figure", { spots = { { 1431, 18.4, 56.4, "Jitters" } } }),
+            Quest(268, "figure", { spots = { { 1431, 7.8, 34.1, "Sven Yorgen" } } }),
+            Quest(323, "worth", {
+                todo = "Clear Skeletal Raiders and Healers in Raven Hill Cemetery.",
+                spots = { { 1431, 16.4, 36.0, "Skeletal Raiders" } },
+            }),
+            Quest(269, "worth", { spots = { { 1453, 49.9, 46.0, "Bishop Farthing" } } }),
+            Quest(270, "worth", { spots = { { 1437, 10.6, 60.6, "Glorin Steelbrow" } } }),
+            Quest(321, "worth", { spots = { { 1437, 12.1, 64.2, "Waterlogged Chest" } } }),
+            Quest(324, "worth", { spots = { { 1437, 10.8, 67.6, "Bluegill Raiders" } } }),
+            Quest(322, "fel", { spots = { { 1453, 59.7, 33.8, "Grimand Elmore" } } }),
+            Quest(325, "fel"),
+            Quest(55, "fel", {
+                todo = "Use Morbent's Bane from your bags on Morbent Fel to strip his shield, then burn him down.",
+                spots = { { 1431, 16.9, 33.4, "Morbent Fel" } },
+            }),
+        },
+        ending = "Done! The Torch of Holy Flame plus a gear choice are yours.",
+    }))
+
+    tinsert(EPIC, Chain({
+        id = "embalmer",
+        title = "The Embalmer and Eliza",
+        site = "morladim-and-svens-revenge-quest-chain",
+        minLevel = 20,
+        groups = {
+            { id = "thread", title = "Errands for Abercrombie" },
+            { id = "note", title = "Abercrombie's note" },
+            { id = "eliza", title = "Bride of the Embalmer" },
+        },
+        steps = {
+            Quest(148, "thread", {
+                todo = "Abercrombie lives in the shack north of Raven Hill Cemetery.",
+                spots = { { 1431, 28.1, 31.5, "Abercrombie" } },
+            }),
+            Quest(149, "thread", { spots = { { 1431, 75.8, 45.3, "Madame Eva" } } }),
+            Quest(154, "thread"),
+            Quest(157, "thread", { spots = { { 1431, 28.1, 31.5, "Abercrombie" } } }),
+            Quest(158, "thread", { spots = { { 1431, 73.8, 44.5, "Tavernkeep Smitts" } } }),
+            Quest(156, "thread", { todo = "Skeletal Horrors and Fiends in Raven Hill Cemetery drop the Rot Blossoms." }),
+            Quest(159, "thread", { spots = { { 1431, 28.1, 31.5, "Abercrombie" } } }),
+            Quest(133, "thread", { spots = { { 1431, 23.3, 33.2, "Ghoul Ribs" } } }),
+            Quest(134, "thread", { spots = { { 1431, 33.4, 76.3, "Abercrombie's Crate" } } }),
+            Quest(160, "note", { spots = { { 1431, 71.9, 46.4, "Lord Ello Ebonlocke" } } }),
+            Quest(251, "note", { spots = { { 1431, 72.6, 47.6, "Sirra Von'Indi" } } }),
+            Quest(401, "note"),
+            Quest(252, "note", {
+                todo = "Turning this in unleashes Stitches down the Duskwood road.",
+                spots = { { 1431, 71.9, 46.4, "Lord Ello Ebonlocke" } },
+            }),
+            Quest(253, "eliza", {
+                todo = "Click Eliza's Grave beside Abercrombie's shack to summon Eliza (level 30 elite) and her skeletons.",
+                spots = { { 1431, 28.9, 30.8, "Eliza's Grave" } },
+            }),
+        },
+        ending = "Done! The Crest of Darkshire plus a shoulder choice are yours.",
     }))
 end
 

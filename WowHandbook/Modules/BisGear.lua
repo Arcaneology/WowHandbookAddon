@@ -3,8 +3,9 @@ local L = ns.L
 
 -- BiS（最佳升级装备）：游戏角色窗口（CharacterFrame）右侧竖排模式标签的下面加一个“BiS”标签，
 -- 点开后在角色窗口里显示原生角色信息样子的页面：左栏是种族背景上的角色模型（试穿推荐装备），
--- 两侧与底部是装备栏，装的是所选天赋在所选等级（1–60 逐级，或 60 级 PvP）的推荐装备；右栏列出每件装备从哪里拿。
--- 推荐来自网站 /bis/ 页的同一套算法逐级算出（Data/BisGear.lua 由 tools/dump_bis_gear.mjs 导出），插件只带物品 ID 与获取途径，
+-- 两侧与底部是装备栏，装的是所选天赋在所选等级（1–60 逐级，60 级另有 P1 团本与 PvP 两套）的推荐装备，
+-- 每格角上标装等；右栏列出每件装备从哪里拿。
+-- 推荐来自网站 /bis/ 页的同一套算法逐级算出（数据包 WowHandbook_BisData，第一次点开页面时才加载），插件只带物品 ID 与获取途径，
 -- 物品名、图标、品质、鼠标提示、属性对比都在运行时向客户端取。
 -- 与技能书、天赋窗口的嵌入方式一致：标签与页面都是插件自己的框架，标签用暴雪同一栏的
 -- LargeSideTabButtonTemplate 但不继承角色窗口的 CharacterFrameModeSideTabTemplate（它的点击会调用暴雪的切换函数），
@@ -39,8 +40,16 @@ Module.host = function() -- 供测试使用
     return host
 end
 local MAX_LEVEL = 60
--- 本次登录里玩家在页面上选的等级（nil 时跟随角色等级）与是否看 60 级 PvP 组
-local state = { level = nil, pvp = false }
+-- 本次登录里玩家在页面上选的等级（nil 时跟随角色等级）与 60 级的另一套（"raid" P1 团本、"pvp"；nil 是逐级推荐）
+local state = { level = nil, set = nil }
+-- 天赋菜单里的 60 级三套：id 为空的是逐级推荐的 60 级（团本前，含 T0.5）
+local MAX_SETS = {
+    { label = "Level 60 pre-raid (T0.5)" },
+    { id = "raid", label = "Level 60 raid (T1)" },
+    { id = "pvp", label = "Level 60 PvP" },
+}
+-- 其他插件可以换掉装备格角上的数字（默认装等），见 WowHandbookAPI.BisGear.SetItemValues
+local values
 -- 逐级推荐里的格子键（戒指、饰品按顺序编号），按这个顺序填格子
 local KEY_ORDER = { "Weapon", "Off Hand", "Ranged", "Relic", "Head", "Neck", "Shoulder", "Back", "Chest", "Wrist",
     "Hands", "Waist", "Legs", "Feet", "Finger1", "Finger2", "Trinket1", "Trinket2" }
@@ -62,7 +71,7 @@ local function CurrentSpec()
     end
     local wanted = ns:GetModuleSettings(Module).specs[ns.PlayerClass()] or data.default
     for _, spec in ipairs(data.specs) do
-        if spec.tree == wanted then
+        if spec.slug == wanted or spec.tree == wanted then
             return spec
         end
     end
@@ -84,8 +93,8 @@ end
 
 -- 专业装备（拾取绑定的制造装备、需要专业才能装备的物品）只推荐给学了那个专业的角色，技能还没练到也算。
 -- 基础组不含专业装备；spec.professions 是学了某个或某两个专业时的不同之处（键是排好序、用 + 连接的专业 slug）：
--- cut 里的格子在该等级之前用基础组，从该等级起用 timeline 的变化；pvp 是整组 PvP 首选。
--- 两个专业的组合数据里没有时，把两个单专业合起来（导出时保证这时它们改的格子不重叠，PvP 最多一边有变化）。
+-- cut 里的格子在该等级之前用基础组，从该等级起用 timeline 的变化；raid、pvp 是整组首选。
+-- 两个专业的组合数据里没有时，把两个单专业合起来（导出时保证这时它们改的格子不重叠，团本与 PvP 各最多一边有变化）。
 local function ProfessionVariant(spec, learned)
     local mine = {}
     for slug in pairs(learned) do
@@ -113,12 +122,14 @@ local function ProfessionVariant(spec, learned)
         for _, row in ipairs(part.timeline or {}) do
             tinsert(merged.timeline, row)
         end
+        merged.raid = merged.raid or part.raid
         merged.pvp = merged.pvp or part.pvp
     end
     return merged
 end
 
--- 所选等级的装备组：{ level, pvp, id（网站上对应的组）, site, gear, alts, learned（已学专业）}。
+-- 所选等级的装备组：{ level, kind（"raid" / "pvp" / nil）, id（网站上对应的组）, site, gear, alts,
+-- learned（已学专业）}。
 -- 逐级推荐取每个格子在这一级及以下最近的一次变化（物品 ID 为 0 表示这格空了）；备选取这一级所在的网站 10 级段
 local function CurrentSet(spec)
     if not spec then
@@ -126,10 +137,11 @@ local function CurrentSet(spec)
     end
     local learned = ns.ProfessionSkills()
     local variant = ProfessionVariant(spec, learned)
-    if state.pvp then
-        local pvp = spec.pvp
-        return { level = MAX_LEVEL, pvp = true, id = MAX_LEVEL .. "-pvp", site = IsSiteSet(MAX_LEVEL .. "-pvp"),
-            gear = variant and variant.pvp or pvp.gear, alts = pvp.alts, learned = learned }
+    local kind = state.set
+    if kind then
+        local id = MAX_LEVEL .. "-" .. kind
+        return { level = MAX_LEVEL, kind = kind, id = id, site = IsSiteSet(id),
+            gear = variant and variant[kind] or spec[kind].gear, alts = spec[kind].alts, learned = learned }
     end
     local level, faction = SelectedLevel(), ns.PlayerFaction()
     local cut = variant and variant.cut or {}
@@ -148,7 +160,7 @@ local function CurrentSet(spec)
     for _, key in ipairs(KEY_ORDER) do
         local row = latest[key]
         if row and row[4] ~= 0 then
-            tinsert(gear, { row[4], (key:gsub("%d$", "")), row[3], row[5], row[6], row[7] })
+            tinsert(gear, { row[4], (key:gsub("%d$", "")), row[3], row[5], row[6], row[7], row[8] })
         end
     end
     local band = spec.bands[#spec.bands]
@@ -159,8 +171,11 @@ local function CurrentSet(spec)
         end
     end
     local id = tostring(band and band.range[2] or level)
-    return { level = level, pvp = false, id = id, site = IsSiteSet(id), gear = gear, alts = band and band.alts or {},
+    return { level = level, id = id, site = IsSiteSet(id), gear = gear, alts = band and band.alts or {},
         learned = learned }
+end
+Module.SetState = function(level, set) -- 供测试使用
+    state.level, state.set = level, set
 end
 Module.CurrentSet = function() -- 供测试使用
     return CurrentSet(CurrentSpec())
@@ -216,14 +231,19 @@ end
 Module.Alternatives = Alternatives -- 供测试使用
 
 local function SpecName(spec)
+    if spec.name then
+        return ns.Name(spec.name)
+    end
     local trees = ns.Data.talents and ns.Data.talents[ns.PlayerClass() or ""]
     local tree = trees and trees.trees and trees.trees[spec.tree]
     return tree and ns.Name(tree.name) or spec.slug
 end
 
 local function SetName(set)
-    if set.pvp then
+    if set.kind == "pvp" then
         return (L["Level %d PvP"]):format(set.level)
+    elseif set.kind == "raid" then
+        return (L["Level %d raid"]):format(set.level)
     end
     return (L["Level %d"]):format(set.level)
 end
@@ -256,30 +276,102 @@ local function ProfessionName(slug)
     return slug
 end
 
+-- NPC 名以客户端为准；客户端还没缓存时先用数据里的名字，记下来让页面稍后再刷新一次
+local missingNames = false
+local nameRetries = 0
+local NAME_RETRIES = 3 -- 每次打开页面最多再刷新几次（每次隔 1 秒）
 local function NpcName(npcID)
-    local npcs = ns.Data.bisGear and ns.Data.bisGear.npcs
-    return npcs and npcs[npcID] and ns.Name(npcs[npcID]) or tostring(npcID)
+    local name = ns.NpcName(npcID)
+    if name then
+        return name
+    end
+    missingNames = missingNames or npcID > 0
+    local npc = ns.Data.bisGear.npcs[npcID]
+    return npc and ns.Name(npc) or tostring(npcID)
+end
+
+-- 任务名：客户端与插件任务数据里都没有时用数据包里的名字
+local function QuestName(questID)
+    local title = C_QuestLog.GetTitleForQuestID(questID)
+    local quest = ns.Data.bisGear.quests[questID]
+    if (not title or title == "") and quest and not ns.Data.quests[questID] then
+        ns.QuestTitle(questID) -- 请求客户端加载，下次刷新时用客户端的名字
+        return ns.Name(quest)
+    end
+    return ns.QuestTitle(questID)
+end
+
+-- 地点：地图编号（名字向客户端取）或副本 / 团本 slug
+local function PlaceName(place)
+    if type(place) == "number" then
+        return ns.MapName(place)
+    elseif place then
+        local dungeon = FindDungeon(place)
+        local raids = ns.Data.bisGear.raids
+        return raids and raids[place] and ns.Name(raids[place]) or dungeon and ns.Name(dungeon.name)
+    end
+end
+
+-- “掉落：某某（地点）”；不知道地点时只写前半
+local function WithPlace(label, name, place)
+    local where = PlaceName(place)
+    return where and (L[label .. " (%s)"]):format(name, where) or (L[label]):format(name)
+end
+
+local function RaidName(slug)
+    local raids = ns.Data.bisGear.raids
+    return raids and raids[slug] and ns.Name(raids[slug]) or slug
+end
+
+local function RaidDrop(raid, boss)
+    local name
+    if boss == "Trash mobs" then
+        name = L["Trash mobs"]
+    elseif boss == "Unattributed" then -- 网站还没确认是哪个首领掉的
+        return (L["Drop: %s"]):format(RaidName(raid))
+    else
+        name = ns.BossName({ name = ns.Data.bisGear.raidBosses[boss] or { enUS = boss } })
+    end
+    return (L["Drop: %s (%s)"]):format(name, RaidName(raid))
+end
+
+-- 套装名向客户端取；取不到时只写 T1 代币
+local function TierSource(setID)
+    local name = C_Item.GetItemSetInfo and C_Item.GetItemSetInfo(setID)
+    return name and (L["Tier 1 token: %s"]):format(name) or L["Tier 1 raid token"]
 end
 
 function Module.SourceText(entry)
     local kind, a, b = entry[4], entry[5], entry[6]
     if kind == "drop" then
         local dungeon, boss = FindDungeon(a, b)
-        local bossName = ns.BossName(boss or { name = { enUS = b } })
+        local bossName = ns.BossName({ name = ns.Data.bisGear.bosses[b] or boss and boss.name or { enUS = b } })
         return (L["Drop: %s (%s)"]):format(bossName, dungeon and ns.Name(dungeon.name) or a)
     elseif kind == "trash" then
         local dungeon = FindDungeon(a)
         return (L["Drop: %s (%s)"]):format(L["Trash mobs"], dungeon and ns.Name(dungeon.name) or a)
     elseif kind == "quest" then
-        return (L["Quest: %s"]):format(ns.QuestTitle(a))
+        local quest = ns.Data.bisGear.quests[a]
+        return WithPlace("Quest: %s", QuestName(a), quest and quest.place)
     elseif kind == "vendor" then
-        return (L["Vendor: %s"]):format(NpcName(a))
+        local npc = ns.Data.bisGear.npcs[a]
+        return WithPlace("Vendor: %s", NpcName(a), npc and npc.place)
     elseif kind == "mob" then
-        return (L["Drop: %s"]):format(NpcName(a))
+        local npc = ns.Data.bisGear.npcs[a]
+        return WithPlace("Drop: %s", NpcName(a), npc and npc.place)
     elseif kind == "crafted" then
         local recipe = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(b)
         local name = ProfessionName(a)
         return recipe and (L["Crafted: %s (%s)"]):format(recipe, name) or (L["Crafted: %s"]):format(name)
+    elseif kind == "raid-drop" then
+        return RaidDrop(a, b)
+    elseif kind == "t1" then
+        return TierSource(a)
+    elseif kind == "raid-rep" then
+        -- 网站的声望等级从 0（仇恨）起，客户端的 FACTION_STANDING_LABEL 从 1 起
+        return (L["Reputation: %s (%s)"]):format(L["The Watchers"], _G["FACTION_STANDING_LABEL" .. (b + 1)] or RaidName(a))
+    elseif kind == "t05" or kind == "raid-quest" then
+        return WithPlace("Quest: %s", ns.Name({ enUS = a, zhCN = b }), entry[7])
     end
     return ""
 end
@@ -294,6 +386,33 @@ local function ItemLinkOrNil(itemID)
         ns.RequestItem(itemID)
     end
     return link
+end
+
+-- 装等向客户端取；物品还没缓存时返回 nil，数据到了刷新时补上
+local function ItemLevel(entry)
+    local link = ItemLinkOrNil(entry[1])
+    if not link then
+        return nil
+    end
+    local level = C_Item.GetDetailedItemLevelInfo and C_Item.GetDetailedItemLevelInfo(link)
+    return level or (select(4, C_Item.GetItemInfo(entry[1])))
+end
+
+-- 其他插件给这件装备的数值；没有接入、玩家没打开或没有这件的数据时返回 nil
+local function ProvidedValue(set, entry)
+    local spec = values and values.isOn() and CurrentSpec()
+    return spec and values.value({ class = ns.PlayerClass(), spec = spec.slug, level = set.level, set = set.kind,
+        slot = entry[2], id = entry[1] }) or nil
+end
+
+local function ValueText(set, entry)
+    local value
+    if values and values.isOn() then
+        value = ProvidedValue(set, entry)
+    else
+        value = ItemLevel(entry)
+    end
+    return value and tostring(math.floor(value + 0.5)) or ""
 end
 
 -- 身上这一格（戒指、饰品看两格）有没有穿着这件
@@ -350,6 +469,10 @@ local function ShowTooltip(owner, entry, slot, set, isAlternative)
     GameTooltip:SetItemByID(entry[1])
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(Module.SourceText(entry), 1, 0.82, 0, true)
+    local value = ProvidedValue(set, entry)
+    if value then
+        GameTooltip:AddDoubleLine(values.label, ("%.1f"):format(value), 1, 1, 1, 1, 1, 1)
+    end
     if Wearing(entry) then
         GameTooltip:AddLine(L["You are wearing this."], 0.1, 1, 0.1)
     else
@@ -433,6 +556,13 @@ local function LeaveFlyout(view)
     end)
 end
 
+-- 图标右上角的装等或得分，与角色面板装备信息（GearInfo）同一种字
+local function CreateValue(button)
+    local text = button:CreateFontString(nil, "OVERLAY", ns.Theme.fonts.IconValue:GetName())
+    text:SetPoint("TOPRIGHT", -1, -2)
+    return text
+end
+
 local function CreateSlot(view, slot)
     local button = CreateFrame("Button", nil, view)
     button:SetSize(SLOT_SIZE, SLOT_SIZE)
@@ -449,6 +579,7 @@ local function CreateSlot(view, slot)
     button.check:SetTexture("Interface\\RaidFrame\\ReadyCheck-Ready")
     button.check:SetSize(14, 14)
     button.check:SetPoint("BOTTOMRIGHT", 2, -2)
+    button.value = CreateValue(button)
     button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
     local _, empty = GetInventorySlotInfo(slot)
     button.empty = empty
@@ -489,6 +620,7 @@ local function CreateAlternatives(view, button, direction)
         alt.check:SetTexture("Interface\\RaidFrame\\ReadyCheck-Ready")
         alt.check:SetSize(12, 12)
         alt.check:SetPoint("BOTTOMRIGHT", 2, -2)
+        alt.value = CreateValue(alt)
         alt:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
         local previous = button.alts[i - 1] or button
         local gap = 2
@@ -561,6 +693,7 @@ local function ShowFlyout(view, button)
         if entry then
             PaintItem(alt.icon, alt.border, entry[1])
             alt.check:SetShown(Wearing(entry))
+            alt.value:SetText(ValueText(view.set, entry))
             alt:Show()
         end
     end
@@ -680,32 +813,49 @@ local function Dress(view)
     end
 end
 
--- 顶部条：左边选天赋（菜单里另有 60 级 PvP 开关），右边拖动选等级（原生角色信息这里是等级文字）
+-- 顶部条：左边选天赋与 60 级三套，右边拖动选等级（原生角色信息这里是等级文字）
 local function CreateControls(view, top)
     local spec = CreateFrame("DropdownButton", nil, view, "WowStyle1DropdownTemplate")
     spec:SetWidth(150)
     spec:SetPoint("LEFT", top, "LEFT", 12, -2)
     spec:SetupMenu(function(_, root)
         local data = ClassData()
-        local function IsSelected(tree)
+        local function IsSelected(slug)
             local current = CurrentSpec()
-            return current ~= nil and current.tree == tree
+            return current ~= nil and current.slug == slug
         end
-        local function SetSelected(tree)
-            ns:GetModuleSettings(Module).specs[ns.PlayerClass()] = tree
+        local function SetSelected(slug)
+            ns:GetModuleSettings(Module).specs[ns.PlayerClass()] = slug
             view:Refresh()
         end
         for _, item in ipairs(data and data.specs or {}) do
-            root:CreateRadio(SpecName(item), IsSelected, SetSelected, item.tree)
+            root:CreateRadio(SpecName(item), IsSelected, SetSelected, item.slug)
         end
         root:CreateDivider()
-        root:CreateCheckbox(L["Level 60 PvP gear"], function()
-            return state.pvp
-        end, function()
-            state.pvp = not state.pvp
-            view:Refresh()
-        end)
+        for _, choice in ipairs(MAX_SETS) do
+            root:CreateRadio(L[choice.label], function(data60)
+                return SelectedLevel() == MAX_LEVEL and state.set == data60.id
+            end, function(data60)
+                state.set = data60.id
+                state.level = ns.PlayerLevel() ~= MAX_LEVEL and MAX_LEVEL or nil
+                view:Refresh()
+            end, choice)
+        end
+        if values then
+            root:CreateDivider()
+            root:CreateCheckbox(values.label, values.isOn, function()
+                values.setOn(not values.isOn())
+                view:Refresh()
+            end)
+        end
     end)
+    -- 下拉框上只写天赋名：默认会把 60 级组等所有选中项连在一起
+    if spec.SetSelectionText then
+        spec:SetSelectionText(function()
+            local current = CurrentSpec()
+            return current and SpecName(current)
+        end)
+    end
     view.specDropdown = spec
 
     local slider = CreateFrame("Frame", nil, view, "MinimalSliderWithSteppersTemplate")
@@ -718,12 +868,12 @@ local function CreateControls(view, top)
     }
     slider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
         local level = math.floor(value + 0.5)
-        if view.syncing or (level == SelectedLevel() and not state.pvp) then
+        if view.syncing or (level == SelectedLevel() and not state.set) then
             return
         end
-        -- 拖动等级条就离开 PvP 组；选回角色当前等级时恢复跟随升级
+        -- 拖动等级条就离开团本与 PvP 组；选回角色当前等级时恢复跟随升级
         state.level = level ~= ns.PlayerLevel() and level or nil
-        state.pvp = false
+        state.set = nil
         view:Refresh()
     end, view)
     view.levelSlider = slider
@@ -827,7 +977,9 @@ local function CreateRightPane(view, left)
     view.pane = pane
 end
 
+local RefreshLater
 local function RefreshView(view)
+    missingNames = false
     local spec = CurrentSpec()
     local set = CurrentSet(spec)
     view.set = set
@@ -847,12 +999,14 @@ local function RefreshView(view)
             PaintItem(button.icon, button.border, entry[1])
             local wearing = Wearing(entry)
             button.check:SetShown(wearing)
+            button.value:SetText(ValueText(set, entry))
             total = total + 1
             worn = worn + (wearing and 1 or 0)
         else
             button.icon:SetTexture(button.empty)
             button.border:Hide()
             button.check:Hide()
+            button.value:SetText("")
         end
     end
 
@@ -883,6 +1037,10 @@ local function RefreshView(view)
         ShowFlyout(view, view.flyout)
     end
     Dress(view)
+    if missingNames and nameRetries < NAME_RETRIES then
+        nameRetries = nameRetries + 1
+        C_Timer.After(1, RefreshLater)
+    end
 end
 
 local function CreateView(frame)
@@ -1031,8 +1189,10 @@ local function Select(open)
         if InCombatLockdown() then
             ns:Print(L["Available after combat."])
             open = false
-        else
+        elseif ns.LoadData("bisGear") and ClassData() then
             host.view = CreateView(host.frame)
+        else
+            open = false
         end
     end
     host.selected = open and true or nil
@@ -1041,6 +1201,7 @@ local function Select(open)
     if host.view then
         host.view:SetShown(host.selected == true)
         if host.selected then
+            nameRetries = 0
             host.view:Refresh()
         end
     end
@@ -1119,7 +1280,7 @@ end
 --------------------------------------------------------------------------------
 
 local pending = false
-local function RefreshLater()
+function RefreshLater()
     if pending or not (host and host.view and host.view:IsVisible()) then
         return
     end
@@ -1133,10 +1294,17 @@ local function RefreshLater()
 end
 Module.RefreshLater = RefreshLater
 
+-- 接入另一种数值：{ label = 菜单与提示里的名字, isOn = 函数, setOn = 函数(开关), value = 函数(item) 返回数字或 nil }，
+-- item 是 { class, spec, level, set（"raid" / "pvp" / nil）, slot, id }。再调用一次会刷新页面
+function Module.SetItemValues(provider)
+    values = provider
+    RefreshLater()
+end
+
 local EVENTS = { "PLAYER_EQUIPMENT_CHANGED", "PLAYER_LEVEL_UP" }
 
 function Module:OnEnable()
-    if not (CharacterFrame and ClassData()) then
+    if not CharacterFrame then
         return
     end
     if not host then

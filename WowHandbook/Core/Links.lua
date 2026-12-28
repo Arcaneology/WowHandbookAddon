@@ -18,6 +18,7 @@ local ROUTES = {
     bis = "/bis/%s/",                -- “职业/天赋”，如 "warrior/fury"；可带装备组（# 后为 lv-20、lv-60-pvp）
     secret = "/news/%s/",            -- 解谜攻略 slug
     library = "/library-books/",     -- 图书馆藏书：全部书的位置、交书地点与奖励
+    connections = "/games/connections/", -- 艾泽拉斯连连看：每日一题与排行榜
 }
 
 local function LocalePrefix()

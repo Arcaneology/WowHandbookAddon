@@ -3,134 +3,6 @@ local ADDON_NAME, ns = ...
 ns.Data = ns.Data or {}
 ns.Data.dungeons = {
     {
-        slug = "hall-of-thanes",
-        siteSlug = "hall-of-thanes",
-        kind = "dungeon",
-        instanceID = 3065,
-        levels = { 13, 18 },
-        levelMin = 13,
-        levelMax = 18,
-        faction = "alliance",
-        name = {
-            enUS = "The Hall of Thanes",
-            zhCN = "领主大厅",
-        },
-        entrance = {
-            map = 1455,
-            x = 27.8,
-            y = 47.9,
-        },
-        bosses = {
-            {
-                name = {
-                    enUS = "Faldrim Anvilmar",
-                    zhCN = "法德林·安威玛尔",
-                },
-                level = 16,
-                npcID = 261306,
-                items = {
-                    {
-                        id = 270227,
-                        newInForever = false,
-                    },
-                    {
-                        id = 271096,
-                        newInForever = false,
-                    },
-                    {
-                        id = 271097,
-                        newInForever = false,
-                    },
-                    {
-                        id = 279897,
-                    },
-                    {
-                        id = 280095,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Infurnus",
-                    zhCN = "茵弗努斯",
-                },
-            },
-            {
-                name = {
-                    enUS = "Plunder",
-                    zhCN = "劫掠者",
-                },
-                level = 16,
-                npcID = 261311,
-                displayID = 11429,
-                items = {
-                    {
-                        id = 271098,
-                        newInForever = false,
-                    },
-                    {
-                        id = 270228,
-                        newInForever = false,
-                    },
-                    {
-                        id = 270229,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Durgen Dirgehammer",
-                    zhCN = "杜根·挽锤",
-                },
-                level = 16,
-                npcID = 261319,
-                items = {
-                    {
-                        id = 270256,
-                        newInForever = false,
-                    },
-                    {
-                        id = 270260,
-                        newInForever = false,
-                    },
-                    {
-                        id = 270261,
-                        newInForever = false,
-                    },
-                    {
-                        id = 274286,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Magmatus",
-                },
-                level = 16,
-                npcID = 261316,
-                displayID = 7970,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 270230,
-                        newInForever = false,
-                    },
-                    {
-                        id = 270231,
-                        newInForever = false,
-                    },
-                    {
-                        id = 271095,
-                        newInForever = false,
-                    },
-                },
-            },
-        },
-        quests = { 96393, 96394, 96395, 96403, 98423 },
-    },
-    {
         slug = "ragefire-chasm",
         siteSlug = "ragefire-chasm",
         kind = "dungeon",
@@ -170,6 +42,18 @@ ns.Data.dungeons = {
                         id = 272999,
                         newInForever = true,
                     },
+                    {
+                        id = 252781,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252782,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253912,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -195,6 +79,22 @@ ns.Data.dungeons = {
                         id = 14145,
                         rate = 18.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 251361,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251362,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251363,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252774,
+                        newInForever = true,
                     },
                 },
             },
@@ -222,6 +122,22 @@ ns.Data.dungeons = {
                         rate = 18.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251360,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253906,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252773,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253904,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -245,19 +161,168 @@ ns.Data.dungeons = {
                         id = 273007,
                         newInForever = true,
                     },
+                    {
+                        id = 252780,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253910,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252771,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253912,
+                        newInForever = true,
+                    },
                 },
             },
         },
         quests = { 5722, 5723, 5724, 5725, 5726, 5727, 5728, 5729, 5730, 5761 },
     },
     {
+        slug = "hall-of-thanes",
+        siteSlug = "hall-of-thanes",
+        kind = "dungeon",
+        instanceID = 3065,
+        levels = { 13, 20 },
+        levelMin = 13,
+        levelMax = 20,
+        faction = "alliance",
+        name = {
+            enUS = "The Hall of Thanes",
+            zhCN = "领主大厅",
+        },
+        entrance = {
+            map = 1455,
+            x = 27.8,
+            y = 47.9,
+        },
+        bosses = {
+            {
+                name = {
+                    enUS = "Faldrim Anvilmar",
+                    zhCN = "法德林·安威玛尔",
+                },
+                level = 16,
+                npcID = 261306,
+                items = {
+                    {
+                        id = 270227,
+                        newInForever = true,
+                    },
+                    {
+                        id = 271096,
+                        newInForever = true,
+                    },
+                    {
+                        id = 271097,
+                        newInForever = true,
+                    },
+                    {
+                        id = 279897,
+                    },
+                    {
+                        id = 280095,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Infurnus",
+                    zhCN = "茵弗努斯",
+                },
+            },
+            {
+                name = {
+                    enUS = "Plunder",
+                    zhCN = "劫掠者",
+                },
+                level = 16,
+                npcID = 261311,
+                displayID = 11429,
+                items = {
+                    {
+                        id = 271098,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270228,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270229,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Durgen Dirgehammer",
+                    zhCN = "杜根·挽锤",
+                },
+                level = 16,
+                npcID = 261319,
+                items = {
+                    {
+                        id = 270256,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270260,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270261,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274286,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Magmatus",
+                    zhCN = "玛格玛图斯",
+                },
+                level = 16,
+                npcID = 261316,
+                displayID = 7970,
+                lootOnly = true,
+                items = {
+                    {
+                        id = 270230,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270231,
+                        newInForever = true,
+                    },
+                    {
+                        id = 271095,
+                        newInForever = true,
+                    },
+                },
+            },
+        },
+        quests = { 96393, 96394, 96395, 96403, 98423 },
+    },
+    {
         slug = "ruins-of-lordaeron",
         siteSlug = "ruins-of-lordaeron",
         kind = "dungeon",
         instanceID = 2999,
-        levels = { 15, 20 },
+        levels = { 15, 22 },
         levelMin = 15,
-        levelMax = 20,
+        levelMax = 22,
         name = {
             enUS = "Ruins of Lordaeron",
             zhCN = "洛丹伦废墟",
@@ -278,15 +343,15 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271201,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271202,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271203,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 275443,
@@ -304,15 +369,15 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271207,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271208,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271216,
-                        newInForever = false,
+                        newInForever = true,
                     },
                 },
             },
@@ -332,15 +397,15 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271213,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271214,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271215,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 273085,
@@ -360,6 +425,22 @@ ns.Data.dungeons = {
                     {
                         id = 6642,
                     },
+                    {
+                        id = 251341,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251344,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252771,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -372,15 +453,15 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271211,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271212,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271218,
-                        newInForever = false,
+                        newInForever = true,
                     },
                 },
             },
@@ -394,21 +475,22 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271217,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271209,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271210,
-                        newInForever = false,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "The Baron",
+                    zhCN = "男爵",
                 },
                 level = 17,
                 npcID = 250660,
@@ -416,18 +498,55 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 271206,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271205,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 271204,
-                        newInForever = false,
+                        newInForever = true,
                     },
                     {
                         id = 280438,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Trash mobs",
+                    zhCN = "小怪",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 286980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286979,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 268535,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286981,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286977,
+                        newInForever = true,
+                    },
+                    {
+                        id = 4410,
+                        newInForever = false,
                     },
                 },
             },
@@ -495,6 +614,26 @@ ns.Data.dungeons = {
                         id = 273289,
                         newInForever = true,
                     },
+                    {
+                        id = 251363,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251362,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251364,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253906,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252774,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -535,6 +674,18 @@ ns.Data.dungeons = {
                     {
                         id = 2592,
                     },
+                    {
+                        id = 251360,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253902,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252776,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -558,6 +709,26 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 273297,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273086,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252777,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252778,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252782,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253904,
                         newInForever = true,
                     },
                 },
@@ -588,6 +759,22 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 284715,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252779,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252781,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251340,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251342,
                         newInForever = true,
                     },
                 },
@@ -655,6 +842,38 @@ ns.Data.dungeons = {
                     {
                         id = 3637,
                     },
+                    {
+                        id = 253940,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252799,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252800,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252801,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252803,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253948,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251349,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -691,11 +910,20 @@ ns.Data.dungeons = {
                     {
                         id = 273102,
                     },
+                    {
+                        id = 253910,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253912,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Miner Johnson",
+                    zhCN = "矿工约翰森",
                 },
                 level = 19,
                 npcID = 3586,
@@ -712,11 +940,20 @@ ns.Data.dungeons = {
                         rate = 56.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251341,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253910,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Sneed's Shredder",
+                    zhCN = "斯尼德的伐木机",
                 },
                 level = 20,
                 npcID = 642,
@@ -742,6 +979,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Defias Gunpowder",
+                    zhCN = "迪菲亚火药",
                 },
                 lootOnly = true,
                 items = {
@@ -754,6 +992,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -826,11 +1065,109 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
                     {
                         id = 8492,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251361,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251343,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251344,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252771,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252772,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252773,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252775,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251345,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251348,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251383,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252797,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253942,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253944,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253946,
+                        newInForever = true,
                     },
                 },
             },
@@ -898,6 +1235,14 @@ ns.Data.dungeons = {
                         id = 273088,
                         newInForever = true,
                     },
+                    {
+                        id = 273098,
+                        newInForever = true,
+                    },
+                    {
+                        id = 9739,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -924,6 +1269,18 @@ ns.Data.dungeons = {
                         rate = 55.0,
                         newInForever = false,
                     },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252778,
+                        newInForever = true,
+                    },
+                    {
+                        id = 9738,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -947,6 +1304,10 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 273084,
+                    },
+                    {
+                        id = 251343,
+                        newInForever = true,
                     },
                 },
             },
@@ -973,6 +1334,22 @@ ns.Data.dungeons = {
                         id = 273089,
                         newInForever = true,
                     },
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 9740,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251348,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -996,6 +1373,14 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 273137,
+                    },
+                    {
+                        id = 253944,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
                     },
                 },
             },
@@ -1028,6 +1413,14 @@ ns.Data.dungeons = {
                         rate = 23.0,
                         newInForever = false,
                     },
+                    {
+                        id = 273087,
+                        newInForever = true,
+                    },
+                    {
+                        id = 9741,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -1053,6 +1446,18 @@ ns.Data.dungeons = {
                         id = 6629,
                         rate = 20.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
                     },
                 },
             },
@@ -1090,6 +1495,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Deviate Faerie Dragon",
+                    zhCN = "变异精灵龙",
                 },
                 level = 20,
                 npcID = 5912,
@@ -1106,11 +1512,32 @@ ns.Data.dungeons = {
                         rate = 45.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252781,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252772,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252775,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253906,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253910,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -1124,11 +1551,45 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
                     {
                         id = 10413,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252782,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253940,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253946,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253942,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253948,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252798,
+                        newInForever = true,
                     },
                 },
             },
@@ -1218,6 +1679,14 @@ ns.Data.dungeons = {
                         rate = 42.0,
                         newInForever = false,
                     },
+                    {
+                        id = 273096,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251345,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1246,6 +1715,26 @@ ns.Data.dungeons = {
                     {
                         id = 276631,
                     },
+                    {
+                        id = 4410,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1270,6 +1759,22 @@ ns.Data.dungeons = {
                     {
                         id = 273643,
                     },
+                    {
+                        id = 273105,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1293,6 +1798,14 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 273645,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252797,
                         newInForever = true,
                     },
                 },
@@ -1320,6 +1833,10 @@ ns.Data.dungeons = {
                         id = 273646,
                         newInForever = true,
                     },
+                    {
+                        id = 251380,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1340,6 +1857,10 @@ ns.Data.dungeons = {
                         id = 6314,
                         rate = 39.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 273647,
+                        newInForever = true,
                     },
                 },
             },
@@ -1367,11 +1888,16 @@ ns.Data.dungeons = {
                         rate = 18.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Fel Steed / Shadow Charger",
+                    zhCN = "地狱战马 / 暗影军马",
                 },
                 level = "20-21",
                 npcID = 3864,
@@ -1388,11 +1914,132 @@ ns.Data.dungeons = {
                         rate = 19.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251341,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251362,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251363,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251364,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252781,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252782,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253902,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253904,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253906,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253910,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253912,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251381,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251382,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252799,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252801,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252803,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253940,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253946,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253948,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251340,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251342,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251343,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251344,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252771,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252772,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252773,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252774,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252775,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252776,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Deathsworn Captain",
+                    zhCN = "死亡之誓",
                 },
                 level = 25,
                 npcID = 3872,
@@ -1409,11 +2056,16 @@ ns.Data.dungeons = {
                         rate = 58.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Arugal's Voidwalker",
+                    zhCN = "阿鲁高的虚空行者",
                 },
                 level = "24-25",
                 npcID = 4627,
@@ -1430,6 +2082,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -1498,11 +2151,100 @@ ns.Data.dungeons = {
                         rate = 7.8,
                         newInForever = false,
                     },
+                    {
+                        id = 251340,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251342,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251343,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251344,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251345,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251348,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251349,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252772,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252773,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252775,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252776,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252797,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253904,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253906,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253908,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Jordan's Smithing Hammer",
+                    zhCN = "乔丹的铁锤",
                 },
                 lootOnly = true,
                 items = {
@@ -1515,6 +2257,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "The Book of Ur",
+                    zhCN = "乌尔之书",
                 },
                 lootOnly = true,
                 items = {
@@ -1527,6 +2270,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -1568,6 +2312,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Sever",
+                    zhCN = "塞沃尔",
                 },
                 npcID = 14682,
                 lootOnly = true,
@@ -1577,6 +2322,27 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 23171,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253942,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253944,
+                        newInForever = true,
                     },
                 },
             },
@@ -1623,6 +2389,22 @@ ns.Data.dungeons = {
                     {
                         id = 273839,
                     },
+                    {
+                        id = 251382,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252801,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253940,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253942,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1652,6 +2434,22 @@ ns.Data.dungeons = {
                     {
                         id = 252798,
                     },
+                    {
+                        id = 251383,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253944,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251348,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252797,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1662,12 +2460,74 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 6906,
+                        rate = 44.0,
+                        newInForever = false,
                     },
                     {
                         id = 6905,
+                        rate = 47.0,
+                        newInForever = false,
                     },
                     {
                         id = 1470,
+                        rate = 11.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 273840,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273141,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251375,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251377,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252821,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252825,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
                     },
                 },
             },
@@ -1682,6 +2542,34 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273843,
+                    },
+                    {
+                        id = 273841,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273842,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
                     },
                 },
             },
@@ -1709,6 +2597,18 @@ ns.Data.dungeons = {
                         rate = 34.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1732,6 +2632,34 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 273846,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252823,
+                        newInForever = true,
                     },
                 },
             },
@@ -1759,37 +2687,52 @@ ns.Data.dungeons = {
                         rate = 20.0,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Gelihast",
-                },
-                level = 26,
-                npcID = 6243,
-                displayID = 1773,
-                lootOnly = true,
-                items = {
                     {
-                        id = 6906,
-                        rate = 44.0,
-                        newInForever = false,
+                        id = 252455,
+                        newInForever = true,
                     },
                     {
-                        id = 6905,
-                        rate = 47.0,
-                        newInForever = false,
+                        id = 252512,
+                        newInForever = true,
                     },
                     {
-                        id = 1470,
-                        rate = 11.0,
-                        newInForever = false,
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251376,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251378,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252824,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Baron Aquanis",
+                    zhCN = "阿奎尼斯男爵",
                 },
                 level = 28,
                 npcID = 12876,
@@ -1801,11 +2744,16 @@ ns.Data.dungeons = {
                         rate = 93.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -1874,6 +2822,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -1909,6 +2858,147 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 2271,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251384,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252800,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253946,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251381,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251380,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252803,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251345,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251349,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253948,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252802,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252799,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251379,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251350,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251351,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
                     },
                 },
             },
@@ -1953,6 +3043,40 @@ ns.Data.dungeons = {
                     enUS = "Targorr the Dread",
                     zhCN = "可怕的塔格尔",
                 },
+                items = {
+                    {
+                        id = 273804,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273805,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273806,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251380,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251382,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253942,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251345,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251349,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
@@ -1968,6 +3092,42 @@ ns.Data.dungeons = {
                         rate = 0.9,
                         newInForever = false,
                     },
+                    {
+                        id = 273808,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273807,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251379,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252825,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1975,11 +3135,83 @@ ns.Data.dungeons = {
                     enUS = "Hamhock",
                     zhCN = "哈姆霍克",
                 },
+                items = {
+                    {
+                        id = 273809,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273810,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273811,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251377,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "Dextren Ward",
                     zhCN = "迪克斯特·瓦德",
+                },
+                items = {
+                    {
+                        id = 273817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251375,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251376,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252821,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -1987,10 +3219,57 @@ ns.Data.dungeons = {
                     enUS = "Bazil Thredd",
                     zhCN = "巴吉尔·特雷德",
                 },
+                items = {
+                    {
+                        id = 273824,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273825,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273827,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273829,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252824,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "Bruegal Ironknuckle",
+                    zhCN = "布鲁高·铁拳",
                 },
                 level = 25,
                 npcID = 1720,
@@ -2017,6 +3296,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -2025,16 +3305,142 @@ ns.Data.dungeons = {
                         rate = 0.97,
                         newInForever = false,
                     },
+                    {
+                        id = 274092,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
                     {
                         id = 1076,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251346,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251347,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251348,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252792,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252793,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252794,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252795,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252796,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252797,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253938,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253940,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253944,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253946,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253948,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251350,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251351,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
                     },
                 },
             },
@@ -2064,6 +3470,28 @@ ns.Data.dungeons = {
                     enUS = "Roogug",
                     zhCN = "鲁古格",
                 },
+                items = {
+                    {
+                        id = 274155,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274152,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274149,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 6841,
+                        newInForever = false,
+                    },
+                },
             },
             {
                 name = {
@@ -2078,6 +3506,30 @@ ns.Data.dungeons = {
                         id = 6681,
                         rate = 48.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274158,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274159,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
                     },
                 },
             },
@@ -2105,6 +3557,18 @@ ns.Data.dungeons = {
                         rate = 43.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -2126,6 +3590,34 @@ ns.Data.dungeons = {
                         rate = 62.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274161,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251379,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252821,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -2146,6 +3638,30 @@ ns.Data.dungeons = {
                         id = 6690,
                         rate = 62.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274160,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251378,
+                        newInForever = true,
                     },
                 },
             },
@@ -2178,11 +3694,36 @@ ns.Data.dungeons = {
                         rate = 33.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252515,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273103,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274463,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Razorfen Spearhide",
+                    zhCN = "剃刀沼泽刺鬃守卫",
                 },
                 level = 27,
                 npcID = 4438,
@@ -2199,6 +3740,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Blind Hunter",
+                    zhCN = "盲眼猎手",
                 },
                 level = 27,
                 npcID = 4425,
@@ -2225,6 +3767,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Earthcaller Halmgar",
+                    zhCN = "唤地者哈穆加",
                 },
                 level = 27,
                 npcID = 4842,
@@ -2241,11 +3784,20 @@ ns.Data.dungeons = {
                         rate = 45.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -2309,11 +3861,17 @@ ns.Data.dungeons = {
                         rate = 61.0,
                         newInForever = false,
                     },
+                    {
+                        id = 6681,
+                        rate = 53.3,
+                        newInForever = false,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -2346,6 +3904,83 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 1975,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251350,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251351,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
                     },
                 },
             },
@@ -2397,6 +4032,14 @@ ns.Data.dungeons = {
                         id = 9445,
                         rate = 8.8,
                         newInForever = false,
+                    },
+                    {
+                        id = 274043,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274042,
+                        newInForever = true,
                     },
                 },
             },
@@ -2455,6 +4098,10 @@ ns.Data.dungeons = {
                         rate = 79.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -2475,6 +4122,14 @@ ns.Data.dungeons = {
                         id = 9450,
                         rate = 65.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274068,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274049,
+                        newInForever = true,
                     },
                 },
             },
@@ -2531,11 +4186,16 @@ ns.Data.dungeons = {
                         rate = 18.0,
                         newInForever = false,
                     },
+                    {
+                        id = 4410,
+                        newInForever = false,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Techbot",
+                    zhCN = "尖端机器人",
                 },
                 level = 26,
                 npcID = 6231,
@@ -2552,6 +4212,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Dark Iron Ambassador",
+                    zhCN = "黑铁大使",
                 },
                 level = 28,
                 npcID = 6228,
@@ -2573,11 +4234,16 @@ ns.Data.dungeons = {
                         rate = 21.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -2676,6 +4342,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -2741,6 +4408,127 @@ ns.Data.dungeons = {
                     },
                 },
             },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251350,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251351,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
+                    },
+                    {
+                        id = 7091,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4408,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4409,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4412,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4414,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4416,
+                        newInForever = false,
+                    },
+                    {
+                        id = 4417,
+                        newInForever = false,
+                    },
+                    {
+                        id = 6672,
+                        newInForever = false,
+                    },
+                    {
+                        id = 6716,
+                        newInForever = false,
+                    },
+                    {
+                        id = 7192,
+                        newInForever = false,
+                    },
+                    {
+                        id = 7560,
+                        newInForever = false,
+                    },
+                },
+            },
         },
         quests = {
             2841,
@@ -2770,9 +4558,9 @@ ns.Data.dungeons = {
         siteSlug = "excavation-site-wetlands",
         kind = "dungeon",
         instanceID = 2998,
-        levels = { 26, 29 },
+        levels = { 26, 33 },
         levelMin = 26,
-        levelMax = 29,
+        levelMax = 33,
         name = {
             enUS = "Excavation Site: Wetlands",
             zhCN = "挖掘场：湿地",
@@ -2793,12 +4581,15 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273023,
+                        newInForever = true,
                     },
                     {
                         id = 273022,
+                        newInForever = true,
                     },
                     {
                         id = 273024,
+                        newInForever = true,
                     },
                 },
             },
@@ -2812,21 +4603,35 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273025,
+                        newInForever = true,
                     },
                     {
                         id = 273027,
+                        newInForever = true,
                     },
                     {
                         id = 273026,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273106,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Highland Horror",
+                    zhCN = "高地惊魂",
                 },
                 level = 24,
                 npcID = 260808,
+                items = {
+                    {
+                        id = 270180,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
@@ -2838,15 +4643,72 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273029,
+                        newInForever = true,
                     },
                     {
                         id = 273028,
+                        newInForever = true,
                     },
                     {
                         id = 273030,
+                        newInForever = true,
                     },
                     {
                         id = 270865,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273097,
+                        newInForever = true,
+                    },
+                    {
+                        id = 270866,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Trash mobs",
+                    zhCN = "小怪",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 287068,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286983,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286984,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286985,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286986,
+                        newInForever = true,
+                    },
+                    {
+                        id = 11150,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14639,
+                        newInForever = false,
+                    },
+                    {
+                        id = 264208,
+                        newInForever = true,
                     },
                 },
             },
@@ -2873,9 +4735,9 @@ ns.Data.dungeons = {
         siteSlug = "city-of-dalaran",
         kind = "dungeon",
         instanceID = 2959,
-        levels = { 28, 33 },
+        levels = { 28, 35 },
         levelMin = 28,
-        levelMax = 33,
+        levelMax = 35,
         name = {
             enUS = "City of Dalaran",
             zhCN = "达拉然城",
@@ -2891,12 +4753,18 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273034,
+                        rate = 34.0,
+                        newInForever = true,
                     },
                     {
                         id = 273031,
+                        rate = 31.0,
+                        newInForever = true,
                     },
                     {
                         id = 273035,
+                        rate = 35.0,
+                        newInForever = true,
                     },
                 },
             },
@@ -2910,12 +4778,18 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273038,
+                        rate = 28.0,
+                        newInForever = true,
                     },
                     {
                         id = 273039,
+                        rate = 35.0,
+                        newInForever = true,
                     },
                     {
                         id = 273037,
+                        rate = 37.0,
+                        newInForever = true,
                     },
                 },
             },
@@ -2928,12 +4802,22 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273041,
+                        rate = 31.0,
+                        newInForever = true,
                     },
                     {
                         id = 273042,
+                        rate = 29.0,
+                        newInForever = true,
                     },
                     {
                         id = 273040,
+                        rate = 40.0,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273048,
+                        newInForever = true,
                     },
                 },
             },
@@ -2954,15 +4838,23 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273047,
+                        rate = 31.0,
+                        newInForever = true,
                     },
                     {
                         id = 273046,
+                        rate = 29.0,
+                        newInForever = true,
                     },
                     {
                         id = 273048,
+                        rate = 40.0,
+                        newInForever = true,
                     },
                     {
                         id = 273099,
+                        rate = 9.3,
+                        newInForever = true,
                     },
                 },
             },
@@ -2976,15 +4868,23 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273049,
+                        rate = 38.0,
+                        newInForever = true,
                     },
                     {
                         id = 273051,
+                        rate = 37.0,
+                        newInForever = true,
                     },
                     {
                         id = 273052,
+                        rate = 24.0,
+                        newInForever = true,
                     },
                     {
                         id = 273103,
+                        rate = 6.4,
+                        newInForever = true,
                     },
                 },
             },
@@ -2998,12 +4898,18 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273054,
+                        rate = 32.0,
+                        newInForever = true,
                     },
                     {
                         id = 273055,
+                        rate = 54.0,
+                        newInForever = true,
                     },
                     {
                         id = 273053,
+                        rate = 14.0,
+                        newInForever = true,
                     },
                 },
             },
@@ -3017,12 +4923,18 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 273036,
+                        rate = 27.0,
+                        newInForever = true,
                     },
                     {
                         id = 273032,
+                        rate = 42.0,
+                        newInForever = true,
                     },
                     {
                         id = 273033,
+                        rate = 30.0,
+                        newInForever = true,
                     },
                 },
             },
@@ -3036,17 +4948,78 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Arcanic Enigma",
+                    zhCN = "奥术之谜",
                 },
                 lootOnly = true,
                 items = {
                     {
                         id = 273045,
+                        newInForever = true,
                     },
                     {
                         id = 273044,
+                        newInForever = true,
                     },
                     {
                         id = 273043,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Trash mobs",
+                    zhCN = "小怪",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 276160,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276158,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286987,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286989,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286988,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286992,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286995,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286994,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286991,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286990,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286993,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286996,
+                        newInForever = true,
                     },
                 },
             },
@@ -3108,11 +5081,36 @@ ns.Data.dungeons = {
                         rate = 52.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274290,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Azshir the Sleepless",
+                    zhCN = "永醒的艾希尔",
                 },
                 level = 32,
                 npcID = 6490,
@@ -3133,11 +5131,20 @@ ns.Data.dungeons = {
                         rate = 34.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Fallen Champion",
+                    zhCN = "死灵勇士",
                 },
                 level = 32,
                 npcID = 6488,
@@ -3158,11 +5165,20 @@ ns.Data.dungeons = {
                         rate = 18.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252820,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252456,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Ironspine",
+                    zhCN = "铁脊死灵",
                 },
                 level = 32,
                 npcID = 6489,
@@ -3182,6 +5198,10 @@ ns.Data.dungeons = {
                         id = 7686,
                         rate = 42.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 252820,
+                        newInForever = true,
                     },
                 },
             },
@@ -3204,11 +5224,50 @@ ns.Data.dungeons = {
                         rate = 48.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252455,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274291,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252822,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252513,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252514,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Scorn",
+                    zhCN = "瑟克恩",
+                },
+                npcID = 14693,
+                items = {
+                    {
+                        id = 23169,
+                    },
+                    {
+                        id = 23170,
+                    },
+                    {
+                        id = 23168,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -3349,29 +5408,92 @@ ns.Data.dungeons = {
                         rate = 2.3,
                         newInForever = false,
                     },
+                    {
+                        id = 255730,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
-                    enUS = "Scorn",
+                    enUS = "Plans",
+                    zhCN = "图纸",
                 },
-                npcID = 14693,
-                lootOnly = true,
                 items = {
                     {
-                        id = 23169,
+                        id = 251350,
+                        newInForever = true,
                     },
                     {
-                        id = 23170,
+                        id = 251351,
+                        newInForever = true,
                     },
                     {
-                        id = 23168,
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Headless Horseman",
+                    zhCN = "无头骑士",
                 },
                 npcID = 23682,
                 lootOnly = true,
@@ -3481,6 +5603,14 @@ ns.Data.dungeons = {
                         rate = 25.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274292,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252512,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -3515,11 +5645,20 @@ ns.Data.dungeons = {
                     {
                         id = 34227,
                     },
+                    {
+                        id = 274293,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274294,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -3660,16 +5799,181 @@ ns.Data.dungeons = {
                         rate = 2.3,
                         newInForever = false,
                     },
+                    {
+                        id = 255730,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Doan's Strongbox",
+                    zhCN = "杜安的保险箱",
                 },
                 items = {
                     {
                         id = 7146,
                         newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                items = {
+                    {
+                        id = 273109,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251350,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251351,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251352,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251353,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251354,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252814,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252815,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252816,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252817,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252818,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252819,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253976,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253978,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253980,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253982,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253984,
+                        newInForever = true,
+                    },
+                    {
+                        id = 253986,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252846,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252897,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254044,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254046,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
                     },
                 },
             },
@@ -3718,6 +6022,18 @@ ns.Data.dungeons = {
                         rate = 30.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -3738,6 +6054,18 @@ ns.Data.dungeons = {
                         id = 10760,
                         rate = 63.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274380,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252846,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252897,
+                        newInForever = true,
                     },
                 },
             },
@@ -3765,6 +6093,14 @@ ns.Data.dungeons = {
                         rate = 33.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -3791,6 +6127,22 @@ ns.Data.dungeons = {
                         rate = 20.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -3811,6 +6163,18 @@ ns.Data.dungeons = {
                         id = 10772,
                         rate = 50.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274385,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
                     },
                 },
             },
@@ -3848,11 +6212,20 @@ ns.Data.dungeons = {
                         rate = 27.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274381,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -3912,6 +6285,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Henry Stern",
+                    zhCN = "亨利·斯特恩",
                 },
                 npcID = 8696,
                 displayID = 8029,
@@ -3930,6 +6304,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Lady Falther'ess",
+                    zhCN = "法瑟蕾丝夫人",
                 },
                 npcID = 14686,
                 lootOnly = true,
@@ -3942,13 +6317,55 @@ ns.Data.dungeons = {
                     },
                 },
             },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254046,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254044,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                },
+            },
         },
-        quests = { 3341, 3523, 3525, 3636, 6626, 96773, 97196 },
+        quests = { 3341, 3523, 3525, 3636, 6626, 93604, 96773, 97196 },
     },
     {
         slug = "drowned-city",
         siteSlug = "drowned-city",
         kind = "dungeon",
+        instanceID = 2970,
         levels = { 35, 40 },
         levelMin = 35,
         levelMax = 40,
@@ -3963,6 +6380,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Zul'Alai",
+                    zhCN = "祖拉莱",
                 },
                 displayID = 270882,
                 items = {
@@ -3990,6 +6408,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Var'Taka",
+                    zhCN = "瓦尔塔卡",
                 },
                 displayID = 270883,
                 items = {
@@ -4012,6 +6431,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Captain Dreadrise",
+                    zhCN = "德雷德莱斯船长",
                 },
                 displayID = 270884,
                 items = {
@@ -4035,12 +6455,32 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Deathless Marrow",
+                    zhCN = "不死守护者",
                 },
                 displayID = 270885,
+                items = {
+                    {
+                        id = 274607,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274606,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274614,
+                        newInForever = true,
+                    },
+                    {
+                        id = 271718,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "Primeval Elemental",
+                    zhCN = "原始元素",
                 },
                 displayID = 270887,
                 items = {
@@ -4063,6 +6503,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Min'loth the Serpent",
+                    zhCN = "毒蛇明洛斯",
                 },
                 displayID = 270886,
                 items = {
@@ -4085,6 +6526,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Gill",
+                    zhCN = "吉尔",
                 },
                 displayID = 270888,
                 lootOnly = true,
@@ -4102,6 +6544,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Umbra",
+                    zhCN = "乌姆布拉",
                 },
                 displayID = 264172,
                 lootOnly = true,
@@ -4119,6 +6562,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Pyromancer Braxton",
+                    zhCN = "“炎术师”布拉克斯顿",
                 },
                 displayID = 260468,
                 lootOnly = true,
@@ -4136,31 +6580,8 @@ ns.Data.dungeons = {
             },
             {
                 name = {
-                    enUS = "Deathless Guardians",
-                },
-                lootOnly = true,
-                items = {
-                    {
-                        id = 274607,
-                        newInForever = true,
-                    },
-                    {
-                        id = 274606,
-                        newInForever = true,
-                    },
-                    {
-                        id = 274614,
-                        newInForever = true,
-                    },
-                    {
-                        id = 271718,
-                        newInForever = true,
-                    },
-                },
-            },
-            {
-                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -4174,6 +6595,34 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 287005,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286998,
+                        newInForever = true,
+                    },
+                    {
+                        id = 286999,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287000,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287001,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287003,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287004,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287006,
                         newInForever = true,
                     },
                 },
@@ -4233,12 +6682,99 @@ ns.Data.dungeons = {
                         rate = 23.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252846,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "The Lost Dwarves",
                     zhCN = "失踪的矮人",
+                },
+                items = {
+                    {
+                        id = 9394,
+                        rate = 8.2,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9398,
+                        rate = 80.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 2459,
+                        rate = 43.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9401,
+                        rate = 9.3,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9399,
+                        rate = 88.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9400,
+                        rate = 40.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9404,
+                        rate = 13.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 9403,
+                        rate = 78.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 1177,
+                        rate = 85.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 7740,
+                        newInForever = false,
+                    },
+                    {
+                        id = 7453,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252897,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -4265,6 +6801,14 @@ ns.Data.dungeons = {
                         rate = 21.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274484,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -4279,6 +6823,18 @@ ns.Data.dungeons = {
                     {
                         id = 8053,
                         newInForever = false,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
                     },
                 },
             },
@@ -4300,6 +6856,14 @@ ns.Data.dungeons = {
                         id = 9410,
                         rate = 48.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274431,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
                     },
                 },
             },
@@ -4332,6 +6896,18 @@ ns.Data.dungeons = {
                         rate = 20.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252897,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254044,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -4362,6 +6938,18 @@ ns.Data.dungeons = {
                         id = 7670,
                         newInForever = false,
                     },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -4388,89 +6976,16 @@ ns.Data.dungeons = {
                         rate = 13.0,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Eric \"The Swift\"",
-                },
-                level = 39,
-                npcID = 6907,
-                displayID = 5708,
-                lootOnly = true,
-                items = {
                     {
-                        id = 9394,
-                        rate = 8.2,
-                        newInForever = false,
-                    },
-                    {
-                        id = 9398,
-                        rate = 80.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 2459,
-                        rate = 43.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Baelog",
-                },
-                level = 39,
-                npcID = 6906,
-                displayID = 5710,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 9401,
-                        rate = 9.3,
-                        newInForever = false,
-                    },
-                    {
-                        id = 9399,
-                        rate = 88.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 9400,
-                        rate = 40.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Olaf",
-                },
-                level = 39,
-                npcID = 6908,
-                displayID = 5709,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 9404,
-                        rate = 13.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 9403,
-                        rate = 78.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 1177,
-                        rate = 85.0,
-                        newInForever = false,
+                        id = 274432,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -4583,23 +7098,20 @@ ns.Data.dungeons = {
                         id = 9391,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Baelog's Chest",
-                },
-                lootOnly = true,
-                items = {
                     {
-                        id = 7740,
+                        id = 7990,
                         newInForever = false,
+                    },
+                    {
+                        id = 264213,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Conspicuous Urn",
+                    zhCN = "显眼的骨灰罐",
                 },
                 lootOnly = true,
                 items = {
@@ -4612,6 +7124,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Shadowforge Cache",
+                    zhCN = "暗炉宝箱",
                 },
                 lootOnly = true,
                 items = {
@@ -4624,6 +7137,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Tablet of Will",
+                    zhCN = "意志石板",
                 },
                 lootOnly = true,
                 items = {
@@ -4636,6 +7150,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -4710,6 +7225,59 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 9391,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254100,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252871,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254096,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254106,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252870,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252919,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251405,
+                        newInForever = true,
                     },
                 },
             },
@@ -4801,11 +7369,20 @@ ns.Data.dungeons = {
                         rate = 14.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274295,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254044,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -4950,6 +7527,94 @@ ns.Data.dungeons = {
                         rate = 2.1,
                         newInForever = false,
                     },
+                    {
+                        id = 255730,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                items = {
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252846,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252897,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254046,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
+                    },
                 },
             },
         },
@@ -4999,11 +7664,16 @@ ns.Data.dungeons = {
                         rate = 32.0,
                         newInForever = false,
                     },
+                    {
+                        id = 254044,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Scarlet Commander Mograine",
+                    zhCN = "血色十字军指挥官莫格莱尼",
                 },
                 level = 40,
                 npcID = 3976,
@@ -5055,11 +7725,16 @@ ns.Data.dungeons = {
                         rate = 19.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252846,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -5200,6 +7875,90 @@ ns.Data.dungeons = {
                         rate = 2.3,
                         newInForever = false,
                     },
+                    {
+                        id = 255730,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                items = {
+                    {
+                        id = 251398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251401,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252897,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254042,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254046,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
+                    },
                 },
             },
         },
@@ -5209,6 +7968,7 @@ ns.Data.dungeons = {
         slug = "kroldok-stronghold",
         siteSlug = "kroldok-stronghold",
         kind = "dungeon",
+        instanceID = 3039,
         levels = { 40, 45 },
         levelMin = 40,
         levelMax = 45,
@@ -5223,6 +7983,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Slavecrusher Grox",
+                    zhCN = "碎奴者格罗克斯",
                 },
                 displayID = 258966,
                 items = {
@@ -5244,6 +8005,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Twilight Commander Zarmok",
+                    zhCN = "暮光指挥官扎尔莫克",
                 },
                 displayID = 258972,
                 items = {
@@ -5269,6 +8031,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Handler Ashka",
+                    zhCN = "驯兽师阿什卡",
                 },
                 displayID = 259281,
                 items = {
@@ -5286,6 +8049,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Nar'gurk",
+                    zhCN = "纳古克",
                 },
                 displayID = 258964,
                 items = {
@@ -5307,6 +8071,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Overseer Mugg",
+                    zhCN = "监工莫格",
                 },
                 displayID = 258968,
                 items = {
@@ -5331,6 +8096,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Bossman Toof",
+                    zhCN = "头目图夫",
                 },
                 displayID = 264773,
                 lootOnly = true,
@@ -5349,6 +8115,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Kroog",
+                    zhCN = "克鲁格",
                 },
                 lootOnly = true,
                 items = {
@@ -5365,6 +8132,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -5392,11 +8160,26 @@ ns.Data.dungeons = {
                         id = 287007,
                         newInForever = true,
                     },
+                    {
+                        id = 287009,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287011,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287015,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287016,
+                        newInForever = true,
+                    },
                 },
             },
         },
         quests = {
-            94744,
             94968,
             94969,
             94972,
@@ -5410,6 +8193,7 @@ ns.Data.dungeons = {
             94984,
             94997,
             94998,
+            95056,
             96771,
         },
     },
@@ -5450,6 +8234,18 @@ ns.Data.dungeons = {
                         rate = 49.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274653,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274651,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274652,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -5470,6 +8266,14 @@ ns.Data.dungeons = {
                         id = 9467,
                         rate = 46.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274657,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254098,
+                        newInForever = true,
                     },
                 },
             },
@@ -5502,6 +8306,10 @@ ns.Data.dungeons = {
                         rate = 35.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251407,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -5517,6 +8325,18 @@ ns.Data.dungeons = {
                         id = 10660,
                         rate = 44.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274641,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274639,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274638,
+                        newInForever = true,
                     },
                 },
             },
@@ -5539,6 +8359,10 @@ ns.Data.dungeons = {
                         rate = 35.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274642,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -5554,6 +8378,18 @@ ns.Data.dungeons = {
                         id = 9471,
                         rate = 39.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 274644,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274645,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274643,
+                        newInForever = true,
                     },
                 },
             },
@@ -5622,11 +8458,16 @@ ns.Data.dungeons = {
                         rate = 23.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252918,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Sandarr Dunereaver",
+                    zhCN = "杉达尔·沙掠者",
                 },
                 level = 45,
                 npcID = 10080,
@@ -5638,11 +8479,52 @@ ns.Data.dungeons = {
                         rate = 4.9,
                         newInForever = false,
                     },
+                    {
+                        id = 274660,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274659,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252843,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252847,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252898,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254048,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Dustwraith",
+                    zhCN = "灰尘怨灵",
                 },
                 level = 46,
                 npcID = 10081,
@@ -5654,11 +8536,20 @@ ns.Data.dungeons = {
                         rate = 22.0,
                         newInForever = false,
                     },
+                    {
+                        id = 12469,
+                        newInForever = false,
+                    },
+                    {
+                        id = 254040,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Sandfury Executioner",
+                    zhCN = "沙怒刽子手",
                 },
                 level = 46,
                 npcID = 7274,
@@ -5670,11 +8561,20 @@ ns.Data.dungeons = {
                         rate = 77.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274654,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274655,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Sergeant Bly",
+                    zhCN = "布莱中士",
                 },
                 level = 45,
                 npcID = 7604,
@@ -5691,11 +8591,36 @@ ns.Data.dungeons = {
                         rate = 0.01,
                         newInForever = false,
                     },
+                    {
+                        id = 274646,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274647,
+                        newInForever = true,
+                    },
+                    {
+                        id = 274648,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252896,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Zerillis",
+                    zhCN = "泽雷利斯",
                 },
                 level = 45,
                 npcID = 10082,
@@ -5707,11 +8632,32 @@ ns.Data.dungeons = {
                         rate = 18.0,
                         newInForever = false,
                     },
+                    {
+                        id = 274658,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252844,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252845,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252899,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254038,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -5765,10 +8711,87 @@ ns.Data.dungeons = {
                         rate = 1.4,
                         newInForever = false,
                     },
+                    {
+                        id = 3395,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 254096,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252871,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254106,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252867,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252869,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252920,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252870,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251403,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251405,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251400,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254102,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252919,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254100,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251402,
+                        newInForever = true,
+                    },
                 },
             },
         },
-        quests = { 2768, 2770, 2846, 2865, 2936, 2991, 3042, 3527, 96770 },
+        quests = { 2768, 2770, 2846, 2865, 2936, 2991, 3042, 3527, 96770, 96775 },
     },
     {
         slug = "maraudon",
@@ -5811,6 +8834,10 @@ ns.Data.dungeons = {
                         id = 17744,
                         rate = 36.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 254096,
+                        newInForever = true,
                     },
                 },
             },
@@ -5895,6 +8922,10 @@ ns.Data.dungeons = {
                         rate = 28.0,
                         newInForever = false,
                     },
+                    {
+                        id = 275864,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -5952,6 +8983,14 @@ ns.Data.dungeons = {
                         rate = 25.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252921,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254100,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -5977,6 +9016,18 @@ ns.Data.dungeons = {
                         id = 17730,
                         rate = 24.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 252867,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254100,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254106,
+                        newInForever = true,
                     },
                 },
             },
@@ -6034,6 +9085,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Veng",
+                    zhCN = "温格",
                 },
                 npcID = 13738,
                 displayID = 9418,
@@ -6049,6 +9101,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Maraudos",
+                    zhCN = "玛拉多斯",
                 },
                 npcID = 13739,
                 displayID = 9441,
@@ -6064,6 +9117,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Meshlok the Harvester",
+                    zhCN = "收割者麦什洛克",
                 },
                 level = 48,
                 npcID = 12237,
@@ -6085,11 +9139,20 @@ ns.Data.dungeons = {
                         rate = 32.0,
                         newInForever = false,
                     },
+                    {
+                        id = 251406,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254104,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "The Nameless Prophet",
+                    zhCN = "无名预言者",
                 },
                 npcID = 13718,
                 displayID = 9426,
@@ -6105,6 +9168,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Kolk",
+                    zhCN = "考尔克",
                 },
                 npcID = 13742,
                 displayID = 4860,
@@ -6120,6 +9184,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Gelk",
+                    zhCN = "吉尔克",
                 },
                 npcID = 13741,
                 displayID = 9427,
@@ -6135,6 +9200,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Magra",
+                    zhCN = "玛格拉",
                 },
                 npcID = 13740,
                 displayID = 9433,
@@ -6147,8 +9213,79 @@ ns.Data.dungeons = {
                     },
                 },
             },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252918,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251405,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252869,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252871,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251407,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254098,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252920,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252919,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254102,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251403,
+                        newInForever = true,
+                    },
+                },
+            },
         },
-        quests = { 7028, 7029, 7041, 7044, 7064, 7065, 7066, 7067, 7068, 7070, 93404, 93594 },
+        quests = {
+            7028,
+            7029,
+            7041,
+            7044,
+            7064,
+            7065,
+            7066,
+            7067,
+            7068,
+            7070,
+            93404,
+            93594,
+            96776,
+        },
     },
     {
         slug = "temple-of-atalhakkar",
@@ -6238,6 +9375,10 @@ ns.Data.dungeons = {
                         rate = 30.0,
                         newInForever = false,
                     },
+                    {
+                        id = 10663,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -6288,6 +9429,10 @@ ns.Data.dungeons = {
                         id = 10828,
                         rate = 16.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 252920,
+                        newInForever = true,
                     },
                 },
             },
@@ -6391,6 +9536,46 @@ ns.Data.dungeons = {
                         rate = 8.3,
                         newInForever = false,
                     },
+                    {
+                        id = 20019,
+                        newInForever = false,
+                    },
+                    {
+                        id = 20022,
+                        newInForever = false,
+                    },
+                    {
+                        id = 20025,
+                        newInForever = false,
+                    },
+                    {
+                        id = 20085,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251406,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251407,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252870,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252920,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254096,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254098,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -6493,6 +9678,30 @@ ns.Data.dungeons = {
                         rate = 9.2,
                         newInForever = false,
                     },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252867,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252921,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254102,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254104,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -6519,11 +9728,16 @@ ns.Data.dungeons = {
                         rate = 30.0,
                         newInForever = false,
                     },
+                    {
+                        id = 252870,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Balcony Minibosses",
+                    zhCN = "阳台小首领",
                 },
                 displayID = 6701,
                 lootOnly = true,
@@ -6578,6 +9792,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Spawn of Hakkar",
+                    zhCN = "哈卡的后代",
                 },
                 level = 49,
                 npcID = 5708,
@@ -6599,6 +9814,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Ogom the Wretched",
+                    zhCN = "可悲的奥戈姆",
                 },
                 level = 49,
                 npcID = 5711,
@@ -6625,6 +9841,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -6804,11 +10021,16 @@ ns.Data.dungeons = {
                         rate = 8.8,
                         newInForever = false,
                     },
+                    {
+                        id = 3395,
+                        newInForever = false,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -6865,6 +10087,178 @@ ns.Data.dungeons = {
                     },
                 },
             },
+            {
+                name = {
+                    enUS = "Loro",
+                    zhCN = "洛若尔",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10784,
+                        rate = 2.6,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Gasher",
+                    zhCN = "加什尔",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10786,
+                        rate = 8.3,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Mijan",
+                    zhCN = "米杉",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10785,
+                        rate = 5.7,
+                        newInForever = false,
+                    },
+                    {
+                        id = 10788,
+                        rate = 10.0,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Zolo",
+                    zhCN = "祖罗",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10787,
+                        rate = 7.0,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Zul'Lor",
+                    zhCN = "祖罗尔",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10786,
+                        rate = 8.3,
+                        newInForever = false,
+                    },
+                    {
+                        id = 10787,
+                        rate = 7.0,
+                        newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Hukku",
+                    zhCN = "胡库",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 10783,
+                        rate = 5.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 10785,
+                        rate = 5.7,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251406,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251407,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252867,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252921,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254098,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254100,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254106,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252919,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251403,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252918,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252869,
+                        newInForever = true,
+                    },
+                    {
+                        id = 251405,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273119,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252871,
+                        newInForever = true,
+                    },
+                },
+            },
         },
         quests = {
             1445,
@@ -6894,6 +10288,7 @@ ns.Data.dungeons = {
         slug = "alcaz-prison",
         siteSlug = "alcaz-prison",
         kind = "dungeon",
+        instanceID = 2994,
         levels = { 48, 53 },
         levelMin = 48,
         levelMax = 53,
@@ -6908,6 +10303,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Overseer Wrex",
+                    zhCN = "狱监雷克斯",
                 },
                 displayID = 255391,
                 items = {
@@ -6928,6 +10324,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Tidemistress Ca'zass",
+                    zhCN = "海潮主母卡扎斯",
                 },
                 displayID = 255997,
                 items = {
@@ -6952,6 +10349,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Katerina the Cleaner",
+                    zhCN = "清道夫卡特琳娜",
                 },
                 displayID = 257016,
                 items = {
@@ -6972,6 +10370,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "The Questioner",
+                    zhCN = "质问者",
                 },
                 displayID = 256236,
                 items = {
@@ -6996,6 +10395,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Blazeroar",
+                    zhCN = "烈焰咆哮者",
                 },
                 displayID = 255702,
                 items = {
@@ -7020,6 +10420,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -7039,11 +10440,34 @@ ns.Data.dungeons = {
                         id = 287020,
                         newInForever = true,
                     },
+                    {
+                        id = 287017,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287022,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287023,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287024,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287025,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287026,
+                        newInForever = true,
+                    },
                 },
             },
         },
         quests = {
-            95194,
             95262,
             95263,
             95309,
@@ -7185,12 +10609,177 @@ ns.Data.dungeons = {
                         rate = 9.1,
                         newInForever = false,
                     },
+                    {
+                        id = 252920,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254102,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254104,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Ring of Law",
                     zhCN = "秩序竞技场",
+                },
+                items = {
+                    {
+                        id = 11726,
+                        rate = 14.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22271,
+                        rate = 19.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22257,
+                        rate = 16.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22266,
+                        rate = 13.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11722,
+                        rate = 23.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11703,
+                        rate = 31.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22270,
+                        rate = 13.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11702,
+                        rate = 31.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11610,
+                        rate = 93.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11685,
+                        rate = 32.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11679,
+                        rate = 35.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11686,
+                        rate = 18.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11730,
+                        rate = 12.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11665,
+                        rate = 28.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11662,
+                        rate = 30.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11728,
+                        rate = 17.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11824,
+                        rate = 21.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11678,
+                        rate = 22.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11677,
+                        rate = 32.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11675,
+                        rate = 35.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11731,
+                        rate = 7.9,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11633,
+                        rate = 33.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11634,
+                        rate = 29.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11635,
+                        rate = 22.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11729,
+                        rate = 9.6,
+                        newInForever = false,
+                    },
+                    {
+                        id = 277117,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Theldren",
+                    zhCN = "塞尔德林",
+                },
+                level = 60,
+                npcID = 16059,
+                items = {
+                    {
+                        id = 22305,
+                    },
+                    {
+                        id = 22330,
+                    },
+                    {
+                        id = 22318,
+                    },
+                    {
+                        id = 22317,
+                    },
                 },
             },
             {
@@ -7226,6 +10815,14 @@ ns.Data.dungeons = {
                         id = 11207,
                         rate = 44.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 251404,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252918,
+                        newInForever = true,
                     },
                 },
             },
@@ -7334,6 +10931,10 @@ ns.Data.dungeons = {
                         id = 11842,
                         rate = 26.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 254096,
+                        newInForever = true,
                     },
                 },
             },
@@ -7445,6 +11046,28 @@ ns.Data.dungeons = {
                     enUS = "Hurley Blackbreath",
                     zhCN = "霍尔雷·黑须",
                 },
+                items = {
+                    {
+                        id = 18044,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18043,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22275,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11735,
+                        newInForever = false,
+                    },
+                    {
+                        id = 252868,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
@@ -7475,6 +11098,14 @@ ns.Data.dungeons = {
                         rate = 8.4,
                         newInForever = false,
                     },
+                    {
+                        id = 276879,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252918,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -7482,17 +11113,108 @@ ns.Data.dungeons = {
                     enUS = "Ribbly Screwspigot",
                     zhCN = "雷布里·斯库比格特",
                 },
+                items = {
+                    {
+                        id = 11612,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11742,
+                        newInForever = false,
+                    },
+                    {
+                        id = 2662,
+                        newInForever = false,
+                    },
+                    {
+                        id = 2663,
+                        newInForever = false,
+                    },
+                    {
+                        id = 254106,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "Plugger Spazzring",
                     zhCN = "普拉格",
                 },
+                items = {
+                    {
+                        id = 12793,
+                        newInForever = false,
+                    },
+                    {
+                        id = 12791,
+                        newInForever = false,
+                    },
+                    {
+                        id = 276877,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252870,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254102,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "The Vault",
                     zhCN = "银行",
+                },
+                items = {
+                    {
+                        id = 11197,
+                        rate = 83.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22256,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22205,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22255,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22254,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11923,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11945,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11946,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11752,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11751,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11753,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -7533,12 +11255,58 @@ ns.Data.dungeons = {
                         rate = 9.6,
                         newInForever = false,
                     },
+                    {
+                        id = 273122,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "The Seven",
                     zhCN = "黑铁七贤",
+                },
+                items = {
+                    {
+                        id = 11925,
+                        rate = 25.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11926,
+                        rate = 27.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11929,
+                        rate = 50.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11927,
+                        rate = 47.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11920,
+                        rate = 25.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11923,
+                        rate = 36.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11922,
+                        rate = 25.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 11921,
+                        rate = 25.0,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -7574,6 +11342,10 @@ ns.Data.dungeons = {
                         id = 22208,
                         rate = 23.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 277129,
+                        newInForever = true,
                     },
                 },
             },
@@ -7681,240 +11453,8 @@ ns.Data.dungeons = {
             },
             {
                 name = {
-                    enUS = "Ring of Law: Gorosh the Dervish",
-                },
-                displayID = 8760,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11726,
-                        rate = 14.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22271,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22257,
-                        rate = 16.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22266,
-                        rate = 13.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ring of Law: Grizzle",
-                },
-                displayID = 7873,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11722,
-                        rate = 23.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11703,
-                        rate = 31.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22270,
-                        rate = 13.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11702,
-                        rate = 31.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11610,
-                        rate = 93.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ring of Law: Eviscerator",
-                },
-                displayID = 523,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11685,
-                        rate = 32.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11679,
-                        rate = 35.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11686,
-                        rate = 18.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11730,
-                        rate = 12.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ring of Law: Ok'thor the Breaker",
-                },
-                displayID = 11538,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11665,
-                        rate = 28.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11662,
-                        rate = 30.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11728,
-                        rate = 17.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11824,
-                        rate = 21.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ring of Law: Anub'shiah",
-                },
-                displayID = 3004,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11678,
-                        rate = 22.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11677,
-                        rate = 32.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11675,
-                        rate = 35.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11731,
-                        rate = 7.9,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ring of Law: Hedrum the Creeper",
-                },
-                displayID = 8271,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11633,
-                        rate = 33.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11634,
-                        rate = 29.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11635,
-                        rate = 22.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11729,
-                        rate = 9.6,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
-                    enUS = "Dark Coffer",
-                },
-                displayID = 8592,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11197,
-                        rate = 83.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22256,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22205,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22255,
-                        newInForever = false,
-                    },
-                    {
-                        id = 22254,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11923,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11945,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11946,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11752,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11751,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11753,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
                     enUS = "Verek",
+                    zhCN = "维雷克",
                 },
                 level = 53,
                 npcID = 9042,
@@ -7936,6 +11476,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Watchman Doomgrip",
+                    zhCN = "卫兵杜格瑞普",
                 },
                 level = 54,
                 npcID = 9476,
@@ -7963,6 +11504,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Guzzler",
+                    zhCN = "黑铁酒吧",
                 },
                 level = 55,
                 displayID = 8658,
@@ -8050,6 +11592,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Panzor the Invincible",
+                    zhCN = "无敌的潘佐尔",
                 },
                 level = 56,
                 npcID = 8923,
@@ -8080,56 +11623,8 @@ ns.Data.dungeons = {
             },
             {
                 name = {
-                    enUS = "Chest of The Seven",
-                },
-                displayID = 8690,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 11925,
-                        rate = 25.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11926,
-                        rate = 27.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11929,
-                        rate = 50.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11927,
-                        rate = 47.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11920,
-                        rate = 25.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11923,
-                        rate = 36.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11922,
-                        rate = 25.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 11921,
-                        rate = 25.0,
-                        newInForever = false,
-                    },
-                },
-            },
-            {
-                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -8263,11 +11758,20 @@ ns.Data.dungeons = {
                         rate = 100.0,
                         newInForever = false,
                     },
+                    {
+                        id = 16215,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251467,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Plans",
+                    zhCN = "图纸",
                 },
                 lootOnly = true,
                 items = {
@@ -8279,11 +11783,16 @@ ns.Data.dungeons = {
                         id = 11615,
                         newInForever = false,
                     },
+                    {
+                        id = 273113,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Gorosh the Dervish",
+                    zhCN = "修行者高罗什",
                 },
                 level = 52,
                 npcID = 9027,
@@ -8306,6 +11815,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Grizzle",
+                    zhCN = "格里兹尔",
                 },
                 level = 52,
                 npcID = 9028,
@@ -8331,6 +11841,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Eviscerator",
+                    zhCN = "剜眼者",
                 },
                 level = 52,
                 npcID = 9029,
@@ -8353,6 +11864,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Ok'thor the Breaker",
+                    zhCN = "破坏者奥科索尔",
                 },
                 level = 53,
                 npcID = 9030,
@@ -8375,6 +11887,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Anub'shiah",
+                    zhCN = "阿努希尔",
                 },
                 level = 52,
                 npcID = 9031,
@@ -8397,6 +11910,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Hedrum the Creeper",
+                    zhCN = "爬行者赫杜姆",
                 },
                 level = 52,
                 npcID = 9032,
@@ -8419,6 +11933,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -8496,6 +12011,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Plans and patterns",
+                    zhCN = "图纸与图样",
                 },
                 lootOnly = true,
                 items = {
@@ -8509,29 +12025,8 @@ ns.Data.dungeons = {
             },
             {
                 name = {
-                    enUS = "Theldren",
-                },
-                level = 60,
-                npcID = 16059,
-                lootOnly = true,
-                items = {
-                    {
-                        id = 22305,
-                    },
-                    {
-                        id = 22330,
-                    },
-                    {
-                        id = 22318,
-                    },
-                    {
-                        id = 22317,
-                    },
-                },
-            },
-            {
-                name = {
                     enUS = "Coren Direbrew",
+                    zhCN = "科林·烈酒",
                 },
                 npcID = 23872,
                 lootOnly = true,
@@ -8624,7 +12119,7 @@ ns.Data.dungeons = {
             7201,
             7604,
             7848,
-            9015,
+            97197,
         },
     },
     {
@@ -8693,6 +12188,14 @@ ns.Data.dungeons = {
                         id = 18249,
                         rate = 100.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 18316,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18320,
+                        newInForever = true,
                     },
                 },
             },
@@ -8867,7 +12370,35 @@ ns.Data.dungeons = {
             },
             {
                 name = {
+                    enUS = "Isalien",
+                    zhCN = "伊萨利恩",
+                },
+                npcID = 16097,
+                items = {
+                    {
+                        id = 22314,
+                    },
+                    {
+                        id = 22472,
+                    },
+                    {
+                        id = 22315,
+                    },
+                    {
+                        id = 22304,
+                    },
+                    {
+                        id = 22401,
+                    },
+                    {
+                        id = 22345,
+                    },
+                },
+            },
+            {
+                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -9010,38 +12541,44 @@ ns.Data.dungeons = {
                         rate = 6.8,
                         newInForever = false,
                     },
+                    {
+                        id = 12717,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18487,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251452,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252891,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252894,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
-                    enUS = "Isalien",
+                    enUS = "Plans",
+                    zhCN = "图纸",
                 },
-                npcID = 16097,
-                lootOnly = true,
                 items = {
                     {
-                        id = 22304,
-                    },
-                    {
-                        id = 22472,
-                    },
-                    {
-                        id = 22401,
-                    },
-                    {
-                        id = 22345,
-                    },
-                    {
-                        id = 22315,
-                    },
-                    {
-                        id = 22314,
+                        id = 7091,
+                        newInForever = false,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Books",
+                    zhCN = "书籍",
                 },
                 lootOnly = true,
                 items = {
@@ -9108,6 +12645,7 @@ ns.Data.dungeons = {
         slug = "blackmaw-hold",
         siteSlug = "blackmaw-hold",
         kind = "dungeon",
+        instanceID = 2974,
         levels = { 55, 60 },
         levelMin = 55,
         levelMax = 60,
@@ -9122,6 +12660,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Withermaw",
+                    zhCN = "枯颌",
                 },
                 displayID = 247195,
                 items = {
@@ -9146,6 +12685,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Impaan the Imprisoner",
+                    zhCN = "狱牢头鬼",
                 },
                 displayID = 247206,
                 items = {
@@ -9166,6 +12706,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Elder Shaman Bloodmane",
+                    zhCN = "长者萨满血鬃",
                 },
                 displayID = 247209,
                 items = {
@@ -9194,6 +12735,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Bonesnout the Unbroken",
+                    zhCN = "不屈的白骨之吻",
                 },
                 displayID = 247198,
                 items = {
@@ -9218,6 +12760,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Varrox Bleakhoof",
+                    zhCN = "瓦罗克斯·暗蹄",
                 },
                 displayID = 247234,
                 items = {
@@ -9246,6 +12789,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Blackmaw Behemoth",
+                    zhCN = "黑喉巨兽",
                 },
                 displayID = 247207,
                 items = {
@@ -9266,6 +12810,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Unbound Spirit",
+                    zhCN = "不羁之魂",
                 },
                 displayID = 247231,
                 items = {
@@ -9286,6 +12831,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Moontouched Wanderer",
+                    zhCN = "月光漫步者",
                 },
                 displayID = 269104,
                 lootOnly = true,
@@ -9303,6 +12849,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Gortek the Apprentice",
+                    zhCN = "学徒戈泰克",
                 },
                 displayID = 269111,
                 lootOnly = true,
@@ -9320,6 +12867,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Tunnelweb Matriarch",
+                    zhCN = "洞网蛛母",
                 },
                 displayID = 250034,
                 lootOnly = true,
@@ -9337,6 +12885,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -9372,6 +12921,61 @@ ns.Data.dungeons = {
                         id = 287033,
                         newInForever = true,
                     },
+                    {
+                        id = 287031,
+                        newInForever = true,
+                    },
+                    {
+                        id = 287035,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Mopes",
+                    zhCN = "莫普斯",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 280081,
+                        newInForever = true,
+                    },
+                    {
+                        id = 280082,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Sabella No-Eyes",
+                    zhCN = "盲眼萨贝拉",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 280084,
+                        newInForever = true,
+                    },
+                    {
+                        id = 280083,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252893,
+                        newInForever = true,
+                    },
                 },
             },
         },
@@ -9400,6 +13004,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Burning Felguard",
+                    zhCN = "燃烧地狱卫士",
                 },
                 npcID = 10263,
                 displayID = 5047,
@@ -9419,6 +13024,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Spirestone Butcher",
+                    zhCN = "尖石屠夫",
                 },
                 level = 57,
                 npcID = 9219,
@@ -9490,6 +13096,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Spirestone Battle Lord",
+                    zhCN = "尖石统帅",
                 },
                 level = 58,
                 npcID = 9218,
@@ -9510,6 +13117,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Spirestone Lord Magus",
+                    zhCN = "尖石首席法师",
                 },
                 npcID = 9217,
                 displayID = 11578,
@@ -9631,6 +13239,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Bannok Grimaxe",
+                    zhCN = "班诺克·巨斧",
                 },
                 level = 59,
                 npcID = 9596,
@@ -9687,11 +13296,16 @@ ns.Data.dungeons = {
                         rate = 1.4,
                         newInForever = false,
                     },
+                    {
+                        id = 249521,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Crystal Fang",
+                    zhCN = "水晶之牙",
                 },
                 level = 60,
                 npcID = 10376,
@@ -9748,6 +13362,10 @@ ns.Data.dungeons = {
                         rate = 13.0,
                         newInForever = false,
                     },
+                    {
+                        id = 13053,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -9778,6 +13396,10 @@ ns.Data.dungeons = {
                         id = 12835,
                         rate = 14.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 273115,
+                        newInForever = true,
                     },
                 },
             },
@@ -9846,6 +13468,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Ghok Bashguud",
+                    zhCN = "霍克·巴什古德",
                 },
                 level = 59,
                 npcID = 9718,
@@ -9931,7 +13554,36 @@ ns.Data.dungeons = {
             },
             {
                 name = {
+                    enUS = "Mor Grayhoof",
+                    zhCN = "莫尔·灰蹄",
+                },
+                npcID = 16080,
+                items = {
+                    {
+                        id = 22306,
+                    },
+                    {
+                        id = 22319,
+                    },
+                    {
+                        id = 22322,
+                    },
+                    {
+                        id = 22325,
+                    },
+                    {
+                        id = 22398,
+                    },
+                    {
+                        id = 249519,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -10022,29 +13674,29 @@ ns.Data.dungeons = {
                         rate = 0.02,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Mor Grayhoof",
-                },
-                npcID = 16080,
-                lootOnly = true,
-                items = {
                     {
-                        id = 22306,
+                        id = 12697,
+                        newInForever = false,
                     },
                     {
-                        id = 22325,
+                        id = 14499,
+                        newInForever = false,
                     },
                     {
-                        id = 22319,
+                        id = 16247,
+                        newInForever = false,
                     },
                     {
-                        id = 22398,
+                        id = 251451,
+                        newInForever = true,
                     },
                     {
-                        id = 22322,
+                        id = 252895,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252939,
+                        newInForever = true,
                     },
                 },
             },
@@ -10373,6 +14025,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Knot Thimblejack's Cache",
+                    zhCN = "诺特·希姆加克的储物箱",
                 },
                 npcID = 14338,
                 items = {
@@ -10568,6 +14221,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Tribute",
+                    zhCN = "贡品",
                 },
                 items = {
                     {
@@ -10680,6 +14334,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -10822,11 +14477,32 @@ ns.Data.dungeons = {
                         rate = 6.8,
                         newInForever = false,
                     },
+                    {
+                        id = 12717,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18487,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251452,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252891,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252894,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Books",
+                    zhCN = "书籍",
                 },
                 lootOnly = true,
                 items = {
@@ -10937,6 +14613,10 @@ ns.Data.dungeons = {
                         id = 18353,
                         rate = 24.0,
                         newInForever = false,
+                    },
+                    {
+                        id = 273120,
+                        newInForever = true,
                     },
                 },
             },
@@ -11163,6 +14843,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -11297,11 +14978,32 @@ ns.Data.dungeons = {
                         rate = 6.8,
                         newInForever = false,
                     },
+                    {
+                        id = 12717,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18487,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251452,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252891,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252894,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Shen'dralar Provisioner",
+                    zhCN = "辛德拉圣职者",
                 },
                 npcID = 14371,
                 displayID = 14412,
@@ -11345,6 +15047,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Revanchion",
+                    zhCN = "雷瓦克安",
                 },
                 npcID = 14690,
                 lootOnly = true,
@@ -11363,6 +15066,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Books",
+                    zhCN = "书籍",
                 },
                 lootOnly = true,
                 items = {
@@ -11479,6 +15183,48 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 16734,
+                        rate = 19.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13960,
+                        rate = 19.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13955,
+                        rate = 18.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13969,
+                        rate = 19.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13957,
+                        rate = 19.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13956,
+                        rate = 18.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13967,
+                        rate = 18.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14024,
+                        rate = 18.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13983,
+                        rate = 14.0,
+                        newInForever = false,
                     },
                 },
             },
@@ -11613,6 +15359,14 @@ ns.Data.dungeons = {
                         rate = 6.5,
                         newInForever = false,
                     },
+                    {
+                        id = 276069,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276071,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -11633,6 +15387,18 @@ ns.Data.dungeons = {
                         id = 14577,
                         rate = 7.5,
                         newInForever = false,
+                    },
+                    {
+                        id = 273121,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276073,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276072,
+                        newInForever = true,
                     },
                 },
             },
@@ -11658,6 +15424,14 @@ ns.Data.dungeons = {
                     {
                         id = 22333,
                     },
+                    {
+                        id = 21984,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22046,
+                        newInForever = false,
+                    },
                 },
             },
             {
@@ -11668,12 +15442,73 @@ ns.Data.dungeons = {
                 items = {
                     {
                         id = 16689,
+                        rate = 19.0,
+                        newInForever = false,
                     },
                     {
                         id = 14525,
+                        rate = 15.0,
+                        newInForever = false,
                     },
                     {
                         id = 13521,
+                        rate = 4.5,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13314,
+                        rate = 0.38,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14503,
+                        rate = 14.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14340,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18693,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14502,
+                        rate = 16.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14522,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18694,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18695,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 18696,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13952,
+                        rate = 15.0,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14487,
+                        rate = 16.0,
+                        newInForever = false,
                     },
                 },
             },
@@ -11981,6 +15816,10 @@ ns.Data.dungeons = {
                         id = 18683,
                         rate = 1.4,
                         newInForever = false,
+                    },
+                    {
+                        id = 273118,
+                        newInForever = true,
                     },
                 },
             },
@@ -12702,6 +16541,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Blood Steward of Kirtonos",
+                    zhCN = "基尔图诺斯的卫士",
                 },
                 level = 61,
                 npcID = 14861,
@@ -12713,60 +16553,8 @@ ns.Data.dungeons = {
                         rate = 59.0,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Kirtonos the Herald",
-                },
-                level = 60,
-                npcID = 10506,
-                displayID = 7534,
-                lootOnly = true,
-                items = {
                     {
-                        id = 16734,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13960,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13955,
-                        rate = 18.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13969,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13957,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13956,
-                        rate = 18.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13967,
-                        rate = 18.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14024,
-                        rate = 18.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13983,
-                        rate = 14.0,
+                        id = 12713,
                         newInForever = false,
                     },
                 },
@@ -12774,6 +16562,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Death Knight Darkreaver",
+                    zhCN = "死亡骑士达克雷尔",
                 },
                 level = 61,
                 npcID = 14516,
@@ -12800,92 +16589,20 @@ ns.Data.dungeons = {
                         rate = 22.0,
                         newInForever = false,
                     },
-                },
-            },
-            {
-                name = {
-                    enUS = "Ras Frostwhisper",
-                },
-                level = 62,
-                npcID = 10508,
-                displayID = 7919,
-                lootOnly = true,
-                items = {
                     {
-                        id = 13314,
-                        rate = 0.38,
-                        newInForever = false,
+                        id = 18880,
+                        newInForever = true,
                     },
                     {
-                        id = 16689,
-                        rate = 19.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14503,
-                        rate = 14.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14340,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 18693,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14525,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14502,
-                        rate = 16.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14522,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 18694,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 18695,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 18696,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13952,
-                        rate = 15.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 14487,
-                        rate = 16.0,
-                        newInForever = false,
-                    },
-                    {
-                        id = 13521,
-                        rate = 4.5,
-                        newInForever = false,
+                        id = 18749,
+                        newInForever = true,
                     },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -13138,11 +16855,20 @@ ns.Data.dungeons = {
                         rate = 1.6,
                         newInForever = false,
                     },
+                    {
+                        id = 249523,
+                        newInForever = true,
+                    },
+                    {
+                        id = 264229,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -13223,6 +16949,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Lord Blackwood",
+                    zhCN = "布莱克伍德公爵",
                 },
                 npcID = 14695,
                 lootOnly = true,
@@ -13235,6 +16962,23 @@ ns.Data.dungeons = {
                     },
                     {
                         id = 23139,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 273112,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252940,
+                        newInForever = true,
                     },
                 },
             },
@@ -13260,6 +17004,7 @@ ns.Data.dungeons = {
         slug = "shapers-terrace",
         siteSlug = "shapers-terrace",
         kind = "dungeon",
+        instanceID = 3001,
         levels = { 58, 60 },
         levelMin = 58,
         levelMax = 60,
@@ -13274,6 +17019,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Titanosaur",
+                    zhCN = "泰坦巨龙",
                 },
                 displayID = 253201,
                 items = {
@@ -13294,6 +17040,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Ravasaur Hunters",
+                    zhCN = "暴掠龙猎手",
                 },
                 displayID = 261811,
                 items = {
@@ -13314,6 +17061,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Thunderhoof",
+                    zhCN = "雷蹄",
                 },
                 displayID = 261812,
                 items = {
@@ -13334,6 +17082,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Venomridge",
+                    zhCN = "毒脊",
                 },
                 displayID = 261813,
                 items = {
@@ -13354,6 +17103,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Direhorn Matriarch",
+                    zhCN = "恐角龙母",
                 },
                 displayID = 262127,
                 items = {
@@ -13378,6 +17128,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Cinder",
+                    zhCN = "烈火",
                 },
                 displayID = 261974,
                 items = {
@@ -13394,12 +17145,24 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "King Op",
+                    zhCN = "奥普国王",
                 },
                 displayID = 261993,
+                items = {
+                    {
+                        id = 280026,
+                        newInForever = true,
+                    },
+                    {
+                        id = 280027,
+                        newInForever = true,
+                    },
+                },
             },
             {
                 name = {
                     enUS = "Snowtalon",
+                    zhCN = "雪爪",
                 },
                 displayID = 262297,
                 items = {
@@ -13416,6 +17179,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Bolt",
+                    zhCN = "霹雳",
                 },
                 displayID = 262081,
                 items = {
@@ -13432,6 +17196,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Vitrix",
+                    zhCN = "翠鳞",
                 },
                 displayID = 272561,
                 items = {
@@ -13452,6 +17217,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Nanaya",
+                    zhCN = "娜娜亚",
                 },
                 displayID = 261809,
                 items = {
@@ -13488,6 +17254,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 lootOnly = true,
                 items = {
@@ -13503,10 +17270,72 @@ ns.Data.dungeons = {
                         id = 287045,
                         newInForever = true,
                     },
+                    {
+                        id = 12704,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14504,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14506,
+                        newInForever = false,
+                    },
+                    {
+                        id = 16251,
+                        newInForever = false,
+                    },
+                    {
+                        id = 22389,
+                        newInForever = false,
+                    },
+                    {
+                        id = 250183,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252882,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Tor'Rel",
+                    zhCN = "托雷尔",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 280014,
+                        newInForever = true,
+                    },
+                    {
+                        id = 280013,
+                        newInForever = true,
+                    },
+                    {
+                        id = 280012,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Plans",
+                    zhCN = "图纸",
+                },
+                lootOnly = true,
+                items = {
+                    {
+                        id = 252938,
+                        newInForever = true,
+                    },
                 },
             },
         },
-        quests = { 95924, 95925, 95926, 95928, 97049 },
+        quests = { 95790, 95924, 95925, 95926, 95928, 97049 },
     },
     {
         slug = "stratholme-main-gate",
@@ -13557,6 +17386,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Stratholme Courier",
+                    zhCN = "斯坦索姆信使",
                 },
                 level = 57,
                 npcID = 11082,
@@ -13757,6 +17587,18 @@ ns.Data.dungeons = {
                         rate = 100.0,
                         newInForever = false,
                     },
+                    {
+                        id = 276398,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276399,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276397,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -13772,6 +17614,38 @@ ns.Data.dungeons = {
                         id = 18781,
                         rate = 63.0,
                         newInForever = false,
+                    },
+                },
+            },
+            {
+                name = {
+                    enUS = "Ezra Grimm",
+                    zhCN = "艾兹拉·格里姆",
+                },
+                items = {
+                    {
+                        id = 276396,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276395,
+                        newInForever = true,
+                    },
+                    {
+                        id = 276394,
+                        newInForever = true,
+                    },
+                    {
+                        id = 13172,
+                        newInForever = false,
+                    },
+                    {
+                        id = 273129,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273117,
+                        newInForever = true,
                     },
                 },
             },
@@ -13989,7 +17863,32 @@ ns.Data.dungeons = {
             },
             {
                 name = {
+                    enUS = "Jarien and Sothos",
+                    zhCN = "亚雷恩和索托斯",
+                },
+                items = {
+                    {
+                        id = 22301,
+                        newInForever = true,
+                    },
+                    {
+                        id = 22327,
+                        newInForever = true,
+                    },
+                    {
+                        id = 22328,
+                        newInForever = true,
+                    },
+                    {
+                        id = 22329,
+                        newInForever = true,
+                    },
+                },
+            },
+            {
+                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -14167,6 +18066,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Plans",
+                    zhCN = "图纸",
                 },
                 items = {
                     {
@@ -14176,6 +18076,14 @@ ns.Data.dungeons = {
                     {
                         id = 12830,
                         newInForever = false,
+                    },
+                    {
+                        id = 12833,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273124,
+                        newInForever = true,
                     },
                 },
             },
@@ -14332,6 +18240,10 @@ ns.Data.dungeons = {
                         id = 13514,
                         rate = 8.9,
                         newInForever = false,
+                    },
+                    {
+                        id = 273124,
+                        newInForever = true,
                     },
                 },
             },
@@ -14646,11 +18558,16 @@ ns.Data.dungeons = {
                         rate = 8.7,
                         newInForever = false,
                     },
+                    {
+                        id = 13251,
+                        newInForever = false,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -14823,11 +18740,28 @@ ns.Data.dungeons = {
                         rate = 12.0,
                         newInForever = false,
                     },
+                    {
+                        id = 249524,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252937,
+                        newInForever = true,
+                    },
+                    {
+                        id = 254140,
+                        newInForever = true,
+                    },
+                    {
+                        id = 264230,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Plans",
+                    zhCN = "图纸",
                 },
                 items = {
                     {
@@ -14837,6 +18771,22 @@ ns.Data.dungeons = {
                     {
                         id = 12830,
                         newInForever = false,
+                    },
+                    {
+                        id = 12839,
+                        newInForever = true,
+                    },
+                    {
+                        id = 13520,
+                        newInForever = true,
+                    },
+                    {
+                        id = 14512,
+                        newInForever = true,
+                    },
+                    {
+                        id = 273117,
+                        newInForever = true,
                     },
                 },
             },
@@ -14856,7 +18806,6 @@ ns.Data.dungeons = {
             5848,
             6163,
             7622,
-            8945,
             8968,
             8991,
             9257,
@@ -14926,6 +18875,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Solakar Flamewreath",
+                    zhCN = "索拉卡·火冠",
                 },
                 level = 60,
                 npcID = 10264,
@@ -14966,6 +18916,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Jed Runewatcher",
+                    zhCN = "杰德",
                 },
                 level = 59,
                 npcID = 10509,
@@ -14991,6 +18942,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Goraluk Anvilcrack",
+                    zhCN = "古拉鲁克",
                 },
                 level = 61,
                 npcID = 10899,
@@ -15044,6 +18996,7 @@ ns.Data.dungeons = {
             {
                 name = {
                     enUS = "Gyth",
+                    zhCN = "盖斯",
                 },
                 level = 62,
                 npcID = 10339,
@@ -15235,6 +19188,10 @@ ns.Data.dungeons = {
                         rate = 6.6,
                         newInForever = false,
                     },
+                    {
+                        id = 273109,
+                        newInForever = true,
+                    },
                 },
             },
             {
@@ -15350,7 +19307,41 @@ ns.Data.dungeons = {
             },
             {
                 name = {
+                    enUS = "Lord Valthalak",
+                    zhCN = "瓦塔拉克公爵",
+                },
+                npcID = 16042,
+                items = {
+                    {
+                        id = 22335,
+                    },
+                    {
+                        id = 22336,
+                    },
+                    {
+                        id = 22337,
+                    },
+                    {
+                        id = 22339,
+                    },
+                    {
+                        id = 22340,
+                    },
+                    {
+                        id = 22342,
+                    },
+                    {
+                        id = 22343,
+                    },
+                    {
+                        id = 22302,
+                    },
+                },
+            },
+            {
+                name = {
                     enUS = "Trash mobs",
+                    zhCN = "小怪",
                 },
                 items = {
                     {
@@ -15405,11 +19396,76 @@ ns.Data.dungeons = {
                         id = 16247,
                         newInForever = false,
                     },
+                    {
+                        id = 16685,
+                        newInForever = true,
+                    },
+                    {
+                        id = 16710,
+                        newInForever = true,
+                    },
+                    {
+                        id = 16716,
+                        newInForever = true,
+                    },
+                    {
+                        id = 16717,
+                        newInForever = true,
+                    },
+                    {
+                        id = 16736,
+                        newInForever = true,
+                    },
+                    {
+                        id = 12697,
+                        newInForever = false,
+                    },
+                    {
+                        id = 13494,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14499,
+                        newInForever = false,
+                    },
+                    {
+                        id = 14513,
+                        newInForever = false,
+                    },
+                    {
+                        id = 15749,
+                        newInForever = false,
+                    },
+                    {
+                        id = 15775,
+                        newInForever = false,
+                    },
+                    {
+                        id = 16244,
+                        newInForever = false,
+                    },
+                    {
+                        id = 16250,
+                        newInForever = false,
+                    },
+                    {
+                        id = 251451,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252895,
+                        newInForever = true,
+                    },
+                    {
+                        id = 252939,
+                        newInForever = true,
+                    },
                 },
             },
             {
                 name = {
                     enUS = "Darkstone Tablet",
+                    zhCN = "黑暗石板",
                 },
                 items = {
                     {
@@ -15420,35 +19476,17 @@ ns.Data.dungeons = {
             },
             {
                 name = {
-                    enUS = "Lord Valthalak",
-                    zhCN = "瓦塔拉克公爵",
+                    enUS = "Plans",
+                    zhCN = "图纸",
                 },
-                npcID = 16042,
-                lootOnly = true,
                 items = {
                     {
-                        id = 22302,
+                        id = 249520,
+                        newInForever = false,
                     },
                     {
-                        id = 22340,
-                    },
-                    {
-                        id = 22337,
-                    },
-                    {
-                        id = 22343,
-                    },
-                    {
-                        id = 22342,
-                    },
-                    {
-                        id = 22339,
-                    },
-                    {
-                        id = 22336,
-                    },
-                    {
-                        id = 22335,
+                        id = 12728,
+                        newInForever = false,
                     },
                 },
             },
@@ -17625,46 +21663,7 @@ ns.Data.dungeons = {
                 },
                 items = {
                     {
-                        id = 12717,
-                    },
-                    {
-                        id = 12720,
-                    },
-                    {
-                        id = 12728,
-                    },
-                    {
-                        id = 14511,
-                    },
-                    {
-                        id = 15410,
-                    },
-                    {
-                        id = 16900,
-                    },
-                    {
-                        id = 16908,
-                    },
-                    {
-                        id = 16914,
-                    },
-                    {
-                        id = 16921,
-                    },
-                    {
-                        id = 16929,
-                    },
-                    {
-                        id = 16939,
-                    },
-                    {
-                        id = 16947,
-                    },
-                    {
-                        id = 16955,
-                    },
-                    {
-                        id = 16963,
+                        id = 18423,
                     },
                     {
                         id = 17064,
@@ -17682,55 +21681,70 @@ ns.Data.dungeons = {
                         id = 17078,
                     },
                     {
-                        id = 17413,
-                    },
-                    {
-                        id = 17414,
-                    },
-                    {
-                        id = 17682,
-                    },
-                    {
-                        id = 17683,
+                        id = 17966,
                     },
                     {
                         id = 18205,
                     },
                     {
-                        id = 18422,
-                    },
-                    {
-                        id = 18423,
-                    },
-                    {
-                        id = 18600,
-                    },
-                    {
-                        id = 18705,
-                    },
-                    {
                         id = 18813,
                     },
                     {
-                        id = 21106,
+                        id = 228162,
+                    },
+                    {
+                        id = 228165,
+                    },
+                    {
+                        id = 228166,
+                    },
+                    {
+                        id = 278548,
+                    },
+                    {
+                        id = 278549,
+                    },
+                    {
+                        id = 278550,
+                    },
+                    {
+                        id = 278551,
+                    },
+                    {
+                        id = 278552,
+                    },
+                    {
+                        id = 278553,
+                    },
+                    {
+                        id = 279031,
+                    },
+                    {
+                        id = 279032,
+                    },
+                    {
+                        id = 279033,
+                    },
+                    {
+                        id = 279047,
                     },
                     {
                         id = 21108,
                     },
                     {
-                        id = 22389,
+                        id = 18422,
                     },
                     {
-                        id = 22390,
+                        id = 18705,
                     },
                     {
-                        id = 22393,
-                    },
-                    {
-                        id = 22890,
+                        id = 17683,
                     },
                     {
                         id = 22891,
+                    },
+                    {
+                        id = 22890,
                     },
                 },
             },

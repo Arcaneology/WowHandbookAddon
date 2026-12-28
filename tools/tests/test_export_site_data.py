@@ -397,10 +397,13 @@ class MerchantCratesTest(unittest.TestCase):
     def test_crates_keep_bundle_order_and_skip_generic(self) -> None:
         result = exporter.build_merchant_crates({
             "genericCrate": {"id": 248549},
-            "crates": [{"id": 248683, "tier": "Apprentice", "bundles": [{"id": 2770, "count": 20},
-                                                                        {"id": 2771, "count": 20}]}],
+            "crates": [{"id": 248683, "tier": "Apprentice", "crafted": False, "requiredLevel": 10, "favor": 5,
+                        "bundles": [{"id": 2770, "count": 20}, {"id": 2771, "count": 20}]}],
+            "writs": [{"id": 264011, "itemId": 3391, "count": 1, "reputation": 75, "tier": "Journeyman", "profession": "alchemy"}],
         })
-        self.assertEqual(result, {"crates": {248683: [[2770, 20], [2771, 20]]}})
+        self.assertEqual(result["crates"], {248683: [[2770, 20], [2771, 20]]})
+        self.assertEqual(result["crateMeta"][248683], {"tier": "Apprentice", "crafted": False, "favor": 5, "level": 10})
+        self.assertEqual(result["writs"], [{"id": 264011, "item": 3391, "count": 1, "rep": 75, "tier": "Journeyman", "profession": "alchemy"}])
 
     def test_crate_without_bundles_fails_loudly(self) -> None:
         with self.assertRaises(ValueError):
@@ -664,6 +667,12 @@ class TalentPlansTest(unittest.TestCase):
         self.assertEqual((plan["first"], plan["last"], plan["codes"], plan["respecs"]), (10, 12, ["1", "2", "-1"], [12]))
         self.assertEqual(plan["name"], {"enUS": "Test", "zhCN": "测试"})
         self.assertEqual(plan["orders"][1], {"respecAt": None, "steps": [201, 101]})
+        self.assertIsNone(plan["endgame"])
+
+    def test_level_60_plan_is_marked_endgame(self) -> None:
+        plans = exporter.build_talent_plans({"classes": {"mage": {"plans": [self.plan(levels=[60, 12])]}}},
+                                            self.TALENTS)
+        self.assertTrue(plans["mage"]["plans"][0]["endgame"])
 
     def test_unknown_default_and_class_without_trees_are_dropped(self) -> None:
         plans = exporter.build_talent_plans({"classes": {
@@ -680,6 +689,49 @@ class TalentPlansTest(unittest.TestCase):
                 exporter.build_talent_plans({"classes": {"mage": {"plans": [bad]}}}, self.TALENTS)
 
 
+class QuestSyncTest(unittest.TestCase):
+    def test_rewards_the_site_lists_are_not_repeated_as_possible_ones(self) -> None:
+        rewards = exporter.build_rewards({"experience": 10, "items": [{"id": 1}], "choiceItems": [{"id": 2}]}, None,
+                                         {"rewardItemIds": [1, 2, 3]})
+        self.assertEqual(rewards["extraItems"], [{"id": 3}])
+
+    def test_maraudon_quest_in_another_chain_stays_in_its_dungeon(self) -> None:
+        chains = {"chains": {}, "steps": {"93404": {"name": "Rot and Regret"}, "5": {"name": "Step"},
+                                          "93601": {"name": "Passing the Blame"}}}
+        references = [{"id": i, "role": "dungeon", "instanceSlugs": ["maraudon"],
+                       "rewards": {"experience": 100, "itemIds": [7]}} for i in (93404, 5)]
+        quests = exporter.build_quests([], {}, chains, {}, {}, references)
+        self.assertEqual((quests[93404]["instances"], quests[93404]["chainOnly"], quests[93404]["rewards"]),
+                         (["maraudon"], None, {"xp": 100, "extraItems": [{"id": 7}]}))
+        self.assertTrue(quests[5]["chainOnly"])
+        if (exporter.REPO_ROOT / "tools" / "data" / "dungeon-quest-supplements.json").exists():
+            # The site has no prerequisite, turn-in or rewards for this one yet: ours stay.
+            self.assertEqual(quests[93601]["before"], [93404])
+            self.assertTrue(quests[93601]["finish"] and quests[93601]["rewards"])
+
+
+class ChainSupplementTest(unittest.TestCase):
+    def test_scholomance_key_chains_and_item_starts(self) -> None:
+        if not (exporter.REPO_ROOT / "tools" / "data" / "chain-supplements.json").exists():
+            self.skipTest("Private supplement data unavailable")
+        quests = exporter.build_quests([], {}, {"chains": {}, "steps": {}}, {}, {}, [])
+        for chain in ((5533, 5537, 5538, 5801, 5803), (838, 964, 5514, 5802, 5804)):
+            for before, after in zip(chain, chain[1:]):
+                self.assertEqual(quests[after]["before"], [before])
+                self.assertIn(after, quests[before]["after"])
+        for qid in (1649, 9250):
+            self.assertEqual(quests[qid]["start"]["kind"], "item")
+            self.assertTrue(quests[qid]["chainOnly"])
+
+
+class BossNamesTest(unittest.TestCase):
+    def test_boss_names_fall_back_to_the_site_names(self) -> None:
+        zones = [{"slug": "hold", "kind": "dungeon", "name": "Hold", "bosses": ["Known", "Kroog", "Nobody"]}]
+        dungeon = exporter.build_dungeons(zones, {"Known": "已知"}, {}, {}, {}, None, None,
+                                          {"Known": "别名", "Kroog": "克鲁格"})[0]
+        self.assertEqual([boss["name"]["zhCN"] for boss in dungeon["bosses"]], ["已知", "克鲁格", None])
+
+
 class BisGearTest(unittest.TestCase):
     TALENTS = {"mage": {"trees": [{"name": {"enUS": "Arcane"}}, {"name": {"enUS": "Fire"}}, {"name": {"enUS": "Frost"}}]}}
     DUNGEONS = [{"siteSlug": "deadmines", "bosses": [{"name": {"enUS": "Mr. Smite"}}]}]
@@ -689,8 +741,9 @@ class BisGearTest(unittest.TestCase):
     def pick(item, slot, *source):
         return {"id": item, "slot": slot, "source": list(source)}
 
-    def faction(self, levels, alts=None, pvp=None):
+    def faction(self, levels, alts=None, pvp=None, raid=None):
         return {"levels": levels, "bands": [{"range": [1, 10], "alts": alts or []}],
+                "raid": {"range": [50, 60], "gear": raid or [], "alts": []},
                 "pvp": {"range": [50, 60], "gear": pvp or [], "alts": []}}
 
     def raw(self, alliance, horde, tree="Frost"):
@@ -723,15 +776,33 @@ class BisGearTest(unittest.TestCase):
         ])
         self.assertEqual(spec["bands"], [{"range": [1, 10], "alts": [[4, "Head", "", "quest", 11]]}])
         self.assertEqual(spec["pvp"]["gear"], [[1, "Head", "", "drop", "deadmines", "Mr. Smite"]])
-        self.assertEqual(data["npcs"], {7: {"enUS": "Vendor Bob", "zhCN": "商人鲍勃"}})
+        self.assertEqual(data["npcs"], {7: {"enUS": "Vendor Bob", "zhCN": "商人鲍勃", "place": None}})
         self.assertEqual(data["siteSets"], ["20"])
+
+    def test_sources_carry_names_and_places(self) -> None:
+        gear = [self.pick(1, "Head", "mob", 9, "Mr. Smite"), self.pick(2, "Weapon", "vendor", 7, "Vendor Bob"),
+                self.pick(3, "Chest", "quest", 100), self.pick(4, "Legs", "t05", "Quest", "任务", "zone:winterspring"),
+                self.pick(5, "Neck", "raid-quest", "Victory", "胜利", "raid:onyxias-lair")]
+        side = self.faction([gear])
+        raw = self.raw(side, side)
+        raw["npcs"] = {"7": {"zhCN": "鲍勃", "place": "zone:winterspring"}}
+        raw["quests"] = {"100": {"enUS": "Smite", "zhCN": "重拳", "place": "zone:deadmines"},
+                         "101": {"enUS": "Lost", "zhCN": "失物"}}
+        data = exporter.build_bis_gear(raw, self.TALENTS, self.DUNGEONS, self.PROFESSIONS, {"9": "重拳先生"},
+                                       {"winterspring": 1452})
+        # A mob without a zone that is a boss of exactly one dungeon belongs to that dungeon.
+        self.assertEqual(data["npcs"], {9: {"enUS": "Mr. Smite", "zhCN": "重拳先生", "place": "deadmines"},
+                                        7: {"enUS": "Vendor Bob", "zhCN": "鲍勃", "place": 1452}})
+        self.assertEqual([data["quests"][100]["place"], data["quests"][101]["place"]], ["deadmines", None])
+        rows = {row[3]: row for row in data["classes"]["mage"]["specs"][0]["timeline"]}
+        self.assertEqual((rows[4][-1], rows[5][-1]), (1452, "onyxias-lair"))
 
     def test_profession_variants_keep_only_changed_slots(self) -> None:
         hat = self.pick(1, "Head", "drop", "deadmines", "Mr. Smite")
         goggles = self.pick(6, "Head", "crafted", "tailoring", 556)
         staff = self.pick(2, "Weapon", "quest", 100)
         alliance = self.faction([[hat, staff], [hat, staff]], pvp=[hat])
-        alliance["variants"] = {"tailoring": {"levels": [[hat, staff], [goggles, staff]], "pvp": [goggles]}}
+        alliance["variants"] = {"tailoring": {"levels": [[hat, staff], [goggles, staff]], "raid": [], "pvp": [goggles]}}
         horde = self.faction([[hat, staff], [hat, staff]], pvp=[hat])
         raw = self.raw(alliance, horde)
         raw["restricted"] = {"6": "tailoring"}
@@ -757,9 +828,9 @@ class BisGearTest(unittest.TestCase):
         cap, rod = self.pick(3, "Head", "crafted", "tailoring", 3), self.pick(4, "Weapon", "crafted", "engineering", 4)
         side = self.faction([[hat, staff]], pvp=[hat])
         side["variants"] = {
-            "tailoring": {"levels": [[cap, staff]], "pvp": [hat]},
-            "engineering": {"levels": [[hat, rod]], "pvp": [hat]},
-            "engineering+tailoring": {"levels": [[cap, rod]], "pvp": [hat]},
+            "tailoring": {"levels": [[cap, staff]], "raid": [], "pvp": [hat]},
+            "engineering": {"levels": [[hat, rod]], "raid": [], "pvp": [hat]},
+            "engineering+tailoring": {"levels": [[cap, rod]], "raid": [], "pvp": [hat]},
         }
         self.PROFESSIONS = [{"slug": "tailoring"}, {"slug": "engineering"}]
         spec = self.build(self.raw(side, side))["classes"]["mage"]["specs"][0]
@@ -769,6 +840,23 @@ class BisGearTest(unittest.TestCase):
         spec = self.build(self.raw(side, side))["classes"]["mage"]["specs"][0]
         self.assertEqual(spec["professions"]["engineering+tailoring"],
                          {"cut": {"Head": 1}, "timeline": [[1, "Head", "", 3, "crafted", "tailoring", 3]]})
+
+    def test_raid_set_sources(self) -> None:
+        drop = self.pick(1, "Head", "raid-drop", "onyxias-lair", "Onyxia")
+        token = self.pick(2, "Chest", "t1", 2098)
+        ring = self.pick(3, "Finger", "raid-rep", "barrow-deeps", 5)
+        side = self.faction([[]], raid=[drop, token, ring])
+        raw = self.raw(side, side)
+        raw["raids"] = {"onyxias-lair": {"enUS": "Onyxia's Lair", "zhCN": "奥妮克希亚的巢穴"},
+                        "barrow-deeps": {"enUS": "Barrow Deeps", "zhCN": "深穴"}}
+        data = self.build(raw)
+        spec = data["classes"]["mage"]["specs"][0]
+        self.assertEqual(spec["raid"]["gear"], [[1, "Head", "", "raid-drop", "onyxias-lair", "Onyxia"],
+                                                [2, "Chest", "", "t1", 2098],
+                                                [3, "Finger", "", "raid-rep", "barrow-deeps", 5]])
+        raw["raids"] = {}
+        with self.assertRaises(ValueError):
+            self.build(raw)
 
     def test_emptied_slot_is_recorded(self) -> None:
         two_hand, main, off = self.pick(1, "Weapon", "quest", 1), self.pick(2, "Weapon", "quest", 2), \

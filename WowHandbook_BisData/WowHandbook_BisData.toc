@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: WoW Handbook: BiS data
+## Title-zhCN: WoW 手册：BiS 数据
+## Notes: Gear data for the BiS page of WoW Handbook. Loads the first time you open that page.
+## Notes-zhCN: WoW 手册 BiS 装备页的数据，第一次打开该页时才载入。
+## Author: AntaresBuild
+## X-Organization: ArcaneStudio
+## Version: 0.11.0
+## Dependencies: WowHandbook
+## LoadOnDemand: 1
+## X-Website: https://wowhandbook.com
+## X-License: GPL-3.0
+
+BisGear.lua

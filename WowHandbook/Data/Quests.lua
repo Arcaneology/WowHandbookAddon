@@ -143,8 +143,11 @@ ns.Data.quests = {
                 enUS = "Je'neu Sancrea",
                 zhCN = "耶努萨克雷",
             },
+            map = 1440,
+            x = 11.6,
+            y = 34.2,
         },
-        after = { 6563, 6564 },
+        after = { 6563, 6564, 6565 },
         summary = {
             enUS = "Speak to Je'neu Sancrea in Ashenvale.",
             zhCN = "与灰谷的耶努萨克雷谈一谈。",
@@ -493,7 +496,7 @@ ns.Data.quests = {
             x = 11.56,
             y = 34.29,
         },
-        before = { 6564 },
+        before = { 6562, 6564 },
         summary = {
             enUS = "Kill Lorgus Jett in Blackfathom Deeps and then return to Je'neu Sancrea in Ashenvale.",
             zhCN = "杀掉黑暗深渊里的洛古斯·杰特，然后向灰谷的耶努萨克雷复命。",
@@ -765,6 +768,23 @@ ns.Data.quests = {
             enUS = "Bring the Strange Water Globe to Je'neu Sancrea at Zoram'gar Outpost, Ashenvale.",
             zhCN = "把奇怪的水球交给灰谷佐拉姆加前哨站的耶努萨克雷。",
         },
+        rewards = {
+            xp = 7244,
+            choices = {
+                {
+                    id = 16886,
+                    count = 1,
+                },
+                {
+                    id = 16887,
+                    count = 1,
+                },
+                {
+                    id = 270043,
+                    count = 1,
+                },
+            },
+        },
     },
     [3981] = {
         name = {
@@ -867,11 +887,12 @@ ns.Data.quests = {
             zhCN = "杀掉弗诺斯·达克维尔并拿回战锤铁胆。把铁胆之锤拿到索瑞森神殿去，将其放在弗兰克罗恩·铸铁的雕像上。",
         },
         rewards = {
-            xp = 5100,
+            xp = 9435,
             money = 23000,
-            extraItems = {
+            items = {
                 {
                     id = 11000,
+                    count = 1,
                 },
             },
         },
@@ -947,7 +968,7 @@ ns.Data.quests = {
             x = 5.81,
             y = 47.52,
         },
-        after = { 4082 },
+        after = { 4082, 4122, 4121, 4132 },
         summary = {
             enUS = "Venture to Blackrock Depths and destroy the vile aggressors! Warlord Goretooth wants you to kill 15 Anvilrage Guardsmen, 10...",
             zhCN = "到黑石深渊去消灭那些邪恶的侵略者！ 军官高图斯要你去杀死15个铁怒卫士、10个铁怒狱卒和5个铁怒步兵。完成任务之后回去向他复命。",
@@ -1033,17 +1054,20 @@ ns.Data.quests = {
             zhCN = "把雷布里的头颅交给燃烧平原的尤卡·斯库比格特。",
         },
         rewards = {
-            xp = 2650,
+            xp = 5565,
             money = 6000,
-            extraItems = {
+            choices = {
                 {
                     id = 11865,
+                    count = 1,
                 },
                 {
                     id = 11963,
+                    count = 1,
                 },
                 {
                     id = 12049,
+                    count = 1,
                 },
             },
         },
@@ -1151,7 +1175,6 @@ ns.Data.quests = {
             x = 95.09,
             y = 31.56,
         },
-        after = { 4024 },
         summary = {
             enUS = "Show Cyrus Therepentous proof of your worth. You have a feeling that Cyrus already knows that you are unworthy.",
             zhCN = "向塞勒斯·萨雷芬图斯证明你的价值。 你感觉到塞勒斯似乎对你不屑一顾。",
@@ -1226,7 +1249,7 @@ ns.Data.quests = {
             y = 47.52,
         },
         before = { 4081 },
-        after = { 4122 },
+        after = { 4122, 4121, 4132 },
         summary = {
             enUS = "Venture to Blackrock Depths and destroy the vile aggressors! Warlord Goretooth wants you to kill 10 Anvilrage...",
             zhCN = "到黑石深渊去消灭那些邪恶的侵略者！ 高图斯军阀要你杀死10个铁怒医师,、10个铁怒士兵和10个铁怒军官。完成任务之后回去向他复命。",
@@ -1308,11 +1331,16 @@ ns.Data.quests = {
             zhCN = "到黑石深渊去取得10份元素精华。你应该在那些作战傀儡和傀儡制造者身上找找，另外，薇薇安·拉格雷也提到了一些有关元素生物的话题……",
         },
         rewards = {
-            xp = 5450,
+            xp = 10083,
             money = 24500,
-            extraItems = {
+            choices = {
                 {
                     id = 12038,
+                    count = 1,
+                },
+                {
+                    id = 270119,
+                    count = 1,
                 },
             },
         },
@@ -1347,14 +1375,24 @@ ns.Data.quests = {
             zhCN = "将4份格罗姆之血、10块巨型银矿和装满水的娜玛拉之瓶交给黑石深渊的娜玛拉小姐。",
         },
         rewards = {
-            xp = 5450,
+            xp = 10900,
             money = 8000,
-            extraItems = {
+            choices = {
                 {
                     id = 11962,
+                    count = 1,
                 },
                 {
                     id = 11866,
+                    count = 1,
+                },
+                {
+                    id = 270120,
+                    count = 1,
+                },
+                {
+                    id = 270121,
+                    count = 1,
                 },
             },
         },
@@ -1471,6 +1509,16 @@ ns.Data.quests = {
             enUS = "Venture to the Ruins of Thaurissan in the Burning Steppes and recover information from the Thaurissan Relics. Return...",
             zhCN = "到燃烧平原的索瑞森废墟中去，从索瑞森遗物上搜集信息。当你收集到足够的信息之后，就回到皇家历史学家阿克瑟努斯那里。",
         },
+        rewards = {
+            xp = 5450,
+            money = 16500,
+            items = {
+                {
+                    id = 12102,
+                    count = 1,
+                },
+            },
+        },
     },
     [3702] = {
         name = {
@@ -1503,7 +1551,7 @@ ns.Data.quests = {
             x = 38.37,
             y = 55.31,
         },
-        after = { 3701, 4341, 4361, 4362 },
+        after = { 3701, 4341, 4342, 4361, 4362 },
         summary = {
             enUS = "Listen to Royal Historian Archesonus recant the history of Thaurissan.",
             zhCN = "听皇家历史学家阿克瑟努斯讲述索瑞森的历史。",
@@ -1843,17 +1891,26 @@ ns.Data.quests = {
             zhCN = "把遗失的雷酒秘方带给卡拉诺斯的拉格纳·雷酒。",
         },
         rewards = {
-            xp = 7050,
+            xp = 14805,
             money = 16500,
-            extraItems = {
+            items = {
+                {
+                    id = 12003,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 11964,
+                    count = 1,
                 },
                 {
                     id = 12000,
+                    count = 1,
                 },
                 {
-                    id = 12003,
+                    id = 270123,
+                    count = 1,
                 },
             },
         },
@@ -1895,20 +1952,30 @@ ns.Data.quests = {
             zhCN = "把遗失的雷酒秘方交给卡加斯的薇薇安·拉格雷。",
         },
         rewards = {
-            xp = 5650,
+            xp = 11300,
             money = 8500,
-            extraItems = {
-                {
-                    id = 11964,
-                },
-                {
-                    id = 12000,
-                },
+            items = {
                 {
                     id = 3928,
+                    count = 1,
                 },
                 {
                     id = 6149,
+                    count = 1,
+                },
+            },
+            choices = {
+                {
+                    id = 11964,
+                    count = 1,
+                },
+                {
+                    id = 12000,
+                    count = 1,
+                },
+                {
+                    id = 270123,
+                    count = 1,
                 },
             },
         },
@@ -2063,20 +2130,24 @@ ns.Data.quests = {
             zhCN = "进入黑石深渊并找到伊森迪奥斯。杀掉它，然后把你找到的信息汇报给桑德哈特。",
         },
         rewards = {
-            xp = 7300,
+            xp = 13505,
             money = 25500,
-            extraItems = {
+            choices = {
                 {
                     id = 12113,
+                    count = 1,
                 },
                 {
                     id = 12114,
+                    count = 1,
                 },
                 {
                     id = 12112,
+                    count = 1,
                 },
                 {
                     id = 12115,
+                    count = 1,
                 },
             },
         },
@@ -2118,20 +2189,24 @@ ns.Data.quests = {
             zhCN = "在黑石深渊里找到伊森迪奥斯，然后把他干掉！",
         },
         rewards = {
-            xp = 5800,
+            xp = 10440,
             money = 8500,
-            extraItems = {
+            choices = {
                 {
                     id = 12113,
+                    count = 1,
                 },
                 {
                     id = 12114,
+                    count = 1,
                 },
                 {
                     id = 12112,
+                    count = 1,
                 },
                 {
                     id = 12115,
+                    count = 1,
                 },
             },
         },
@@ -2172,11 +2247,12 @@ ns.Data.quests = {
             zhCN = "到黑石深渊去找到20个黑铁挎包。当你完成任务之后，回到奥拉留斯那里复命。你认为黑石深渊里的黑铁矮人应该会有这些黑铁挎包。",
         },
         rewards = {
-            xp = 5800,
+            xp = 10440,
             money = 8500,
-            extraItems = {
+            items = {
                 {
                     id = 11883,
+                    count = 1,
                 },
             },
         },
@@ -2211,23 +2287,26 @@ ns.Data.quests = {
             x = 95.09,
             y = 31.56,
         },
-        before = { 3441, 3442, 3443, 3452, 3453, 3462, 3463, 3481, 4022, 4023 },
+        before = { 3441, 3442, 3443, 3452, 3453, 3454, 3462, 3463, 3481, 4022 },
         summary = {
             enUS = "Travel to Blackrock Depths and slay Bael'Gar. You only know that the giant resides inside Blackrock Depths. Remember to use the Altered...",
             zhCN = "到黑石深渊去杀掉贝尔加。 你只知道这个巨型怪物住在黑石深渊的最深处。记住你要使用特殊的黑龙皮从贝尔加的尸体上采集烈焰精华。 将你采集到的烈焰精华交给塞勒斯·萨雷芬图斯。",
         },
         rewards = {
-            xp = 6200,
+            xp = 11470,
             money = 26500,
-            extraItems = {
+            choices = {
                 {
                     id = 12066,
+                    count = 1,
                 },
                 {
                     id = 12082,
+                    count = 1,
                 },
                 {
                     id = 12083,
+                    count = 1,
                 },
             },
         },
@@ -2263,7 +2342,7 @@ ns.Data.quests = {
             x = 40.2,
             y = 34.24,
         },
-        before = { 4082 },
+        before = { 4081, 4082 },
         after = { 4121, 4132 },
         summary = {
             enUS = "Travel to the Burning Steppes and find Grark Lorkrub. You recall Lexlort mentioning that he was last seen in a massive Blackrock fortress. When...",
@@ -2301,17 +2380,22 @@ ns.Data.quests = {
             x = 5.81,
             y = 47.52,
         },
-        before = { 4122, 4121 },
+        before = { 4081, 4082, 4122, 4121 },
         summary = {
             enUS = "Travel to Blackrock Depths and slay General Angerforge! Return to Warlord Goretooth when the task is complete.",
             zhCN = "到黑石深渊去杀掉安格弗将军！当任务完成之后向军官高图斯复命。",
         },
         rewards = {
-            xp = 7750,
+            xp = 15500,
             money = 26500,
-            extraItems = {
+            choices = {
                 {
                     id = 12059,
+                    count = 1,
+                },
+                {
+                    id = 270126,
+                    count = 1,
                 },
             },
         },
@@ -2347,7 +2431,7 @@ ns.Data.quests = {
             x = 5.88,
             y = 47.63,
         },
-        before = { 4122 },
+        before = { 4081, 4082, 4122 },
         after = { 4132 },
         summary = {
             enUS = "Escort your prisoner, Grark Lorkrub, through Burning Steppes and through Blackrock Mountain to the Searing Gorge. You recall Lexlort...",
@@ -2395,20 +2479,24 @@ ns.Data.quests = {
             zhCN = "找到并杀掉傀儡统帅阿格曼奇，将他的头交给鲁特维尔。你还需要从守卫着阿格曼奇的狂怒傀儡和战斗傀儡身上收集10块完整的元素核心。",
         },
         rewards = {
-            xp = 6200,
+            xp = 12400,
             money = 26500,
-            extraItems = {
+            choices = {
                 {
                     id = 12109,
+                    count = 1,
                 },
                 {
                     id = 12110,
+                    count = 1,
                 },
                 {
                     id = 12108,
+                    count = 1,
                 },
                 {
                     id = 12111,
+                    count = 1,
                 },
             },
         },
@@ -2442,7 +2530,7 @@ ns.Data.quests = {
             },
         },
         before = { 3702, 3701 },
-        after = { 4361, 4362, 4363, 4342 },
+        after = { 4342, 4361, 4362 },
         summary = {
             enUS = "Travel to Blackrock Depths and find Kharan Mighthammer. The King mentioned that Kharan was being held prisoner there - perhaps you should try...",
             zhCN = "去黑石深渊找到卡兰·巨锤。 国王提到卡兰在那里负责看守囚犯——也许你应该在监狱附近寻找他。",
@@ -2476,7 +2564,7 @@ ns.Data.quests = {
                 zhCN = "卡兰·巨锤",
             },
         },
-        before = { 4341 },
+        before = { 3702, 4341 },
         after = { 4361, 4362, 4363 },
         summary = {
             enUS = "Listen as Kharan Mighthammer tells his story.",
@@ -2547,7 +2635,7 @@ ns.Data.quests = {
                 zhCN = "铁炉堡公主茉艾拉·铜须",
             },
         },
-        before = { 3702, 4341, 4361 },
+        before = { 3702, 4341, 4342, 4361 },
         after = { 4363 },
         summary = {
             enUS = "Return to Blackrock Depths and rescue Princess Moira Bronzebeard from the evil clutches of Emperor Dagran Thaurissan.",
@@ -2585,7 +2673,7 @@ ns.Data.quests = {
                 zhCN = "铁炉堡公主茉艾拉·铜须",
             },
         },
-        before = { 3906, 3981, 3982, 4002 },
+        before = { 3906, 3981, 3982, 4001, 4002 },
         after = { 4004 },
         summary = {
             enUS = "Slay Emperor Dagran Thaurissan and free Princess Moira Bronzebeard from his evil spell.",
@@ -2698,7 +2786,6 @@ ns.Data.quests = {
             x = 79.28,
             y = 73.7,
         },
-        after = { 6821 },
         summary = {
             enUS = "Kill 15 Dust Stormers and 15 Desert Rumblers and then return to Duke Hydraxis in Azshara.",
             zhCN = "杀死15个灰尘风暴和15个沙漠奔行者，然后回到艾萨拉的海达克西斯公爵那儿。",
@@ -2892,11 +2979,12 @@ ns.Data.quests = {
             zhCN = "到黑石塔去为基布雷尔收集15枚尖塔蜘蛛卵。 听说那些蜘蛛周围有许多这样的卵。",
         },
         rewards = {
-            xp = 6400,
+            xp = 12480,
             money = 9000,
-            extraItems = {
+            items = {
                 {
                     id = 12529,
+                    count = 1,
                 },
             },
         },
@@ -2937,11 +3025,12 @@ ns.Data.quests = {
             zhCN = "到黑石塔去找到血斧座狼幼崽。使用笼子来捕捉这些凶猛的小野兽，然后把笼中的座狼幼崽交给基布雷尔。",
         },
         rewards = {
-            xp = 6400,
+            xp = 12480,
             money = 9000,
-            extraItems = {
+            items = {
                 {
                     id = 12264,
+                    count = 1,
                 },
             },
         },
@@ -3062,17 +3151,20 @@ ns.Data.quests = {
             zhCN = "到黑石塔去摧毁那里的座狼源头。当你离开的时候，赫林迪斯喊出了一个名字：哈雷肯。这个词就是兽人语中“座狼”的意思。",
         },
         rewards = {
-            xp = 6400,
+            xp = 12480,
             money = 18000,
-            extraItems = {
+            choices = {
                 {
                     id = 15824,
+                    count = 1,
                 },
                 {
                     id = 15825,
+                    count = 1,
                 },
                 {
                     id = 15827,
+                    count = 1,
                 },
             },
         },
@@ -3114,17 +3206,20 @@ ns.Data.quests = {
             zhCN = "杀死血斧座狼的领袖，哈雷肯。",
         },
         rewards = {
-            xp = 6400,
+            xp = 11840,
             money = 18000,
-            extraItems = {
+            choices = {
                 {
                     id = 15824,
+                    count = 1,
                 },
                 {
                     id = 15825,
+                    count = 1,
                 },
                 {
                     id = 15827,
+                    count = 1,
                 },
             },
         },
@@ -3236,7 +3331,7 @@ ns.Data.quests = {
             x = 79.28,
             y = 73.7,
         },
-        before = { 6804, 6805 },
+        before = { 6804 },
         summary = {
             enUS = "Bring the Eye of the Emberseer to Duke Hydraxis in Azshara.",
             zhCN = "将艾博希尔之眼交给艾萨拉的海达克西斯公爵。",
@@ -3284,17 +3379,20 @@ ns.Data.quests = {
             zhCN = "去黑石塔杀死大酋长雷德·黑手，带着他的头颅返回奥格瑞玛。",
         },
         rewards = {
-            xp = 9950,
+            xp = 26616,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 13966,
+                    count = 1,
                 },
                 {
                     id = 13968,
+                    count = 1,
                 },
                 {
                     id = 13965,
+                    count = 1,
                 },
             },
         },
@@ -3376,17 +3474,20 @@ ns.Data.quests = {
             zhCN = "到黑石塔去杀掉达基萨斯将军，完成任务之后就回到麦克斯韦尔元帅那里复命。",
         },
         rewards = {
-            xp = 9950,
+            xp = 26616,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 13966,
+                    count = 1,
                 },
                 {
                     id = 13968,
+                    count = 1,
                 },
                 {
                     id = 13965,
+                    count = 1,
                 },
             },
         },
@@ -3466,23 +3567,28 @@ ns.Data.quests = {
             zhCN = "到黑石塔去消灭指挥官沃恩、欧莫克大王和维姆萨拉克。完成任务之后回到麦克斯韦尔元帅处复命。",
         },
         rewards = {
-            xp = 8300,
+            xp = 16185,
             money = 18000,
-            extraItems = {
+            choices = {
                 {
                     id = 13958,
+                    count = 1,
                 },
                 {
                     id = 13959,
+                    count = 1,
                 },
                 {
                     id = 13961,
+                    count = 1,
                 },
                 {
                     id = 13962,
+                    count = 1,
                 },
                 {
                     id = 13963,
+                    count = 1,
                 },
             },
         },
@@ -3593,9 +3699,10 @@ ns.Data.quests = {
         },
         rewards = {
             xp = 9950,
-            extraItems = {
+            items = {
                 {
                     id = 12344,
+                    count = 1,
                 },
             },
         },
@@ -3638,14 +3745,16 @@ ns.Data.quests = {
             zhCN = "将黑暗石板交给卡加斯的暗法师薇薇安·拉格雷。",
         },
         rewards = {
-            xp = 8300,
+            xp = 22202,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 15861,
+                    count = 1,
                 },
                 {
                     id = 15860,
+                    count = 1,
                 },
             },
         },
@@ -3687,16 +3796,19 @@ ns.Data.quests = {
             zhCN = "到黑石塔去找到古拉鲁克。杀死他，然后用血污长矛刺入他的尸体。当他的灵魂被吸干后，这支矛就会成为穿魂长矛。 你还必须找到未铸造的符文覆饰胸甲。 将穿魂长矛和未铸造的符文覆饰胸甲都交给冬泉谷的罗拉克斯。",
         },
         rewards = {
-            xp = 8300,
-            extraItems = {
+            xp = 16600,
+            items = {
                 {
                     id = 12696,
+                    count = 1,
                 },
                 {
                     id = 9224,
+                    count = 1,
                 },
                 {
                     id = 12849,
+                    count = 1,
                 },
             },
         },
@@ -3777,23 +3889,28 @@ ns.Data.quests = {
             zhCN = "杀死欧莫克大王、指挥官沃恩和维姆萨拉克。找到重要的黑石文件，然后向卡加斯的军官高图斯汇报。",
         },
         rewards = {
-            xp = 8300,
+            xp = 15355,
             money = 18000,
-            extraItems = {
+            choices = {
                 {
                     id = 13958,
+                    count = 1,
                 },
                 {
                     id = 13959,
+                    count = 1,
                 },
                 {
                     id = 13961,
+                    count = 1,
                 },
                 {
                     id = 13962,
+                    count = 1,
                 },
                 {
                     id = 13963,
+                    count = 1,
                 },
             },
         },
@@ -3960,6 +4077,9 @@ ns.Data.quests = {
                 enUS = "Alba Fairmoon",
                 zhCN = "阿尔巴·晴月",
             },
+            map = 1436,
+            x = 38.6,
+            y = 83.2,
         },
         before = { 92742, 92744, 92745, 92747, 92748, 92749, 92750, 92751, 92752 },
         after = { 92819 },
@@ -4527,11 +4647,20 @@ ns.Data.quests = {
             zhCN = "把蕾瑟塔蒂丝的网交给菲拉斯羽月要塞的拉托尼库斯·月矛。",
         },
         rewards = {
-            xp = 7550,
+            xp = 20196,
             money = 17000,
-            extraItems = {
+            choices = {
                 {
                     id = 18491,
+                    count = 1,
+                },
+                {
+                    id = 270124,
+                    count = 1,
+                },
+                {
+                    id = 270125,
+                    count = 1,
                 },
             },
         },
@@ -4574,11 +4703,20 @@ ns.Data.quests = {
             zhCN = "把蕾瑟塔蒂丝的网交给非拉斯莫沙彻营地的塔罗·刺蹄。",
         },
         rewards = {
-            xp = 7550,
+            xp = 20196,
             money = 17000,
-            extraItems = {
+            choices = {
                 {
                     id = 18491,
+                    count = 1,
+                },
+                {
+                    id = 270124,
+                    count = 1,
+                },
+                {
+                    id = 270125,
+                    count = 1,
                 },
             },
         },
@@ -4619,14 +4757,20 @@ ns.Data.quests = {
             zhCN = "到厄运之槌去找到小鬼普希林。你可以使用任何手段从小鬼那里得到埃斯托尔迪的咒术之书。 找到咒术之书后，回到拉瑞斯小亭的埃斯托尔迪那里。",
         },
         rewards = {
-            xp = 7750,
+            xp = 20731,
             money = 17500,
-            extraItems = {
+            choices = {
                 {
                     id = 18411,
+                    count = 1,
                 },
                 {
                     id = 18410,
+                    count = 1,
+                },
+                {
+                    id = 270127,
+                    count = 1,
                 },
             },
         },
@@ -4742,6 +4886,7 @@ ns.Data.quests = {
             x = 75.24,
             y = 43.76,
         },
+        after = { 7483, 7484, 7485 },
         summary = {
             enUS = "Search Dire Maul for Kariel Winthalus. Report back to Sage Korolusk at Camp Mojache with whatever information that you may find.",
             zhCN = "到厄运之槌去寻找泰尔米乌斯·探梦者。向莫沙彻营地的先知科鲁拉克报告你所找到的信息。",
@@ -4782,6 +4927,7 @@ ns.Data.quests = {
             x = 31.65,
             y = 43.45,
         },
+        after = { 7483, 7484, 7485 },
         summary = {
             enUS = "Search Dire Maul for Kariel Winthalus. Report back to Scholar Runethorn at Feathermoon with whatever information that you may find.",
             zhCN = "到厄运之槌去寻找泰尔米乌斯·探梦者。向羽月要塞的学者卢索恩·纹角报告你所找到的信息。",
@@ -4864,13 +5010,15 @@ ns.Data.quests = {
             zhCN = "在厄运之槌中找到魔藤，然后从它上面采集一块碎片。只有干掉了奥兹恩之后，你才能进行采集工作。使用净化之匣安全地封印碎片，然后将其交给月光林地永夜港的拉比恩·萨图纳。",
         },
         rewards = {
-            xp = 8300,
-            extraItems = {
+            xp = 22202,
+            choices = {
                 {
                     id = 18535,
+                    count = 1,
                 },
                 {
                     id = 18536,
+                    count = 1,
                 },
             },
         },
@@ -4909,10 +5057,11 @@ ns.Data.quests = {
             zhCN = "把4份符文布卷、8块硬甲皮、2卷符文线和一份食人魔鞣酸交给诺特·希姆加克。他现在被拴在厄运之槌的戈多克食人魔那边。",
         },
         rewards = {
-            xp = 6600,
-            extraItems = {
+            xp = 17655,
+            items = {
                 {
                     id = 18258,
+                    count = 1,
                 },
             },
         },
@@ -4991,17 +5140,20 @@ ns.Data.quests = {
             zhCN = "返回图书馆去找到辛德拉的宝藏。拿取你的奖励吧！",
         },
         rewards = {
-            xp = 660,
+            xp = 1568,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 18420,
+                    count = 1,
                 },
                 {
                     id = 18421,
+                    count = 1,
                 },
                 {
                     id = 18424,
+                    count = 1,
                 },
             },
         },
@@ -5042,17 +5194,20 @@ ns.Data.quests = {
             zhCN = "返回图书馆去找到辛德拉的宝藏。拿取你的奖励吧！",
         },
         rewards = {
-            xp = 660,
+            xp = 1568,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 18420,
+                    count = 1,
                 },
                 {
                     id = 18421,
+                    count = 1,
                 },
                 {
                     id = 18424,
+                    count = 1,
                 },
             },
         },
@@ -5091,19 +5246,23 @@ ns.Data.quests = {
             zhCN = "找到戈多克力量护手，并将它交给厄运之槌的克罗卡斯。 根据克罗卡斯所说的，“传说”自称是王子的精灵托塞德林从一名戈多克食人魔手中偷走了那件神器。",
         },
         rewards = {
-            xp = 22200,
-            extraItems = {
+            xp = 22202,
+            choices = {
                 {
                     id = 18366,
+                    count = 1,
                 },
                 {
                     id = 18367,
+                    count = 1,
                 },
                 {
                     id = 18368,
+                    count = 1,
                 },
                 {
                     id = 18369,
+                    count = 1,
                 },
             },
         },
@@ -5139,10 +5298,11 @@ ns.Data.quests = {
             zhCN = "将这本典籍交给它的主人。",
         },
         rewards = {
-            xp = 6600,
-            extraItems = {
+            xp = 15675,
+            items = {
                 {
                     id = 18473,
+                    count = 1,
                 },
             },
         },
@@ -5218,6 +5378,8 @@ ns.Data.quests = {
                 zhCN = "萨尔努修士",
             },
             map = 1453,
+            x = 51.0,
+            y = 48.4,
         },
         finish = {
             kind = "npc",
@@ -5226,6 +5388,9 @@ ns.Data.quests = {
                 enUS = "Tinkmaster Overspark",
                 zhCN = "工匠大师欧沃斯巴克",
             },
+            map = 1455,
+            x = 69.4,
+            y = 50.4,
         },
         after = { 2922 },
         summary = {
@@ -5439,14 +5604,16 @@ ns.Data.quests = {
             zhCN = "将彩色穿孔卡片交给铁炉堡的大机械师卡斯派普。",
         },
         rewards = {
-            xp = 3650,
+            xp = 6570,
             money = 2500,
-            extraItems = {
+            items = {
                 {
                     id = 9605,
+                    count = 1,
                 },
                 {
                     id = 9604,
+                    count = 1,
                 },
             },
         },
@@ -5469,7 +5636,7 @@ ns.Data.quests = {
             },
             map = 1455,
             x = 68.1,
-            y = 44.3,
+            y = 46.4,
         },
         finish = {
             kind = "npc",
@@ -5736,6 +5903,8 @@ ns.Data.quests = {
                 zhCN = "索维克",
             },
             map = 1454,
+            x = 75.5,
+            y = 25.4,
         },
         finish = {
             kind = "npc",
@@ -5744,6 +5913,9 @@ ns.Data.quests = {
                 enUS = "Scooty",
                 zhCN = "斯库提",
             },
+            map = 1434,
+            x = 27.4,
+            y = 77.4,
         },
         after = { 2843 },
         summary = {
@@ -5789,6 +5961,15 @@ ns.Data.quests = {
         summary = {
             enUS = "Bring the Brilliant Gold Ring, a Silver Bar, a Moss Agate, and 30 silver coins to Talvash del Kissel in Ironforge.",
             zhCN = "将闪亮的金戒指、1块银锭、1块绿玛瑙和30个银币交给铁炉堡的塔瓦斯德·基瑟尔。",
+        },
+        rewards = {
+            xp = 2750,
+            items = {
+                {
+                    id = 9538,
+                    count = 1,
+                },
+            },
         },
     },
     [2843] = {
@@ -5872,6 +6053,15 @@ ns.Data.quests = {
             enUS = "Bring the Brilliant Gold Ring, a Silver Bar, a Moss Agate, and 30 silver coins to Nogg in Orgrimmar.",
             zhCN = "将闪亮的金戒指、1块银锭、1块绿玛瑙和30个银币交给奥格瑞玛的诺格。",
         },
+        rewards = {
+            xp = 2750,
+            items = {
+                {
+                    id = 9588,
+                    count = 1,
+                },
+            },
+        },
     },
     [2841] = {
         name = {
@@ -5909,16 +6099,19 @@ ns.Data.quests = {
             zhCN = "从诺莫瑞根拿到钻探设备蓝图和麦克尼尔的保险箱密码，把它们交给奥格瑞玛的诺格。",
         },
         rewards = {
-            xp = 2750,
-            extraItems = {
+            xp = 8194,
+            choices = {
                 {
                     id = 9623,
+                    count = 1,
                 },
                 {
                     id = 9624,
+                    count = 1,
                 },
                 {
                     id = 9625,
+                    count = 1,
                 },
             },
         },
@@ -5959,17 +6152,20 @@ ns.Data.quests = {
             zhCN = "到诺莫瑞根去杀掉麦克尼尔·瑟玛普拉格。完成任务之后向大工匠梅卡托克报告。",
         },
         rewards = {
-            xp = 2750,
+            xp = 4950,
             money = 3500,
-            extraItems = {
+            choices = {
                 {
                     id = 9623,
+                    count = 1,
                 },
                 {
                     id = 9624,
+                    count = 1,
                 },
                 {
                     id = 9625,
+                    count = 1,
                 },
             },
         },
@@ -5987,7 +6183,7 @@ ns.Data.quests = {
             id = 265002,
             name = {
                 enUS = "Ghostly Attendant",
-                zhCN = "幽灵侍从",
+                zhCN = "鬼魅随从",
             },
         },
         inside = true,
@@ -6297,13 +6493,15 @@ ns.Data.quests = {
             zhCN = "从玛拉顿收集10块暗影残片，然后把它们交给奥格瑞玛的尤塞尔奈。",
         },
         rewards = {
-            xp = 3450,
-            extraItems = {
+            xp = 6728,
+            choices = {
                 {
                     id = 17772,
+                    count = 1,
                 },
                 {
                     id = 17773,
+                    count = 1,
                 },
             },
         },
@@ -6344,13 +6542,15 @@ ns.Data.quests = {
             zhCN = "从玛拉顿收集10块暗影残片，然后把它们交给尘泥沼泽塞拉摩岛上的大法师特沃什。",
         },
         rewards = {
-            xp = 3450,
-            extraItems = {
+            xp = 6728,
+            choices = {
                 {
                     id = 17772,
+                    count = 1,
                 },
                 {
                     id = 17773,
+                    count = 1,
                 },
             },
         },
@@ -6390,19 +6590,23 @@ ns.Data.quests = {
             zhCN = "为凄凉之地的维洛收集25个瑟莱德丝水晶雕像。",
         },
         rewards = {
-            xp = 5250,
-            extraItems = {
+            xp = 10238,
+            choices = {
                 {
                     id = 17775,
+                    count = 1,
                 },
                 {
                     id = 17776,
+                    count = 1,
                 },
                 {
                     id = 17777,
+                    count = 1,
                 },
                 {
                     id = 17779,
+                    count = 1,
                 },
             },
         },
@@ -6443,16 +6647,19 @@ ns.Data.quests = {
             zhCN = "在玛拉顿里用天蓝水瓶在橙色水晶池中装满水。 在维利斯塔姆藤蔓上使用装满水的天蓝水瓶，使堕落的诺克赛恩幼体出现。 治疗8株植物并杀死那些诺克赛恩幼体，然后向葬影村的瓦克·战痕复命。",
         },
         rewards = {
-            xp = 5250,
-            extraItems = {
+            xp = 10238,
+            choices = {
                 {
                     id = 17768,
+                    count = 1,
                 },
                 {
                     id = 17778,
+                    count = 1,
                 },
                 {
                     id = 17770,
+                    count = 1,
                 },
             },
         },
@@ -6493,16 +6700,19 @@ ns.Data.quests = {
             zhCN = "在玛拉顿里用天蓝水瓶在橙色水晶池中装满水。 在维利斯塔姆藤蔓上使用装满水的天蓝水瓶，使堕落的诺克赛恩幼体出现。 治疗8株植物并杀死那些诺克赛恩幼体，然后向尼耶尔前哨站的塔琳德莉亚复命。",
         },
         rewards = {
-            xp = 5250,
-            extraItems = {
+            xp = 10238,
+            choices = {
                 {
                     id = 17768,
+                    count = 1,
                 },
                 {
                     id = 17778,
+                    count = 1,
                 },
                 {
                     id = 17770,
+                    count = 1,
                 },
             },
         },
@@ -6523,8 +6733,8 @@ ns.Data.quests = {
                 zhCN = "半人马贱民",
             },
             map = 1443,
-            x = 43.4,
-            y = 84.8,
+            x = 44.8,
+            y = 86.1,
         },
         finish = {
             kind = "npc",
@@ -6552,11 +6762,6 @@ ns.Data.quests = {
                 {
                     id = 17757,
                     count = 1,
-                },
-            },
-            extraItems = {
-                {
-                    id = 17774,
                 },
             },
         },
@@ -6628,21 +6833,25 @@ ns.Data.quests = {
             x = 26.87,
             y = 77.67,
         },
+        after = { 7066 },
         summary = {
             enUS = "Slay Princess Theradras and return to Selendra near Shadowprey Village in Desolace.",
             zhCN = "杀死瑟莱德丝公主，然后回到凄凉之地葬影村附近的瑟琳德拉那里复命。",
         },
         rewards = {
-            xp = 6100,
-            extraItems = {
+            xp = 11895,
+            choices = {
                 {
                     id = 17705,
+                    count = 1,
                 },
                 {
                     id = 17743,
+                    count = 1,
                 },
                 {
                     id = 17753,
+                    count = 1,
                 },
             },
         },
@@ -6678,21 +6887,25 @@ ns.Data.quests = {
             x = 63.83,
             y = 10.67,
         },
+        after = { 7066 },
         summary = {
             enUS = "Slay Princess Theradras and return to Keeper Marandis at Nijel's Point in Desolace.",
             zhCN = "杀死瑟莱德丝公主，然后回到凄凉之地尼耶尔前哨站的守护者玛兰迪斯那里复命。",
         },
         rewards = {
-            xp = 6100,
-            extraItems = {
+            xp = 11895,
+            choices = {
                 {
                     id = 17705,
+                    count = 1,
                 },
                 {
                     id = 17743,
+                    count = 1,
                 },
                 {
                     id = 17753,
+                    count = 1,
                 },
             },
         },
@@ -6732,6 +6945,9 @@ ns.Data.quests = {
         rewards = {
             xp = 6100,
             money = 15000,
+        },
+        beforeAny = {
+            { 7064, 7065 },
         },
     },
     [5726] = {
@@ -7008,6 +7224,27 @@ ns.Data.quests = {
         summary = {
             enUS = "Speak to Thrall in Orgrimmar and tell him what you've learned.",
             zhCN = "与奥格瑞玛的萨尔谈一谈，告诉他你了解到的东西。",
+        },
+        rewards = {
+            xp = 1450,
+            choices = {
+                {
+                    id = 15443,
+                    count = 1,
+                },
+                {
+                    id = 15445,
+                    count = 1,
+                },
+                {
+                    id = 15424,
+                    count = 1,
+                },
+                {
+                    id = 15444,
+                    count = 1,
+                },
+            },
         },
     },
     [5724] = {
@@ -7298,10 +7535,11 @@ ns.Data.quests = {
             zhCN = "保护奔尼斯特拉兹来到剃刀高地的野猪人神像处。 当他在进行仪式封印神像时保护他。",
         },
         rewards = {
-            xp = 4250,
-            extraItems = {
+            xp = 10094,
+            items = {
                 {
                     id = 10710,
+                    count = 1,
                 },
             },
         },
@@ -7379,13 +7617,21 @@ ns.Data.quests = {
             zhCN = "安德鲁·布隆奈尔要你杀了寒冰之王亚门纳尔并将其头骨带回来。",
         },
         rewards = {
-            xp = 4300,
-            extraItems = {
+            xp = 9030,
+            items = {
                 {
                     id = 10823,
+                    count = 1,
                 },
+            },
+            choices = {
                 {
                     id = 10824,
+                    count = 1,
+                },
+                {
+                    id = 270081,
+                    count = 1,
                 },
             },
         },
@@ -7426,13 +7672,21 @@ ns.Data.quests = {
             zhCN = "大主教本尼迪塔斯要你去杀死剃刀高地的寒冰之王亚门纳尔。",
         },
         rewards = {
-            xp = 4300,
-            extraItems = {
+            xp = 10212,
+            items = {
                 {
                     id = 10823,
+                    count = 1,
                 },
+            },
+            choices = {
                 {
                     id = 10824,
+                    count = 1,
+                },
+                {
+                    id = 270081,
+                    count = 1,
                 },
             },
         },
@@ -7525,7 +7779,7 @@ ns.Data.quests = {
             x = 64.7,
             y = 37.3,
         },
-        before = { 1702 },
+        before = { 1698, 1699, 1702 },
         summary = {
             enUS = "Gather the materials Furen Longbeard requires, and bring them to him in Stormwind.",
             zhCN = "收集必需的材料，将它们交给暴风城的弗伦·长须。",
@@ -7565,7 +7819,7 @@ ns.Data.quests = {
             x = 57.23,
             y = 30.34,
         },
-        before = { 1825 },
+        before = { 1823, 1824 },
         summary = {
             enUS = "Bring to Thun'grim Firegaze 15 Smoky Iron Ingots, 10 Powdered Azurite, 10 Iron Bars and a Vial of Phlogiston.",
             zhCN = "为索恩格瑞姆收集15根烟雾铁锭、10份蓝铜粉、10块铁锭和1瓶燃素。",
@@ -7611,16 +7865,19 @@ ns.Data.quests = {
             zhCN = "将塔莎拉的坠饰带给达纳苏斯的塔莎拉·静水。",
         },
         rewards = {
-            xp = 3050,
-            extraItems = {
+            xp = 7244,
+            choices = {
                 {
                     id = 6751,
+                    count = 1,
                 },
                 {
                     id = 6752,
+                    count = 1,
                 },
                 {
                     id = 270047,
+                    count = 1,
                 },
             },
         },
@@ -7764,19 +8021,25 @@ ns.Data.quests = {
             zhCN = "把卡尔加·刺肋的心脏交给雷霆崖的奥尔德·石塔。",
         },
         rewards = {
-            xp = 8500,
-            extraItems = {
+            xp = 8505,
+            items = {
+                {
+                    id = 274084,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 4197,
+                    count = 1,
                 },
                 {
                     id = 6742,
+                    count = 1,
                 },
                 {
                     id = 6725,
-                },
-                {
-                    id = 274084,
+                    count = 1,
                 },
             },
         },
@@ -7853,19 +8116,25 @@ ns.Data.quests = {
             zhCN = "把卡尔加·刺肋的徽章交给萨兰纳尔的法芬德尔。",
         },
         rewards = {
-            xp = 3350,
-            extraItems = {
+            xp = 7956,
+            items = {
+                {
+                    id = 274084,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 4197,
+                    count = 1,
                 },
                 {
                     id = 6742,
+                    count = 1,
                 },
                 {
                     id = 6725,
-                },
-                {
-                    id = 274084,
+                    count = 1,
                 },
             },
         },
@@ -7907,17 +8176,24 @@ ns.Data.quests = {
             zhCN = "把玛克林大使的头颅交给幽暗城的瓦里玛萨斯。",
         },
         rewards = {
-            xp = 3500,
+            xp = 7350,
             money = 2000,
-            extraItems = {
+            choices = {
                 {
                     id = 17039,
+                    count = 1,
                 },
                 {
                     id = 17042,
+                    count = 1,
                 },
                 {
                     id = 17043,
+                    count = 1,
+                },
+                {
+                    id = 270054,
+                    count = 1,
                 },
             },
         },
@@ -8082,7 +8358,7 @@ ns.Data.quests = {
             id = 250686,
             name = {
                 enUS = "Tabitha Heartweaver",
-                zhCN = "塔比瑟·织心",
+                zhCN = "塔比莎·织心",
             },
             map = 1421,
             x = 44.5,
@@ -8093,7 +8369,7 @@ ns.Data.quests = {
             id = 250686,
             name = {
                 enUS = "Tabitha Heartweaver",
-                zhCN = "塔比瑟·织心",
+                zhCN = "塔比莎·织心",
             },
             map = 1421,
             x = 44.5,
@@ -8205,7 +8481,7 @@ ns.Data.quests = {
             id = 15991,
             name = {
                 enUS = "Lady Dena Kennedy",
-                zhCN = "黛娜·肯尼迪女士",
+                zhCN = "德娜·肯尼迪",
             },
             map = 1453,
             x = 69.0,
@@ -8213,7 +8489,7 @@ ns.Data.quests = {
         },
         summary = {
             enUS = "Return the Crest of Lordaeron to Lady Dena Kennedy in Stormwind City.",
-            zhCN = "把洛丹伦纹章交给暴风城的黛娜·肯尼迪女士。",
+            zhCN = "把洛丹伦纹章交给暴风城的德娜·肯尼迪。",
         },
         objectives = {
             enUS = { "Crest of Lordaeron" },
@@ -8298,7 +8574,7 @@ ns.Data.quests = {
             id = 266484,
             name = {
                 enUS = "Morbin Lightbane",
-                zhCN = "莫宾·光祸",
+                zhCN = "莫宾·圣光之灾",
             },
             map = 1458,
             x = 58.1,
@@ -8309,7 +8585,7 @@ ns.Data.quests = {
             id = 266484,
             name = {
                 enUS = "Morbin Lightbane",
-                zhCN = "莫宾·光祸",
+                zhCN = "莫宾·圣光之灾",
             },
             map = 1458,
             x = 58.1,
@@ -8317,7 +8593,7 @@ ns.Data.quests = {
         },
         summary = {
             enUS = "Collect 25 Intact Limbs within The Ruins of Lordaeron for Morbin Lightbane in the Undercity.",
-            zhCN = "在洛丹伦废墟收集25条完好的肢体，交给幽暗城的莫宾·光祸。",
+            zhCN = "在洛丹伦废墟收集25条完好的肢体，交给幽暗城的莫宾·圣光之灾。",
         },
         objectives = {
             enUS = { "Intact Limbs ×25" },
@@ -8495,7 +8771,7 @@ ns.Data.quests = {
             id = 251001,
             name = {
                 enUS = "Deathguard Kristof",
-                zhCN = "死亡卫士克里斯托夫",
+                zhCN = "亡灵卫兵克里斯托弗",
             },
             map = 1420,
             x = 65.2,
@@ -8506,7 +8782,7 @@ ns.Data.quests = {
             id = 251001,
             name = {
                 enUS = "Deathguard Kristof",
-                zhCN = "死亡卫士克里斯托夫",
+                zhCN = "亡灵卫兵克里斯托弗",
             },
             map = 1420,
             x = 65.2,
@@ -8515,7 +8791,7 @@ ns.Data.quests = {
         before = { 356, 99156 },
         summary = {
             enUS = "Kill Rath'mael in the Ruins of Lordaeron for Deathguard Kristof in Brill.",
-            zhCN = "为布瑞尔的死亡卫士克里斯托夫消灭洛丹伦废墟中的拉斯玛尔。",
+            zhCN = "为布瑞尔的亡灵卫兵克里斯托弗消灭洛丹伦废墟中的拉斯玛尔。",
         },
         objectives = {
             enUS = { "Rath'mael" },
@@ -8632,15 +8908,20 @@ ns.Data.quests = {
         },
         rewards = {
             xp = 3300,
-            extraItems = {
+            items = {
+                {
+                    id = 7751,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 7750,
+                    count = 1,
                 },
                 {
                     id = 4643,
-                },
-                {
-                    id = 7751,
+                    count = 1,
                 },
             },
         },
@@ -8677,7 +8958,7 @@ ns.Data.quests = {
             x = 57.8,
             y = 65.42,
         },
-        before = { 1149, 1150, 1151, 1152, 1154, 1159 },
+        before = { 1149, 1150, 1151, 1152, 1154, 6627, 1159 },
         after = { 1394 },
         summary = {
             enUS = "Find The Beginnings of the Undead Threat, and return it to Parqual Fintallas in Undercity.",
@@ -8724,16 +9005,19 @@ ns.Data.quests = {
             zhCN = "从血色修道院里找到《堕落者纲要》，把它交给雷霆崖的圣者图希克。",
         },
         rewards = {
-            xp = 3550,
-            extraItems = {
+            xp = 8431,
+            choices = {
                 {
                     id = 7747,
+                    count = 1,
                 },
                 {
                     id = 17508,
+                    count = 1,
                 },
                 {
                     id = 7749,
+                    count = 1,
                 },
             },
         },
@@ -8775,10 +9059,11 @@ ns.Data.quests = {
             zhCN = "从修道院拿回《泰坦神话》，把它交给铁炉堡的图书馆员麦伊·苍尘。",
         },
         rewards = {
-            xp = 3550,
-            extraItems = {
+            xp = 8875,
+            items = {
                 {
                     id = 7746,
+                    count = 1,
                 },
             },
         },
@@ -8892,25 +9177,29 @@ ns.Data.quests = {
             x = 51.47,
             y = 58.35,
         },
-        before = { 261, 1052 },
+        before = { 6141, 261, 1052 },
         summary = {
             enUS = "Kill High Inquisitor Whitemane, Scarlet Commander Mograine, Herod, the Scarlet Champion and Houndmaster Loksey and then report back to...",
             zhCN = "杀死大检察官怀特迈恩，血色十字军指挥官莫格莱尼，十字军的勇士赫洛德和驯犬者洛克希并向南海镇的莱雷恩复命。",
         },
         rewards = {
-            xp = 4700,
-            extraItems = {
+            xp = 15275,
+            choices = {
                 {
                     id = 6829,
+                    count = 1,
                 },
                 {
                     id = 6830,
+                    count = 1,
                 },
                 {
                     id = 6831,
+                    count = 1,
                 },
                 {
                     id = 11262,
+                    count = 1,
                 },
             },
         },
@@ -8993,16 +9282,19 @@ ns.Data.quests = {
             zhCN = "杀掉大检察官怀特迈恩、血色十字军指挥官莫格莱尼、血色十字军勇士赫洛德和驯犬者洛克希，然后向幽暗城的瓦里玛萨斯回报。",
         },
         rewards = {
-            xp = 5150,
-            extraItems = {
+            xp = 12231,
+            choices = {
                 {
                     id = 6802,
+                    count = 1,
                 },
                 {
                     id = 6803,
+                    count = 1,
                 },
                 {
                     id = 10711,
+                    count = 1,
                 },
             },
         },
@@ -9125,14 +9417,16 @@ ns.Data.quests = {
             zhCN = "将黎明先锋放在通灵学院的观察室里。打败维克图斯，然后回到贝蒂娜·比格辛克那里去。",
         },
         rewards = {
-            xp = 9950,
+            xp = 23631,
             money = 27000,
-            extraItems = {
+            choices = {
                 {
                     id = 15853,
+                    count = 1,
                 },
                 {
                     id = 15854,
+                    count = 1,
                 },
             },
         },
@@ -9213,16 +9507,21 @@ ns.Data.quests = {
             zhCN = "带着无辜者之血回到通灵学院，将它放在门廊的火盆下面，基尔图诺斯会前来吞噬你的灵魂。 勇敢地战斗吧，不要退缩！杀死基尔图诺斯，然后回到艾瓦·萨克霍夫那儿。",
         },
         rewards = {
-            xp = 8300,
-            extraItems = {
+            xp = 19712,
+            items = {
+                {
+                    id = 13544,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 15805,
+                    count = 1,
                 },
                 {
                     id = 15806,
-                },
-                {
-                    id = 13544,
+                    count = 1,
                 },
             },
         },
@@ -9264,10 +9563,15 @@ ns.Data.quests = {
             zhCN = "在斯坦索姆地下室的尸骨储藏所的中心使用预言水晶球。然后你必须与被召唤出来的幽灵作战。击败这些幽灵之后，死亡骑士达克雷尔才会出现，你的任务就是击败他。 把死亡骑士达克雷尔的头颅交给奥格瑞玛智慧谷的萨格尼。",
         },
         rewards = {
-            xp = 9950,
-            extraItems = {
+            xp = 19900,
+            choices = {
                 {
                     id = 20134,
+                    count = 1,
+                },
+                {
+                    id = 20133,
+                    count = 1,
                 },
             },
         },
@@ -9308,6 +9612,15 @@ ns.Data.quests = {
             enUS = "Western Plaguelands Level 60. View quest details and related records.",
             zhCN = "完成骷髅钥匙的锻造，领取通灵学院钥匙。",
         },
+        rewards = {
+            xp = 9950,
+            items = {
+                {
+                    id = 13704,
+                    count = 1,
+                },
+            },
+        },
     },
     [5511] = {
         name = {
@@ -9344,6 +9657,15 @@ ns.Data.quests = {
         summary = {
             enUS = "Western Plaguelands Level 60. View quest details and related records.",
             zhCN = "完成骷髅钥匙的锻造，领取通灵学院钥匙。",
+        },
+        rewards = {
+            xp = 9950,
+            items = {
+                {
+                    id = 13704,
+                    count = 1,
+                },
+            },
         },
     },
     [5466] = {
@@ -9382,19 +9704,25 @@ ns.Data.quests = {
             zhCN = "在通灵学院里找到莱斯·霜语。当你找到他之后，使用禁锢灵魂的遗物破除其亡灵的外壳。如果你成功地破除了他的不死之身，就杀掉他并拿到莱斯·霜语的头颅。把那个头颅交给马杜克镇长。",
         },
         rewards = {
-            xp = 9950,
-            extraItems = {
+            xp = 23631,
+            items = {
+                {
+                    id = 14002,
+                    count = 1,
+                },
+            },
+            choices = {
                 {
                     id = 13982,
+                    count = 1,
                 },
                 {
                     id = 13986,
+                    count = 1,
                 },
                 {
                     id = 13984,
-                },
-                {
-                    id = 14002,
+                    count = 1,
                 },
             },
         },
@@ -9838,8 +10166,8 @@ ns.Data.quests = {
                 zhCN = "尼科瓦·拉斯克",
             },
             map = 1453,
-            x = 72.6,
-            y = 55.5,
+            x = 76.5,
+            y = 60.2,
         },
         finish = {
             kind = "npc",
@@ -9911,13 +10239,19 @@ ns.Data.quests = {
             zhCN = "丹莫德的莫特雷·加玛森要求你把卡姆·深怒的头颅交给他。",
         },
         rewards = {
-            xp = 2750,
-            extraItems = {
+            xp = 5775,
+            choices = {
                 {
                     id = 3562,
+                    count = 1,
                 },
                 {
                     id = 1264,
+                    count = 1,
+                },
+                {
+                    id = 270036,
+                    count = 1,
                 },
             },
         },
@@ -10008,7 +10342,7 @@ ns.Data.quests = {
             x = 5.16,
             y = 35.57,
         },
-        after = { 5742 },
+        after = { 5848, 5742 },
         summary = {
             enUS = "Slay 20 Plaguehound Runts, 5 Plaguehounds and 5 Frenzied Plaguehounds. Return to Tirion Fordring when the task is complete.",
             zhCN = "杀掉20条瘟疫幼犬、5条瘟疫犬和5条狂怒的瘟疫犬。任务完成之后向提里奥·弗丁复命。",
@@ -10046,7 +10380,7 @@ ns.Data.quests = {
             y = 35.57,
         },
         before = { 5781 },
-        after = { 5846 },
+        after = { 5848, 5846 },
         summary = {
             enUS = "Travel to Northdale, in the northeastern region of the Eastern Plaguelands, and recover the Symbol of Lost Honor. Return to Tirion Fordring upon...",
             zhCN = "到东瘟疫之地东北部的北谷去，找到失落荣耀的象征。完成目标之后向提里奥·弗丁复命。",
@@ -10128,13 +10462,15 @@ ns.Data.quests = {
             zhCN = "消灭瑞文戴尔男爵，完成奥里克斯的清算。",
         },
         rewards = {
-            xp = 9950,
-            extraItems = {
+            xp = 21890,
+            choices = {
                 {
                     id = 17044,
+                    count = 1,
                 },
                 {
                     id = 17045,
+                    count = 1,
                 },
             },
         },
@@ -10214,20 +10550,26 @@ ns.Data.quests = {
             zhCN = "到北方的斯坦索姆去，寻找散落在城市中的补给箱，并收集5瓶斯坦索姆圣水。当你找到足够的圣水之后就回去向莱尼德·巴萨罗梅复命。",
         },
         rewards = {
-            xp = 6600,
+            xp = 14520,
             money = 18000,
-            extraItems = {
-                {
-                    id = 13216,
-                },
-                {
-                    id = 13217,
-                },
+            items = {
                 {
                     id = 3928,
+                    count = 1,
                 },
                 {
                     id = 6149,
+                    count = 1,
+                },
+            },
+            choices = {
+                {
+                    id = 13216,
+                    count = 1,
+                },
+                {
+                    id = 13217,
+                    count = 1,
                 },
             },
         },
@@ -10270,12 +10612,14 @@ ns.Data.quests = {
         },
         rewards = {
             xp = 6600,
-            extraItems = {
+            choices = {
                 {
                     id = 13209,
+                    count = 1,
                 },
                 {
                     id = 19812,
+                    count = 1,
                 },
             },
         },
@@ -10398,10 +10742,11 @@ ns.Data.quests = {
             zhCN = "找到艾兹拉·格里姆在斯坦索姆的烟草店，并从中找回一盒格里姆的优质香烟，把它交给烟鬼拉鲁恩。",
         },
         rewards = {
-            xp = 8300,
-            extraItems = {
+            xp = 17430,
+            items = {
                 {
                     id = 13171,
+                    count = 1,
                 },
             },
         },
@@ -10480,11 +10825,12 @@ ns.Data.quests = {
             zhCN = "对斯坦索姆城中的鬼魂使用埃根的冲击器。当那些永不安息的灵魂挣脱他们的外壳时，再次使用埃根的冲击器——他们就可以获得自由了！ 解放15个永不安息的灵魂，然后回到埃根那里去。",
         },
         rewards = {
-            xp = 8300,
+            xp = 17430,
             money = 18000,
-            extraItems = {
+            items = {
                 {
                     id = 13315,
+                    count = 1,
                 },
             },
         },
@@ -10565,10 +10911,11 @@ ns.Data.quests = {
             zhCN = "为暴风城的布罗哈恩·铁桶收集10块阿塔莱石板。",
         },
         rewards = {
-            xp = 7100,
-            extraItems = {
+            xp = 13845,
+            items = {
                 {
                     id = 1490,
+                    count = 1,
                 },
             },
         },
@@ -10647,10 +10994,11 @@ ns.Data.quests = {
             zhCN = "收集20个哈卡神像，把它们带给斯通纳德的费泽鲁尔。",
         },
         rewards = {
-            xp = 5900,
-            extraItems = {
+            xp = 10620,
+            items = {
                 {
                     id = 1490,
+                    count = 1,
                 },
             },
         },
@@ -10725,10 +11073,11 @@ ns.Data.quests = {
             zhCN = "到沉没的神庙去，揭开雕像群中隐藏的秘密。",
         },
         rewards = {
-            xp = 6100,
-            extraItems = {
+            xp = 11895,
+            items = {
                 {
                     id = 10773,
+                    count = 1,
                 },
             },
         },
@@ -10805,7 +11154,7 @@ ns.Data.quests = {
             x = 45.54,
             y = 8.72,
         },
-        before = { 4147 },
+        before = { 4145, 4147 },
         summary = {
             enUS = "Deliver the Unloaded Zapper and 5 samples of Atal'ai Haze to Larion in Marshal's Refuge.",
             zhCN = "收集5份阿塔莱之雾的样本，然后将它们送到马绍尔营地的拉瑞安那里。",
@@ -10849,13 +11198,19 @@ ns.Data.quests = {
             zhCN = "辛特兰的阿塔莱流放者要你给他带回迦玛兰的头。",
         },
         rewards = {
-            xp = 6550,
-            extraItems = {
+            xp = 12773,
+            choices = {
                 {
                     id = 11123,
+                    count = 1,
                 },
                 {
                     id = 11124,
+                    count = 1,
+                },
+                {
+                    id = 270115,
+                    count = 1,
                 },
             },
         },
@@ -10897,17 +11252,24 @@ ns.Data.quests = {
             zhCN = "将装满的哈卡之卵交给塔纳利斯的叶基亚。",
         },
         rewards = {
-            xp = 7900,
+            xp = 15405,
             money = 24000,
-            extraItems = {
+            choices = {
                 {
                     id = 10749,
+                    count = 1,
                 },
                 {
                     id = 10750,
+                    count = 1,
                 },
                 {
                     id = 10751,
+                    count = 1,
+                },
+                {
+                    id = 270117,
+                    count = 1,
                 },
             },
         },
@@ -10943,10 +11305,11 @@ ns.Data.quests = {
             zhCN = "把伊兰尼库斯精华放在精华之泉里，精华之泉就在沉没的神庙中，伊兰尼库斯的巢穴里。",
         },
         rewards = {
-            xp = 2800,
-            extraItems = {
+            xp = 5460,
+            items = {
                 {
                     id = 10455,
+                    count = 1,
                 },
             },
         },
@@ -11099,15 +11462,22 @@ ns.Data.quests = {
         },
         rewards = {
             xp = 3500,
-            extraItems = {
+            choices = {
                 {
                     id = 9522,
+                    count = 1,
                 },
                 {
                     id = 10358,
+                    count = 1,
                 },
                 {
                     id = 10359,
+                    count = 1,
+                },
+                {
+                    id = 270055,
+                    count = 1,
                 },
             },
         },
@@ -11186,10 +11556,19 @@ ns.Data.quests = {
             zhCN = "收集4个雕纹石罐，把它们交给洛克莫丹的勘察员基恩萨·铁环。",
         },
         rewards = {
-            xp = 2850,
-            extraItems = {
+            xp = 4988,
+            choices = {
                 {
                     id = 4980,
+                    count = 1,
+                },
+                {
+                    id = 270059,
+                    count = 1,
+                },
+                {
+                    id = 270060,
+                    count = 1,
                 },
             },
         },
@@ -11230,6 +11609,24 @@ ns.Data.quests = {
         summary = {
             enUS = "Find Agmond.",
             zhCN = "找到阿戈莫德。",
+        },
+        rewards = {
+            xp = 1450,
+            money = 400,
+            items = {
+                {
+                    id = 4982,
+                    count = 1,
+                },
+                {
+                    id = 1529,
+                    count = 1,
+                },
+                {
+                    id = 2776,
+                    count = 1,
+                },
+            },
         },
     },
     [722] = {
@@ -11425,10 +11822,19 @@ ns.Data.quests = {
             zhCN = "把雷乌纳石板带给迷失者塞尔杜林。",
         },
         rewards = {
-            xp = 3150,
-            extraItems = {
+            xp = 6143,
+            choices = {
                 {
                     id = 4746,
+                    count = 1,
+                },
+                {
+                    id = 270074,
+                    count = 1,
+                },
+                {
+                    id = 270075,
+                    count = 1,
                 },
             },
         },
@@ -11471,13 +11877,19 @@ ns.Data.quests = {
             zhCN = "阅读巴尔洛戈的日记，探索密室，然后向铁炉堡的勘察员塔伯斯·雷矛汇报。",
         },
         rewards = {
-            xp = 3900,
-            extraItems = {
+            xp = 6825,
+            choices = {
                 {
                     id = 9626,
+                    count = 1,
                 },
                 {
                     id = 9627,
+                    count = 1,
+                },
+                {
+                    id = 270078,
+                    count = 1,
                 },
             },
         },
@@ -11751,6 +12163,15 @@ ns.Data.quests = {
             enUS = "Slay Agmond's killer, Murdaloc. Slay 12 Stonevault Bonesnappers. Report to Prospector Ironband in Loch Modan.",
             zhCN = "干掉杀害阿戈莫德的凶手：莫达洛克。 顺便杀掉12个石窟断骨者。 然后向洛克莫丹的勘察员基恩萨·铁环报告。",
         },
+        rewards = {
+            xp = 3450,
+            items = {
+                {
+                    id = 4983,
+                    count = 1,
+                },
+            },
+        },
     },
     [2318] = {
         name = {
@@ -11872,8 +12293,14 @@ ns.Data.quests = {
             zhCN = "收集12颗紫色蘑菇，把它们交给塞尔萨玛的加克。",
         },
         rewards = {
-            xp = 3450,
+            xp = 6038,
             money = 5500,
+            items = {
+                {
+                    id = 250947,
+                    count = 1,
+                },
+            },
             extraItems = {
                 {
                     id = 9030,
@@ -11919,8 +12346,14 @@ ns.Data.quests = {
             zhCN = "收集12颗紫色蘑菇，把它们交给卡加斯的加卡尔。",
         },
         rewards = {
-            xp = 3450,
+            xp = 6728,
             money = 5500,
+            items = {
+                {
+                    id = 250947,
+                    count = 1,
+                },
+            },
             extraItems = {
                 {
                     id = 9030,
@@ -12126,9 +12559,10 @@ ns.Data.quests = {
         },
         rewards = {
             xp = 5600,
-            extraItems = {
+            items = {
                 {
                     id = 7673,
+                    count = 1,
                 },
             },
         },
@@ -12170,11 +12604,16 @@ ns.Data.quests = {
             zhCN = "找到意志石板，把它们交给铁炉堡的顾问贝尔格拉姆。",
         },
         rewards = {
-            xp = 5850,
+            xp = 10238,
             money = 13000,
-            extraItems = {
+            choices = {
                 {
                     id = 6723,
+                    count = 1,
+                },
+                {
+                    id = 270095,
+                    count = 1,
                 },
             },
         },
@@ -12293,6 +12732,25 @@ ns.Data.quests = {
             enUS = "Take your reward voucher to Dinita Stonemantle in the Vault of Ironforge.",
             zhCN = "把你的报酬凭证交给铁炉堡银行的丁尼塔·石衣。",
         },
+        rewards = {
+            xp = 420,
+            items = {
+                {
+                    id = 9587,
+                    count = 1,
+                },
+            },
+            choices = {
+                {
+                    id = 3928,
+                    count = 1,
+                },
+                {
+                    id = 6149,
+                    count = 1,
+                },
+            },
+        },
     },
     [2440] = {
         name = {
@@ -12330,6 +12788,25 @@ ns.Data.quests = {
             enUS = "Take the reward voucher to Bena Winterhoof in Thunder Bluff.",
             zhCN = "把报酬凭证交给雷霆崖的本娜·冰蹄。",
         },
+        rewards = {
+            xp = 420,
+            items = {
+                {
+                    id = 9587,
+                    count = 1,
+                },
+            },
+            choices = {
+                {
+                    id = 3928,
+                    count = 1,
+                },
+                {
+                    id = 6149,
+                    count = 1,
+                },
+            },
+        },
     },
     [886] = {
         name = {
@@ -12362,6 +12839,7 @@ ns.Data.quests = {
             x = 52.26,
             y = 31.93,
         },
+        after = { 914 },
         summary = {
             enUS = "Speak with Tonga Runetotem at the Crossroads.",
             zhCN = "和十字路口的图加·符文图腾谈一谈。",
@@ -12668,6 +13146,19 @@ ns.Data.quests = {
             enUS = "Gather 5 Intact Raptor Horns from Sunscale Scytheclaws, and bring them to Mebok Mizzyrix in Ratchet.",
             zhCN = "从赤鳞镰爪龙身上收集5根完整的迅猛龙角，把它们交给棘齿城的米希瑞克斯。",
         },
+        rewards = {
+            xp = 1350,
+            items = {
+                {
+                    id = 5342,
+                    count = 1,
+                },
+                {
+                    id = 5343,
+                    count = 1,
+                },
+            },
+        },
     },
     [962] = {
         name = {
@@ -12929,7 +13420,7 @@ ns.Data.quests = {
             x = 75.65,
             y = 31.61,
         },
-        before = { 870, 877, 880, 1489, 1490 },
+        before = { 886, 870, 877, 880, 1489, 1490 },
         summary = {
             enUS = "Bring the Gems of Cobrahn, Anacondra, Pythas and Serpentis to Nara Wildmane in Thunder Bluff.",
             zhCN = "将考布莱恩宝石、安娜科德拉宝石、皮萨斯宝石和瑟芬迪斯宝石交给雷霆崖的纳拉·蛮鬃。",
@@ -13001,6 +13492,19 @@ ns.Data.quests = {
             enUS = "Bring the Nightmare Shard to Hamuul Runetotem on Elder Rise.",
             zhCN = "把噩梦碎片交给长者高地的哈缪尔·符文图腾。",
         },
+        rewards = {
+            xp = 2000,
+            choices = {
+                {
+                    id = 10657,
+                    count = 1,
+                },
+                {
+                    id = 10658,
+                    count = 1,
+                },
+            },
+        },
     },
     [3370] = {
         name = {
@@ -13037,6 +13541,19 @@ ns.Data.quests = {
         summary = {
             enUS = "Bring the Nightmare Shard to Mathrengyl Bearwalker in Darnassus.",
             zhCN = "把噩梦碎片交给达纳苏斯的玛斯雷·驭熊者。",
+        },
+        rewards = {
+            xp = 2000,
+            choices = {
+                {
+                    id = 10657,
+                    count = 1,
+                },
+                {
+                    id = 10658,
+                    count = 1,
+                },
+            },
         },
     },
     [3366] = {
@@ -13275,14 +13792,22 @@ ns.Data.quests = {
             zhCN = "将深渊皇冠交给尘泥沼泽的塔贝萨。",
         },
         rewards = {
-            xp = 6050,
+            xp = 12100,
             money = 6500,
-            extraItems = {
+            items = {
                 {
                     id = 9527,
+                    count = 1,
                 },
+            },
+            choices = {
                 {
                     id = 9531,
+                    count = 1,
+                },
+                {
+                    id = 270098,
+                    count = 1,
                 },
             },
         },
@@ -13322,13 +13847,19 @@ ns.Data.quests = {
             zhCN = "把探水棒交给加基森的首席工程师沙克斯·比格维兹。",
         },
         rewards = {
-            xp = 6300,
-            extraItems = {
+            xp = 12600,
+            choices = {
                 {
                     id = 9533,
+                    count = 1,
                 },
                 {
                     id = 9534,
+                    count = 1,
+                },
+                {
+                    id = 270099,
+                    count = 1,
                 },
             },
         },
@@ -13445,17 +13976,17 @@ ns.Data.quests = {
             x = 78.14,
             y = 77.12,
         },
-        before = { 2769 },
         summary = {
             enUS = "Bring Gahz'rilla's Electrified Scale to Wizzle Brassbolts in the Shimmering Flats.",
             zhCN = "把加兹瑞拉的鳞片交给闪光平原的维兹尔·铜栓。",
         },
         rewards = {
-            xp = 7100,
+            xp = 14200,
             money = 7500,
-            extraItems = {
+            items = {
                 {
                     id = 11122,
+                    count = 1,
                 },
             },
         },
@@ -13578,10 +14109,21 @@ ns.Data.quests = {
             x = 11.88,
             y = 58.82,
         },
+        finish = {
+            kind = "npc",
+            id = 1480,
+            name = {
+                enUS = "Caitlin Grassman",
+                zhCN = "凯特林·格拉斯曼",
+            },
+            map = 1437,
+            x = 11.9,
+            y = 58.8,
+        },
         after = { 95809 },
         summary = {
             enUS = "Find Ardin Grassman in the Excavation Site.",
-            zhCN = "在挖掘场里找到阿丁·格拉斯曼 (Ardin Grassman)。",
+            zhCN = "在挖掘场里找到阿丁·格拉斯曼。",
         },
         objectives = {
             enUS = { "Learn what happened to Ardin Grassman" },
@@ -13605,7 +14147,7 @@ ns.Data.quests = {
             id = 262681,
             name = {
                 enUS = "Ardin Grassman",
-                zhCN = "阿丁·格拉斯曼 (Ardin Grassman)",
+                zhCN = "阿丁·格拉斯曼",
             },
         },
         inside = true,
@@ -13673,6 +14215,17 @@ ns.Data.quests = {
             x = 25.7,
             y = 46.4,
         },
+        finish = {
+            kind = "npc",
+            id = 956,
+            name = {
+                enUS = "Dorin Songblade",
+                zhCN = "多林·桑布雷德",
+            },
+            map = 1433,
+            x = 25.8,
+            y = 46.4,
+        },
         after = { 95795 },
         summary = {
             enUS = "Look for Dorin Songblade's brother, Daewyn, in Whelgar's Excavation Site.",
@@ -13696,7 +14249,7 @@ ns.Data.quests = {
             id = 262465,
             name = {
                 enUS = "Daewyn Songblade",
-                zhCN = "戴温·桑布雷德 (Daewyn Songblade)",
+                zhCN = "戴温·歌刃",
             },
         },
         inside = true,
@@ -13800,14 +14353,16 @@ ns.Data.quests = {
             id = 13155,
             name = {
                 enUS = "Deathstalker Agent",
-                zhCN = "亡灵哨兵特工 (Deathstalker Agent)",
+                zhCN = "亡灵卫兵密探",
             },
             map = 1437,
+            x = 51.4,
+            y = 59.2,
         },
         after = { 95682 },
         summary = {
             enUS = "Travel to the Wetlands and meet the Deathstalker Agent in the hills above the Dragonmaw camp.",
-            zhCN = "前往湿地，在龙喉营地上方的山丘里与亡灵哨兵特工会合。",
+            zhCN = "前往湿地，在龙喉营地上方的山丘里与亡灵卫兵密探会合。",
         },
         rewards = {
             xp = 250,
@@ -13827,7 +14382,7 @@ ns.Data.quests = {
             id = 13155,
             name = {
                 enUS = "Deathstalker Agent",
-                zhCN = "亡灵哨兵特工 (Deathstalker Agent)",
+                zhCN = "亡灵卫兵密探",
             },
             map = 1437,
             x = 51.4,
@@ -13838,14 +14393,16 @@ ns.Data.quests = {
             id = 13155,
             name = {
                 enUS = "Deathstalker Agent",
-                zhCN = "亡灵哨兵特工 (Deathstalker Agent)",
+                zhCN = "亡灵卫兵密探",
             },
             map = 1437,
+            x = 51.4,
+            y = 59.2,
         },
         before = { 95663 },
         summary = {
             enUS = "Slay the Dragonmaw forces within the Excavation Site and return to the Deathstalker Agent outside with anything you recover.",
-            zhCN = "击杀挖掘场里的龙喉势力，把缴获的东西带回外面的亡灵哨兵特工。",
+            zhCN = "击杀挖掘场里的龙喉势力，把缴获的东西带回外面的亡灵卫兵密探。",
         },
         objectives = {
             enUS = { "Dragonmaw Saboteur slain ×2", "Dragonmaw Warder slain ×4", "Dragonmaw Dispatch" },
@@ -14102,14 +14659,16 @@ ns.Data.quests = {
             id = 259118,
             name = {
                 enUS = "Muln Earthfury",
-                zhCN = "穆恩·大地之怒 (Muln Earthfury)",
+                zhCN = "穆恩·大地之怒",
             },
             map = 1412,
+            x = 33.4,
+            y = 22.4,
         },
         before = { 95664 },
         summary = {
             enUS = "Bring the Titan Relic to Muln Earthfury at the Skywatcher Plateau in northwest Mulgore.",
-            zhCN = "把泰坦圣物带给莫高雷西北部观天者台地的穆恩·大地之怒 (Muln Earthfury)。",
+            zhCN = "把泰坦圣物带给莫高雷西北部观天者台地的穆恩·大地之怒。",
         },
         objectives = {
             enUS = { "Titan Relic" },
@@ -14151,8 +14710,8 @@ ns.Data.quests = {
                 zhCN = "莎拉米尔",
             },
             map = 1453,
-            x = 32.6,
-            y = 62.6,
+            x = 31.4,
+            y = 62.9,
         },
         finish = {
             kind = "npc",
@@ -14250,12 +14809,13 @@ ns.Data.quests = {
         min = 24,
         faction = "A",
         instances = { "city-of-dalaran" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1421,
             x = 68.6,
@@ -14266,13 +14826,14 @@ ns.Data.quests = {
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1416,
         },
+        before = { 92432 },
         summary = {
             enUS = "Defeat 8 Seeking Remnants, 8 Saturated Remnants and 8 Mana Echoes inside the City of Dalaran for the Image of Archmage Modera outside the dungeon.",
-            zhCN = "为副本外的大法师莫德拉的影像击败达拉然城里的 8 个追寻残迹、8 个饱和残迹和 8 个法力回响。",
+            zhCN = "为副本外的大法师茉德拉的影像击败达拉然城里的 8 个追寻残迹、8 个饱和残迹和 8 个法力回响。",
         },
         objectives = {
             enUS = { "Seeking Remnant slain ×8", "Saturated Remnant slain ×8", "Mana Echo slain ×8" },
@@ -14306,7 +14867,7 @@ ns.Data.quests = {
             id = 247264,
             name = {
                 enUS = "Emissary Jacques",
-                zhCN = "特使雅克 (Emissary Jacques)",
+                zhCN = "大使雅克",
             },
             map = 1424,
             x = 48.3,
@@ -14317,14 +14878,14 @@ ns.Data.quests = {
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1416,
         },
-        after = { 92458 },
+        after = { 92457, 92458 },
         summary = {
             enUS = "Report to the Image of Archmage Modera near the City of Dalaran.",
-            zhCN = "前往达拉然城附近，向大法师莫德拉的影像报到。",
+            zhCN = "前往达拉然城附近，向大法师茉德拉的影像报到。",
         },
         rewards = {
             xp = 660,
@@ -14339,12 +14900,13 @@ ns.Data.quests = {
         min = 24,
         faction = "A",
         instances = { "city-of-dalaran" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1421,
             x = 68.6,
@@ -14355,7 +14917,7 @@ ns.Data.quests = {
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1416,
         },
@@ -14363,7 +14925,7 @@ ns.Data.quests = {
         after = { 92459 },
         summary = {
             enUS = "Collect the Arcane Mote for the Image of Archmage Modera near the City of Dalaran. She hands you the Dalaran Sewer Key with the quest.",
-            zhCN = "为达拉然城附近的大法师莫德拉的影像取得奥术微粒。接任务时她会交给你达拉然下水道钥匙。",
+            zhCN = "为达拉然城附近的大法师茉德拉的影像取得奥术微粒。接任务时她会交给你达拉然下水道钥匙。",
         },
         objectives = {
             enUS = { "Arcane Mote" },
@@ -14517,22 +15079,26 @@ ns.Data.quests = {
             id = 268743,
             name = {
                 enUS = "Rexxie Copperclutch",
-                zhCN = "雷克茜·铜爪 (Rexxie Copperclutch)",
+                zhCN = "雷克希·铜抓",
             },
             map = 1416,
+            x = 15.6,
+            y = 68.7,
         },
         finish = {
             kind = "npc",
             id = 268743,
             name = {
                 enUS = "Rexxie Copperclutch",
-                zhCN = "雷克茜·铜爪 (Rexxie Copperclutch)",
+                zhCN = "雷克希·铜抓",
             },
             map = 1416,
+            x = 15.6,
+            y = 68.7,
         },
         summary = {
             enUS = "Collect The Founding of Dalaran from the City of Dalaran for Rexxie Copperclutch near the sewer entrance.",
-            zhCN = "在达拉然城里找到《达拉然的建立》，带给下水道入口附近的雷克茜·铜爪 (Rexxie Copperclutch)。",
+            zhCN = "在达拉然城里找到《达拉然的建立》，带给下水道入口附近的雷克希·铜抓。",
         },
         objectives = {
             enUS = { "The Founding of Dalaran" },
@@ -14583,7 +15149,7 @@ ns.Data.quests = {
             x = 61.6,
             y = 20.85,
         },
-        after = { 545, 96984 },
+        after = { 545 },
         summary = {
             enUS = "Find the traitors and recover their artifacts, then return to Magus Wordeen Voidglare in Tarren Mill.",
             zhCN = "找到被遗忘者的叛徒，取回他们偷走的神器，然后回到塔伦米尔去见大法师沃迪恩·伍德格莱尔。",
@@ -14627,7 +15193,7 @@ ns.Data.quests = {
             x = 61.6,
             y = 20.85,
         },
-        after = { 92434 },
+        after = { 92434, 96984 },
         summary = {
             enUS = "Acquire the Grimy Key for Magus Wordeen Voidglare in Tarren Mill.",
             zhCN = "为塔伦米尔的大法师沃迪恩·伍德格莱尔取得污秽的钥匙。",
@@ -14691,6 +15257,7 @@ ns.Data.quests = {
         min = 30,
         faction = "H",
         instances = { "city-of-dalaran" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 2410,
@@ -14707,7 +15274,7 @@ ns.Data.quests = {
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1416,
         },
@@ -14715,7 +15282,7 @@ ns.Data.quests = {
         after = { 96984 },
         summary = {
             enUS = "Find a way into Dalaran along Lordamere Lake and report to the Image of Archmage Modera outside the city.",
-            zhCN = "沿洛丹米尔湖找到进入达拉然的路，向城外的大法师莫德拉的影像报到。",
+            zhCN = "沿洛丹米尔湖找到进入达拉然的路，向城外的大法师茉德拉的影像报到。",
         },
         objectives = {
             enUS = { "Grimy Key (provided)", "Find a way into Dalaran along the Lordamere Lake" },
@@ -14734,12 +15301,13 @@ ns.Data.quests = {
         min = 24,
         faction = "H",
         instances = { "city-of-dalaran" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 269127,
             name = {
                 enUS = "Image of Archmage Modera",
-                zhCN = "大法师莫德拉的影像 (Image of Archmage Modera)",
+                zhCN = "大法师茉德拉的影像",
             },
             map = 1421,
             x = 68.6,
@@ -14756,11 +15324,11 @@ ns.Data.quests = {
             x = 61.6,
             y = 20.85,
         },
-        before = { 544, 545, 92434 },
+        before = { 545, 93680, 92434 },
         after = { 97287 },
         summary = {
             enUS = "Collect the Arcane Mote in the City of Dalaran for Magus Wordeen Voidglare in Tarren Mill. The Image of Archmage Modera hands you the Dalaran Sewer Key with the quest.",
-            zhCN = "在达拉然城里取得奥术微粒，带给塔伦米尔的大法师沃迪恩·伍德格莱尔。接任务时大法师莫德拉的影像会交给你达拉然下水道钥匙。",
+            zhCN = "在达拉然城里取得奥术微粒，带给塔伦米尔的大法师沃迪恩·伍德格莱尔。接任务时大法师茉德拉的影像会交给你达拉然下水道钥匙。",
         },
         objectives = {
             enUS = { "Arcane Mote" },
@@ -14793,6 +15361,7 @@ ns.Data.quests = {
         min = 30,
         faction = "H",
         instances = { "drowned-city" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 2519,
@@ -14815,6 +15384,7 @@ ns.Data.quests = {
             x = 32.3,
             y = 27.7,
         },
+        before = { 629, 95748, 95770 },
         summary = {
             enUS = "Make rubbings of the four tablets of I'lalai in the Drowned City.",
             zhCN = "用兽皮和木炭拓印沉没之城里的四块伊拉莱石板。",
@@ -14852,6 +15422,7 @@ ns.Data.quests = {
         min = 30,
         faction = "H",
         instances = { "drowned-city" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 2464,
@@ -14874,6 +15445,7 @@ ns.Data.quests = {
             x = 32.2,
             y = 28.9,
         },
+        before = { 629, 95748, 95773 },
         summary = {
             enUS = "Defeat Var'Taka in the Drowned City.",
             zhCN = "在沉没之城击杀瓦尔塔卡。",
@@ -14927,7 +15499,18 @@ ns.Data.quests = {
             id = 264074,
             name = {
                 enUS = "Mazu'kon",
-                zhCN = "马祖空",
+                zhCN = "马祖康",
+            },
+            map = 1412,
+            x = 32.4,
+            y = 20.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 264074,
+            name = {
+                enUS = "Mazu'kon",
+                zhCN = "马祖康",
             },
             map = 1412,
             x = 32.4,
@@ -14972,6 +15555,7 @@ ns.Data.quests = {
         instances = { "blackmaw-hold" },
         finish = {
             kind = "npc",
+            id = 249853,
             name = {
                 enUS = "Lorekeeper Nok",
                 zhCN = "博学者诺克",
@@ -15016,13 +15600,27 @@ ns.Data.quests = {
         level = 58,
         min = 45,
         instances = { "blackmaw-hold" },
-        finish = {
+        start = {
             kind = "npc",
+            id = 8405,
             name = {
                 enUS = "Ogtinc",
                 zhCN = "奥汀克",
             },
             map = 1447,
+            x = 42.4,
+            y = 42.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 8405,
+            name = {
+                enUS = "Ogtinc",
+                zhCN = "奥汀克",
+            },
+            map = 1447,
+            x = 42.4,
+            y = 42.6,
         },
         summary = {
             enUS = "Bring the Claws of the Great Bear and the Tusks of the Unbroken to Ogtinc in Azshara.",
@@ -15068,6 +15666,7 @@ ns.Data.quests = {
         min = 45,
         faction = "A",
         instances = { "blackmaw-hold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 4217,
@@ -15090,6 +15689,7 @@ ns.Data.quests = {
             x = 35.4,
             y = 8.4,
         },
+        before = { 92345 },
         summary = {
             enUS = "Gather ten Nordrassil Root Caps in Blackmaw Hold for Mathrengyl Bearwalker in Darnassus.",
             zhCN = "在黑喉要塞采集十个诺达希尔根帽，交给达纳苏斯的玛斯雷·驭熊者。",
@@ -15121,6 +15721,28 @@ ns.Data.quests = {
         min = 52,
         faction = "A",
         instances = { "blackmaw-hold" },
+        start = {
+            kind = "npc",
+            id = 31439,
+            name = {
+                enUS = "Archmage Timear",
+                zhCN = "大法师提迈尔",
+            },
+            map = 1416,
+            x = 15.4,
+            y = 74.1,
+        },
+        finish = {
+            kind = "npc",
+            id = 31439,
+            name = {
+                enUS = "Archmage Timear",
+                zhCN = "大法师提迈尔",
+            },
+            map = 1416,
+            x = 15.4,
+            y = 74.1,
+        },
         summary = {
             enUS = "Retrieve a Blackmaw Ritual Totem from Blackmaw Hold.",
             zhCN = "在黑喉要塞取得黑喉仪祭图腾。",
@@ -15298,6 +15920,7 @@ ns.Data.quests = {
         min = 38,
         faction = "A",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 258023,
@@ -15320,7 +15943,8 @@ ns.Data.quests = {
             x = 30.4,
             y = 49.0,
         },
-        after = { 94997 },
+        before = { 94879, 94886, 94888, 94889, 94890 },
+        after = { 94997, 94998 },
         summary = {
             enUS = "Collect eight Cultist Bangles in Krol’dok Stronghold.",
             zhCN = "在克罗多克要塞收集八只暮光手镯。",
@@ -15351,6 +15975,7 @@ ns.Data.quests = {
         min = 38,
         faction = "A",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 257591,
@@ -15364,6 +15989,7 @@ ns.Data.quests = {
         },
         finish = {
             kind = "npc",
+            id = 259287,
             name = {
                 enUS = "Melanie Sable",
                 zhCN = "梅兰妮·萨布尔",
@@ -15372,6 +15998,7 @@ ns.Data.quests = {
             x = 66.2,
             y = 83.3,
         },
+        before = { 94879, 94886, 94888, 94889, 94890, 94983, 94997 },
         summary = {
             enUS = "Bring the Satchel of Mementos to Melanie Sable.",
             zhCN = "把遗物背包交给梅兰妮·萨布尔。",
@@ -15411,6 +16038,28 @@ ns.Data.quests = {
         min = 55,
         faction = "A",
         instances = { "shapers-terrace" },
+        start = {
+            kind = "npc",
+            id = 8256,
+            name = {
+                enUS = "Curator Thorius",
+                zhCN = "索里奥斯馆长",
+            },
+            map = 1455,
+            x = 71.5,
+            y = 16.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 8256,
+            name = {
+                enUS = "Curator Thorius",
+                zhCN = "索里奥斯馆长",
+            },
+            map = 1455,
+            x = 71.5,
+            y = 16.6,
+        },
         summary = {
             enUS = "Defeat six Ravasaur Matriarchs, nine Ironhide Ravasaurs, and Venomridge.",
             zhCN = "击杀六只暴掠龙女王、九只铁皮暴掠龙和毒脊。",
@@ -15459,6 +16108,28 @@ ns.Data.quests = {
         min = 55,
         faction = "A",
         instances = { "shapers-terrace" },
+        start = {
+            kind = "npc",
+            id = 8256,
+            name = {
+                enUS = "Curator Thorius",
+                zhCN = "索里奥斯馆长",
+            },
+            map = 1455,
+            x = 71.5,
+            y = 16.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 8256,
+            name = {
+                enUS = "Curator Thorius",
+                zhCN = "索里奥斯馆长",
+            },
+            map = 1455,
+            x = 71.5,
+            y = 16.6,
+        },
         summary = {
             enUS = "Record five landmarks on the explorer’s map inside Shaper’s Terrace.",
             zhCN = "在塑造者之台的探索者地图上记下五处地标。",
@@ -15515,7 +16186,22 @@ ns.Data.quests = {
         level = 53,
         min = 48,
         instances = { "alcaz-prison" },
-        after = { 95263 },
+        start = {
+            kind = "npc",
+            name = {
+                enUS = "Mason Connery",
+                zhCN = "梅森·康纳利",
+            },
+        },
+        inside = true,
+        finish = {
+            kind = "npc",
+            name = {
+                enUS = "Mason Connery",
+                zhCN = "梅森·康纳利",
+            },
+        },
+        after = { 95263, 96337 },
         summary = {
             enUS = "Take the Ornate Shackle Key from The Questioner inside Alcaz Prison.",
             zhCN = "在奥卡兹监狱从“质问者”身上夺取华丽的镣铐钥匙。",
@@ -15536,6 +16222,28 @@ ns.Data.quests = {
         level = 53,
         min = 48,
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            name = {
+                enUS = "Mason Connery",
+                zhCN = "梅森·康纳利",
+            },
+        },
+        inside = true,
+        finish = {
+            kind = "object",
+            id = 611086,
+            name = {
+                enUS = "Connery's Strongbox",
+                zhCN = "康纳利的提箱",
+            },
+            map = 1436,
+            x = 43.4,
+            y = 67.9,
+        },
+        before = { 96335 },
+        after = { 96376, 96377, 96379 },
         summary = {
             enUS = "Use Mason Connery’s note to find his hidden treasure.",
             zhCN = "根据梅森·康纳利的便条找到他藏起来的宝物。",
@@ -15557,6 +16265,18 @@ ns.Data.quests = {
         min = 48,
         faction = "A",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            id = 6946,
+            name = {
+                zhCN = "“剃刀”雷吉克",
+            },
+            map = 1453,
+            x = 78.3,
+            y = 70.7,
+        },
+        before = { 96337 },
         summary = {
             enUS = "Locate Mason Connery’s treasure.",
             zhCN = "找到梅森·康纳利的宝物。",
@@ -15578,6 +16298,7 @@ ns.Data.quests = {
         min = 48,
         faction = "A",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             name = {
@@ -15585,6 +16306,8 @@ ns.Data.quests = {
                 zhCN = "萨利·麦克利里",
             },
             map = 1445,
+            x = 63.5,
+            y = 42.3,
         },
         finish = {
             kind = "npc",
@@ -15593,7 +16316,10 @@ ns.Data.quests = {
                 zhCN = "萨利·麦克利里",
             },
             map = 1445,
+            x = 63.5,
+            y = 42.3,
         },
+        before = { 95198 },
         summary = {
             enUS = "Kill fifteen Strashaz Soldiers and eight Strashaz Enchantresses, then bring Ca'zass's head to Sully McCleary.",
             zhCN = "击杀十五名斯塔莎兹士兵和八名斯塔莎兹女巫，把海潮主母卡扎斯的徽记交给萨利·麦克利里。",
@@ -15647,6 +16373,17 @@ ns.Data.quests = {
         faction = "A",
         instances = { "alcaz-prison" },
         start = {
+            kind = "npc",
+            id = 20735,
+            name = {
+                enUS = "Archmage Lan'dalock",
+                zhCN = "大法师兰达洛克",
+            },
+            map = 1416,
+            x = 15.3,
+            y = 73.9,
+        },
+        finish = {
             kind = "npc",
             id = 20735,
             name = {
@@ -16212,6 +16949,7 @@ ns.Data.quests = {
         min = 30,
         faction = "A",
         instances = { "drowned-city" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 2277,
@@ -16223,6 +16961,18 @@ ns.Data.quests = {
             x = 50.6,
             y = 57.1,
         },
+        finish = {
+            kind = "npc",
+            id = 2277,
+            name = {
+                enUS = "Loremaster Dibbs",
+                zhCN = "博学者迪布斯",
+            },
+            map = 1424,
+            x = 50.6,
+            y = 57.1,
+        },
+        before = { 203, 204, 207, 205, 95786 },
         after = { 95799 },
         summary = {
             enUS = "Make rubbings of the four tablets of I'lalai in the Drowned City.",
@@ -16255,6 +17005,7 @@ ns.Data.quests = {
         min = 30,
         faction = "A",
         instances = { "drowned-city" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 2277,
@@ -16266,6 +17017,18 @@ ns.Data.quests = {
             x = 50.6,
             y = 57.1,
         },
+        finish = {
+            kind = "npc",
+            id = 2277,
+            name = {
+                enUS = "Loremaster Dibbs",
+                zhCN = "博学者迪布斯",
+            },
+            map = 1424,
+            x = 50.6,
+            y = 57.1,
+        },
+        before = { 203, 204, 207, 205, 95786 },
         after = { 95798 },
         summary = {
             enUS = "Collect five I'lalai Fetishes from the trolls of the Drowned City.",
@@ -16307,6 +17070,18 @@ ns.Data.quests = {
             x = 27,
             y = 77.2,
         },
+        finish = {
+            kind = "npc",
+            id = 773,
+            name = {
+                enUS = "Krazek",
+                zhCN = "克拉兹克",
+            },
+            map = 1434,
+            x = 27.0,
+            y = 77.2,
+        },
+        after = { 95791 },
         summary = {
             enUS = "Collect ten voodoo-infused artifacts.",
             zhCN = "收集十件注入巫毒的神器。",
@@ -16368,6 +17143,7 @@ ns.Data.quests = {
         level = 40,
         min = 34,
         instances = { "drowned-city" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 773,
@@ -16379,6 +17155,18 @@ ns.Data.quests = {
             x = 27,
             y = 77.2,
         },
+        finish = {
+            kind = "npc",
+            id = 773,
+            name = {
+                enUS = "Krazek",
+                zhCN = "克拉兹克",
+            },
+            map = 1434,
+            x = 27.0,
+            y = 77.2,
+        },
+        before = { 95789 },
         summary = {
             enUS = "Defeat Captain Dreadrise and three Saltseer Coroners in the Drowned City.",
             zhCN = "击杀德雷德莱斯船长和三名盐水先知验尸官。",
@@ -16451,6 +17239,17 @@ ns.Data.quests = {
             x = 15.6,
             y = 73.6,
         },
+        finish = {
+            kind = "npc",
+            id = 31439,
+            name = {
+                enUS = "Archmage Timear",
+                zhCN = "大法师提迈尔",
+            },
+            map = 1416,
+            x = 15.6,
+            y = 73.6,
+        },
         summary = {
             enUS = "Recover the ancient Gurubashi idol.",
             zhCN = "取回上古古拉巴什神像。",
@@ -16488,6 +17287,30 @@ ns.Data.quests = {
         level = 60,
         min = 47,
         instances = { "blackmaw-hold" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            id = 6651,
+            name = {
+                enUS = "Gatekeeper Rageroar",
+                zhCN = "护门者拉格罗尔",
+            },
+            map = 1447,
+            x = 42.4,
+            y = 20.2,
+        },
+        finish = {
+            kind = "npc",
+            id = 6651,
+            name = {
+                enUS = "Gatekeeper Rageroar",
+                zhCN = "护门者拉格罗尔",
+            },
+            map = 1447,
+            x = 42.4,
+            y = 20.2,
+        },
+        before = { 86746, 86792, 86796, 86752, 86777, 86797, 86798, 87346, 86814 },
         summary = {
             enUS = "Bring the head of Valrox Darkhoof to the gatekeeper at Ursolan.",
             zhCN = "将瓦罗克斯·暗蹄的头颅交给乌索兰的护门者拉格罗尔。",
@@ -16535,6 +17358,17 @@ ns.Data.quests = {
         level = 55,
         min = 47,
         instances = { "blackmaw-hold" },
+        finish = {
+            kind = "npc",
+            id = 249855,
+            name = {
+                enUS = "Unele",
+                zhCN = "乌内尔",
+            },
+            map = 1447,
+            x = 43.0,
+            y = 18.2,
+        },
         summary = {
             enUS = "Find the owner of the feathered charm necklace, a child’s keepsake from the Blackmaw furbolgs.",
             zhCN = "为这条羽饰护符项链寻找失主，它像是黑喉熊怪孩子的心爱之物。",
@@ -16571,6 +17405,7 @@ ns.Data.quests = {
         min = 45,
         faction = "H",
         instances = { "blackmaw-hold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 5770,
@@ -16593,6 +17428,7 @@ ns.Data.quests = {
             x = 75.7,
             y = 31.6,
         },
+        before = { 92346 },
         summary = {
             enUS = "Gather ten Nordrassil Root Caps in Blackmaw Hold for Nara Wildmane in Thunder Bluff.",
             zhCN = "在黑喉要塞采集十个诺达希尔根帽，交给雷霆崖的纳拉·蛮鬃。",
@@ -16624,6 +17460,28 @@ ns.Data.quests = {
         min = 52,
         faction = "H",
         instances = { "blackmaw-hold" },
+        start = {
+            kind = "npc",
+            id = 259118,
+            name = {
+                enUS = "Muln Earthfury",
+                zhCN = "穆恩·大地之怒",
+            },
+            map = 1412,
+            x = 33.4,
+            y = 22.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 259118,
+            name = {
+                enUS = "Muln Earthfury",
+                zhCN = "穆恩·大地之怒",
+            },
+            map = 1412,
+            x = 33.4,
+            y = 22.6,
+        },
         summary = {
             enUS = "Recover a Blackmaw Ritual Totem.",
             zhCN = "取回黑喉仪祭图腾。",
@@ -16679,6 +17537,7 @@ ns.Data.quests = {
         min = 38,
         faction = "A",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 258023,
@@ -16701,7 +17560,8 @@ ns.Data.quests = {
             x = 66.7,
             y = 81.1,
         },
-        before = { 94983 },
+        before = { 94879, 94886, 94888, 94889, 94890, 94983 },
+        after = { 94998 },
         summary = {
             enUS = "Bring the Satchel of Cursed Mementos to Ashe Amberhall at Farholde Keep.",
             zhCN = "把被诅咒的遗物背包交给法霍德要塞的艾什·安伯霍尔。",
@@ -16735,6 +17595,7 @@ ns.Data.quests = {
         min = 39,
         faction = "A",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 257591,
@@ -16757,6 +17618,7 @@ ns.Data.quests = {
             x = 66.7,
             y = 81.1,
         },
+        before = { 94881, 94907 },
         summary = {
             enUS = "Recover the Tome of Twilight.",
             zhCN = "取回暮光宝典。",
@@ -16802,7 +17664,7 @@ ns.Data.quests = {
             id = 257558,
             name = {
                 enUS = "Demar Brant",
-                zhCN = "布兰特指挥官",
+                zhCN = "德玛尔·布兰特",
             },
             map = 2548,
             x = 66.6,
@@ -16813,7 +17675,7 @@ ns.Data.quests = {
             id = 257558,
             name = {
                 enUS = "Demar Brant",
-                zhCN = "布兰特指挥官",
+                zhCN = "德玛尔·布兰特",
             },
             map = 2548,
             x = 66.6,
@@ -16821,7 +17683,7 @@ ns.Data.quests = {
         },
         summary = {
             enUS = "Bring the Eye of Mugg to Demar Brant as proof of the Krol'dok leader's death.",
-            zhCN = "把莫格之眼交给布兰特指挥官，证明克罗多克的头目已死。",
+            zhCN = "把莫格之眼交给德玛尔·布兰特，证明克罗多克的头目已死。",
         },
         objectives = {
             enUS = { "Eye of Mugg" },
@@ -16864,6 +17726,7 @@ ns.Data.quests = {
         min = 38,
         faction = "H",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 258570,
@@ -16885,6 +17748,27 @@ ns.Data.quests = {
             map = 2548,
             x = 33.5,
             y = 37.9,
+        },
+        before = {
+            93786,
+            93787,
+            94483,
+            94672,
+            94680,
+            94727,
+            95417,
+            95602,
+            95601,
+            95427,
+            95418,
+            95420,
+            95424,
+            95425,
+            95428,
+            94744,
+            94745,
+            94748,
+            94768,
         },
         summary = {
             enUS = "Collect fifteen cultist ears.",
@@ -17000,6 +17884,7 @@ ns.Data.quests = {
         min = 39,
         faction = "H",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 256710,
@@ -17021,6 +17906,28 @@ ns.Data.quests = {
             map = 2548,
             x = 59.4,
             y = 44.2,
+        },
+        before = {
+            93786,
+            93787,
+            94483,
+            94672,
+            94680,
+            94727,
+            95417,
+            95602,
+            95601,
+            95427,
+            95418,
+            95420,
+            95424,
+            95425,
+            95428,
+            94744,
+            94745,
+            94748,
+            94768,
+            95278,
         },
         summary = {
             enUS = "Recover the Tome of Twilight.",
@@ -17053,6 +17960,7 @@ ns.Data.quests = {
         min = 40,
         faction = "H",
         instances = { "kroldok-stronghold" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 256418,
@@ -17074,6 +17982,28 @@ ns.Data.quests = {
             map = 2548,
             x = 59.4,
             y = 45.6,
+        },
+        before = {
+            93786,
+            93787,
+            94483,
+            94672,
+            94680,
+            94727,
+            95417,
+            95602,
+            95601,
+            95427,
+            95418,
+            95420,
+            95424,
+            95425,
+            95428,
+            94744,
+            94745,
+            94748,
+            94768,
+            95278,
         },
         summary = {
             enUS = "Bring the Eye of Mugg to Krom'rosh as proof of the Krol'dok leader's death.",
@@ -17112,6 +18042,17 @@ ns.Data.quests = {
         faction = "A",
         instances = { "kroldok-stronghold" },
         start = {
+            kind = "npc",
+            id = 268425,
+            name = {
+                enUS = "Ranath Nightstride",
+                zhCN = "拉纳斯·夜路",
+            },
+            map = 1416,
+            x = 17.8,
+            y = 66.0,
+        },
+        finish = {
             kind = "npc",
             id = 268425,
             name = {
@@ -17302,6 +18243,28 @@ ns.Data.quests = {
         min = 55,
         faction = "H",
         instances = { "shapers-terrace" },
+        start = {
+            kind = "npc",
+            id = 10136,
+            name = {
+                enUS = "Chemist Fuely",
+                zhCN = "化学家弗雷",
+            },
+            map = 1458,
+            x = 47.5,
+            y = 73.3,
+        },
+        finish = {
+            kind = "npc",
+            id = 10136,
+            name = {
+                enUS = "Chemist Fuely",
+                zhCN = "化学家弗雷",
+            },
+            map = 1458,
+            x = 47.5,
+            y = 73.3,
+        },
         summary = {
             enUS = "Collect eight samples of seeping slime essence.",
             zhCN = "收集八份渗漏的软泥怪精华。",
@@ -17349,6 +18312,15 @@ ns.Data.quests = {
         level = 53,
         min = 48,
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            name = {
+                zhCN = "力克希·希基克斯",
+            },
+            map = 1434,
+        },
+        before = { 96337 },
         summary = {
             enUS = "Find Mason Connery’s treasure.",
             zhCN = "找到梅森·康纳利的宝物。",
@@ -17370,6 +18342,8 @@ ns.Data.quests = {
         min = 48,
         faction = "H",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        before = { 96337 },
         summary = {
             enUS = "Find Mason Connery’s treasure.",
             zhCN = "找到梅森·康纳利的宝物。",
@@ -17393,12 +18367,13 @@ ns.Data.quests = {
         instances = { "alcaz-prison" },
         finish = {
             kind = "npc",
+            id = 260386,
             name = {
                 enUS = "Commander Folkar",
                 zhCN = "指挥官福尔卡",
             },
         },
-        before = { 95454 },
+        before = { 95309, 95454 },
         after = { 95483 },
         summary = {
             enUS = "Report back to Commander Folkar with what you learned in the prison.",
@@ -17426,6 +18401,30 @@ ns.Data.quests = {
         min = 48,
         faction = "H",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            id = 260383,
+            name = {
+                enUS = "Sergeant Ulka",
+                zhCN = "乌尔卡中士",
+            },
+            map = 1445,
+            x = 70.3,
+            y = 18.9,
+        },
+        finish = {
+            kind = "npc",
+            id = 3144,
+            name = {
+                enUS = "Eitrigg",
+                zhCN = "伊崔格",
+            },
+            map = 1454,
+            x = 34.3,
+            y = 39.4,
+        },
+        before = { 95285 },
         summary = {
             enUS = "Collect eight Blood Red Bandanas.",
             zhCN = "收集八条血红头巾。",
@@ -17466,8 +18465,10 @@ ns.Data.quests = {
         min = 48,
         faction = "H",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
+            id = 260383,
             name = {
                 enUS = "Sergeant Ulka",
                 zhCN = "乌尔卡中士",
@@ -17478,6 +18479,7 @@ ns.Data.quests = {
         },
         finish = {
             kind = "npc",
+            id = 260383,
             name = {
                 enUS = "Sergeant Ulka",
                 zhCN = "乌尔卡中士",
@@ -17486,6 +18488,7 @@ ns.Data.quests = {
             x = 70.3,
             y = 19.0,
         },
+        before = { 95285 },
         summary = {
             enUS = "Kill fifteen Strashaz Soldiers and eight Strashaz Enchantresses, then bring Ca'zass's head to Sergeant Ulka.",
             zhCN = "击杀十五名斯塔莎兹士兵和八名斯塔莎兹女巫，把海潮主母卡扎斯的徽记交给乌尔卡中士。",
@@ -17542,7 +18545,7 @@ ns.Data.quests = {
             x = 32.0,
             y = 37.8,
         },
-        before = { 96369 },
+        before = { 95309, 95454, 96369 },
         summary = {
             enUS = "Bring word of Varian Wrynn's fate to Thrall in Orgrimmar.",
             zhCN = "前往奥格瑞玛，把瓦里安·乌瑞恩的死讯呈报给萨尔。",
@@ -17583,7 +18586,9 @@ ns.Data.quests = {
         min = 48,
         faction = "H",
         instances = { "alcaz-prison" },
-        after = { 96369 },
+        newInForeverChain = true,
+        before = { 95309 },
+        after = { 96369, 95483 },
         summary = {
             enUS = "Look for Varian Wrynn and read the note on the floor.",
             zhCN = "寻找瓦里安·乌瑞恩，并阅读地上的便条。",
@@ -17615,8 +18620,10 @@ ns.Data.quests = {
         min = 48,
         faction = "H",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
+            id = 260383,
             name = {
                 enUS = "Sergeant Ulka",
                 zhCN = "乌尔卡中士",
@@ -17625,6 +18632,8 @@ ns.Data.quests = {
             x = 70.3,
             y = 19.0,
         },
+        before = { 95285 },
+        after = { 95454, 96369, 95483 },
         summary = {
             enUS = "Find Commander Folkar.",
             zhCN = "找到指挥官福尔卡。",
@@ -17656,6 +18665,18 @@ ns.Data.quests = {
         min = 48,
         faction = "A",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            id = 260271,
+            name = {
+                enUS = "Sully McCleary",
+                zhCN = "萨利·麦克利里",
+            },
+            map = 1445,
+            x = 63.4,
+            y = 42.4,
+        },
         finish = {
             kind = "npc",
             name = {
@@ -17663,8 +18684,10 @@ ns.Data.quests = {
                 zhCN = "萨利·麦克利里",
             },
             map = 1445,
+            x = 63.4,
+            y = 42.4,
         },
-        before = { 95262, 96335 },
+        after = { 95264 },
         summary = {
             enUS = "Return to Sully McCleary in Dustwallow Marsh with news of the king.",
             zhCN = "回到尘泥沼泽，向萨利·麦克利里报告国王的消息。",
@@ -17681,6 +18704,9 @@ ns.Data.quests = {
                 },
             },
         },
+        beforeAny = {
+            { 95262, 96335 },
+        },
     },
     [95262] = {
         name = {
@@ -17691,6 +18717,7 @@ ns.Data.quests = {
         min = 48,
         faction = "A",
         instances = { "alcaz-prison" },
+        newInForeverChain = true,
         start = {
             kind = "npc",
             name = {
@@ -17698,7 +18725,10 @@ ns.Data.quests = {
                 zhCN = "萨利·麦克利里",
             },
             map = 1445,
+            x = 63.4,
+            y = 42.4,
         },
+        before = { 95198 },
         after = { 95263 },
         summary = {
             enUS = "Explore Alcaz Prison and learn what happened to Varian Wrynn.",
@@ -17780,6 +18810,9 @@ ns.Data.quests = {
                 enUS = "Lokhtos Darkbargainer",
                 zhCN = "罗克图斯·暗契",
             },
+            map = 1427,
+            x = 45.6,
+            y = 89.4,
         },
         summary = {
             enUS = "Deliver the Thorium Brotherhood contract with a Sulfuron Ingot.",
@@ -17914,6 +18947,7 @@ ns.Data.quests = {
             x = 60.99,
             y = 38.78,
         },
+        after = { 5063, 5067, 5068 },
         summary = {
             enUS = "Recover a Glowing Hunk of the Beast’s Flesh.",
             zhCN = "取回比斯巨兽的发光肉块。",
@@ -18096,6 +19130,9 @@ ns.Data.quests = {
                 },
             },
         },
+        beforeAny = {
+            { 7481, 7482 },
+        },
     },
     [7484] = {
         name = {
@@ -18148,6 +19185,9 @@ ns.Data.quests = {
                     value = 200,
                 },
             },
+        },
+        beforeAny = {
+            { 7481, 7482 },
         },
     },
     [7485] = {
@@ -18202,6 +19242,9 @@ ns.Data.quests = {
                 },
             },
         },
+        beforeAny = {
+            { 7481, 7482 },
+        },
     },
     [7498] = {
         name = {
@@ -18228,6 +19271,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Kildrath",
                 zhCN = "博学者基尔达斯",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18281,6 +19327,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Kildrath",
                 zhCN = "博学者基尔达斯",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18334,6 +19383,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Kildrath",
                 zhCN = "博学者基尔达斯",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18388,6 +19440,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Mykos",
                 zhCN = "博学者麦库斯",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18441,6 +19496,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Mykos",
                 zhCN = "博学者麦库斯",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18494,6 +19552,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Javon",
                 zhCN = "博学者亚沃",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18548,6 +19609,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Javon",
                 zhCN = "博学者亚沃",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18601,6 +19665,9 @@ ns.Data.quests = {
                 enUS = "Lorekeeper Javon",
                 zhCN = "博学者亚沃",
             },
+            map = 1444,
+            x = 64.8,
+            y = 30.2,
         },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
@@ -18655,7 +19722,7 @@ ns.Data.quests = {
                 zhCN = "博学者莱德罗斯",
             },
         },
-        after = { 7508 },
+        after = { 7508, 7509 },
         summary = {
             enUS = "Bring the book that starts the quest to the library in Dire Maul.",
             zhCN = "把开启任务的书交到厄运之槌的图书馆。",
@@ -18705,6 +19772,7 @@ ns.Data.quests = {
             },
         },
         before = { 7507 },
+        after = { 7509 },
         summary = {
             enUS = "Bring the dull elven blade to the Shen’dralar.",
             zhCN = "把黯淡的精灵剑带给辛德拉。",
@@ -18742,7 +19810,8 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        after = { 8949 },
+        before = { 8922, 8921, 8924, 8925, 8928, 8977, 8926, 8929, 8945, 8946, 8947 },
+        after = { 8949, 8950 },
         summary = {
             enUS = "Deliver the unfinished banner of provocation.",
             zhCN = "交付未完成的挑衅之旗。",
@@ -18782,7 +19851,7 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        before = { 8948 },
+        before = { 8922, 8921, 8924, 8925, 8928, 8977, 8926, 8929, 8945, 8946, 8947, 8948 },
         after = { 8950 },
         summary = {
             enUS = "Collect twenty-five Ogre Warbeads.",
@@ -18832,7 +19901,21 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        before = { 8949 },
+        before = {
+            8922,
+            8921,
+            8924,
+            8925,
+            8928,
+            8977,
+            8926,
+            8929,
+            8945,
+            8946,
+            8947,
+            8948,
+            8949,
+        },
         after = { 9015 },
         summary = {
             enUS = "Bring the ghostly essence, four Dark Runes and eight Large Brilliant Shards.",
@@ -18872,6 +19955,7 @@ ns.Data.quests = {
                 zhCN = "超级清洁器5200型",
             },
         },
+        after = { 2953, 2952 },
         summary = {
             enUS = "Bring a Grime-Encrusted Object to the Sparklematic.",
             zhCN = "把脏兮兮的东西放入超级清洁器。",
@@ -18906,6 +19990,8 @@ ns.Data.quests = {
                 zhCN = "超级清洁器5200型",
             },
         },
+        before = { 4601, 4602, 2951 },
+        after = { 2953 },
         summary = {
             enUS = "Use the Sparklematic in Gnomeregan.",
             zhCN = "在诺莫瑞根使用超级清洁器。",
@@ -19049,6 +20135,7 @@ ns.Data.quests = {
             x = 5.16,
             y = 35.57,
         },
+        before = { 5542, 5742, 5781, 5845, 5846 },
         summary = {
             enUS = "Recover the painting Of Love and Family.",
             zhCN = "取回画作《爱与家庭》。",
@@ -19094,6 +20181,7 @@ ns.Data.quests = {
             x = 22.23,
             y = 63.51,
         },
+        before = { 6133, 6135 },
         summary = {
             enUS = "Recover Ramstein’s head.",
             zhCN = "取回吞咽者拉姆斯登的头颅。",
@@ -19160,6 +20248,358 @@ ns.Data.quests = {
             xp = 8190,
         },
     },
+    [93604] = {
+        name = {
+            enUS = "Agamaggan's Blood",
+            zhCN = "阿迦玛甘之血",
+        },
+        level = 45,
+        min = 35,
+        instances = { "razorfen-downs" },
+        newInForeverChain = true,
+        start = {
+            kind = "npc",
+            id = 253527,
+            name = {
+                enUS = "Kog'thug the Brave",
+                zhCN = "勇敢的科格苏格",
+            },
+            map = 2652,
+            x = 72.7,
+            y = 31.3,
+        },
+        finish = {
+            kind = "npc",
+            id = 253527,
+            name = {
+                enUS = "Kog'thug the Brave",
+                zhCN = "勇敢的科格苏格",
+            },
+            map = 2652,
+            x = 72.7,
+            y = 31.3,
+        },
+        before = { 93404, 93601 },
+        summary = {
+            enUS = "Recover the virulent Blood of Agamaggan from Razorfen Downs and bring it to Kog'thug the Brave at the Quilboar refuge. Blood from Razorfen Kraul will not do.",
+            zhCN = "深入剃刀高地，取回剧毒的阿迦玛甘之血，交给刺背避难所的勇敢的科格苏格。剃刀沼泽里的血糊弄不了科格苏格。",
+        },
+        objectives = {
+            enUS = { "Virulent Blood of Agamaggan" },
+            zhCN = { "剧毒的阿迦玛甘之血" },
+        },
+        rewards = {
+            xp = 4875,
+            money = 6500,
+        },
+    },
+    [95056] = {
+        name = {
+            enUS = "Krol’dok No More!",
+            zhCN = "踏平克罗多克！",
+        },
+        level = 42,
+        min = 40,
+        faction = "H",
+        instances = { "kroldok-stronghold" },
+        summary = {
+            enUS = "A level 42 Horde quest for Krol'dok Stronghold.",
+            zhCN = "克罗多克要塞的部落任务，任务等级 42。",
+        },
+        rewards = {
+            xp = 3450,
+            choices = {
+                {
+                    id = 279861,
+                    count = 1,
+                },
+                {
+                    id = 279862,
+                    count = 1,
+                },
+            },
+        },
+    },
+    [95790] = {
+        name = {
+            enUS = "Digestible Research",
+            zhCN = "可消化的研究",
+        },
+        level = 60,
+        min = 55,
+        faction = "A",
+        instances = { "shapers-terrace" },
+        finish = {
+            kind = "npc",
+            id = 8256,
+            name = {
+                enUS = "Curator Thorius",
+                zhCN = "索里奥斯馆长",
+            },
+            map = 1455,
+            x = 71.5,
+            y = 16.6,
+        },
+        summary = {
+            enUS = "Collect 15 Partially Digested Journal Pages in Shaper's Terrace.",
+            zhCN = "前往塑造者之台，收集15张消化了一半的日记书页。",
+        },
+        objectives = {
+            enUS = { "Partially Digested Journal Page ×15" },
+            zhCN = { "消化了一半的日记书页 ×15" },
+        },
+        rewards = {
+            xp = 17655,
+            choices = {
+                {
+                    id = 279931,
+                    count = 1,
+                },
+                {
+                    id = 279901,
+                    count = 1,
+                },
+            },
+            reputation = {
+                {
+                    name = {
+                        enUS = "Ironforge",
+                        zhCN = "铁炉堡",
+                    },
+                    value = 100,
+                },
+                {
+                    name = {
+                        enUS = "Stormwind",
+                        zhCN = "暴风城",
+                    },
+                    value = 100,
+                },
+            },
+        },
+    },
+    [96775] = {
+        name = {
+            enUS = "Zum'rah's Head",
+            zhCN = "祖穆拉恩的徽记",
+        },
+        level = 46,
+        min = 42,
+        faction = "H",
+        instances = { "zulfarrak" },
+        start = {
+            kind = "npc",
+            id = 264074,
+            name = {
+                enUS = "Mazu'kon",
+                zhCN = "马祖康",
+            },
+            map = 1412,
+            x = 32.5,
+            y = 20.6,
+        },
+        finish = {
+            kind = "npc",
+            id = 264074,
+            name = {
+                enUS = "Mazu'kon",
+                zhCN = "马祖康",
+            },
+            map = 1412,
+            x = 32.5,
+            y = 20.6,
+        },
+        summary = {
+            enUS = "Kill Witch Doctor Zum'rah and bring Zum'rah's Head to Mazu'kon in Mulgore.",
+            zhCN = "击杀巫医祖穆拉恩，并将祖穆拉恩的徽记交给莫高雷的马祖康。",
+        },
+        objectives = {
+            enUS = { "Zum'rah's Head" },
+            zhCN = { "祖穆拉恩的徽记" },
+        },
+        rewards = {
+            xp = 10100,
+            money = 6500,
+            reputation = {
+                {
+                    name = {
+                        enUS = "Earthen Ring",
+                        zhCN = "大地之环",
+                    },
+                    value = 300,
+                },
+                {
+                    name = {
+                        enUS = "Darkspear Trolls",
+                        zhCN = "暗矛巨魔",
+                    },
+                    value = 150,
+                },
+            },
+        },
+    },
+    [96776] = {
+        name = {
+            enUS = "An'she's Radiance",
+            zhCN = "安瑟的光辉",
+        },
+        level = 51,
+        min = 43,
+        faction = "H",
+        instances = { "maraudon" },
+        start = {
+            kind = "npc",
+            id = 268557,
+            name = {
+                enUS = "Olana Brighthoof",
+                zhCN = "奥拉娜·闪蹄",
+            },
+            map = 1412,
+            x = 32.6,
+            y = 24.1,
+        },
+        finish = {
+            kind = "npc",
+            id = 268557,
+            name = {
+                enUS = "Olana Brighthoof",
+                zhCN = "奥拉娜·闪蹄",
+            },
+            map = 1412,
+            x = 32.6,
+            y = 24.1,
+        },
+        summary = {
+            enUS = "Recover the crystal known as An'she's Radiance from Maraudon.",
+            zhCN = "从玛拉顿找回那块被称为“安瑟的光辉”的水晶。",
+        },
+        objectives = {
+            enUS = { "An'she's Radiance" },
+            zhCN = { "安瑟的光辉" },
+        },
+        rewards = {
+            xp = 11895,
+            money = 13781,
+            reputation = {
+                {
+                    name = {
+                        enUS = "Earthen Ring",
+                        zhCN = "大地之环",
+                    },
+                    value = 300,
+                },
+                {
+                    name = {
+                        enUS = "Thunder Bluff",
+                        zhCN = "雷霆崖",
+                    },
+                    value = 200,
+                },
+            },
+        },
+    },
+    [97197] = {
+        name = {
+            enUS = "Fragment of the Firelands",
+            zhCN = "火焰之地碎片",
+        },
+        level = 55,
+        min = 46,
+        faction = "H",
+        instances = { "blackrock-depths" },
+        start = {
+            kind = "npc",
+            id = 259119,
+            name = {
+                enUS = "Alaana Stormwalker",
+                zhCN = "阿拉娜·风暴行者",
+            },
+            map = 1412,
+            x = 33.3,
+            y = 22.5,
+        },
+        finish = {
+            kind = "npc",
+            id = 259119,
+            name = {
+                enUS = "Alaana Stormwalker",
+                zhCN = "阿拉娜·风暴行者",
+            },
+            map = 1412,
+            x = 33.3,
+            y = 22.5,
+        },
+        summary = {
+            enUS = "Brave Blackrock Depths and bring a Fragment of the Firelands to Alaana Stormwalker in Mulgore.",
+            zhCN = "勇闯黑石深渊，为莫高雷的阿拉娜·风暴行者带回一份火焰之地碎片。",
+        },
+        objectives = {
+            enUS = { "Fragment of the Firelands" },
+            zhCN = { "火焰之地碎片" },
+        },
+        rewards = {
+            xp = 14805,
+            money = 20108,
+            reputation = {
+                {
+                    name = {
+                        enUS = "Earthen Ring",
+                        zhCN = "大地之环",
+                    },
+                    value = 300,
+                },
+            },
+        },
+    },
+    [98325] = {
+        name = {
+            enUS = "Blood and Thunder",
+            zhCN = "鲜血与雷鸣",
+        },
+        level = 60,
+        min = 55,
+        faction = "H",
+        instances = { "blackrock-spire" },
+        start = {
+            kind = "npc",
+            id = 9077,
+            name = {
+                enUS = "Warlord Goretooth",
+                zhCN = "军官高图斯",
+            },
+            map = 1418,
+            x = 5.81,
+            y = 47.52,
+        },
+        finish = {
+            kind = "npc",
+            id = 9077,
+            name = {
+                enUS = "Warlord Goretooth",
+                zhCN = "军官高图斯",
+            },
+            map = 1418,
+            x = 5.81,
+            y = 47.52,
+        },
+        summary = {
+            enUS = "Speak with Warlord Goretooth and serve the Kargath Expeditionary Force.",
+            zhCN = "与军官高图斯交谈，为卡加斯远征军效力。",
+        },
+        rewards = {
+            xp = 660,
+            money = 900,
+            reputation = {
+                {
+                    name = {
+                        enUS = "Orgrimmar",
+                        zhCN = "奥格瑞玛",
+                    },
+                    value = 10,
+                },
+            },
+        },
+    },
     [1654] = {
         name = {
             enUS = "The Test of Righteousness",
@@ -19187,6 +20627,69 @@ ns.Data.quests = {
             enUS = "Paladin quest: collect the materials on Jordan's Weapon Notes, then return to Jordan Stilwell.",
             zhCN = "圣骑士任务：按乔丹的武器材料单收集材料，完成后返回乔丹·斯迪威尔处。",
         },
+    },
+    [275] = {
+        name = {
+            enUS = "Blisters on The Land",
+            zhCN = "大地上的脓疱",
+        },
+        level = 26,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 1244,
+            name = {
+                enUS = "Rethiel the Greenwarden",
+                zhCN = "绿色守卫者雷希耶尔",
+            },
+            map = 1437,
+            x = 56.37,
+            y = 40.4,
+        },
+        after = { 95646 },
+        chainOnly = true,
+    },
+    [276] = {
+        name = {
+            enUS = "Tramping Paws",
+            zhCN = "践踏之爪",
+        },
+        level = 21,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 1244,
+            name = {
+                enUS = "Rethiel the Greenwarden",
+                zhCN = "绿色守卫者雷希耶尔",
+            },
+            map = 1437,
+            x = 56.37,
+            y = 40.4,
+        },
+        after = { 95646 },
+        chainOnly = true,
+    },
+    [277] = {
+        name = {
+            enUS = "Fire Taboo",
+            zhCN = "火焰管制",
+        },
+        level = 23,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 1244,
+            name = {
+                enUS = "Rethiel the Greenwarden",
+                zhCN = "绿色守卫者雷希耶尔",
+            },
+            map = 1437,
+            x = 56.37,
+            y = 40.4,
+        },
+        after = { 95646 },
+        chainOnly = true,
     },
     [303] = {
         name = {
@@ -19225,7 +20728,7 @@ ns.Data.quests = {
             },
             map = 1453,
             x = 78.4,
-            y = 70.7,
+            y = 70.6,
         },
         chainOnly = true,
     },
@@ -19244,7 +20747,7 @@ ns.Data.quests = {
                 zhCN = "巴隆斯·阿历克斯顿",
             },
             map = 1453,
-            x = 57.7,
+            x = 57.6,
             y = 47.8,
         },
         after = { 391 },
@@ -19265,7 +20768,7 @@ ns.Data.quests = {
                 zhCN = "典狱官塞尔沃特",
             },
             map = 1453,
-            x = 51.8,
+            x = 51.6,
             y = 69.3,
         },
         chainOnly = true,
@@ -19285,7 +20788,7 @@ ns.Data.quests = {
                 zhCN = "巴隆斯·阿历克斯顿",
             },
             map = 1453,
-            x = 57.7,
+            x = 57.6,
             y = 47.8,
         },
         chainOnly = true,
@@ -19596,7 +21099,7 @@ ns.Data.quests = {
                 zhCN = "布罗哈恩·铁桶",
             },
             map = 1453,
-            x = 70.2,
+            x = 69.3,
             y = 40.7,
         },
         after = { 1475 },
@@ -19617,7 +21120,7 @@ ns.Data.quests = {
                 zhCN = "布罗哈恩·铁桶",
             },
             map = 1453,
-            x = 70.2,
+            x = 69.3,
             y = 40.7,
         },
         after = { 1475 },
@@ -19721,8 +21224,8 @@ ns.Data.quests = {
                 zhCN = "詹妮亚·坎农",
             },
             map = 1453,
-            x = 49.56,
-            y = 85.8,
+            x = 49.5,
+            y = 86.0,
         },
         after = { 1951 },
         chainOnly = true,
@@ -19884,26 +21387,6 @@ ns.Data.quests = {
         },
         chainOnly = true,
     },
-    [2041] = {
-        name = {
-            enUS = "Speak with Shoni",
-            zhCN = "沉默的舒尼",
-        },
-        level = 15,
-        faction = "A",
-        start = {
-            kind = "npc",
-            id = 6569,
-            name = {
-                enUS = "Gnoarn",
-                zhCN = "诺恩",
-            },
-            map = 1455,
-            x = 69.18,
-            y = 50.55,
-        },
-        chainOnly = true,
-    },
     [2203] = {
         name = {
             enUS = "Badlands Reagent Run II",
@@ -20045,8 +21528,8 @@ ns.Data.quests = {
                 zhCN = "埃林·提亚斯",
             },
             map = 1453,
-            x = 66.03,
-            y = 74.1,
+            x = 66.1,
+            y = 74.2,
         },
         chainOnly = true,
     },
@@ -20170,6 +21653,22 @@ ns.Data.quests = {
             map = 1424,
             x = 61.44,
             y = 19.06,
+        },
+        chainOnly = true,
+    },
+    [2953] = {
+        name = {
+            enUS = "More Sparklematic Action",
+            zhCN = "再次使用超级清洁器",
+        },
+        level = 30,
+        start = {
+            kind = "object",
+            id = 142487,
+            name = {
+                enUS = "The Sparklematic 5200",
+                zhCN = "超级清洁器5200型",
+            },
         },
         chainOnly = true,
     },
@@ -20790,6 +22289,40 @@ ns.Data.quests = {
         before = { 4362 },
         chainOnly = true,
     },
+    [4601] = {
+        name = {
+            enUS = "The Sparklematic 5200!",
+            zhCN = "超级清洁器5200型！",
+        },
+        level = 30,
+        start = {
+            kind = "object",
+            id = 175084,
+            name = {
+                enUS = "The Sparklematic 5200",
+                zhCN = "超级清洁器5200型",
+            },
+        },
+        after = { 2952 },
+        chainOnly = true,
+    },
+    [4602] = {
+        name = {
+            enUS = "The Sparklematic 5200!",
+            zhCN = "超级清洁器5200型！",
+        },
+        level = 30,
+        start = {
+            kind = "object",
+            id = 175085,
+            name = {
+                enUS = "The Sparklematic 5200",
+                zhCN = "超级清洁器5200型",
+            },
+        },
+        after = { 2952 },
+        chainOnly = true,
+    },
     [4726] = {
         name = {
             enUS = "Broodling Essence",
@@ -20933,6 +22466,63 @@ ns.Data.quests = {
         before = { 4982 },
         chainOnly = true,
     },
+    [5063] = {
+        name = {
+            enUS = "Cap of the Scarlet Savant",
+            zhCN = "血色学者之帽",
+        },
+        level = 60,
+        start = {
+            kind = "object",
+            id = 175927,
+            name = {
+                enUS = "Malyfous's Catalogue",
+                zhCN = "玛雷弗斯的目录",
+            },
+            map = 1452,
+            x = 61.0,
+            y = 38.8,
+        },
+        chainOnly = true,
+    },
+    [5067] = {
+        name = {
+            enUS = "Leggings of Arcana",
+            zhCN = "阿卡纳护腿",
+        },
+        level = 50,
+        start = {
+            kind = "object",
+            id = 175927,
+            name = {
+                enUS = "Malyfous's Catalogue",
+                zhCN = "玛雷弗斯的目录",
+            },
+            map = 1452,
+            x = 61.0,
+            y = 38.8,
+        },
+        chainOnly = true,
+    },
+    [5068] = {
+        name = {
+            enUS = "Breastplate of Bloodthirst",
+            zhCN = "嗜血胸甲",
+        },
+        level = 60,
+        start = {
+            kind = "object",
+            id = 175927,
+            name = {
+                enUS = "Malyfous's Catalogue",
+                zhCN = "玛雷弗斯的目录",
+            },
+            map = 1452,
+            x = 61.0,
+            y = 38.8,
+        },
+        chainOnly = true,
+    },
     [5122] = {
         name = {
             enUS = "The Medallion of Faith",
@@ -21040,8 +22630,8 @@ ns.Data.quests = {
                 zhCN = "尼古拉斯·瑟伦霍夫公爵",
             },
             map = 1423,
-            x = 71.63,
-            y = 50.09,
+            x = 71.6,
+            y = 50.1,
         },
         chainOnly = true,
     },
@@ -21159,8 +22749,8 @@ ns.Data.quests = {
                 zhCN = "莱尼德·巴萨罗梅",
             },
             map = 1423,
-            x = 71.89,
-            y = 48.29,
+            x = 71.8,
+            y = 48.3,
         },
         before = { 5462 },
         after = { 5466 },
@@ -21197,8 +22787,8 @@ ns.Data.quests = {
                 zhCN = "莱尼德·巴萨罗梅",
             },
             map = 1423,
-            x = 71.89,
-            y = 48.29,
+            x = 71.8,
+            y = 48.3,
         },
         after = { 5466 },
         chainOnly = true,
@@ -21260,11 +22850,217 @@ ns.Data.quests = {
                 zhCN = "莱尼德·巴萨罗梅",
             },
             map = 1423,
-            x = 71.89,
-            y = 48.29,
+            x = 71.8,
+            y = 48.3,
         },
         before = { 5522 },
         after = { 4771 },
+        chainOnly = true,
+    },
+    [5543] = {
+        name = {
+            enUS = "Blood Tinged Skies",
+            zhCN = "血染的天空",
+        },
+        level = 56,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        chainOnly = true,
+    },
+    [5544] = {
+        name = {
+            enUS = "Carrion Grubbage",
+            zhCN = "腐肉虫",
+        },
+        level = 56,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        chainOnly = true,
+    },
+    [5742] = {
+        name = {
+            enUS = "Redemption",
+            zhCN = "救赎",
+        },
+        level = 56,
+        min = 52,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        before = { 5542 },
+        after = { 5848, 5781 },
+        chainOnly = true,
+    },
+    [5781] = {
+        name = {
+            enUS = "Of Forgotten Memories",
+            zhCN = "遗忘的记忆",
+        },
+        level = 57,
+        min = 52,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        before = { 5742 },
+        after = { 5845, 5848 },
+        chainOnly = true,
+    },
+    [5846] = {
+        name = {
+            enUS = "Of Love and Family",
+            zhCN = "爱与家庭",
+        },
+        level = 58,
+        min = 52,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        before = { 5845 },
+        after = { 5848 },
+        chainOnly = true,
+    },
+    [5861] = {
+        name = {
+            enUS = "Find Myranda",
+            zhCN = "寻找麦兰达",
+        },
+        level = 60,
+        start = {
+            kind = "npc",
+            id = 1855,
+            name = {
+                enUS = "Tirion Fordring",
+                zhCN = "提里奥·弗丁",
+            },
+            map = 1423,
+            x = 5.1,
+            y = 35.4,
+        },
+        chainOnly = true,
+    },
+    [5862] = {
+        name = {
+            enUS = "Scarlet Subterfuge",
+            zhCN = "血色幻象",
+        },
+        level = 60,
+        start = {
+            kind = "npc",
+            id = 11872,
+            name = {
+                enUS = "Myranda the Hag",
+                zhCN = "巫女麦兰达",
+            },
+            map = 1422,
+            x = 50.79,
+            y = 77.85,
+        },
+        chainOnly = true,
+    },
+    [5944] = {
+        name = {
+            enUS = "In Dreams",
+            zhCN = "在梦中",
+        },
+        level = 60,
+        start = {
+            kind = "npc",
+            id = 1842,
+            name = {
+                enUS = "Highlord Taelan Fordring",
+                zhCN = "大领主泰兰·弗丁",
+            },
+            map = 1422,
+            x = 42.02,
+            y = 14.79,
+        },
+        chainOnly = true,
+    },
+    [6133] = {
+        name = {
+            enUS = "The Ranger Lord's Behest",
+            zhCN = "游侠之王的命令",
+        },
+        level = 60,
+        min = 54,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 11878,
+            name = {
+                enUS = "Nathanos Blightcaller",
+                zhCN = "纳萨诺斯·凋零者",
+            },
+            map = 1423,
+            x = 22.23,
+            y = 63.51,
+        },
+        after = { 6163, 6135 },
+        chainOnly = true,
+    },
+    [6135] = {
+        name = {
+            enUS = "Duskwing, Oh How I Hate Thee...",
+            zhCN = "暗翼蝠",
+        },
+        level = 60,
+        min = 56,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 11878,
+            name = {
+                enUS = "Nathanos Blightcaller",
+                zhCN = "纳萨诺斯·凋零者",
+            },
+            map = 1423,
+            x = 22.23,
+            y = 63.51,
+        },
+        before = { 6133 },
+        after = { 6163 },
         chainOnly = true,
     },
     [6566] = {
@@ -21365,10 +23161,26 @@ ns.Data.quests = {
                 zhCN = "公告员古德曼",
             },
             map = 1453,
-            x = 73.0,
-            y = 61.7,
+            x = 47.45,
+            y = 64.17,
         },
         after = { 7488 },
+        chainOnly = true,
+    },
+    [7509] = {
+        name = {
+            enUS = "The Forging of Quel'Serrar",
+            zhCN = "铸造奎尔塞拉",
+        },
+        level = 60,
+        start = {
+            kind = "npc",
+            id = 14368,
+            name = {
+                enUS = "Lorekeeper Lydros",
+                zhCN = "博学者莱德罗斯",
+            },
+        },
         chainOnly = true,
     },
     [7562] = {
@@ -21385,8 +23197,8 @@ ns.Data.quests = {
                 zhCN = "斯巴克尔",
             },
             map = 1453,
-            x = 39.6,
-            y = 84.6,
+            x = 39.5,
+            y = 84.8,
         },
         after = { 7631 },
         chainOnly = true,
@@ -21654,6 +23466,312 @@ ns.Data.quests = {
         },
         chainOnly = true,
     },
+    [8905] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        chainOnly = true,
+    },
+    [8921] = {
+        name = {
+            enUS = "The Ectoplasmic Distiller",
+            zhCN = "灵质提纯器",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8922 },
+        after = { 8948, 8949, 8950, 8924 },
+        chainOnly = true,
+    },
+    [8922] = {
+        name = {
+            enUS = "A Supernatural Device",
+            zhCN = "超自然的设备",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8948, 8949, 8950, 8921 },
+        chainOnly = true,
+    },
+    [8924] = {
+        name = {
+            enUS = "Hunting for Ectoplasm",
+            zhCN = "猎取灵质",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8921 },
+        after = { 8948, 8949, 8950, 8925 },
+        chainOnly = true,
+    },
+    [8925] = {
+        name = {
+            enUS = "A Portable Power Source",
+            zhCN = "便携的能量源",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8924 },
+        after = { 8948, 8949, 8950, 8928 },
+        chainOnly = true,
+    },
+    [8926] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8948, 8949, 8950, 8929 },
+        chainOnly = true,
+    },
+    [8928] = {
+        name = {
+            enUS = "A Shifty Merchant",
+            zhCN = "小巧的商人",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8925 },
+        after = { 8948, 8949, 8950, 8977 },
+        chainOnly = true,
+    },
+    [8929] = {
+        name = {
+            enUS = "In Search of Anthion",
+            zhCN = "寻找安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8926 },
+        after = { 8948, 8949, 8950, 8945 },
+        chainOnly = true,
+    },
+    [8945] = {
+        name = {
+            enUS = "Dead Man's Plea",
+            zhCN = "死人的请求",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        after = { 8948, 8949, 8950, 8946 },
+        chainOnly = true,
+        beforeAny = {
+            { 8929, 8930 },
+        },
+    },
+    [8946] = {
+        name = {
+            enUS = "Proof of Life",
+            zhCN = "生命的证据",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16031,
+            name = {
+                enUS = "Ysida Harmon",
+                zhCN = "伊思达·哈尔蒙",
+            },
+        },
+        before = { 8945 },
+        after = { 8948, 8949, 8950, 8947 },
+        chainOnly = true,
+    },
+    [8947] = {
+        name = {
+            enUS = "Anthion's Strange Request",
+            zhCN = "安泰恩的奇怪请求",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 8946 },
+        after = { 8948, 8949, 8950 },
+        chainOnly = true,
+    },
+    [8951] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8977] = {
+        name = {
+            enUS = "Return to Deliana",
+            zhCN = "向德莉亚娜回复",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8928 },
+        after = { 8948, 8949, 8950, 8926 },
+        chainOnly = true,
+    },
+    [9015] = {
+        name = {
+            enUS = "The Challenge",
+            zhCN = "挑战",
+        },
+        level = 60,
+        min = 58,
+        start = {
+            kind = "npc",
+            id = 16032,
+            name = {
+                enUS = "Falrin Treeshaper",
+                zhCN = "法尔林·树影",
+            },
+        },
+        before = { 8950 },
+        after = { 8951 },
+        chainOnly = true,
+    },
     [96391] = {
         name = {
             enUS = "Underground Map",
@@ -21681,7 +23799,7 @@ ns.Data.quests = {
     [92742] = {
         name = {
             enUS = "Testing the Wells",
-            zhCN = "检测水井",
+            zhCN = "测试水井",
         },
         level = 12,
         min = 12,
@@ -21733,7 +23851,7 @@ ns.Data.quests = {
     [92745] = {
         name = {
             enUS = "The State of the Mines",
-            zhCN = "矿井的现状",
+            zhCN = "矿洞近况",
         },
         level = 14,
         min = 12,
@@ -21916,7 +24034,7 @@ ns.Data.quests = {
     [92819] = {
         name = {
             enUS = "Destruction in Deadmines",
-            zhCN = "死亡矿井中的爆破",
+            zhCN = "爆破死亡矿井",
         },
         level = 18,
         min = 12,
@@ -21937,74 +24055,1385 @@ ns.Data.quests = {
         chainOnly = true,
         newInForeverChain = true,
     },
-    [275] = {
+    [203] = {
         name = {
-            enUS = "Blisters on The Land",
-            zhCN = "大地上的脓疱",
+            enUS = "The Second Rebellion",
+            zhCN = "以彼之道还施彼身",
         },
-        level = 26,
+        level = 33,
         faction = "A",
         start = {
             kind = "npc",
-            id = 1244,
+            id = 733,
             name = {
-                enUS = "Rethiel the Greenwarden",
-                zhCN = "绿色守卫者雷希耶尔",
+                enUS = "Sergeant Yohwa",
+                zhCN = "尤瓦中士",
             },
-            map = 1437,
-            x = 56.37,
-            y = 40.4,
+            map = 1434,
+            x = 38.02,
+            y = 3.33,
         },
-        after = { 95646 },
+        after = { 95787, 95788 },
         chainOnly = true,
     },
-    [276] = {
+    [204] = {
         name = {
-            enUS = "Tramping Paws",
-            zhCN = "践踏之爪",
+            enUS = "Bad Medicine",
+            zhCN = "库尔森的药物",
         },
-        level = 21,
+        level = 34,
         faction = "A",
         start = {
             kind = "npc",
-            id = 1244,
+            id = 733,
             name = {
-                enUS = "Rethiel the Greenwarden",
-                zhCN = "绿色守卫者雷希耶尔",
+                enUS = "Sergeant Yohwa",
+                zhCN = "尤瓦中士",
             },
-            map = 1437,
-            x = 56.37,
-            y = 40.4,
+            map = 1434,
+            x = 38.02,
+            y = 3.33,
         },
-        after = { 95646 },
+        after = { 95787, 95788 },
         chainOnly = true,
     },
-    [277] = {
+    [205] = {
         name = {
-            enUS = "Fire Taboo",
-            zhCN = "火焰管制",
+            enUS = "Troll Witchery",
+            zhCN = "巨魔巫术",
         },
-        level = 23,
+        level = 40,
+        min = 30,
         faction = "A",
         start = {
             kind = "npc",
-            id = 1244,
+            id = 739,
             name = {
-                enUS = "Rethiel the Greenwarden",
-                zhCN = "绿色守卫者雷希耶尔",
+                enUS = "Brother Nimetz",
+                zhCN = "尼麦兹修士",
             },
-            map = 1437,
-            x = 56.37,
-            y = 40.4,
+            map = 1434,
+            x = 37.83,
+            y = 3.56,
         },
-        after = { 95646 },
+        before = { 207 },
+        after = { 95787, 95788, 95786 },
         chainOnly = true,
+    },
+    [207] = {
+        name = {
+            enUS = "Kurzen's Mystery",
+            zhCN = "库尔森的秘密",
+        },
+        level = 38,
+        min = 30,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 739,
+            name = {
+                enUS = "Brother Nimetz",
+                zhCN = "尼麦兹修士",
+            },
+            map = 1434,
+            x = 37.83,
+            y = 3.56,
+        },
+        after = { 95787, 95788, 205 },
+        chainOnly = true,
+    },
+    [629] = {
+        name = {
+            enUS = "The Vile Reef",
+            zhCN = "暗礁海",
+        },
+        level = 37,
+        min = 30,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 2519,
+            name = {
+                enUS = "Kin'weelay",
+                zhCN = "肯维雷",
+            },
+            map = 1434,
+            x = 32.27,
+            y = 27.71,
+        },
+        after = { 95775, 95776, 95748 },
+        chainOnly = true,
+    },
+    [1159] = {
+        name = {
+            enUS = "Test of Lore",
+            zhCN = "知识试炼",
+        },
+        level = 30,
+        min = 25,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 4489,
+            name = {
+                enUS = "Braug Dimspirit",
+                zhCN = "布劳格·幽魂",
+            },
+            map = 1442,
+            x = 78.8,
+            y = 45.69,
+        },
+        before = { 6627 },
+        after = { 1160 },
+        chainOnly = true,
+    },
+    [1698] = {
+        name = {
+            enUS = "Yorus Barleybrew",
+            zhCN = "犹鲁斯·麦酒",
+        },
+        level = 20,
+        min = 20,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 5479,
+            name = {
+                enUS = "Wu Shen",
+                zhCN = "武神",
+            },
+            map = 1453,
+            x = 80.55,
+            y = 59.87,
+        },
+        after = { 1701, 1699 },
+        chainOnly = true,
+    },
+    [1699] = {
+        name = {
+            enUS = "The Rethban Gauntlet",
+            zhCN = "往返瑞斯班洞穴",
+        },
+        level = 22,
+        min = 20,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 6166,
+            name = {
+                enUS = "Yorus Barleybrew",
+                zhCN = "犹鲁斯·麦酒",
+            },
+            map = 1433,
+            x = 21.49,
+            y = 44.72,
+        },
+        before = { 1698 },
+        after = { 1701, 1702 },
+        chainOnly = true,
+    },
+    [1702] = {
+        name = {
+            enUS = "The Shieldsmith",
+            zhCN = "铸盾师",
+        },
+        level = 22,
+        min = 20,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 6166,
+            name = {
+                enUS = "Yorus Barleybrew",
+                zhCN = "犹鲁斯·麦酒",
+            },
+            map = 1433,
+            x = 21.49,
+            y = 44.72,
+        },
+        before = { 1699 },
+        after = { 1701 },
+        chainOnly = true,
+    },
+    [1823] = {
+        name = {
+            enUS = "Speak with Ruga",
+            zhCN = "和鲁迦交谈",
+        },
+        level = 20,
+        min = 20,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 3354,
+            name = {
+                enUS = "Sorek",
+                zhCN = "索瑞克",
+            },
+            map = 1454,
+            x = 80.39,
+            y = 32.38,
+        },
+        after = { 1838, 1824 },
+        chainOnly = true,
+    },
+    [1824] = {
+        name = {
+            enUS = "Trial at the Field of Giants",
+            zhCN = "巨人旷野的试炼",
+        },
+        level = 20,
+        min = 20,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 6394,
+            name = {
+                enUS = "Ruga Ragetotem",
+                zhCN = "鲁迦·狂暴图腾",
+            },
+            map = 1413,
+            x = 44.67,
+            y = 59.42,
+        },
+        before = { 1823 },
+        after = { 1838, 1825 },
+        chainOnly = true,
+    },
+    [3454] = {
+        name = {
+            enUS = "The Torch of Retribution",
+            zhCN = "惩戒火炬",
+        },
+        level = 50,
+        min = 40,
+        start = {
+            kind = "npc",
+            id = 8479,
+            name = {
+                enUS = "Kalaran Windblade",
+                zhCN = "卡拉然·温布雷",
+            },
+            map = 1427,
+            x = 39.06,
+            y = 38.99,
+        },
+        before = { 3453 },
+        after = { 4024 },
+        chainOnly = true,
+    },
+    [4145] = {
+        name = {
+            enUS = "Larion and Muigin",
+            zhCN = "拉瑞安和穆尔金",
+        },
+        level = 52,
+        min = 47,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 9118,
+            name = {
+                enUS = "Larion",
+                zhCN = "拉瑞安",
+            },
+            map = 1449,
+            x = 45.54,
+            y = 8.72,
+        },
+        after = { 4146, 4147 },
+        chainOnly = true,
+    },
+    [4147] = {
+        name = {
+            enUS = "Marvon's Workshop",
+            zhCN = "玛尔冯的车间",
+        },
+        level = 52,
+        min = 47,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 9118,
+            name = {
+                enUS = "Larion",
+                zhCN = "拉瑞安",
+            },
+            map = 1449,
+            x = 45.54,
+            y = 8.72,
+        },
+        before = { 4145 },
+        after = { 4146 },
+        chainOnly = true,
+    },
+    [6141] = {
+        name = {
+            enUS = "Brother Anton",
+            zhCN = "安东修士",
+        },
+        level = 39,
+        min = 34,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 12336,
+            name = {
+                enUS = "Brother Crowley",
+                zhCN = "克罗雷修士",
+            },
+            map = 1453,
+            x = 52.5,
+            y = 43.3,
+        },
+        after = { 1053 },
+        chainOnly = true,
+    },
+    [6627] = {
+        name = {
+            enUS = "Test of Lore",
+            zhCN = "知识试炼",
+        },
+        level = 30,
+        min = 25,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 4489,
+            name = {
+                enUS = "Braug Dimspirit",
+                zhCN = "布劳格·幽魂",
+            },
+            map = 1442,
+            x = 78.8,
+            y = 45.69,
+        },
+        before = { 1154 },
+        after = { 1160, 1159 },
+        chainOnly = true,
+    },
+    [86746] = {
+        name = {
+            enUS = "The Legashi Threat",
+            zhCN = "雷加斯的威胁",
+        },
+        level = 56,
+        start = {
+            kind = "npc",
+            id = 235903,
+            name = {
+                enUS = "Ekkal",
+                zhCN = "埃卡",
+            },
+            map = 1447,
+            x = 42.0,
+            y = 38.9,
+        },
+        after = { 92065 },
+        chainOnly = true,
+    },
+    [86752] = {
+        name = {
+            enUS = "Report to Rageroar",
+            zhCN = "向拉格罗尔复命",
+        },
+        level = 56,
+        start = {
+            kind = "npc",
+            id = 235903,
+            name = {
+                enUS = "Ekkal",
+                zhCN = "埃卡",
+            },
+            map = 1447,
+            x = 42.0,
+            y = 38.9,
+        },
+        after = { 92065 },
+        chainOnly = true,
+    },
+    [86777] = {
+        name = {
+            enUS = "Master Feardred",
+            zhCN = "菲达雷德",
+        },
+        level = 56,
+        start = {
+            kind = "npc",
+            id = 236770,
+            name = {
+                enUS = "Korsa",
+                zhCN = "科尔萨",
+            },
+            map = 1447,
+            x = 63.0,
+            y = 21.4,
+        },
+        after = { 92065, 86797 },
+        chainOnly = true,
+    },
+    [86792] = {
+        name = {
+            enUS = "Thinning Their Forces",
+            zhCN = "削减兵力",
+        },
+        level = 54,
+        start = {
+            kind = "npc",
+            id = 236770,
+            name = {
+                enUS = "Korsa",
+                zhCN = "科尔萨",
+            },
+            map = 1447,
+            x = 63.0,
+            y = 21.4,
+        },
+        after = { 92065, 86797 },
+        chainOnly = true,
+    },
+    [86796] = {
+        name = {
+            enUS = "Later, Satyr",
+            zhCN = "萨特，回头见",
+        },
+        level = 54,
+        start = {
+            kind = "npc",
+            id = 237007,
+            name = {
+                enUS = "Graal",
+                zhCN = "格拉尔",
+            },
+            map = 1447,
+            x = 66.6,
+            y = 14.6,
+        },
+        after = { 92065, 86797 },
+        chainOnly = true,
+    },
+    [86797] = {
+        name = {
+            enUS = "Report to Rageroar",
+            zhCN = "向拉格罗尔复命",
+        },
+        level = 53,
+        start = {
+            kind = "npc",
+            id = 236770,
+            name = {
+                enUS = "Korsa",
+                zhCN = "科尔萨",
+            },
+            map = 1447,
+            x = 63.0,
+            y = 21.4,
+        },
+        before = { 86777, 86792, 86796 },
+        after = { 92065, 86798 },
+        chainOnly = true,
+    },
+    [86798] = {
+        name = {
+            enUS = "Timbermaw Reinforcements",
+            zhCN = "木喉的增援",
+        },
+        level = 55,
+        start = {
+            kind = "npc",
+            id = 236573,
+            name = {
+                enUS = "Gatekeeper Rageroar",
+                zhCN = "护门者拉格罗尔",
+            },
+            map = 1447,
+            x = 42.4,
+            y = 20.2,
+        },
+        before = { 86797 },
+        after = { 92065, 87346 },
+        chainOnly = true,
+    },
+    [86814] = {
+        name = {
+            enUS = "Blackmaw Counter-Offensive",
+            zhCN = "黑喉的反攻",
+        },
+        level = 55,
+        start = {
+            kind = "npc",
+            id = 11555,
+            name = {
+                enUS = "Gorn One Eye",
+                zhCN = "独眼高恩",
+            },
+            map = 1448,
+            x = 65.2,
+            y = 2.6,
+        },
+        before = { 87346 },
+        after = { 92065 },
+        chainOnly = true,
+    },
+    [87346] = {
+        name = {
+            enUS = "Chieftain Bloodmaw",
+            zhCN = "血喉酋长",
+        },
+        level = 55,
+        start = {
+            kind = "npc",
+            id = 11555,
+            name = {
+                enUS = "Gorn One Eye",
+                zhCN = "独眼高恩",
+            },
+            map = 1448,
+            x = 65.2,
+            y = 2.6,
+        },
+        before = { 86798 },
+        after = { 92065, 86814 },
+        chainOnly = true,
+    },
+    [92345] = {
+        name = {
+            enUS = "Beneath Nordrassil",
+            zhCN = "诺达希尔之底",
+        },
+        level = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 239822,
+            name = {
+                enUS = "Commander Truesong",
+                zhCN = "指挥官真歌",
+            },
+            map = 1447,
+            x = 11.8,
+            y = 78.4,
+        },
+        after = { 92344 },
+        chainOnly = true,
+    },
+    [92346] = {
+        name = {
+            enUS = "Beneath Nordrassil",
+            zhCN = "诺达希尔之底",
+        },
+        level = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 8587,
+            name = {
+                enUS = "Jediga",
+                zhCN = "杰迪加",
+            },
+            map = 1447,
+            x = 22.6,
+            y = 51.4,
+        },
+        after = { 92343 },
+        chainOnly = true,
+    },
+    [93786] = {
+        name = {
+            enUS = "A Message in Blood",
+            zhCN = "血染的警告",
+        },
+        level = 36,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256418,
+            name = {
+                enUS = "Krom'rosh",
+                zhCN = "克罗姆罗什",
+            },
+        },
+        after = { 94975, 94972, 94968, 94483 },
+        chainOnly = true,
+    },
+    [93787] = {
+        name = {
+            enUS = "Food for the Taking",
+            zhCN = "探囊取物",
+        },
+        level = 36,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256418,
+            name = {
+                enUS = "Krom'rosh",
+                zhCN = "克罗姆罗什",
+            },
+        },
+        after = { 94975, 94972, 94968, 94483 },
+        chainOnly = true,
+    },
+    [94483] = {
+        name = {
+            enUS = "Show Them How It's Done",
+            zhCN = "教教他们规矩",
+        },
+        level = 39,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256418,
+            name = {
+                enUS = "Krom'rosh",
+                zhCN = "克罗姆罗什",
+            },
+        },
+        before = { 93786, 93787 },
+        after = { 94975, 94972, 94968, 94672, 94680 },
+        chainOnly = true,
+    },
+    [94672] = {
+        name = {
+            enUS = "Encroaching Twilight",
+            zhCN = "暮光逼近",
+        },
+        level = 41,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256710,
+            name = {
+                enUS = "Tran'gul",
+                zhCN = "特兰古尔",
+            },
+        },
+        before = { 94483 },
+        after = { 94975, 94972, 94968, 94727 },
+        chainOnly = true,
+    },
+    [94680] = {
+        name = {
+            enUS = "Twilight Missives",
+            zhCN = "暮光信件",
+        },
+        level = 41,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256710,
+            name = {
+                enUS = "Tran'gul",
+                zhCN = "特兰古尔",
+            },
+        },
+        before = { 94483 },
+        after = { 94975, 94972, 94968, 94727 },
+        chainOnly = true,
+    },
+    [94727] = {
+        name = {
+            enUS = "Digging for Answers",
+            zhCN = "挖掘答案",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256710,
+            name = {
+                enUS = "Tran'gul",
+                zhCN = "特兰古尔",
+            },
+        },
+        before = { 94672, 94680 },
+        after = { 94975, 94972, 94968, 95417, 95602 },
+        chainOnly = true,
+    },
+    [94744] = {
+        name = {
+            enUS = "The Wayward Warrior",
+            zhCN = "任性的战士",
+        },
+        level = 43,
+        min = 43,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256418,
+            name = {
+                enUS = "Krom'rosh",
+                zhCN = "克罗姆罗什",
+            },
+        },
+        before = { 95428 },
+        after = { 94975, 94972, 94968, 94745, 94748 },
+        chainOnly = true,
+    },
+    [94745] = {
+        name = {
+            enUS = "Carving a Path",
+            zhCN = "杀出一条血路",
+        },
+        level = 44,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 258570,
+            name = {
+                enUS = "Da'grosh",
+                zhCN = "达格罗什",
+            },
+        },
+        before = { 94744 },
+        after = { 94975, 94972, 94968, 94768 },
+        chainOnly = true,
+    },
+    [94748] = {
+        name = {
+            enUS = "Break Their Chains",
+            zhCN = "斩断锁链",
+        },
+        level = 44,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 258570,
+            name = {
+                enUS = "Da'grosh",
+                zhCN = "达格罗什",
+            },
+        },
+        before = { 94744 },
+        after = { 94975, 94972, 94968, 94768 },
+        chainOnly = true,
+    },
+    [94768] = {
+        name = {
+            enUS = "Bring Me His Head",
+            zhCN = "提头来见",
+        },
+        level = 46,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 258570,
+            name = {
+                enUS = "Da'grosh",
+                zhCN = "达格罗什",
+            },
+        },
+        before = { 94745, 94748 },
+        after = { 94975, 94972, 94968, 95278 },
+        chainOnly = true,
+    },
+    [94879] = {
+        name = {
+            enUS = "Scraps of Knowledge",
+            zhCN = "知识碎片",
+        },
+        level = 40,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 257591,
+            name = {
+                enUS = "Ashe Amberhall",
+                zhCN = "艾什·安伯霍尔",
+            },
+        },
+        after = { 94983, 94998, 94997, 94886 },
+        chainOnly = true,
+    },
+    [94881] = {
+        name = {
+            enUS = "Curious Trinkets",
+            zhCN = "奇特的饰物",
+        },
+        level = 38,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 257591,
+            name = {
+                enUS = "Ashe Amberhall",
+                zhCN = "艾什·安伯霍尔",
+            },
+        },
+        after = { 94984 },
+        chainOnly = true,
+    },
+    [94886] = {
+        name = {
+            enUS = "The Western Front",
+            zhCN = "西部前线",
+        },
+        level = 44,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 257558,
+            name = {
+                enUS = "Demar Brant",
+                zhCN = "德玛尔·布兰特",
+            },
+        },
+        before = { 94879 },
+        after = { 94983, 94998, 94997, 94888, 94889 },
+        chainOnly = true,
+    },
+    [94888] = {
+        name = {
+            enUS = "No Soldier Left Behind",
+            zhCN = "不抛弃任何士兵",
+        },
+        level = 44,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 258023,
+            name = {
+                enUS = "Sergeant Riftan",
+                zhCN = "里夫坦中士",
+            },
+        },
+        before = { 94886 },
+        after = { 94983, 94998, 94997, 94890 },
+        chainOnly = true,
+    },
+    [94889] = {
+        name = {
+            enUS = "Carving a Path",
+            zhCN = "杀出一条血路",
+        },
+        level = 44,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 258023,
+            name = {
+                enUS = "Sergeant Riftan",
+                zhCN = "里夫坦中士",
+            },
+        },
+        before = { 94886 },
+        after = { 94983, 94998, 94997, 94890 },
+        chainOnly = true,
+    },
+    [94890] = {
+        name = {
+            enUS = "Bring Me His Head",
+            zhCN = "提头来见",
+        },
+        level = 46,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 258023,
+            name = {
+                enUS = "Sergeant Riftan",
+                zhCN = "里夫坦中士",
+            },
+        },
+        before = { 94888, 94889 },
+        after = { 94983, 94998, 94997 },
+        chainOnly = true,
+    },
+    [94907] = {
+        name = {
+            enUS = "A Small Favor",
+            zhCN = "一个小忙",
+        },
+        level = 44,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 257591,
+            name = {
+                enUS = "Ashe Amberhall",
+                zhCN = "艾什·安伯霍尔",
+            },
+        },
+        after = { 94984 },
+        chainOnly = true,
+    },
+    [95194] = {
+        name = {
+            enUS = "Our Man in Theramore",
+            zhCN = "塞拉摩的内线",
+        },
+        level = 53,
+        min = 48,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 332,
+            name = {
+                enUS = "Master Mathias Shaw",
+                zhCN = "马迪亚斯·肖尔",
+            },
+            map = 1453,
+            x = 78.3,
+            y = 70.7,
+        },
+        after = { 95196 },
+        chainOnly = true,
+    },
+    [95196] = {
+        name = {
+            enUS = "Watch Yer Back",
+            zhCN = "当心背后！",
+        },
+        level = 53,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 332,
+            name = {
+                enUS = "Master Mathias Shaw",
+                zhCN = "马迪亚斯·肖尔",
+            },
+            map = 1445,
+            x = 66.2,
+            y = 45.2,
+        },
+        before = { 95194 },
+        after = { 95198 },
+        chainOnly = true,
+    },
+    [95198] = {
+        name = {
+            enUS = "The Return of the King?",
+            zhCN = "国王归来？",
+        },
+        level = 53,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 260146,
+            name = {
+                enUS = "Sully McCleary",
+                zhCN = "萨利·麦克利里",
+            },
+            map = 1445,
+            x = 66.2,
+            y = 45.1,
+        },
+        before = { 95196 },
+        after = { 96381, 95262 },
+        chainOnly = true,
+    },
+    [95278] = {
+        name = {
+            enUS = "It Is Time, Brother...",
+            zhCN = "是时候了，兄弟……",
+        },
+        level = 45,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 258570,
+            name = {
+                enUS = "Da'grosh",
+                zhCN = "达格罗什",
+            },
+        },
+        before = { 94768 },
+        after = { 94972, 94968 },
+        chainOnly = true,
+    },
+    [95284] = {
+        name = {
+            enUS = "The Elite of the Elite",
+            zhCN = "精锐中的精锐",
+        },
+        level = 53,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 2,
+            name = {
+                enUS = "Spawn Point (Only GM can see it)",
+                zhCN = "Spawn Point (Only GM can see it)",
+            },
+            map = 1445,
+            x = 35.2,
+            y = 30.6,
+        },
+        after = { 95285 },
+        chainOnly = true,
+    },
+    [95285] = {
+        name = {
+            enUS = "Right Place, Wrong Time",
+            zhCN = "阴差阳错",
+        },
+        level = 53,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 260383,
+            name = {
+                enUS = "Sergeant Ulka",
+                zhCN = "乌尔卡中士",
+            },
+            map = 1445,
+            x = 70.3,
+            y = 19.1,
+        },
+        before = { 95284 },
+        after = { 96334, 96332, 95309 },
+        chainOnly = true,
+    },
+    [95417] = {
+        name = {
+            enUS = "The Purple Ones",
+            zhCN = "紫色的家伙",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 260931,
+            name = {
+                enUS = "Clubtoe",
+                zhCN = "棍趾",
+            },
+        },
+        before = { 94727 },
+        after = { 94975, 94972, 94968, 95601 },
+        chainOnly = true,
+    },
+    [95418] = {
+        name = {
+            enUS = "Spread the Word",
+            zhCN = "传播消息",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 260931,
+            name = {
+                enUS = "Clubtoe",
+                zhCN = "棍趾",
+            },
+        },
+        before = { 95427 },
+        after = { 94975, 94972, 94968, 95420 },
+        chainOnly = true,
+    },
+    [95420] = {
+        name = {
+            enUS = "Land of Giants",
+            zhCN = "巨人之国",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 256710,
+            name = {
+                enUS = "Tran'gul",
+                zhCN = "特兰古尔",
+            },
+        },
+        before = { 95418 },
+        after = { 94975, 94972, 94968, 95424, 95425 },
+        chainOnly = true,
+    },
+    [95424] = {
+        name = {
+            enUS = "Might Makes Right",
+            zhCN = "强权即公理",
+        },
+        level = 41,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 255829,
+            name = {
+                enUS = "Clugfist",
+                zhCN = "克鲁格菲斯特",
+            },
+        },
+        before = { 95420 },
+        after = { 94975, 94972, 94968, 95428 },
+        chainOnly = true,
+    },
+    [95425] = {
+        name = {
+            enUS = "Unworthy Champion",
+            zhCN = "不配的冠军",
+        },
+        level = 42,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 255829,
+            name = {
+                enUS = "Clugfist",
+                zhCN = "克鲁格菲斯特",
+            },
+        },
+        before = { 95420 },
+        after = { 94975, 94972, 94968, 95428 },
+        chainOnly = true,
+    },
+    [95427] = {
+        name = {
+            enUS = "Twilight No More!",
+            zhCN = "再也没有暮光！",
+        },
+        level = 41,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 260931,
+            name = {
+                enUS = "Clubtoe",
+                zhCN = "棍趾",
+            },
+        },
+        before = { 95601, 95602 },
+        after = { 94975, 94972, 94968, 95418 },
+        chainOnly = true,
+    },
+    [95428] = {
+        name = {
+            enUS = "Clugfist's Decree",
+            zhCN = "克鲁格菲斯特的法令",
+        },
+        level = 41,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 255829,
+            name = {
+                enUS = "Clugfist",
+                zhCN = "克鲁格菲斯特",
+            },
+        },
+        before = { 95424, 95425 },
+        after = { 94975, 94972, 94968, 94744 },
+        chainOnly = true,
+    },
+    [95601] = {
+        name = {
+            enUS = "The Purple Ones",
+            zhCN = "紫色的家伙",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 261208,
+            name = {
+                enUS = "Twilight Brute",
+                zhCN = "暮光蛮兵",
+            },
+        },
+        before = { 95417 },
+        after = { 94975, 94972, 94968, 95427 },
+        chainOnly = true,
+    },
+    [95602] = {
+        name = {
+            enUS = "Sickening Lights",
+            zhCN = "令人作呕的光",
+        },
+        level = 40,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 260931,
+            name = {
+                enUS = "Clubtoe",
+                zhCN = "棍趾",
+            },
+        },
+        before = { 94727 },
+        after = { 94975, 94972, 94968, 95427 },
+        chainOnly = true,
+    },
+    [95748] = {
+        name = {
+            enUS = "The Gurubashi Legends of Old",
+            zhCN = "古老的古拉巴什传说",
+        },
+        level = 40,
+        min = 30,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 2519,
+            name = {
+                enUS = "Kin'weelay",
+                zhCN = "肯维雷",
+            },
+            map = 1434,
+            x = 32.3,
+            y = 27.7,
+        },
+        before = { 629 },
+        after = { 95775, 95776, 95770, 95773 },
+        chainOnly = true,
+    },
+    [95770] = {
+        name = {
+            enUS = "Locating the Lost City",
+            zhCN = "定位失落之城",
+        },
+        level = 40,
+        min = 30,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 2519,
+            name = {
+                enUS = "Kin'weelay",
+                zhCN = "肯维雷",
+            },
+            map = 1434,
+            x = 32.3,
+            y = 27.7,
+        },
+        before = { 95748 },
+        after = { 95775 },
+        chainOnly = true,
+    },
+    [95773] = {
+        name = {
+            enUS = "Enemies in the Water",
+            zhCN = "水中的敌人",
+        },
+        level = 37,
+        min = 30,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 2464,
+            name = {
+                enUS = "Commander Aggro'gosh",
+                zhCN = "指挥官阿格罗戈什",
+            },
+            map = 1434,
+            x = 32.2,
+            y = 28.9,
+        },
+        before = { 95748 },
+        after = { 95776 },
+        chainOnly = true,
+    },
+    [95786] = {
+        name = {
+            enUS = "An Acquaintance in Southshore",
+            zhCN = "南海镇的熟人",
+        },
+        level = 40,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 739,
+            name = {
+                enUS = "Brother Nimetz",
+                zhCN = "尼麦兹修士",
+            },
+            map = 1434,
+            x = 37.8,
+            y = 3.6,
+        },
+        before = { 205 },
+        after = { 95787, 95788 },
+        chainOnly = true,
+    },
+    [93404] = {
+        name = {
+            enUS = "Rot and Regret",
+            zhCN = "腐朽与懊悔",
+        },
+        level = 49,
+        min = 35,
+        summary = {
+            enUS = "A Maraudon dungeon quest; Woodwyrd's opening quest comes before it.",
+            zhCN = "这是一个玛拉顿地下城任务，需先完成林地怪的开场任务。",
+        },
+        start = {
+            kind = "npc",
+            id = 254674,
+            name = {
+                enUS = "Woodwyrd",
+                zhCN = "林地怪",
+            },
+            map = 2652,
+            x = 69.5,
+            y = 71.9,
+        },
+        before = { 93594 },
+        after = { 93604, 93601 },
+        extra = true,
+        instances = { "maraudon" },
+        rewards = {
+            xp = 11100,
+            extraItems = {
+                {
+                    id = 272186,
+                },
+                {
+                    id = 272187,
+                },
+            },
+        },
+    },
+    [93601] = {
+        name = {
+            enUS = "Passing the Blame",
+            zhCN = "推卸责任",
+        },
+        level = 45,
+        start = {
+            kind = "npc",
+            id = 254674,
+            name = {
+                enUS = "Woodwyrd",
+                zhCN = "林地怪",
+            },
+            map = 2652,
+            x = 69.5,
+            y = 71.9,
+        },
+        before = { 93404 },
+        after = { 93604 },
+        chainOnly = true,
+        finish = {
+            kind = "npc",
+            id = 253527,
+            name = {
+                enUS = "Kog'thug the Brave",
+                zhCN = "勇敢的科格苏格",
+            },
+            map = 2652,
+            x = 72.7,
+            y = 31.3,
+        },
+        rewards = {
+            xp = 390,
+            money = 600,
+        },
     },
     [153] = {
+        name = {
+            enUS = "Red Leather Bandanas",
+        },
         level = 15,
         min = 9,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 878,
+            name = {
+                enUS = "Scout Galiaan",
+            },
             map = 1436,
             x = 56.6,
             y = 47.3,
@@ -22012,73 +25441,62 @@ ns.Data.quests = {
         extra = true,
         chainOnly = true,
     },
-    [205] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Brother Nimetz",
-            },
-        },
-        before = { 207 },
-        extra = true,
-        chainOnly = true,
-    },
-    [207] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Brother Nimetz",
-            },
-        },
-        after = { 205 },
-        extra = true,
-        chainOnly = true,
-    },
     [469] = {
+        name = {
+            enUS = "Daily Delivery",
+        },
         level = 18,
+        min = 18,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 2093,
             name = {
                 enUS = "埃纳尔·石钳",
             },
+            map = 1437,
+            x = 49.8,
+            y = 39.4,
         },
         after = { 98815 },
         extra = true,
         chainOnly = true,
     },
-    [629] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Kin'weelay",
-            },
-        },
-        after = { 95748 },
-        extra = true,
-        chainOnly = true,
-    },
     [1106] = {
+        name = {
+            enUS = "Martek the Exiled",
+        },
         level = 26,
+        min = 26,
         start = {
             kind = "npc",
+            id = 4454,
             name = {
                 enUS = "Fizzle Brassbolts",
             },
+            map = 1441,
+            x = 78.0,
+            y = 77.0,
         },
         after = { 1108 },
         extra = true,
         chainOnly = true,
     },
     [1108] = {
+        name = {
+            enUS = "Indurium",
+        },
         level = 28,
+        min = 28,
         start = {
             kind = "npc",
+            id = 4618,
             name = {
                 enUS = "Martek the Exiled",
             },
+            map = 1418,
+            x = 42.2,
+            y = 52.4,
         },
         before = { 1106 },
         after = { 1137 },
@@ -22086,38 +25504,41 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1137] = {
+        name = {
+            enUS = "News for Fizzle",
+        },
         level = 28,
+        min = 28,
         start = {
             kind = "npc",
+            id = 4618,
             name = {
                 enUS = "Martek the Exiled",
             },
+            map = 1418,
+            x = 42.2,
+            y = 52.4,
         },
         before = { 1108 },
         after = { 1190 },
         extra = true,
         chainOnly = true,
     },
-    [1159] = {
-        level = 25,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Braug Dimspirit",
-            },
-        },
-        before = { 6627 },
-        after = { 1160 },
-        extra = true,
-        chainOnly = true,
-    },
     [1190] = {
+        name = {
+            enUS = "Keeping Pace",
+        },
         level = 29,
+        min = 29,
         start = {
             kind = "npc",
+            id = 4630,
             name = {
                 enUS = "Pozzik",
             },
+            map = 1441,
+            x = 80.0,
+            y = 75.8,
         },
         before = { 1137 },
         after = { 1194 },
@@ -22125,6 +25546,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1192] = {
+        name = {
+            enUS = "Indurium Ore",
+        },
+        level = 42,
         min = 29,
         faction = "H",
         start = {
@@ -22142,12 +25567,20 @@ ns.Data.quests = {
         instances = { "uldaman" },
     },
     [1194] = {
+        name = {
+            enUS = "Rizzle's Schematics",
+        },
         level = 29,
+        min = 29,
         start = {
             kind = "npc",
+            id = 20805,
             name = {
                 enUS = "Rizzle's Schematics",
             },
+            map = 1441,
+            x = 77.3,
+            y = 77.4,
         },
         before = { 1190 },
         after = { 1192 },
@@ -22155,12 +25588,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1650] = {
+        name = {
+            enUS = "The Tome of Valor",
+        },
         level = 20,
+        min = 20,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6171,
             name = {
                 enUS = "Duthorian Rall",
             },
+            map = 1453,
+            x = 50.5,
+            y = 47.5,
         },
         before = { 1649 },
         after = { 1651 },
@@ -22168,12 +25610,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1651] = {
+        name = {
+            enUS = "The Tome of Valor",
+        },
         level = 20,
+        min = 20,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6182,
             name = {
                 enUS = "Daphne Stilwell",
             },
+            map = 1436,
+            x = 41.4,
+            y = 88.4,
         },
         before = { 1650 },
         after = { 1652 },
@@ -22181,12 +25632,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1652] = {
+        name = {
+            enUS = "The Tome of Valor",
+        },
         level = 20,
+        min = 20,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6182,
             name = {
                 enUS = "Daphne Stilwell",
             },
+            map = 1436,
+            x = 41.4,
+            y = 88.4,
         },
         before = { 1651 },
         after = { 1653 },
@@ -22194,143 +25654,135 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [1653] = {
+        name = {
+            enUS = "The Test of Righteousness",
+        },
         level = 20,
+        min = 20,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6171,
             name = {
                 enUS = "Duthorian Rall",
             },
+            map = 1453,
+            x = 50.5,
+            y = 47.5,
         },
         before = { 1652 },
         after = { 1654 },
         extra = true,
         chainOnly = true,
     },
-    [1698] = {
-        level = 20,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Kelv Sternhammer",
-            },
-        },
-        after = { 1699 },
-        extra = true,
-        chainOnly = true,
-    },
-    [1699] = {
-        level = 20,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Yorus Barleybrew",
-            },
-        },
-        before = { 1698 },
-        after = { 1702 },
-        extra = true,
-        chainOnly = true,
-    },
-    [1702] = {
-        level = 20,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Yorus Barleybrew",
-            },
-        },
-        before = { 1699 },
-        after = { 1701 },
-        extra = true,
-        chainOnly = true,
-    },
-    [1823] = {
-        level = 20,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Torm Ragetotem",
-            },
-        },
-        after = { 1824 },
-        extra = true,
-        chainOnly = true,
-    },
-    [1824] = {
-        level = 20,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Ruga Ragetotem",
-            },
-        },
-        before = { 1823 },
-        after = { 1825 },
-        extra = true,
-        chainOnly = true,
-    },
     [1825] = {
+        name = {
+            enUS = "Speak with Thun'grim",
+        },
         level = 20,
+        min = 20,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 6394,
             name = {
                 enUS = "Ruga Ragetotem",
             },
+            map = 1413,
+            x = 44.6,
+            y = 59.4,
         },
         before = { 1824 },
-        after = { 1838 },
         extra = true,
         chainOnly = true,
     },
     [2769] = {
+        name = {
+            enUS = "The Brassbolts Brothers",
+        },
         level = 40,
+        min = 40,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6169,
             name = {
                 enUS = "Klockmort Spannerspan",
             },
+            map = 1455,
+            x = 68.0,
+            y = 46.8,
         },
-        after = { 2770 },
         extra = true,
         chainOnly = true,
     },
     [2861] = {
+        name = {
+            enUS = "Tabetha's Task",
+        },
         level = 40,
+        min = 40,
         start = {
             kind = "npc",
+            id = 4568,
             name = {
                 enUS = "Ursyn Ghull / Anastasia Hartwell / Bink / Jennea Cannon / Deino",
             },
+            map = 1458,
+            x = 85.0,
+            y = 10.2,
         },
         after = { 2846 },
         extra = true,
         chainOnly = true,
     },
     [2925] = {
+        name = {
+            enUS = "Klockmort's Essentials",
+        },
         level = 24,
+        min = 24,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 6142,
             name = {
                 enUS = "Mathiel",
             },
+            map = 1457,
+            x = 59.2,
+            y = 45.4,
         },
         after = { 2924 },
         extra = true,
         chainOnly = true,
     },
     [2931] = {
+        name = {
+            enUS = "Castpipe's Task",
+        },
         level = 25,
+        min = 25,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 4077,
             name = {
                 enUS = "Gaxim Rustfizzle",
             },
+            map = 1442,
+            x = 59.4,
+            y = 67.2,
         },
         after = { 2930 },
         extra = true,
         chainOnly = true,
     },
     [3445] = {
+        name = {
+            enUS = "The Sunken Temple",
+        },
+        level = 51,
         min = 46,
         faction = "A",
         start = {
@@ -22349,44 +25801,10 @@ ns.Data.quests = {
         extra = true,
         instances = { "temple-of-atalhakkar" },
     },
-    [3454] = {
-        level = 40,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Velarok Windblade",
-            },
-        },
-        before = { 3453 },
-        extra = true,
-        chainOnly = true,
-    },
-    [4145] = {
-        level = 47,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Larion",
-            },
-        },
-        after = { 4147 },
-        extra = true,
-        chainOnly = true,
-    },
-    [4147] = {
-        level = 47,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Larion",
-            },
-        },
-        before = { 4145 },
-        after = { 4146 },
-        extra = true,
-        chainOnly = true,
-    },
     [4765] = {
+        name = {
+            enUS = "Delivery to Ridgewell",
+        },
         level = 60,
         min = 57,
         faction = "A",
@@ -22418,24 +25836,41 @@ ns.Data.quests = {
         sectionSlugs = { "upper" },
     },
     [4769] = {
+        name = {
+            enUS = "Vivian Lagrave and the Darkstone Tablet",
+        },
         level = 57,
+        min = 57,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 5204,
             name = {
                 enUS = "Apothecary Zinge",
             },
+            map = 1458,
+            x = 49.2,
+            y = 68.4,
         },
         after = { 4768 },
         extra = true,
         chainOnly = true,
     },
     [4907] = {
+        name = {
+            enUS = "Tinkee Steamboil",
+        },
         level = 57,
+        min = 57,
         start = {
             kind = "npc",
+            id = 10468,
             name = {
                 enUS = "Felnok Steelspring",
             },
+            map = 1452,
+            x = 61.4,
+            y = 38.4,
         },
         before = { 4810 },
         after = { 4734 },
@@ -22443,6 +25878,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [5103] = {
+        name = {
+            enUS = "Hot Fiery Death",
+        },
+        level = 60,
         min = 56,
         start = {
             kind = "npc",
@@ -22458,6 +25897,10 @@ ns.Data.quests = {
         sectionSlugs = { "lower" },
     },
     [5305] = {
+        name = {
+            enUS = "Sweet Serenity",
+        },
+        level = 60,
         min = 50,
         start = {
             kind = "npc",
@@ -22482,6 +25925,10 @@ ns.Data.quests = {
         sectionSlugs = { "service-gate" },
     },
     [5306] = {
+        name = {
+            enUS = "Snakestone of the Shadow Huntress",
+        },
+        level = 60,
         min = 50,
         start = {
             kind = "npc",
@@ -22506,6 +25953,10 @@ ns.Data.quests = {
         sectionSlugs = { "lower" },
     },
     [5307] = {
+        name = {
+            enUS = "Corruption",
+        },
+        level = 60,
         min = 50,
         start = {
             kind = "npc",
@@ -22529,86 +25980,22 @@ ns.Data.quests = {
         instances = { "stratholme" },
         sectionSlugs = { "service-gate" },
     },
-    [5742] = {
-        level = 52,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Tirion Fordring",
-            },
-        },
-        before = { 5542 },
-        after = { 5781 },
-        extra = true,
-        chainOnly = true,
-    },
-    [5781] = {
-        level = 52,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Tirion Fordring",
-            },
-        },
-        before = { 5742 },
-        after = { 5845 },
-        extra = true,
-        chainOnly = true,
-    },
-    [5846] = {
-        level = 52,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Tirion Fordring",
-            },
-        },
-        before = { 5845 },
-        extra = true,
-        chainOnly = true,
-    },
-    [6133] = {
-        level = 54,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Nathanos Blightcaller",
-            },
-        },
-        after = { 6135 },
-        extra = true,
-        chainOnly = true,
-    },
-    [6135] = {
-        level = 56,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Nathanos Blightcaller",
-            },
-        },
-        before = { 6133 },
-        extra = true,
-        chainOnly = true,
-    },
-    [6141] = {
-        level = 34,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Brother Crowley",
-            },
-        },
-        extra = true,
-        chainOnly = true,
-    },
     [6402] = {
+        name = {
+            enUS = "Stormwind Rendezvous",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 9560,
             name = {
                 enUS = "Marshal Maxwell",
             },
+            map = 1428,
+            x = 84.6,
+            y = 68.8,
         },
         before = { 4322 },
         after = { 6403 },
@@ -22616,12 +26003,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6403] = {
+        name = {
+            enUS = "The Great Masquerade",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 12580,
             name = {
                 enUS = "Reginald Windsor",
             },
+            map = 1429,
+            x = 32.0,
+            y = 49.2,
         },
         before = { 6402 },
         after = { 6501 },
@@ -22629,12 +26025,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6501] = {
+        name = {
+            enUS = "The Dragon's Eye",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 1748,
             name = {
                 enUS = "Highlord Bolvar Fordragon",
             },
+            map = 1453,
+            x = 80.1,
+            y = 38.6,
         },
         before = { 6403 },
         after = { 6502 },
@@ -22642,6 +26047,9 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6502] = {
+        name = {
+            enUS = "Drakefire Amulet",
+        },
         level = 60,
         min = 50,
         faction = "A",
@@ -22670,12 +26078,21 @@ ns.Data.quests = {
         sectionSlugs = { "upper" },
     },
     [6568] = {
+        name = {
+            enUS = "The Testament of Rexxar",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10182,
             name = {
                 enUS = "Rokaro",
             },
+            map = 1444,
+            x = 44.8,
+            y = 7.4,
         },
         before = { 6567 },
         after = { 6569 },
@@ -22683,6 +26100,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6569] = {
+        name = {
+            enUS = "Oculus Illusions",
+        },
+        level = 60,
         min = 55,
         faction = "H",
         start = {
@@ -22705,12 +26126,21 @@ ns.Data.quests = {
         sectionSlugs = { "upper" },
     },
     [6570] = {
+        name = {
+            enUS = "Emberstrife",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 11872,
             name = {
                 enUS = "Myranda the Hag",
             },
+            map = 1422,
+            x = 50.8,
+            y = 77.8,
         },
         before = { 6569 },
         after = { 6582, 6583, 6584 },
@@ -22718,12 +26148,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6582] = {
+        name = {
+            enUS = "The Test of Skulls, Scryer",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10321,
             name = {
                 enUS = "Emberstrife",
             },
+            map = 1445,
+            x = 56.2,
+            y = 88.0,
         },
         before = { 6570 },
         after = { 6585 },
@@ -22731,12 +26170,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6583] = {
+        name = {
+            enUS = "The Test of Skulls, Somnus",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10321,
             name = {
                 enUS = "Emberstrife",
             },
+            map = 1445,
+            x = 56.2,
+            y = 88.0,
         },
         before = { 6570 },
         after = { 6585 },
@@ -22744,12 +26192,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6584] = {
+        name = {
+            enUS = "The Test of Skulls, Chronalis",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10321,
             name = {
                 enUS = "Emberstrife",
             },
+            map = 1445,
+            x = 56.2,
+            y = 88.0,
         },
         before = { 6570 },
         after = { 6585 },
@@ -22757,12 +26214,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6585] = {
+        name = {
+            enUS = "The Test of Skulls, Axtroz",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10321,
             name = {
                 enUS = "Emberstrife",
             },
+            map = 1445,
+            x = 56.2,
+            y = 88.0,
         },
         before = { 6582, 6583, 6584 },
         after = { 6601 },
@@ -22770,12 +26236,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6601] = {
+        name = {
+            enUS = "Ascension...",
+        },
         level = 55,
+        min = 55,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 10321,
             name = {
                 enUS = "Emberstrife",
             },
+            map = 1445,
+            x = 56.2,
+            y = 88.0,
         },
         before = { 6585 },
         after = { 6602 },
@@ -22783,6 +26258,9 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [6602] = {
+        name = {
+            enUS = "Blood of the Black Dragon Champion",
+        },
         level = 60,
         min = 55,
         faction = "H",
@@ -22809,20 +26287,10 @@ ns.Data.quests = {
         instances = { "blackrock-spire" },
         sectionSlugs = { "upper" },
     },
-    [6627] = {
-        level = 25,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Braug Dimspirit",
-            },
-        },
-        before = { 1154 },
-        after = { 1159 },
-        extra = true,
-        chainOnly = true,
-    },
     [7463] = {
+        name = {
+            enUS = "Arcane Refreshment",
+        },
         level = 60,
         min = 60,
         start = {
@@ -22849,6 +26317,10 @@ ns.Data.quests = {
         sectionSlugs = { "east" },
     },
     [7581] = {
+        name = {
+            enUS = "The Prison's Bindings",
+        },
+        level = 60,
         min = 60,
         start = {
             kind = "npc",
@@ -22868,18 +26340,30 @@ ns.Data.quests = {
         sectionSlugs = { "east" },
     },
     [7621] = {
+        name = {
+            enUS = "A Warning",
+        },
         level = 60,
+        min = 60,
         start = {
             kind = "npc",
+            id = 14494,
             name = {
                 enUS = "Eris Havenfire",
             },
+            map = 1423,
+            x = 20.8,
+            y = 18.4,
         },
         after = { 7622 },
         extra = true,
         chainOnly = true,
     },
     [7622] = {
+        name = {
+            enUS = "The Balance of Light and Shadow",
+        },
+        level = 60,
         min = 60,
         start = {
             kind = "npc",
@@ -22905,24 +26389,42 @@ ns.Data.quests = {
         sectionSlugs = { "service-gate" },
     },
     [7637] = {
+        name = {
+            enUS = "Emphasis on Sacrifice",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         after = { 7639 },
         extra = true,
         chainOnly = true,
     },
     [7639] = {
+        name = {
+            enUS = "To Show Due Judgment",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 11406,
             name = {
                 enUS = "High Priest Rohan",
             },
+            map = 1455,
+            x = 25.2,
+            y = 8.1,
         },
         before = { 7637 },
         after = { 7640 },
@@ -22930,12 +26432,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7640] = {
+        name = {
+            enUS = "Exorcising Terrordale",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         before = { 7639 },
         after = { 7641 },
@@ -22943,12 +26454,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7641] = {
+        name = {
+            enUS = "The Work of Grimand Elmore",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         before = { 7640 },
         after = { 7642 },
@@ -22956,12 +26476,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7642] = {
+        name = {
+            enUS = "Collection of Goods",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 1416,
             name = {
                 enUS = "Grimand Elmore",
             },
+            map = 1453,
+            x = 59.7,
+            y = 33.8,
         },
         before = { 7641 },
         after = { 7643 },
@@ -22969,12 +26498,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7643] = {
+        name = {
+            enUS = "Ancient Equine Spirit",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         before = { 7642 },
         after = { 7644 },
@@ -22982,9 +26520,15 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7644] = {
+        name = {
+            enUS = "Blessed Arcanite Barding",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 14566,
             name = {
                 enUS = "Ancient Equine Spirit",
             },
@@ -22995,12 +26539,21 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7646] = {
+        name = {
+            enUS = "The Divination Scryer",
+        },
         level = 60,
+        min = 60,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         before = { 7644 },
         after = { 7647 },
@@ -23008,6 +26561,11 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [7647] = {
+        name = {
+            enUS = "Judgment and Redemption",
+        },
+        level = 60,
+        min = 60,
         faction = "A",
         start = {
             kind = "npc",
@@ -23024,24 +26582,40 @@ ns.Data.quests = {
         instances = { "scholomance" },
     },
     [8151] = {
+        name = {
+            enUS = "The Hunter's Charm",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 3039,
             name = {
                 enUS = "Kary Thunderhorn / Xor'juul / Dorion / Olmin Burningbeard / Ulfir Ironbeard",
             },
+            map = 1456,
+            x = 57.4,
+            y = 89.2,
         },
         after = { 8153 },
         extra = true,
         chainOnly = true,
     },
     [8153] = {
+        name = {
+            enUS = "Courser Antlers",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8405,
             name = {
                 enUS = "Ogtinc",
             },
+            map = 1447,
+            x = 42.4,
+            y = 42.6,
         },
         before = { 8151 },
         after = { 8231 },
@@ -23049,12 +26623,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8231] = {
+        name = {
+            enUS = "Wavethrashing",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8405,
             name = {
                 enUS = "Ogtinc",
             },
+            map = 1447,
+            x = 42.4,
+            y = 42.6,
         },
         before = { 8153 },
         after = { 8232 },
@@ -23062,6 +26644,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8232] = {
+        name = {
+            enUS = "The Green Drake",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23092,24 +26678,40 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8233] = {
+        name = {
+            enUS = "A Simple Request",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 918,
             name = {
                 enUS = "Ormok / Anishar / Miles Dexter / Ormyr Flinteye / Lord Tony Romano",
             },
+            map = 1453,
+            x = 77.6,
+            y = 64.9,
         },
         after = { 8234 },
         extra = true,
         chainOnly = true,
     },
     [8234] = {
+        name = {
+            enUS = "Sealed Azure Bag",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 6768,
             name = {
                 enUS = "Lord Jorach Ravenholdt",
             },
+            map = 1416,
+            x = 86.0,
+            y = 79.0,
         },
         before = { 8233 },
         after = { 8235 },
@@ -23117,12 +26719,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8235] = {
+        name = {
+            enUS = "Encoded Fragments",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8379,
             name = {
                 enUS = "Archmage Xylem",
             },
+            map = 1447,
+            x = 29.2,
+            y = 40.2,
         },
         before = { 8234 },
         after = { 8236 },
@@ -23130,6 +26740,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8236] = {
+        name = {
+            enUS = "The Azure Key",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23160,24 +26774,40 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8250] = {
+        name = {
+            enUS = "Magecraft",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 331,
             name = {
                 enUS = "Thurston Xane / Pierce Shackleton / Juli Stormkettle / Elsharin / Enyo",
             },
+            map = 1453,
+            x = 49.3,
+            y = 87.5,
         },
         after = { 8251 },
         extra = true,
         chainOnly = true,
     },
     [8251] = {
+        name = {
+            enUS = "Magic Dust",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8379,
             name = {
                 enUS = "Archmage Xylem",
             },
+            map = 1447,
+            x = 29.2,
+            y = 40.2,
         },
         before = { 8250 },
         after = { 8252 },
@@ -23185,12 +26815,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8252] = {
+        name = {
+            enUS = "The Siren's Coral",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8379,
             name = {
                 enUS = "Archmage Xylem",
             },
+            map = 1447,
+            x = 29.2,
+            y = 40.2,
         },
         before = { 8251 },
         after = { 8253 },
@@ -23198,6 +26836,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8253] = {
+        name = {
+            enUS = "Destroy Morphaz",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23228,24 +26870,40 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8254] = {
+        name = {
+            enUS = "Cenarion Aid",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 5489,
             name = {
                 enUS = "High Priestess Laurena / Malakai Cross / Father Cobb / Astarii Starseeker / Jandria / Aelthalyste / Father Lazarus / Theodrus Frostbeard / Braenna Flintcrag / Brother Joshua / X'yera / Priestess Alathea / High Priest Rohan",
             },
+            map = 1453,
+            x = 50.5,
+            y = 44.6,
         },
         after = { 8255 },
         extra = true,
         chainOnly = true,
     },
     [8255] = {
+        name = {
+            enUS = "Of Coursers We Know",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8405,
             name = {
                 enUS = "Ogtinc",
             },
+            map = 1447,
+            x = 42.4,
+            y = 42.6,
         },
         before = { 8254 },
         after = { 8256 },
@@ -23253,12 +26911,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8256] = {
+        name = {
+            enUS = "The Ichor of Undeath",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 8405,
             name = {
                 enUS = "Ogtinc",
             },
+            map = 1447,
+            x = 42.4,
+            y = 42.6,
         },
         before = { 8255 },
         after = { 8257 },
@@ -23266,6 +26932,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8257] = {
+        name = {
+            enUS = "Blood of Morphaz",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23296,24 +26966,42 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8410] = {
+        name = {
+            enUS = "Elemental Mastery",
+        },
         level = 50,
+        min = 50,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 3032,
             name = {
                 enUS = "Beram Skychaser",
             },
+            map = 1456,
+            x = 22.2,
+            y = 19.0,
         },
         after = { 8412 },
         extra = true,
         chainOnly = true,
     },
     [8412] = {
+        name = {
+            enUS = "Spirit Totem",
+        },
         level = 50,
+        min = 50,
+        faction = "H",
         start = {
             kind = "npc",
+            id = 6176,
             name = {
                 enUS = "Bath'rah the Windwatcher",
             },
+            map = 1416,
+            x = 80.0,
+            y = 62.4,
         },
         before = { 8410 },
         after = { 8413 },
@@ -23321,6 +27009,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8413] = {
+        name = {
+            enUS = "Da Voodoo",
+        },
+        level = 52,
         min = 50,
         faction = "H",
         start = {
@@ -23352,12 +27044,21 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8414] = {
+        name = {
+            enUS = "Dispelling Evil",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 10838,
             name = {
                 enUS = "Commander Ashlam Valorfist",
             },
+            map = 1422,
+            x = 42.8,
+            y = 84.0,
         },
         before = { 8415 },
         after = { 8416 },
@@ -23365,24 +27066,42 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8415] = {
+        name = {
+            enUS = "Chillwind Point",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 928,
             name = {
                 enUS = "Lord Grayson Shadowbreaker",
             },
+            map = 1453,
+            x = 48.4,
+            y = 50.2,
         },
         after = { 8414 },
         extra = true,
         chainOnly = true,
     },
     [8416] = {
+        name = {
+            enUS = "Inert Scourgestones",
+        },
         level = 50,
+        min = 50,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 1854,
             name = {
                 enUS = "High Priest Thel'danis",
             },
+            map = 1422,
+            x = 51.8,
+            y = 82.4,
         },
         before = { 8414 },
         after = { 8418 },
@@ -23390,18 +27109,30 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8417] = {
+        name = {
+            enUS = "A Troubled Spirit",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 3354,
             name = {
                 enUS = "Torm Ragetotem / Sorek / Christoph Walker / Kelv Sternhammer / Wu Shen / Darnath Bladesinger",
             },
+            map = 1454,
+            x = 80.2,
+            y = 32.4,
         },
         after = { 8423 },
         extra = true,
         chainOnly = true,
     },
     [8418] = {
+        name = {
+            enUS = "Forging the Mightstone",
+        },
+        level = 52,
         min = 50,
         faction = "A",
         start = {
@@ -23436,24 +27167,40 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8419] = {
+        name = {
+            enUS = "An Imp's Request",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 461,
             name = {
                 enUS = "Demisette Cloyce / Kartosh / Grol'dar / Mirkat / Zevrist / Kaal Soulreaper / Luther Pickman / Richard Kerwin / Thistleheart / Alexander Calder / Ursula Deline / Sandahl",
             },
+            map = 1453,
+            x = 40.3,
+            y = 84.8,
         },
         after = { 8421 },
         extra = true,
         chainOnly = true,
     },
     [8421] = {
+        name = {
+            enUS = "The Wrong Stuff",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 14470,
             name = {
                 enUS = "Impsy",
             },
+            map = 1448,
+            x = 41.4,
+            y = 44.8,
         },
         before = { 8419 },
         after = { 8422 },
@@ -23461,6 +27208,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8422] = {
+        name = {
+            enUS = "Trolls of a Feather",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23491,12 +27242,20 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [8423] = {
+        name = {
+            enUS = "Warrior Kinship",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 7572,
             name = {
                 enUS = "Fallen Hero of the Horde",
             },
+            map = 1435,
+            x = 34.2,
+            y = 65.4,
         },
         before = { 8417 },
         after = { 8424 },
@@ -23504,12 +27263,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8424] = {
+        name = {
+            enUS = "War on the Shadowsworn",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 7572,
             name = {
                 enUS = "Fallen Hero of the Horde",
             },
+            map = 1435,
+            x = 34.2,
+            y = 65.4,
         },
         before = { 8423 },
         after = { 8425 },
@@ -23517,6 +27284,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8425] = {
+        name = {
+            enUS = "Voodoo Feathers",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -23546,170 +27317,22 @@ ns.Data.quests = {
         extra = true,
         instances = { "temple-of-atalhakkar" },
     },
-    [8921] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Mux Manascrambler",
-            },
-        },
-        before = { 8922 },
-        after = { 8924 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8922] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Deliana",
-            },
-        },
-        after = { 8921 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8924] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Mux Manascrambler",
-            },
-        },
-        before = { 8921 },
-        after = { 8925 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8925] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Mux Manascrambler",
-            },
-        },
-        before = { 8924 },
-        after = { 8928 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8926] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Deliana",
-            },
-        },
-        before = { 8977 },
-        after = { 8929 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8928] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Mux Manascrambler",
-            },
-        },
-        before = { 8925 },
-        after = { 8977 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8929] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Deliana",
-            },
-        },
-        before = { 8926 },
-        after = { 8945 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8945] = {
-        level = 60,
-        min = 58,
-        start = {
-            kind = "npc",
-            id = 16016,
-            name = {
-                enUS = "Ysida Harmon",
-            },
-            map = 1415,
-            x = 55,
-            y = 17.4,
-        },
-        after = { 8946 },
-        rewards = {
-            xp = 8300,
-            extraItems = {
-                {
-                    id = 22137,
-                },
-            },
-        },
-        extra = true,
-        instances = { "stratholme" },
-        sectionSlugs = { "service-gate" },
-        beforeAny = {
-            { 8929, 8930 },
-        },
-    },
-    [8946] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Ysida Harmon",
-            },
-        },
-        before = { 8945 },
-        after = { 8947 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8947] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Anthion Harmon",
-            },
-        },
-        before = { 8946 },
-        extra = true,
-        chainOnly = true,
-    },
-    [8951] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Anthion Harmon",
-            },
-        },
-        before = { 9015 },
-        after = { 8960 },
-        extra = true,
-        chainOnly = true,
-    },
     [8960] = {
+        name = {
+            enUS = "Bodley's Unfortunate Fate",
+        },
         level = 58,
+        min = 58,
+        faction = "A",
         start = {
             kind = "npc",
+            id = 16012,
             name = {
                 enUS = "Deliana",
             },
+            map = 1454,
+            x = 34.8,
+            y = 38.0,
         },
         before = { 8951 },
         after = { 8961 },
@@ -23717,9 +27340,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8961] = {
+        name = {
+            enUS = "Three Kings of Flame",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23730,9 +27358,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8962] = {
+        name = {
+            enUS = "Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23743,9 +27376,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8963] = {
+        name = {
+            enUS = "Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23756,9 +27394,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8964] = {
+        name = {
+            enUS = "Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23769,9 +27412,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8965] = {
+        name = {
+            enUS = "Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23782,6 +27430,9 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8966] = {
+        name = {
+            enUS = "The Left Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23804,6 +27455,9 @@ ns.Data.quests = {
         sectionSlugs = { "upper" },
     },
     [8967] = {
+        name = {
+            enUS = "The Left Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23825,6 +27479,9 @@ ns.Data.quests = {
         sectionSlugs = { "west" },
     },
     [8968] = {
+        name = {
+            enUS = "The Left Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23846,6 +27503,9 @@ ns.Data.quests = {
         sectionSlugs = { "service-gate" },
     },
     [8969] = {
+        name = {
+            enUS = "The Left Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23866,9 +27526,14 @@ ns.Data.quests = {
         instances = { "scholomance" },
     },
     [8970] = {
+        name = {
+            enUS = "I See Alcaz Island In Your Future...",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23878,23 +27543,15 @@ ns.Data.quests = {
         extra = true,
         chainOnly = true,
     },
-    [8977] = {
-        level = 58,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Mux Manascrambler",
-            },
-        },
-        before = { 8928 },
-        after = { 8926 },
-        extra = true,
-        chainOnly = true,
-    },
     [8985] = {
+        name = {
+            enUS = "More Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23905,9 +27562,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8986] = {
+        name = {
+            enUS = "More Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23918,9 +27580,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8987] = {
+        name = {
+            enUS = "More Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23931,9 +27598,14 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8988] = {
+        name = {
+            enUS = "More Components of Importance",
+        },
         level = 58,
+        min = 58,
         start = {
             kind = "npc",
+            id = 16033,
             name = {
                 enUS = "Bodley",
             },
@@ -23944,6 +27616,9 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [8989] = {
+        name = {
+            enUS = "The Right Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23966,6 +27641,9 @@ ns.Data.quests = {
         sectionSlugs = { "upper" },
     },
     [8990] = {
+        name = {
+            enUS = "The Right Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -23988,6 +27666,9 @@ ns.Data.quests = {
         sectionSlugs = { "west" },
     },
     [8991] = {
+        name = {
+            enUS = "The Right Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -24010,6 +27691,9 @@ ns.Data.quests = {
         sectionSlugs = { "service-gate" },
     },
     [8992] = {
+        name = {
+            enUS = "The Right Piece of Lord Valthalak's Amulet",
+        },
         level = 60,
         min = 58,
         start = {
@@ -24031,6 +27715,10 @@ ns.Data.quests = {
         instances = { "scholomance" },
     },
     [8994] = {
+        name = {
+            enUS = "Final Preparations",
+        },
+        level = 60,
         min = 58,
         start = {
             kind = "npc",
@@ -24054,6 +27742,9 @@ ns.Data.quests = {
         },
     },
     [8995] = {
+        name = {
+            enUS = "Mea Culpa, Lord Valthalak",
+        },
         level = 60,
         min = 58,
         start = {
@@ -24074,34 +27765,21 @@ ns.Data.quests = {
         instances = { "blackrock-spire" },
         sectionSlugs = { "upper" },
     },
-    [9015] = {
-        level = 60,
-        min = 58,
-        start = {
-            kind = "npc",
-            id = 16032,
-            name = {
-                enUS = "Falrin Treeshaper",
-            },
-            map = 2557,
-            x = 28.9,
-            y = 68,
-        },
-        before = { 8950 },
-        after = { 8951 },
-        rewards = {
-            xp = 6600,
-        },
-        extra = true,
-        instances = { "blackrock-depths" },
-    },
     [9051] = {
+        name = {
+            enUS = "Toxic Test",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 9619,
             name = {
                 enUS = "Torwa Pathfinder",
             },
+            map = 1449,
+            x = 71.4,
+            y = 76.0,
         },
         before = { 9052 },
         after = { 9053 },
@@ -24109,12 +27787,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [9052] = {
+        name = {
+            enUS = "Bloodpetal Poison",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 9619,
             name = {
                 enUS = "Torwa Pathfinder",
             },
+            map = 1449,
+            x = 71.4,
+            y = 76.0,
         },
         before = { 9063 },
         after = { 9051 },
@@ -24122,6 +27808,10 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [9053] = {
+        name = {
+            enUS = "A Better Ingredient",
+        },
+        level = 52,
         min = 50,
         start = {
             kind = "npc",
@@ -24152,24 +27842,40 @@ ns.Data.quests = {
         instances = { "temple-of-atalhakkar" },
     },
     [9063] = {
+        name = {
+            enUS = "Torwa Pathfinder",
+        },
         level = 50,
+        min = 50,
         start = {
             kind = "npc",
+            id = 3033,
             name = {
                 enUS = "Turak Runetotem / Sheal Runetotem / Mathrengyl Bearwalker / Denatharion / Sheldras Moontree / Theridran / Jannos Lighthoof / Golhine the Hooded / Loganaar",
             },
+            map = 1456,
+            x = 76.4,
+            y = 27.6,
         },
         after = { 9052 },
         extra = true,
         chainOnly = true,
     },
     [9251] = {
+        name = {
+            enUS = "Atiesh, the Befouled Greatstaff",
+        },
         level = 60,
+        min = 60,
         start = {
             kind = "npc",
+            id = 15192,
             name = {
                 enUS = "Anachronos",
             },
+            map = 1446,
+            x = 65.2,
+            y = 50.0,
         },
         before = { 9250 },
         after = { 9257 },
@@ -24177,12 +27883,20 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [9257] = {
+        name = {
+            enUS = "Atiesh, Greatstaff of the Guardian",
+        },
+        level = 60,
         min = 60,
         start = {
             kind = "npc",
+            id = 15192,
             name = {
                 enUS = "Anachronos",
             },
+            map = 1446,
+            x = 65.3,
+            y = 50.0,
         },
         before = { 9251 },
         rewards = {
@@ -24198,6 +27912,9 @@ ns.Data.quests = {
         sectionSlugs = { "service-gate" },
     },
     [79360] = {
+        name = {
+            enUS = "Elemental Aid",
+        },
         level = 33,
         min = 30,
         faction = "H",
@@ -24209,6 +27926,7 @@ ns.Data.quests = {
             },
         },
         inside = true,
+        before = { 96136 },
         rewards = {
             xp = 6950,
         },
@@ -24225,15 +27943,22 @@ ns.Data.quests = {
         level = 40,
         start = {
             kind = "npc",
+            id = 6826,
             name = {
                 enUS = "Talvash del Kissel",
             },
+            map = 1455,
+            x = 36.4,
+            y = 3.6,
         },
         before = { 79987 },
         extra = true,
         chainOnly = true,
     },
     [92459] = {
+        name = {
+            enUS = "Friend of the Kirin Tor",
+        },
         level = 33,
         min = 24,
         faction = "A",
@@ -24254,39 +27979,17 @@ ns.Data.quests = {
         extra = true,
         instances = { "city-of-dalaran" },
     },
-    [93404] = {
-        level = 49,
-        min = 35,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Woodwyrd",
-            },
-        },
-        before = { 93594 },
-        rewards = {
-            xp = 11100,
-            extraItems = {
-                {
-                    id = 272186,
-                },
-                {
-                    id = 272187,
-                },
-            },
-        },
-        extra = true,
-        instances = { "maraudon" },
-    },
     [93594] = {
         level = 43,
         min = 35,
         start = {
             kind = "npc",
+            id = 254674,
             name = {
                 enUS = "Woodwyrd",
             },
         },
+        before = { 93341 },
         after = { 93404 },
         rewards = {
             xp = 360,
@@ -24294,84 +27997,23 @@ ns.Data.quests = {
         extra = true,
         instances = { "maraudon" },
     },
-    [94744] = {
-        level = 38,
-        min = 43,
-        faction = "H",
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Krom'rosh",
-            },
-        },
-        rewards = {
-            xp = 360,
-        },
-        extra = true,
-        instances = { "kroldok-stronghold" },
-    },
     [95161] = {
-        level = 15,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Orphan Matron Nightingale",
-            },
+        name = {
+            enUS = "Remember That I Love You",
         },
-        extra = true,
-        chainOnly = true,
-    },
-    [95194] = {
-        level = 53,
-        min = 48,
+        level = 15,
+        min = 15,
         faction = "A",
         start = {
             kind = "npc",
-            id = 260146,
+            id = 14450,
             name = {
-                enUS = "Sully McCleary",
+                enUS = "Orphan Matron Nightingale",
             },
+            map = 1453,
+            x = 56.3,
+            y = 54.0,
         },
-        rewards = {
-            xp = 1300,
-        },
-        extra = true,
-        instances = { "alcaz-prison" },
-    },
-    [95748] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Kin'weelay",
-            },
-        },
-        before = { 629 },
-        after = { 95770, 95773 },
-        extra = true,
-        chainOnly = true,
-    },
-    [95770] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Kin'weelay",
-            },
-        },
-        before = { 95748 },
-        extra = true,
-        chainOnly = true,
-    },
-    [95773] = {
-        level = 30,
-        start = {
-            kind = "npc",
-            name = {
-                enUS = "Commander Aggro'gosh",
-            },
-        },
-        before = { 95748 },
         extra = true,
         chainOnly = true,
     },
@@ -24381,9 +28023,13 @@ ns.Data.quests = {
         faction = "A",
         start = {
             kind = "npc",
+            id = 2277,
             name = {
                 enUS = "Loremaster Dibbs",
             },
+            map = 1424,
+            x = 50.6,
+            y = 57.1,
         },
         before = { 95788 },
         rewards = {
@@ -24410,6 +28056,9 @@ ns.Data.quests = {
             name = {
                 enUS = "Loremaster Dibbs",
             },
+            map = 1424,
+            x = 50.6,
+            y = 57.1,
         },
         before = { 95787 },
         rewards = {
@@ -24427,6 +28076,9 @@ ns.Data.quests = {
         instances = { "drowned-city" },
     },
     [96264] = {
+        name = {
+            enUS = "Elemental Aid",
+        },
         level = 33,
         min = 30,
         faction = "A",
@@ -24438,6 +28090,7 @@ ns.Data.quests = {
             },
         },
         inside = true,
+        before = { 94789 },
         rewards = {
             xp = 6950,
         },
@@ -24474,6 +28127,9 @@ ns.Data.quests = {
         instances = { "razorfen-downs" },
     },
     [96800] = {
+        name = {
+            enUS = "Past Due",
+        },
         level = 38,
         min = 30,
         faction = "A",
@@ -24522,6 +28178,9 @@ ns.Data.quests = {
         instances = { "razorfen-downs" },
     },
     [97287] = {
+        name = {
+            enUS = "Shrewd Negotiations",
+        },
         level = 33,
         min = 24,
         faction = "H",
@@ -24541,5 +28200,550 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "city-of-dalaran" },
+    },
+    [95264] = {
+        name = {
+            zhCN = "事关重大",
+        },
+        level = 53,
+        min = 48,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 260271,
+            name = {
+                enUS = "Sully McCleary",
+                zhCN = "萨利·麦克利里",
+            },
+            map = 1445,
+            x = 63.4,
+            y = 42.4,
+        },
+        before = { 95263 },
+        rewards = {
+            xp = 1300,
+            money = 8000,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [838] = {
+        name = {
+            enUS = "Scholomance",
+            zhCN = "通灵学院",
+        },
+        level = 55,
+        min = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 10837,
+            name = {
+                enUS = "High Executor Derrington",
+                zhCN = "高级执行官德灵顿",
+            },
+            map = 1420,
+            x = 83.13,
+            y = 68.94,
+        },
+        after = { 964 },
+        rewards = {
+            xp = 560,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [964] = {
+        name = {
+            enUS = "Skeletal Fragments",
+            zhCN = "骸骨碎片",
+        },
+        level = 57,
+        min = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 11057,
+            name = {
+                enUS = "Apothecary Dithers",
+                zhCN = "药剂师迪瑟斯",
+            },
+            map = 1420,
+            x = 83.28,
+            y = 69.23,
+        },
+        before = { 838 },
+        after = { 5514 },
+        rewards = {
+            xp = 4500,
+            money = 11813,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [1649] = {
+        name = {
+            enUS = "The Tome of Valor",
+            zhCN = "勇气之书",
+        },
+        level = 20,
+        min = 20,
+        faction = "A",
+        start = {
+            kind = "item",
+            id = 6776,
+            name = {
+                enUS = "The Tome of Valor",
+                zhCN = "勇气之书",
+            },
+        },
+        after = { 1650 },
+        rewards = {
+            xp = 390,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5514] = {
+        name = {
+            enUS = "Mold Rhymes With...",
+            zhCN = "昂贵的模具",
+        },
+        level = 57,
+        min = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 11057,
+            name = {
+                enUS = "Apothecary Dithers",
+                zhCN = "药剂师迪瑟斯",
+            },
+            map = 1420,
+            x = 83.28,
+            y = 69.23,
+        },
+        before = { 964 },
+        after = { 5802 },
+        rewards = {
+            xp = 600,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5533] = {
+        name = {
+            enUS = "Scholomance",
+            zhCN = "通灵学院",
+        },
+        level = 55,
+        min = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 10838,
+            name = {
+                enUS = "Commander Ashlam Valorfist",
+                zhCN = "指挥官阿什拉姆·瓦罗菲斯特",
+            },
+            map = 1422,
+            x = 42.7,
+            y = 84.03,
+        },
+        after = { 5537 },
+        rewards = {
+            xp = 560,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5537] = {
+        name = {
+            enUS = "Skeletal Fragments",
+            zhCN = "骸骨碎片",
+        },
+        level = 57,
+        min = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 11056,
+            name = {
+                enUS = "Alchemist Arbington",
+                zhCN = "化学家阿尔比顿",
+            },
+            map = 1422,
+            x = 42.66,
+            y = 83.77,
+        },
+        before = { 5533 },
+        after = { 5538 },
+        rewards = {
+            xp = 4500,
+            money = 11813,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5538] = {
+        name = {
+            enUS = "Mold Rhymes With...",
+            zhCN = "昂贵的模具",
+        },
+        level = 57,
+        min = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 11056,
+            name = {
+                enUS = "Alchemist Arbington",
+                zhCN = "化学家阿尔比顿",
+            },
+            map = 1422,
+            x = 42.66,
+            y = 83.77,
+        },
+        before = { 5537 },
+        after = { 5801 },
+        rewards = {
+            xp = 600,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5801] = {
+        name = {
+            enUS = "Fire Plume Forged",
+            zhCN = "火羽山",
+        },
+        level = 57,
+        min = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 5411,
+            name = {
+                enUS = "Krinkle Goodsteel",
+                zhCN = "克林科·古德斯迪尔",
+            },
+            map = 1446,
+            x = 51.46,
+            y = 28.81,
+        },
+        before = { 5538 },
+        after = { 5803 },
+        rewards = {
+            xp = 4500,
+            money = 11813,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5802] = {
+        name = {
+            enUS = "Fire Plume Forged",
+            zhCN = "火羽山",
+        },
+        level = 57,
+        min = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 5411,
+            name = {
+                enUS = "Krinkle Goodsteel",
+                zhCN = "克林科·古德斯迪尔",
+            },
+            map = 1446,
+            x = 51.46,
+            y = 28.81,
+        },
+        before = { 5514 },
+        after = { 5804 },
+        rewards = {
+            xp = 4500,
+            money = 11813,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5803] = {
+        name = {
+            enUS = "Araj's Scarab",
+            zhCN = "阿拉基的圣甲虫",
+        },
+        level = 60,
+        min = 55,
+        faction = "A",
+        start = {
+            kind = "npc",
+            id = 11056,
+            name = {
+                enUS = "Alchemist Arbington",
+                zhCN = "化学家阿尔比顿",
+            },
+            map = 1422,
+            x = 42.66,
+            y = 83.77,
+        },
+        before = { 5801 },
+        after = { 5505 },
+        rewards = {
+            xp = 4950,
+            money = 14850,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [5804] = {
+        name = {
+            enUS = "Araj's Scarab",
+            zhCN = "阿拉基的圣甲虫",
+        },
+        level = 60,
+        min = 55,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 11057,
+            name = {
+                enUS = "Apothecary Dithers",
+                zhCN = "药剂师迪瑟斯",
+            },
+            map = 1420,
+            x = 83.28,
+            y = 69.23,
+        },
+        before = { 5802 },
+        after = { 5511 },
+        rewards = {
+            xp = 4950,
+            money = 14850,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [8930] = {
+        name = {
+            enUS = "In Search of Anthion",
+            zhCN = "寻找安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8945 },
+        rewards = {
+            xp = 6600,
+            money = 19800,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [9250] = {
+        name = {
+            enUS = "Frame of Atiesh",
+            zhCN = "埃提耶什之杖",
+        },
+        level = 60,
+        min = 60,
+        start = {
+            kind = "item",
+            id = 22727,
+            name = {
+                enUS = "Frame of Atiesh",
+                zhCN = "埃提耶什的杖柄",
+            },
+        },
+        after = { 9251 },
+        rewards = {
+            xp = 6600,
+            money = 19800,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [92914] = {
+        name = {
+            zhCN = "奇怪的水晶塔",
+        },
+        level = 43,
+        min = 35,
+        start = {
+            kind = "npc",
+            name = {
+                zhCN = "辛德拉水晶塔",
+            },
+            map = 2652,
+            x = 53.2,
+            y = 46.6,
+        },
+        after = { 96010 },
+        rewards = {
+            xp = 3600,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [93016] = {
+        name = {
+            zhCN = "简短的历史课",
+        },
+        level = 43,
+        min = 35,
+        start = {
+            kind = "npc",
+            id = 253471,
+            name = {
+                zhCN = "莫丹特·永影",
+            },
+            map = 2652,
+            x = 35.2,
+            y = 46.6,
+        },
+        before = { 96018 },
+        after = { 93394 },
+        rewards = {
+            xp = 360,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [93341] = {
+        name = {
+            zhCN = "荒弃花园",
+        },
+        level = 43,
+        min = 35,
+        start = {
+            kind = "npc",
+            id = 254578,
+            name = {
+                zhCN = "米瑟拉",
+            },
+            map = 2652,
+            x = 53.3,
+            y = 76.0,
+        },
+        before = { 93394 },
+        after = { 93594 },
+        rewards = {
+            xp = 1800,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [93394] = {
+        name = {
+            zhCN = "会见魔导师",
+        },
+        level = 43,
+        min = 35,
+        start = {
+            kind = "npc",
+            id = 253471,
+            name = {
+                zhCN = "莫丹特·永影",
+            },
+            map = 2652,
+            x = 35.2,
+            y = 46.6,
+        },
+        before = { 93016 },
+        after = { 93341 },
+        rewards = {
+            xp = 360,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [94789] = {
+        start = {
+            kind = "npc",
+            id = 258098,
+            name = {
+                zhCN = "埃尔德伦·风暴破坏者",
+            },
+            map = 1413,
+            x = 41.8,
+            y = 89.4,
+        },
+        after = { 96264 },
+        extra = true,
+        chainOnly = true,
+    },
+    [96010] = {
+        name = {
+            zhCN = "水晶塔碎片",
+        },
+        level = 41,
+        min = 35,
+        start = {
+            kind = "npc",
+            id = 253471,
+            name = {
+                zhCN = "莫丹特·永影",
+            },
+            map = 2652,
+            x = 35.2,
+            y = 46.6,
+        },
+        before = { 92914 },
+        after = { 96018 },
+        rewards = {
+            xp = 2450,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [96018] = {
+        name = {
+            zhCN = "为晶塔供能",
+        },
+        level = 43,
+        min = 35,
+        start = {
+            kind = "npc",
+            id = 253471,
+            name = {
+                zhCN = "莫丹特·永影",
+            },
+            map = 2652,
+            x = 35.2,
+            y = 46.6,
+        },
+        before = { 96010 },
+        after = { 93016 },
+        rewards = {
+            xp = 3600,
+        },
+        extra = true,
+        chainOnly = true,
+    },
+    [96136] = {
+        start = {
+            kind = "npc",
+            id = 259119,
+            name = {
+                zhCN = "阿拉娜·风暴行者",
+            },
+            map = 1412,
+            x = 33.4,
+            y = 22.4,
+        },
+        after = { 79360 },
+        extra = true,
+        chainOnly = true,
     },
 }

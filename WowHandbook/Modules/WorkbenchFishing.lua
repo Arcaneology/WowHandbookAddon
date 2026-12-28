@@ -18,7 +18,9 @@ local L = ns.L
 -- luacheck: read globals IsFishingLoot
 local R = ns.modules.Workbench
 local Module = R
+local Prices = ns.Prices
 local Color, Settings, Name, ItemLink = R.Color, R.Settings, R.Name, R.ItemLink
+local Money, Brief = R.Money, R.Brief
 
 local Fishing = {}
 R.Fishing = Fishing
@@ -34,12 +36,14 @@ local VIEW_DEFAULTS = { view = "zones" }
 
 local RATE_COLUMNS = {
     { key = "a", label = "Catch", width = 250 },
-    { key = "b", label = "Chance", width = 76 },
-    { key = "c", label = "Yours", width = 76 },
-    { key = "d", label = "Caught" },
+    { key = "b", label = "Chance", width = 72 },
+    { key = "c", label = "AH price", width = 110 },
+    { key = "d", label = "Yours", width = 72 },
+    { key = "e", label = "Caught" },
 }
 local OWN_COLUMNS = {
-    { key = "a", label = "Catch", width = 326 },
+    { key = "a", label = "Catch", width = 280 },
+    { key = "b", label = "AH price", width = 110 },
     { key = "c", label = "Yours", width = 76 },
     { key = "d", label = "Caught" },
 }
@@ -453,6 +457,58 @@ local function BandText(level)
     return (L["Skill %d-%d"]):format(low, high)
 end
 
+-- 本阵营拍卖行单价（没有价格返回 nil）
+local function AuctionPrice(itemID)
+    return Prices and Prices.Auction(itemID) or nil
+end
+
+local function PriceText(itemID)
+    local price = AuctionPrice(itemID)
+    return price and Money(price) or Color("—", "muted")
+end
+
+-- 每钓到 100 条鱼（100 次上钩）的期望收益：只算普通渔获（不含任务 / 季节），按本阵营拍卖行单价与平均件数估算。
+-- 返回期望收益（铜，全部无价时为 nil）与有价格的几率合计（百分比）
+local function ExpectedPer100(rows)
+    if not (Prices and rows) then
+        return nil, 0
+    end
+    local total, covered, priced = 0, 0, 0
+    for _, row in ipairs(rows) do
+        if row[3] == "" then
+            local price = Prices.Auction(row[1])
+            if price then
+                local low = row[4] or 1
+                local high = row[5] or low
+                local avg = (low + high) / 2
+                total = total + row[2] * avg * price
+                covered = covered + row[2]
+                priced = priced + 1
+            end
+        end
+    end
+    if priced == 0 then
+        return nil, 0
+    end
+    return floor(total + 0.5), covered
+end
+Fishing.ExpectedPer100 = ExpectedPer100
+
+-- 区域主水域每 100 钓期望收益（用于左栏地区列表与右栏标题区）
+local function ZoneExpected(zone)
+    if not (zone and zone.waters[1]) then
+        return nil
+    end
+    local mainWater = zone.waters[1]
+    for _, water in ipairs(zone.waters) do
+        if water.main then
+            mainWater = water
+            break
+        end
+    end
+    return (ExpectedPer100(mainWater.catch))
+end
+
 local function ZoneEntries(entries, q)
     local here = Here()
     local zones = {}
@@ -477,10 +533,20 @@ local function ZoneEntries(entries, q)
         local isHere = zone.map == here
         local id = "fz:" .. zone.slug
         default = isHere and id or default
+        local expected = ZoneExpected(zone)
+        local tags
+        if isHere and expected then
+            tags = Color(L["You are here"], "green") .. "  " .. Brief(expected)
+        elseif expected then
+            tags = Brief(expected)
+        elseif isHere then
+            tags = Color(L["You are here"], "green")
+        elseif caught > 0 then
+            tags = Color((L["%d catches"]):format(caught), "muted")
+        end
         tinsert(entries, { id = id, fishing = "zone", zone = zone, map = zone.map,
             text = Color(ZoneName(zone), isHere and "gold" or "text"),
-            tags = isHere and Color(L["You are here"], "green")
-                or (caught > 0 and Color((L["%d catches"]):format(caught), "muted") or nil) })
+            tags = tags })
     end
     if #zones == 0 then
         tinsert(entries, { id = "noZones", divider = true, text = Color(L["No match"], "muted") })
@@ -541,20 +607,75 @@ local function FishList()
     return fishList
 end
 
+-- 全部渔获按本阵营拍卖行单价从高到低排名：返回 { [itemID] = 排名 }, 有价总数
+local function PriceRanks()
+    local ranked = {}
+    for _, fish in ipairs(FishList()) do
+        local price = AuctionPrice(fish.id)
+        if price then
+            tinsert(ranked, { id = fish.id, price = price })
+        end
+    end
+    table.sort(ranked, function(a, b)
+        if a.price ~= b.price then
+            return a.price > b.price
+        end
+        return a.id < b.id
+    end)
+    local ranks = {}
+    for index, entry in ipairs(ranked) do
+        ranks[entry.id] = index
+    end
+    return ranks, #ranked
+end
+Fishing.PriceRanks = PriceRanks
+
 local function FishEntries(entries, q)
     local own = OwnAll()
-    local kind, count = nil, 0
+    local ranks = PriceRanks()
+    local groups = {}
     for _, fish in ipairs(FishList()) do
         local name = ItemName(fish.id)
         if Matches(name, q) then
-            if fish.kind ~= kind then
-                kind = fish.kind
-                tinsert(entries, { id = "kind:" .. kind, divider = true, text = L[KIND_LABEL[kind] or "Other catches"] })
+            local kind = fish.kind
+            groups[kind] = groups[kind] or {}
+            tinsert(groups[kind], { fish = fish, name = name, price = AuctionPrice(fish.id), rank = ranks[fish.id] })
+        end
+    end
+    local count = 0
+    for _, kind in ipairs(KIND_ORDER) do
+        local list = groups[kind]
+        if list and #list > 0 then
+            table.sort(list, function(a, b)
+                if (a.price ~= nil) ~= (b.price ~= nil) then
+                    return a.price ~= nil
+                end
+                if a.price and a.price ~= b.price then
+                    return a.price > b.price
+                end
+                if a.fish.level ~= b.fish.level then
+                    return a.fish.level < b.fish.level
+                end
+                if a.fish.best ~= b.fish.best then
+                    return a.fish.best > b.fish.best
+                end
+                return a.fish.id < b.fish.id
+            end)
+            tinsert(entries, { id = "kind:" .. kind, divider = true, text = L[KIND_LABEL[kind] or "Other catches"] })
+            for _, row in ipairs(list) do
+                count = count + 1
+                local fish = row.fish
+                local caught = own.qty[fish.id]
+                local tags
+                if row.price then
+                    tags = Color("#" .. row.rank, "gold") .. "  " .. Brief(row.price)
+                elseif caught then
+                    tags = Color("x" .. caught, "green")
+                elseif fish.best > 0 then
+                    tags = Color(Rate(fish.best), "muted")
+                end
+                tinsert(entries, { id = "ff:" .. fish.id, fishing = "item", item = fish.id, text = row.name, tags = tags })
             end
-            count = count + 1
-            local caught = own.qty[fish.id]
-            tinsert(entries, { id = "ff:" .. fish.id, fishing = "item", item = fish.id, text = name,
-                tags = caught and Color("x" .. caught, "green") or (fish.best > 0 and Color(Rate(fish.best), "muted") or nil) })
         end
     end
     if count == 0 then
@@ -654,7 +775,8 @@ local function CatchLabel(row)
     return text
 end
 
--- 一张渔获几率表：标准几率、玩家几率、件数；玩家钓到过、表里没有的物品追加在后面
+-- 一张渔获几率表：标准几率、阵营拍卖行价格、玩家几率、件数；玩家钓到过、表里没有的物品追加在后面；
+-- 末尾显示按当前阵营拍卖行价算出的每 100 次上钩期望收益
 local function RateTable(t, rows, own)
     local segments = {}
     for index, row in ipairs(rows) do
@@ -670,8 +792,8 @@ local function RateTable(t, rows, own)
     for index, row in ipairs(rows) do
         listed[row[1]] = true
         local swatch = row[3] == "" and SHARE_COLORS[index] or nil
-        t:Line(RATE_COLUMNS, { a = CatchLabel(row), b = Rate(row[2]), c = OwnRate(own, row[1]), d = Caught(own, row[1]) },
-            swatch, row[1])
+        t:Line(RATE_COLUMNS, { a = CatchLabel(row), b = Rate(row[2]), c = PriceText(row[1]),
+            d = OwnRate(own, row[1]), e = Caught(own, row[1]) }, swatch, row[1])
     end
     local extra = {}
     for itemID in pairs(own and own.items or {}) do
@@ -683,8 +805,13 @@ local function RateTable(t, rows, own)
         return own.items[a] > own.items[b]
     end)
     for _, itemID in ipairs(extra) do
-        t:Line(RATE_COLUMNS, { a = ItemName(itemID), b = Color("-", "muted"), c = OwnRate(own, itemID),
-            d = Caught(own, itemID) }, nil, itemID)
+        t:Line(RATE_COLUMNS, { a = ItemName(itemID), b = Color("-", "muted"), c = PriceText(itemID),
+            d = OwnRate(own, itemID), e = Caught(own, itemID) }, nil, itemID)
+    end
+    local expected = ExpectedPer100(rows)
+    if expected then
+        t:Rule()
+        t:Total(RATE_COLUMNS, { a = Color(L["Expected per 100 catches"], "gold"), e = Color(Brief(expected), "gold") })
     end
 end
 
@@ -698,7 +825,8 @@ local function OwnOnly(t, own)
     end)
     t:Header(OWN_COLUMNS)
     for _, itemID in ipairs(items) do
-        t:Line(OWN_COLUMNS, { a = ItemName(itemID), c = OwnRate(own, itemID), d = Caught(own, itemID) }, nil, itemID)
+        t:Line(OWN_COLUMNS, { a = ItemName(itemID), b = PriceText(itemID),
+            c = OwnRate(own, itemID), d = Caught(own, itemID) }, nil, itemID)
     end
 end
 
@@ -723,8 +851,15 @@ local function ZoneDetail(t, entry, skill)
     if isHere then
         tinsert(sub, Color(L["You are here"], "green"))
     end
-    R.SetHead("Interface\\Icons\\trade_fishing", ZoneName(zone, mapID), table.concat(sub, "  ·  "),
-        total.n > 0 and tostring(total.n) or "", total.n > 0 and L["Your catches here"] or "")
+    local mainExpected = ZoneExpected(zone)
+    local stats = {}
+    if mainExpected then
+        tinsert(stats, { Color(Brief(mainExpected), "gold"), L["Expected / 100 catches"] })
+    end
+    if total.n > 0 then
+        tinsert(stats, { tostring(total.n), L["Your catches here"] })
+    end
+    R.SetHeadStats("Interface\\Icons\\trade_fishing", ZoneName(zone, mapID), table.concat(sub, "  ·  "), stats)
     local waters, _, subzones = OwnWaters(mapID, zone)
     if not zone then
         if total.n > 0 then
@@ -739,7 +874,9 @@ local function ZoneDetail(t, entry, skill)
         if index == current then
             title = title .. "  ·  " .. L["You are here"]
         end
-        if t:Section(title, "water:" .. zone.slug .. ":" .. index, index > 1 and 8 or 0) then
+        local expected = ExpectedPer100(water.catch)
+        local value = expected and Color((L["%s / 100 catches"]):format(Brief(expected)), "gold") or nil
+        if t:Section(title, "water:" .. zone.slug .. ":" .. index, index > 1 and 8 or 0, false, value) then
             if water.main and #zone.waters > 1 then
                 t:Detail(Color(L["Everywhere in the zone except the waters listed below"], "muted"))
             end
@@ -760,7 +897,15 @@ local function ZoneDetail(t, entry, skill)
             t:Detail(Color(L["Cast into a school's ripples for its own catch table"], "muted"))
             for index, school in ipairs(zone.schools) do
                 local own = schools[index]
-                t:Heading(Name(school.name) .. (own and Color(("  ·  " .. L["%d catches"]):format(own.n), "green") or ""), 6)
+                local expected = ExpectedPer100(school.yields)
+                local heading = Name(school.name)
+                if expected then
+                    heading = heading .. "  ·  " .. (L["%s / 100 catches"]):format(Brief(expected))
+                end
+                if own then
+                    heading = heading .. Color(("  ·  " .. L["%d catches"]):format(own.n), "green")
+                end
+                t:Heading(heading, 6)
                 RateTable(t, school.yields, own)
             end
             if schools[0] then
@@ -788,6 +933,7 @@ local function ZoneDetail(t, entry, skill)
     t:Gap(8)
     t:Detail(Color(L["Chance: how often one catch brings the item, from the Classic fishing tables. "
         .. "Yours: the share of your own catches that brought it."], "muted"))
+    t:Detail(Color(L["AH price: your faction auction house unit price. Expected value estimates 100 regular catches."], "muted"))
 end
 
 local function ItemDetail(t, entry)
@@ -818,8 +964,18 @@ local function ItemDetail(t, entry)
     if own.qty[itemID] then
         tinsert(sub, Color((L["You caught %d"]):format(own.qty[itemID]), "green"))
     end
-    R.SetHead(C_Item.GetItemIconByID(itemID), ItemLink(itemID), table.concat(sub, "  ·  "),
-        best > 0 and Rate(best) or "", best > 0 and L["Best chance per catch"] or "")
+    local price = AuctionPrice(itemID)
+    local ranks, rankedTotal = PriceRanks()
+    local rank = ranks[itemID]
+    local dash = Color("—", "muted")
+    local stats = {
+        { price and Brief(price) or dash, R.SourceLabel and R.SourceLabel("auction") or L["AH price"] },
+        { rank and Color(("#%d / %d"):format(rank, rankedTotal), "gold") or dash, L["Price rank"] },
+    }
+    if best > 0 then
+        tinsert(stats, { Rate(best), L["Best chance per catch"] })
+    end
+    R.SetHeadStats(C_Item.GetItemIconByID(itemID), ItemLink(itemID), table.concat(sub, "  ·  "), stats)
     local function Sorter(a, b)
         if (a.row[3] == "") ~= (b.row[3] == "") then
             return a.row[3] == ""

@@ -238,12 +238,12 @@ ns.Data.hunterPets = {
                 zhCN = "斯莱德里斯",
             },
             why = {
-                enUS = "A rare fox and one of the first members of the new fox family. Trickster's Dance gives a burst of dodge and attack speed.",
-                zhCN = "稀有狐狸，是最早能驯服的新狐狸家族成员之一。欺诈者之舞带来一段闪避与攻速爆发。",
+                enUS = "A rare fox and one of your earliest chances to tame the new fox family, packing Trickster's Dance for a burst of dodge and attack speed.",
+                zhCN = "稀有狐狸，也是最早能驯服的新狐狸家族成员之一，欺诈者之舞能带来一波闪避与攻速爆发。",
             },
             tip = {
-                enUS = "It is level 6, so you can tame it as soon as you reach 10 on Zephras Isle.",
-                zhCN = "它只有 6 级，在泽风岛升到 10 级就能抓。",
+                enUS = "At level 6, it is ready to tame the instant you hit 10 on Zephras Isle.",
+                zhCN = "它只有 6 级，在泽风岛刚升到 10 级就能直接驯服。",
             },
             tags = { "look", "early" },
             spots = {
@@ -275,12 +275,12 @@ ns.Data.hunterPets = {
                 zhCN = "暮色巡游者",
             },
             why = {
-                enUS = "A level 9 night-elf cat with Faster Attack IV (1.4 s). Ready the moment you learn Tame Beast.",
-                zhCN = "9 级的暗夜精灵豹，自带迅猛攻击 IV（1.4 秒），学会驯服野兽就能抓。",
+                enUS = "A level 9 night-elf cat carrying Faster Attack IV (1.4 s), ready to tame the second you learn Tame Beast.",
+                zhCN = "9 级的暗夜精灵豹，自带迅猛攻击 IV（1.4 秒），学会驯服野兽就能直接带走。",
             },
             tip = {
-                enUS = "It appears in the south of Teldrassil; if it is missing, other hunters may have taken it, so check back later.",
-                zhCN = "刷新在泰达希尔南部；找不到时多半被别的猎人抓走了，过一会儿再来。",
+                enUS = "Spawns in southern Teldrassil; if it is missing, another hunter may have grabbed it, so swing back later.",
+                zhCN = "刷在泰达希尔南部；要是没见着影，多半刚被别的猎人抓走了，过一会儿再来。",
             },
             tags = { "early" },
             spots = {
@@ -310,12 +310,12 @@ ns.Data.hunterPets = {
                 zhCN = "幽魂之牙",
             },
             why = {
-                enUS = "A rare leopard that could not be tamed in Classic. One of the first rare cats an Alliance hunter can reach.",
-                zhCN = "经典旧世不能驯服的稀有豹，是联盟猎人最早能抓到的稀有豹之一。",
+                enUS = "A rare leopard that could not be tamed in Classic, now one of the earliest rare cats an Alliance hunter can reach.",
+                zhCN = "经典旧世不能驯服的稀有豹，如今是联盟猎人最早能入手的稀有豹之一。",
             },
             tip = {
-                enUS = "Look along the mountain road in eastern Dun Morogh, between Kharanos and the pass toward the Wetlands.",
-                zhCN = "在丹莫罗东部的山道上找，大致在卡拉诺斯与通往湿地的山口之间。",
+                enUS = "Search along the mountain road in eastern Dun Morogh, between Kharanos and the pass leading toward the Wetlands.",
+                zhCN = "顺着丹莫罗东部的山道找，大致在卡拉诺斯和通往湿地的山口之间。",
             },
             tags = { "look", "early" },
             spots = {
@@ -338,12 +338,12 @@ ns.Data.hunterPets = {
                 zhCN = "夜啸",
             },
             why = {
-                enUS = "A rare bird of prey near the Oracle Glade. Mine! disarms melee attackers, which makes it a strong PvP pick later on.",
-                zhCN = "先知林地附近的稀有猛禽。归我了！可以缴械近战敌人，之后打 PvP 很有用。",
+                enUS = "A rare bird of prey patrolling near the Oracle Glade. Its Mine! disarm makes it a strong PvP answer to melee attackers later on.",
+                zhCN = "盘踞在先知林地附近的稀有猛禽。归我了！能缴械近战敌人，以后打 PvP 相当顺手。",
             },
             tip = {
-                enUS = "Search the western coast of Teldrassil around the Oracle Glade.",
-                zhCN = "在泰达希尔西海岸的先知林地一带找。",
+                enUS = "Sweep the western coast of Teldrassil around the Oracle Glade.",
+                zhCN = "绕着泰达希尔西海岸的先知林地一带找。",
             },
             tags = { "pvp", "early" },
             spots = {
@@ -366,12 +366,12 @@ ns.Data.hunterPets = {
                 zhCN = "扫荡者",
             },
             why = {
-                enUS = "The rare cat of Mulgore with Faster Attack VI: a 1.2-second swing at level 10, the quickest early pet for Horde hunters.",
-                zhCN = "莫高雷的稀有豹，自带迅猛攻击 VI，10 级就有 1.2 秒的攻击间隔，是部落猎人最快的早期宠物。",
+                enUS = "Mulgore's rare cat with Faster Attack VI: a crisp 1.2-second swing right at level 10, making it the quickest early pet for Horde hunters.",
+                zhCN = "莫高雷的稀有豹，自带迅猛攻击 VI，10 级就拥有 1.2 秒攻击间隔，是部落猎人早期攻速最快的宠物。",
             },
             tip = {
-                enUS = "It sits in the hills north of Bloodhoof Village. Tame it right after you learn Tame Beast at 10.",
-                zhCN = "在血蹄村以北的山丘上。10 级学会驯服野兽后马上就能去抓。",
+                enUS = "Find it in the hills north of Bloodhoof Village — tame it the moment you learn Tame Beast at 10.",
+                zhCN = "就在血蹄村以北的山丘上，10 级刚学会驯服野兽就可以直接过去抓。",
             },
             tags = { "early", "pvp" },
             spots = {
@@ -446,12 +446,12 @@ ns.Data.hunterPets = {
                 zhCN = "寒啸",
             },
             why = {
-                enUS = "A spectral blue wolf new in Forever. It comes with Furious Howl and swings at 1.5 seconds, so it is a group pet from level 12.",
-                zhCN = "无限版新增的幽蓝幽灵狼，自带狂怒之嚎，攻击间隔 1.5 秒，12 级起就能当团队宠物。",
+                enUS = "A new spectral blue wolf added in Forever. It arrives with Furious Howl and a 1.5-second swing, giving you a group-ready pet from level 12.",
+                zhCN = "无限版新加入的幽蓝幽灵狼，自带狂怒之嚎和 1.5 秒攻击间隔，12 级起就能进队当团队宠物。",
             },
             tip = {
-                enUS = "It wanders the Whispering Forest on the western edge of Tirisfal; sweep between the marked spots.",
-                zhCN = "它在提瑞斯法林地西缘的低语森林游荡，沿着标出的几处刷新点来回找。",
+                enUS = "It roams the Whispering Forest along Tirisfal's western edge; sweep back and forth between the marked spots.",
+                zhCN = "它在提瑞斯法林地西缘的低语森林游荡，沿着标出的几处刷新点来回搜寻。",
             },
             tags = { "look", "group", "early" },
             spots = {
@@ -500,12 +500,12 @@ ns.Data.hunterPets = {
                 zhCN = "秘鬃",
             },
             why = {
-                enUS = "A rare bear on Zephras Isle, new in Forever, with Faster Attack II (1.6 s). A sturdy tank with Swipe for Skyborne hunters.",
-                zhCN = "泽风岛上的稀有熊，无限版新增，自带迅猛攻击 II（1.6 秒）。带横扫的耐打坦克，适合天裔猎人。",
+                enUS = "A new Forever rare bear on Zephras Isle carrying Faster Attack II (1.6 s) — a sturdy Swipe tank tailored for Skyborne hunters.",
+                zhCN = "泽风岛上无限版新增的稀有熊，自带迅猛攻击 II（1.6 秒）。手握横扫又扛打，很适合天裔猎人。",
             },
             tip = {
-                enUS = "It roams the hills around the marked spot; bears are slow, so it stays close to its path.",
-                zhCN = "在标出位置附近的山坡上游荡，熊走得慢，不会离路线太远。",
+                enUS = "It ambles through the hills around the marked spot; bears move slowly, so it rarely strays far from its path.",
+                zhCN = "在标出位置附近的山坡上游荡，熊走得慢，通常离路线不远。",
             },
             tags = { "tank", "early" },
             spots = {
@@ -629,12 +629,12 @@ ns.Data.hunterPets = {
                 zhCN = "克雷什",
             },
             why = {
-                enUS = "The elite turtle inside the Wailing Caverns, the classic way to get an early Shell Shield turtle.",
-                zhCN = "哀嚎洞穴里的精英海龟，经典的早期甲壳护盾海龟来源。",
+                enUS = "The elite turtle tucked inside Wailing Caverns — the classic early route to a Shell Shield turtle.",
+                zhCN = "藏在哀嚎洞穴里的精英海龟，前期入手甲壳护盾海龟的经典来源。",
             },
             tip = {
-                enUS = "It swims in the caverns' water; bring a group to reach it, then tame it while your party keeps the area clear.",
-                zhCN = "在洞穴的水域里，组队进去，让队友清好周围再驯服。",
+                enUS = "It swims through the cavern waters; bring a group to reach it, then tame it while your party keeps the area clear.",
+                zhCN = "它在洞穴水域里游动，组队打进去，让队友把周围清干净再动手驯服。",
             },
             tags = { "tank" },
             instances = { "wailing-caverns" },
@@ -678,12 +678,12 @@ ns.Data.hunterPets = {
                 zhCN = "迷雾嚎叫者",
             },
             why = {
-                enUS = "A misty grey wolf with Faster Attack V (1.3 s) and Furious Howl. Fast, good-looking and useful in groups.",
-                zhCN = "迷雾色的灰狼，自带迅猛攻击 V（1.3 秒）与狂怒之嚎。快、好看，组队也有用。",
+                enUS = "A misty grey wolf packing Faster Attack V (1.3 s) alongside Furious Howl — fast, sharp-looking, and welcome in groups.",
+                zhCN = "通体迷雾色的灰狼，自带迅猛攻击 V（1.3 秒）与狂怒之嚎——攻速快、颜值高，组队也吃香。",
             },
             tip = {
-                enUS = "It patrols western Ashenvale between the marked spots.",
-                zhCN = "在灰谷西部几处标出的位置之间巡逻。",
+                enUS = "Patrols western Ashenvale between the marked spots.",
+                zhCN = "在灰谷西部几处标出的位置之间来回巡逻。",
             },
             tags = { "look", "group", "pvp" },
             spots = {
@@ -719,12 +719,12 @@ ns.Data.hunterPets = {
                 zhCN = "狮王休玛",
             },
             why = {
-                enUS = "The black lion of the Barrens: a rare elite cat with Faster Attack V (1.3 s) and one of the most recognizable pets in the game.",
-                zhCN = "贫瘠之地的黑狮：稀有精英豹，自带迅猛攻击 V（1.3 秒），是辨识度最高的宠物之一。",
+                enUS = "The Barrens' black lion: a rare elite cat with Faster Attack V (1.3 s) and one of the most recognizable pets in the game.",
+                zhCN = "贫瘠之地的黑狮：稀有精英豹，自带迅猛攻击 V（1.3 秒），全游戏辨识度最高的宠物之一。",
             },
             tip = {
-                enUS = "It patrols northeast of the Crossroads. It is elite, so lay a Freezing Trap before you start Tame Beast.",
-                zhCN = "在十字路口东北巡逻。它是精英，开始驯服前先放冰冻陷阱。",
+                enUS = "Patrols northeast of the Crossroads. Since it is elite, drop a Freezing Trap before you start Tame Beast.",
+                zhCN = "在十字路口东北一带巡逻。它是精英怪，开驯前记得先放好冰冻陷阱。",
             },
             tags = { "look", "pvp" },
             spots = {
@@ -919,12 +919,12 @@ ns.Data.hunterPets = {
                 zhCN = "断牙",
             },
             why = {
-                enUS = "The famous Badlands cat with Faster Attack VII, the fastest passive in the game (a 1.0-second swing).",
-                zhCN = "荒芜之地著名的豹，自带迅猛攻击 VII，游戏里最快的攻速被动（1.0 秒一击）。",
+                enUS = "The legendary Badlands cat carrying Faster Attack VII — the fastest attack-speed passive in the game at a 1.0-second swing.",
+                zhCN = "荒芜之地鼎鼎大名的豹，自带迅猛攻击 VII，坐拥全游戏最快的攻速被动（1.0 秒一击）。",
             },
             tip = {
-                enUS = "It patrols the north of the Badlands; many hunters camp it, so be ready to tame the moment it appears.",
-                zhCN = "在荒芜之地北部巡逻，很多猎人蹲守，刷出来就立刻驯服。",
+                enUS = "Patrols northern Badlands and draws plenty of campers, so be ready to tame the second it spawns. At 57 or higher, Mount Hyjal's secret cat Ta'shkal gives you the exact same passive with no camping.",
+                zhCN = "在荒芜之地北部巡逻，蹲它的猎人一向不少，刷出来就立刻开驯。57 级以上的话，海加尔山的隐藏豹塔什卡尔拥有同款被动，还不用跟人蹲守。",
             },
             tags = { "pvp", "look" },
             spots = {
@@ -1315,12 +1315,12 @@ ns.Data.hunterPets = {
                 zhCN = "血斧座狼",
             },
             why = {
-                enUS = "Worgs in Upper Blackrock Spire that come with Bite 8 and Furious Howl 4, the top ranks of both.",
-                zhCN = "黑石塔上层的座狼，自带撕咬 8 级与狂怒之嚎 4 级，两个技能都是最高等级。",
+                enUS = "Upper Blackrock Spire worgs that come pre-loaded with Bite 8 and Furious Howl 4 — the top ranks of both abilities.",
+                zhCN = "黑石塔上层的座狼，抓来就自带撕咬 8 级与狂怒之嚎 4 级，两项技能全是最高等级。",
             },
             tip = {
-                enUS = "Tame one on a raid run through Upper Blackrock Spire, between pulls.",
-                zhCN = "在黑石塔上层的团队里趁拉怪间隙驯服。",
+                enUS = "Grab one during an Upper Blackrock Spire raid run in the lull between pulls.",
+                zhCN = "跟团打黑石塔上层时，趁拉怪间隙顺手驯一只。",
             },
             tags = { "group" },
             instances = { "blackrock-spire" },
@@ -1370,12 +1370,12 @@ ns.Data.hunterPets = {
                 zhCN = "赛洛塔姆",
             },
             why = {
-                enUS = "The white lion of northern Winterspring, a level 60 beast that only appears after a special summon. A collector's favorite.",
-                zhCN = "冬泉谷北部的白狮，60 级，只有完成特殊召唤后才会出现。收藏型玩家的心头好。",
+                enUS = "Northern Winterspring's white lion — a level 60 beast that only answers a special summon, making it a collector's favorite.",
+                zhCN = "冬泉谷北部的白狮，60 级，只有完成特殊召唤才会现身，是收藏型玩家的心头好。",
             },
             tip = {
-                enUS = "Plan it for level 60. It appears at Frostsaber Rock in the far north of Winterspring, only after its summon.",
-                zhCN = "按 60 级规划。它出现在冬泉谷最北端的霜刃石，只有召唤后才会现身。",
+                enUS = "Save this hunt for level 60. It appears at Frostsaber Rock at the far north of Winterspring once summoned.",
+                zhCN = "按 60 级来规划。完成召唤后，它会在冬泉谷最北端的霜刃石现身。",
             },
             tags = { "look" },
             spots = {

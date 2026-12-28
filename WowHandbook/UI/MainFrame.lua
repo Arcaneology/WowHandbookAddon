@@ -359,4 +359,14 @@ WowHandbookAPI = {
     UI = UI,
     -- 价格库（Core/Prices.lua）：拍卖行单价、阶梯价与商人售价，只读使用
     Prices = ns.Prices,
+    -- 按需加载的数据包交回数据（见 Core/Util.lua 的 ns.LoadData）
+    AddData = function(key, data)
+        ns.Data[key] = data
+    end,
+    -- BiS 装备页：换掉装备格角上的数字（默认装等），参数见 Modules/BisGear.lua 的 SetItemValues
+    BisGear = {
+        SetItemValues = function(provider)
+            ns.modules.BisGear.SetItemValues(provider)
+        end,
+    },
 }

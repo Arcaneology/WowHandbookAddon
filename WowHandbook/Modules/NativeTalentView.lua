@@ -254,8 +254,18 @@ local function CreateControls(view)
             view:Refresh()
         end
         root:CreateRadio(L["My build"], IsSelected, SetSelected, "")
-        for _, plan in ipairs((module.ClassPlans())) do
-            root:CreateRadio(ns.Name(plan.name) or plan.id, IsSelected, SetSelected, plan.id)
+        -- 练级方案在前，60 级毕业方案（PvE / PvP）另起一段
+        for _, endgame in ipairs({ false, true }) do
+            local first = true
+            for _, plan in ipairs((module.ClassPlans())) do
+                if (plan.endgame or false) == endgame then
+                    if first then
+                        root:CreateDivider()
+                        first = false
+                    end
+                    root:CreateRadio(ns.Name(plan.name) or plan.id, IsSelected, SetSelected, plan.id)
+                end
+            end
         end
     end)
     view.planDropdown = dropdown

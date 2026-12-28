@@ -8,20 +8,30 @@ local L = ns.L
 -- 价格库把中立拍卖行（地精拍卖行，两个阵营共用）与本阵营拍卖行分开记，并按天保留扫描到的价格；
 -- 这一页把两边都有近期价格的物品放在一起比：
 --   - 商机筛选：默认列中立比本阵营便宜的（在中立买、回本阵营拍卖行卖：阵营拍卖行人多，卖得快），
---     也可以切到本阵营更便宜的，或列出全部记过价格的物品；
+--     也可以切到本阵营更便宜的，或列出全部记过价格的物品（全部物品另选方向：哪边买、哪边卖，利润与利润率照它算）；
+--   - 价格异常筛选：不筛选（默认）/ 排除异常 / 只看异常。一边的最近价格达到它之前 7 天行情（每日价格中位数）的 3 倍，
+--     或低于三分之一，就算这件物品价格异常（Prices.Deviation）；之前不足两天记录的不判断。异常的价格在列表里标红，
+--     详情里写出是行情的几倍；
+--   - 物品大类筛选（可多选，不选为全部；大类用 C_Item.GetItemInfoInstant 即时取，名字用客户端的）；
 --   - 每件物品的两边价格、扣掉卖出那边成交手续费后的每件利润与利润率（详情里另有两边的流通率估算）；
 --   - 选中物品显示两边的价格走势图（按天，来自玩家自己的历史扫描）。
 -- 手续费按阵营拍卖行 5%、中立拍卖行 15% 估算（游戏惯例），保证金不计。
+-- 价格库有新记录（全量扫描结束、每次搜索）时，窗口开着就在 2 秒后重算列表（合并连续的多次写入，战斗中等脱战）；
+-- 窗口底部写两边拍卖行最近一次全量扫描的时间与距今多久。
 -- 只用插件自己扫描的数据：Auctionator 的价格不分中立与阵营，不在这里出现。
+-- Shift 点击列表里的物品：拍卖行开着时在拍卖行搜它（Core/AuctionSearch.lua，Auctionator 优先，没有时用游戏的搜索栏），
+-- 拍卖行没开或正在聊天框打字时把物品链接插进聊天框；两种情况都照常选中这一行。
 local Module = ns:NewModule("AuctionBench", { autoOpen = true })
 local Bench = Module
-local UI, Theme, Prices = ns.UI, ns.Theme, ns.Prices
+local UI, Theme, Prices, AuctionSearch = ns.UI, ns.Theme, ns.Prices, ns.AuctionSearch
 
 local FRESH_DAYS = 3          -- 两边的价格都在这么多天内才算有效，拿来比较
 local FACTION_CUT = 0.05      -- 阵营拍卖行成交手续费
 local NEUTRAL_CUT = 0.15      -- 中立拍卖行成交手续费
 local LIQUIDITY_WINDOW = 14   -- 流通率看最近多少天的扫描
 local NAME_LOOKAHEAD = 20     -- 除了看得见的行，再往下多请求多少行的物品名（滚动时少等一下）
+local PRICE_REFRESH_DELAY = 2 -- 价格库写入后多久重算列表（合并连续的写入）
+local SCAN_TEXT_INTERVAL = 30 -- 窗口开着时多久更新一次“最近全量扫描”的距今时间
 
 -- 独立窗口
 local DEFAULT_WIDTH, DEFAULT_HEIGHT = 1240, 720
@@ -32,7 +42,11 @@ local CHART_MARGIN = 78       -- 走势图纵轴刻度文字的宽度
 local LAYOUT_VERSION = 2      -- 窗口布局版本：变了就不用旧的窗口大小
 local CHART_SHARE = 0.5      -- 走势图占详情区高度的比例
 
-local state = { lens = "neutral", sort = "profit", ascending = false, search = "", range = 30, selected = nil }
+-- direction：全部物品视角下的买卖方向，"neutral" 中立买、本阵营卖（默认），"faction" 本阵营买、中立卖；
+-- classes：选中的物品大类 { [classID] = true }，空表为全部；
+-- anomaly：价格异常筛选，"all" 不筛选（默认）、"exclude" 排除异常、"only" 只看异常
+local state = { mode = "arbitrage", lens = "neutral", direction = "neutral", classes = {}, anomaly = "all",
+    sort = "profit", ascending = false, search = "", range = 30, selected = nil }
 local page
 local tab               -- 收起后的小按钮
 local auctionOpen = false -- 拍卖行是否开着
@@ -145,19 +159,64 @@ function Bench.Compare(itemID)
     row.neutralAvailable = P.Available(itemID, "neutral")
     row.factionBait = P.BaitPrice(itemID, "faction")
     row.neutralBait = P.BaitPrice(itemID, "neutral")
+    -- 价格异常：最近价格与这一边之前几天的行情差得太远
+    local ratio, reference, unusual = P.Deviation(itemID, "faction")
+    row.factionRatio, row.factionReference, row.factionAnomaly = ratio, reference, unusual or false
+    ratio, reference, unusual = P.Deviation(itemID, "neutral")
+    row.neutralRatio, row.neutralReference, row.neutralAnomaly = ratio, reference, unusual or false
+    row.anomaly = row.factionAnomaly or row.neutralAnomaly
     return row
 end
 
 -- 这一行在当前视角下的每件利润与利润率：中立更便宜看“中立买、阵营卖”（扣阵营 5%），
--- 阵营更便宜看“阵营买、中立卖”（扣中立 15%），全部物品取两种做法里利润高的那种
-local function LensValues(row, lens)
-    if lens == "faction" then
-        return row.buyFaction, row.buyFactionMargin
-    end
-    if lens == "all" and row.buyNeutral and row.buyFaction and row.buyFaction > row.buyNeutral then
+-- 阵营更便宜看“阵营买、中立卖”（扣中立 15%），全部物品照玩家选的方向（direction）
+local function LensValues(row, lens, direction)
+    if lens == "faction" or (lens == "all" and direction == "faction") then
         return row.buyFaction, row.buyFactionMargin
     end
     return row.buyNeutral, row.buyNeutralMargin
+end
+
+-- 物品大类：即时取（不需要物品缓存），本次会话记住
+local classCache = {}
+local function ItemClass(itemID)
+    local classID = classCache[itemID]
+    if classID == nil then
+        classID = C_Item and C_Item.GetItemInfoInstant and select(6, C_Item.GetItemInfoInstant(itemID)) or false
+        classCache[itemID] = classID
+    end
+    return classID or nil
+end
+Bench.ItemClass = ItemClass
+
+-- 价格库里出现过的物品大类与件数（按大类编号排），给筛选菜单用
+function Bench.ClassCounts()
+    local P = Prices
+    local counts, seen, list = {}, {}, {}
+    if not P then
+        return list
+    end
+    for _, kind in ipairs({ "faction", "neutral" }) do
+        for _, itemID in ipairs(P.ItemIDs(kind)) do
+            if not seen[itemID] then
+                seen[itemID] = true
+                local classID = ItemClass(itemID)
+                if classID then
+                    counts[classID] = (counts[classID] or 0) + 1
+                end
+            end
+        end
+    end
+    for classID, count in pairs(counts) do
+        tinsert(list, { id = classID, count = count })
+    end
+    table.sort(list, function(a, b) return a.id < b.id end)
+    return list
+end
+
+local function ClassName(classID)
+    local name = C_Item and C_Item.GetItemClassInfo and C_Item.GetItemClassInfo(classID)
+    return type(name) == "string" and name ~= "" and name or (L["Class %d"]):format(classID)
 end
 
 local function Matches(itemID, search)
@@ -173,14 +232,20 @@ end
 
 -- 列表条目：lens 为 "neutral"（中立更便宜，默认）、"faction"（阵营更便宜）或 "all"；
 -- sort 为表头的列："name"（物品名）、"neutral" / "faction"（两边价格）、"profit"（每件利润）、"margin"（利润率）；
--- ascending 为真时从小到大（名字按字母），否则从大到小；没有这一项的行排在最后
-function Bench.BuildRows(lens, sort, search, ascending)
+-- ascending 为真时从小到大（名字按字母），否则从大到小；没有这一项的行排在最后。
+-- filter 可省略：direction 为全部物品视角的买卖方向（默认中立买），classes 为选中的物品大类（空或省略为全部），
+-- anomaly 为价格异常筛选（"all" 或省略不筛选、"exclude" 排除异常、"only" 只看异常）。
+-- 第二个返回值是因价格异常被排除的件数
+function Bench.BuildRows(lens, sort, search, ascending, filter)
     local P = Prices
     local rows = {}
     if not P then
-        return rows
+        return rows, 0
     end
+    local excluded = 0
     search = (search or ""):lower()
+    filter = filter or {}
+    local classes = filter.classes and next(filter.classes) and filter.classes or nil
     local seen = {}
     local ids = {}
     for _, kind in ipairs({ "faction", "neutral" }) do
@@ -192,15 +257,22 @@ function Bench.BuildRows(lens, sort, search, ascending)
         end
     end
     for _, itemID in ipairs(ids) do
-        local row = Bench.Compare(itemID)
-        local keep = row and Matches(itemID, search)
+        local keep = not classes or classes[ItemClass(itemID) or false]
+        local row = keep and Bench.Compare(itemID)
+        keep = row and Matches(itemID, search)
         if keep and lens == "neutral" then
             keep = row.fresh and row.neutral < row.faction
         elseif keep and lens == "faction" then
             keep = row.fresh and row.faction < row.neutral
         end
+        if keep and filter.anomaly == "exclude" and row.anomaly then
+            keep = false
+            excluded = excluded + 1
+        elseif keep and filter.anomaly == "only" then
+            keep = row.anomaly
+        end
         if keep then
-            row.profit, row.margin = LensValues(row, lens)
+            row.profit, row.margin = LensValues(row, lens, filter.direction)
             tinsert(rows, row)
         end
     end
@@ -225,7 +297,7 @@ function Bench.BuildRows(lens, sort, search, ascending)
         end
         return va > vb
     end)
-    return rows
+    return rows, excluded
 end
 
 -- 两条走势序列（阵营金色、中立蓝色），只取最近 range 天（nil 为全部）
@@ -235,12 +307,15 @@ function Bench.Series(itemID, range)
     if not P then
         return series
     end
-    local from = range and (P.Today() - range + 1) or -math.huge
+    local today = P.Today()
+    local from = range and (today - range + 1) or -math.huge
     for _, spec in ipairs({ { "faction", "gold" }, { "neutral", "blue" } }) do
         local points = {}
+        local current = P.Own(itemID, spec[1])
         for _, point in ipairs(P.History(itemID, spec[1])) do
             if point.day >= from then
-                tinsert(points, { x = point.day, y = point.price })
+                local y = (point.day == today and current) or point.low
+                tinsert(points, { x = point.day, y = y })
             end
         end
         tinsert(series, { kind = spec[1], color = spec[2], points = points })
@@ -252,12 +327,12 @@ end
 -- 界面
 --------------------------------------------------------------------------------
 
--- 表格的四列：中立价、阵营价、每件利润、利润率（没有的写“—”）
+-- 表格的四列：中立价、阵营价、每件利润、利润率（没有的写“—”）；价格异常的那一边标红
 local DASH = C("muted") .. "—|r"
 local function Columns(row)
     return {
-        row.neutral and (C("blue") .. ShortMoney(row.neutral) .. "|r") or DASH,
-        row.faction and (C("gold") .. ShortMoney(row.faction) .. "|r") or DASH,
+        row.neutral and (C(row.neutralAnomaly and "red" or "blue") .. ShortMoney(row.neutral) .. "|r") or DASH,
+        row.faction and (C(row.factionAnomaly and "red" or "gold") .. ShortMoney(row.faction) .. "|r") or DASH,
         row.profit and ((row.profit > 0 and C("green") or C("red")) .. ShortMoney(row.profit) .. "|r") or DASH,
         row.margin and ((row.margin > 0 and C("green") or C("red")) .. Percent(row.margin) .. "|r") or DASH,
     }
@@ -301,6 +376,14 @@ local function SideLine(label, price, age, available, turnover, presence, bait)
     return text
 end
 
+-- 价格异常的说明行：是之前几天行情的几倍（或几分之一）
+local function AnomalyLine(ratio, reference)
+    local _, days = Prices.AnomalyRule()
+    local times = ratio >= 1 and ("%.1f"):format(ratio) or ("%.2f"):format(ratio)
+    return "    " .. C("red") .. (L["Unusual price: %s times the median of the previous %d days (%s)"]):format(times, days,
+        Money(floor(reference + 0.5))) .. "|r"
+end
+
 local function RefreshDetail()
     if not page then
         return
@@ -317,8 +400,14 @@ local function RefreshDetail()
     local lines = { ("|cffffffff|Hitem:%d|h[%s]|h|r"):format(itemID, name) }
     tinsert(lines, SideLine(C("gold") .. factionHouse .. "|r", row.faction, row.factionAge,
         row.factionAvailable, row.factionTurnover, row.factionPresence, row.factionBait))
+    if row.factionAnomaly then
+        tinsert(lines, AnomalyLine(row.factionRatio, row.factionReference))
+    end
     tinsert(lines, SideLine(C("blue") .. L["Neutral auction house"] .. "|r", row.neutral, row.neutralAge,
         row.neutralAvailable, row.neutralTurnover, row.neutralPresence, row.neutralBait))
+    if row.neutralAnomaly then
+        tinsert(lines, AnomalyLine(row.neutralRatio, row.neutralReference))
+    end
     if row.buyNeutral then
         local function Profit(value)
             return (value > 0 and C("green") or C("red")) .. Money(value) .. "|r"
@@ -343,11 +432,64 @@ local function RefreshDetail()
     })
 end
 
+-- 列表行的 Shift 点击：拍卖行开着就搜这件物品，否则插入聊天链接
+local function ShiftClick(itemID)
+    if AuctionSearch.Ready() then
+        AuctionSearch.SearchItem(itemID, L["Auction workbench"])
+        return
+    end
+    local _, link = C_Item.GetItemInfo(itemID)
+    if link and ChatEdit_InsertLink then
+        ChatEdit_InsertLink(link)
+    end
+end
+
+local function OnListSelect(itemID)
+    if IsModifiedClick and IsModifiedClick("CHATLINK") then
+        ShiftClick(itemID)
+    end
+    state.selected = itemID
+    RefreshDetail()
+end
+Bench.Select = OnListSelect -- 供测试使用
+
+-- 最近一次全量扫描：今天的写时刻，更早的写月-日 时刻，后面带距今多久；没扫过写“尚未扫描”
+local function ScanStamp(kind)
+    local P = Prices
+    local when = P and P.LastScan(kind)
+    if not when then
+        return C("muted") .. L["Not scanned yet"] .. "|r"
+    end
+    return (L["%s (%s ago)"]):format(P.FormatStamp(when), P.FormatAge(time() - when))
+end
+
+local function RefreshScanText()
+    if not page then
+        return
+    end
+    local _, factionHouse = FactionName()
+    page.scanText:SetText((L["Last full scan: %s"]):format(C("gold") .. factionHouse .. "|r " .. ScanStamp("faction")
+        .. C("muted") .. "  ·  |r" .. C("blue") .. L["Neutral auction house"] .. "|r " .. ScanStamp("neutral")))
+end
+Bench.RefreshScanText = RefreshScanText
+
 local function RefreshList()
     if not (page and page:IsVisible()) then
         return
     end
-    local rows = Bench.BuildRows(state.lens, state.sort, state.search, state.ascending)
+    RefreshScanText()
+    local P = Prices
+    if P then
+        page.status:SetText((L["%s: %d items, %d scan days · Neutral: %d items, %d scan days · history kept %d days"]):format(
+            (FactionName()), #P.ItemIDs("faction"), #P.ScanDays("faction"), #P.ItemIDs("neutral"), #P.ScanDays("neutral"), P.HistoryDays()))
+    end
+    if state.mode == "favor" then
+        if ns.AuctionFavor and ns.AuctionFavor.Refresh then
+            ns.AuctionFavor.Refresh()
+        end
+        return
+    end
+    local rows, excluded = Bench.BuildRows(state.lens, state.sort, state.search, state.ascending, state)
     local entries = {}
     for _, row in ipairs(rows) do
         local name = ItemName(row.id)
@@ -355,12 +497,11 @@ local function RefreshList()
             columns = Columns(row) })
     end
     page.list:SetData(entries, state.selected)
-    page.countText:SetText((L["%d items"]):format(#entries))
-    local P = Prices
-    if P then
-        page.status:SetText((L["%s: %d items, %d scan days · Neutral: %d items, %d scan days · history kept %d days"]):format(
-            (FactionName()), #P.ItemIDs("faction"), #P.ScanDays("faction"), #P.ItemIDs("neutral"), #P.ScanDays("neutral"), P.HistoryDays()))
+    local count = (L["%d items"]):format(#entries)
+    if excluded > 0 then
+        count = count .. "  ·  " .. (L["%d with unusual prices hidden"]):format(excluded)
     end
+    page.countText:SetText(count)
     RefreshDetail()
 end
 
@@ -393,15 +534,101 @@ local function ApplyNames()
     end
 end
 
+-- 价格库有新记录：窗口开着时稍后重算一次（全量扫描是一大批写入，搜索时可能连着好几批）；战斗中推迟
+local pricePending = false
+local function RefreshAfterPrices()
+    pricePending = false
+    if not (Module.enabled and page and page:IsVisible()) then
+        return
+    end
+    if InCombatLockdown() then
+        pricePending = true
+        C_Timer.After(PRICE_REFRESH_DELAY * 2, RefreshAfterPrices)
+        return
+    end
+    RefreshList()
+end
+
+local function OnPricesChanged()
+    if pricePending or not (Module.enabled and page and page:IsVisible()) then
+        return
+    end
+    pricePending = true
+    C_Timer.After(PRICE_REFRESH_DELAY, RefreshAfterPrices)
+end
+Bench.OnPricesChanged = OnPricesChanged -- 供测试使用
+
 local function OnItemInfo(_, itemID)
     if itemID then
         ItemName(itemID)
+    end
+    if state.mode == "favor" and ns.AuctionFavor and ns.AuctionFavor.OnItemInfo then
+        ns.AuctionFavor.OnItemInfo(itemID)
+        return
     end
     if namePending or not (page and page:IsVisible()) then
         return
     end
     namePending = true
     C_Timer.After(0.5, ApplyNames)
+end
+
+-- 物品大类按钮上的文字：全部 / 选中的那一类 / 选了几类
+local function ClassLabel()
+    local picked = {}
+    for classID in pairs(state.classes) do
+        tinsert(picked, classID)
+    end
+    if #picked == 0 then
+        return L["All item classes"]
+    elseif #picked == 1 then
+        return ClassName(picked[1])
+    end
+    return (L["%d item classes"]):format(#picked)
+end
+
+local function OnClassesChanged()
+    if not page then
+        return
+    end
+    page.classButton:SetLabel(ClassLabel())
+    page.list:ResetScroll()
+    RefreshList()
+end
+
+-- 多选菜单：第一项“全部物品大类”清空选择，下面每个大类一个勾选项（带件数），点了菜单不关
+local classMenu
+local function ClassMenuEntries()
+    local entries = {
+        { kind = "check", text = L["All item classes"], checked = next(state.classes) == nil,
+            onClick = function()
+                wipe(state.classes)
+                OnClassesChanged()
+            end },
+        { kind = "separator" },
+    }
+    for _, class in ipairs(Bench.ClassCounts()) do
+        local classID = class.id
+        tinsert(entries, { kind = "check", text = ("%s  %s"):format(ClassName(classID), C("muted") .. class.count .. "|r"),
+            checked = state.classes[classID] == true,
+            onClick = function(checked)
+                state.classes[classID] = checked or nil
+                OnClassesChanged()
+            end })
+    end
+    return entries
+end
+Bench.ClassMenuEntries = ClassMenuEntries -- 供测试使用
+
+function Bench.ToggleClassMenu(anchor)
+    classMenu = classMenu or UI:CheckMenu("WowHandbookAuctionBenchClassMenu")
+    if classMenu:IsShown() then
+        classMenu:Hide()
+        return
+    end
+    classMenu:Open(anchor, ClassMenuEntries)
+    classMenu:ClearAllPoints()
+    classMenu:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
 end
 
 -- 窗口设置：位置、大小、缩放、锁定、是否随拍卖行打开、是否收起（存在模块设置里）
@@ -587,6 +814,15 @@ local function CreateWindow()
 
     local title = UI:Text(header, "Title", L["Auction workbench"])
     title:SetPoint("LEFT", PAD, 0)
+    -- 顶层视图切换：跨行套利 | 商人青睐
+    f.modeSeg = UI:Segmented(header, {
+        { id = "arbitrage", label = L["Cross-AH arbitrage"] },
+        { id = "favor", label = L["Merchant's Favor"] },
+    }, function(mode)
+        Bench:SetMode(mode)
+    end, 110)
+    f.modeSeg:SetPoint("LEFT", title, "RIGHT", 16, 0)
+    f.modeSeg:Select(state.mode)
     -- 拍卖行开着时 × 收成小按钮（像专业工作台贴在专业窗口旁时那样），否则直接关掉
     f.close = UI:CloseButton(header, function()
         if auctionOpen then
@@ -597,40 +833,64 @@ local function CreateWindow()
     end)
     f.close:SetPoint("RIGHT", -10, 0)
     f.status = UI:Text(header, "Muted")
-    f.status:SetPoint("LEFT", title, "RIGHT", 16, -1)
+    f.status:SetPoint("LEFT", f.modeSeg, "RIGHT", 14, -1)
     f.status:SetPoint("RIGHT", f.close, "LEFT", -12, 0)
     f.status:SetJustifyH("RIGHT")
     f.status:SetWordWrap(false)
 
-    -- 工具行：商机筛选（中立更便宜默认 / 阵营更便宜 / 全部）、排序、搜索
-    local top = -(HEADER_HEIGHT + 14)
-    f.lens = UI:Segmented(f, {
+    local arb = CreateFrame("Frame", nil, f)
+    arb:SetPoint("TOPLEFT", 0, -HEADER_HEIGHT)
+    arb:SetPoint("BOTTOMRIGHT", 0, 0)
+    f.arbitragePane = arb
+
+    -- 工具行：商机筛选（中立更便宜默认 / 阵营更便宜 / 全部）、搜索、物品大类、全部物品的买卖方向
+    local top = -14
+    f.lens = UI:Segmented(arb, {
         { id = "neutral", label = L["Neutral cheaper"] },
         { id = "faction", label = (L["%s cheaper"]):format((FactionName())) },
         { id = "all", label = L["All items"] },
     }, function(lens)
         state.lens = lens
+        f.direction:SetShown(lens == "all")
         f.list:ResetScroll()
         RefreshList()
     end, 104)
     f.lens:SetPoint("TOPLEFT", PAD, top - 12)
     f.lens:Select(state.lens)
 
-    f.searchBox = UI:SearchBox(f, 180, L["Search name or ID"], function(text)
+    f.searchBox = UI:SearchBox(arb, 180, L["Search name or ID"], function(text)
         state.search = text
         f.list:ResetScroll()
         RefreshList()
     end)
     f.searchBox:SetPoint("LEFT", f.lens, "RIGHT", 12, 0)
 
-    local listPanel = UI:Panel(f, "panel", "lineSoft")
+    -- 物品大类：点开多选菜单（不选为全部），按钮上写选了什么
+    f.classButton = UI:Button(arb, L["All item classes"], 150, 24)
+    f.classButton:SetPoint("LEFT", f.searchBox, "RIGHT", 12, 0)
+    f.classButton:SetScript("OnClick", function(self)
+        Bench.ToggleClassMenu(self)
+    end)
+
+    -- 全部物品的买卖方向：利润与利润率照它算（另两个视角的方向是定的）
+    local factionName = FactionName()
+    f.direction = UI:Segmented(arb, {
+        { id = "neutral", label = (L["Buy neutral, sell %s"]):format(factionName) },
+        { id = "faction", label = (L["Buy %s, sell neutral"]):format(factionName) },
+    }, function(direction)
+        state.direction = direction
+        f.list:ResetScroll()
+        RefreshList()
+    end, 150)
+    f.direction:SetPoint("LEFT", f.classButton, "RIGHT", 12, 0)
+    f.direction:Select(state.direction)
+    f.direction:SetShown(state.lens == "all")
+
+    local listPanel = UI:Panel(arb, "panel", "lineSoft")
     listPanel:SetPoint("TOPLEFT", PAD, top - 40)
     listPanel:SetPoint("BOTTOMLEFT", PAD, 36)
     listPanel:SetWidth(LIST_WIDTH)
-    f.list = UI:List(listPanel, 22, function(itemID)
-        state.selected = itemID
-        RefreshDetail()
-    end)
+    f.list = UI:List(listPanel, 22, OnListSelect)
     f.list:SetPoint("TOPLEFT", 1, -1)
     f.list:SetPoint("BOTTOMRIGHT", -1, 1)
     f.list.onRefresh = RequestVisibleNames
@@ -656,12 +916,40 @@ local function CreateWindow()
     f.list.onEntryEnter = function(row, itemID)
         GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
         GameTooltip:SetItemByID(itemID)
+        if AuctionSearch.IsOpen() then
+            GameTooltip:AddLine(L["Shift-click to search the auction house"], 0.27, 0.75, 0.45)
+        end
         GameTooltip:Show()
     end
-    f.countText = UI:Text(f, "Muted")
+    f.countText = UI:Text(arb, "Muted")
     f.countText:SetPoint("TOPLEFT", listPanel, "BOTTOMLEFT", 2, -8)
 
-    local detailPanel = UI:Panel(f, "panel", "lineSoft")
+    -- 列表下方右侧：价格异常筛选（不筛选 / 排除异常 / 只看异常），悬停说明判断规则
+    f.anomaly = UI:Segmented(arb, {
+        { id = "all", label = L["No filter"] },
+        { id = "exclude", label = L["Exclude unusual"] },
+        { id = "only", label = L["Unusual only"] },
+    }, function(mode)
+        state.anomaly = mode
+        f.list:ResetScroll()
+        RefreshList()
+    end, 84)
+    f.anomaly:SetPoint("TOPRIGHT", listPanel, "BOTTOMRIGHT", 0, -6)
+    f.anomaly:Select(state.anomaly)
+    local high, days = Prices.AnomalyRule()
+    for _, button in pairs(f.anomaly.buttons) do
+        button:HookScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_TOP")
+            GameTooltip:SetText(L["Unusual prices"])
+            local rule = L["A side's latest price is unusual when it is %d times or more, or under 1/%d of, "
+                .. "its median over the previous %d days of your scans. Items with fewer than 2 earlier days are not judged."]
+            GameTooltip:AddLine(rule:format(high, high, days), 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        button:HookScript("OnLeave", GameTooltip_Hide)
+    end
+
+    local detailPanel = UI:Panel(arb, "panel", "lineSoft")
     detailPanel:SetPoint("TOPLEFT", listPanel, "TOPRIGHT", 12, 0)
     detailPanel:SetPoint("BOTTOMRIGHT", -PAD, 36)
     f.detailText = UI:Text(detailPanel, "Small")
@@ -672,6 +960,19 @@ local function CreateWindow()
     f.detailText:SetSpacing(3)
 
     -- 走势图占详情区下半部分（随窗口变高），上方是时间范围 7 / 30 / 180 天或全部
+    -- 详情区下方：两边拍卖行最近一次全量扫描的时间（两个顶层标签页共用）
+    f.scanText = UI:Text(f, "Muted")
+    f.scanText:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", PAD + LIST_WIDTH + 14, 12)
+    f.scanText:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -PAD - 20, 12)
+    f.scanText:SetJustifyH("LEFT")
+    f.scanText:SetWordWrap(false)
+
+    f.favorPane = ns.AuctionFavor and ns.AuctionFavor.CreatePane(f, HEADER_HEIGHT, PAD, LIST_WIDTH)
+    arb:SetShown(state.mode == "arbitrage")
+    if f.favorPane then
+        f.favorPane:SetShown(state.mode == "favor")
+    end
+
     f.chart = UI:TrendChart(detailPanel, CHART_MARGIN)
     f.chart:SetPoint("BOTTOMLEFT", 10, 10)
     f.chart:SetPoint("BOTTOMRIGHT", -10, 10)
@@ -701,14 +1002,48 @@ local function CreateWindow()
             tab:Hide()
         end
         RefreshList()
+        if not f.scanTicker then
+            f.scanTicker = C_Timer.NewTicker(SCAN_TEXT_INTERVAL, RefreshScanText)
+        end
     end)
     -- 拍卖行开着时窗口被关掉（Esc 等），留下小按钮，随时点开
     f:SetScript("OnHide", function()
+        if classMenu then
+            classMenu:Hide()
+        end
+        if f.scanTicker then
+            f.scanTicker:Cancel()
+            f.scanTicker = nil
+        end
         if auctionOpen then
             ShowTab()
         end
     end)
     return f
+end
+
+-- 切换顶层标签页（"arbitrage" 跨行套利 / "favor" 商人青睐）
+function Bench:SetMode(mode)
+    if mode ~= "arbitrage" and mode ~= "favor" then
+        return
+    end
+    state.mode = mode
+    if not page then
+        return
+    end
+    if page.modeSeg then
+        page.modeSeg:Select(mode)
+    end
+    if classMenu then
+        classMenu:Hide()
+    end
+    if page.arbitragePane then
+        page.arbitragePane:SetShown(mode == "arbitrage")
+    end
+    if page.favorPane then
+        page.favorPane:SetShown(mode == "favor")
+    end
+    RefreshList()
 end
 
 -- 打开或收起独立窗口；从 /wh 主窗口导航打开时先关掉主窗口。
@@ -794,9 +1129,16 @@ local EVENTS = {
     AUCTION_HOUSE_CLOSED = OnAuctionHouseClosed,
 }
 
+local listeningPrices = false
+
 function Module:OnEnable()
     for event, handler in pairs(EVENTS) do
         ns:RegisterEvent(event, handler)
+    end
+    -- 价格库的监听没法取消：只登记一次，模块关闭或窗口没开时什么也不做
+    if not listeningPrices and Prices and Prices.OnChange then
+        listeningPrices = true
+        Prices.OnChange(OnPricesChanged)
     end
     -- 导航里的“拍卖行工作台”不切换主窗口的页面，而是关掉主窗口、打开独立窗口
     ns.MainFrame:RegisterTab({ id = "auctionbench", title = L["Auction workbench"], order = 35, action = function()
@@ -807,6 +1149,10 @@ function Module:OnEnable()
     end })
     ns:AddCommand("auction", L["open or close the auction workbench window"], function()
         Bench:Toggle()
+    end)
+    ns:AddCommand("favor", L["open the Merchant's Favor calculator in the auction workbench"], function()
+        Bench:Toggle(true)
+        Bench:SetMode("favor")
     end)
     if AuctionHouseFrame and AuctionHouseFrame.IsShown and AuctionHouseFrame:IsShown() then
         OnAuctionHouseShow()

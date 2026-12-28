@@ -172,143 +172,24 @@ Recipes.ShowRecipeTooltip = ShowRecipeTooltip
 --------------------------------------------------------------------------------
 -- Shift 点击在拍卖行搜索（设置 auctionSearch，默认开）
 --   拍卖行开着、没有在聊天框里打字时：
---   · 物品：Auctionator 的购物标签页开着时填进它的搜索栏并搜索（与它自己 Shift 点击物品的做法相同）；
---           游戏的“购买”页开着时用游戏的搜索栏；拍卖行停在别的页时，装了 Auctionator 用它的公开接口
---           （切到购物页搜这一件），没装就切到“购买”页再搜。
+--   · 物品：用 Core/AuctionSearch.lua 的 SearchItem（Auctionator 优先，没有时用游戏的搜索栏）。
 --   · 配方：装了 Auctionator 时像它的“搜索材料”一样一次搜成品与全部材料（材料带每次制作的数量；
 --           没学的配方另加图纸），用公开接口 MultiSearchAdvanced；没装时用游戏的搜索栏搜成品
 --           （没有成品的搜图纸）。
 --   拍卖行没开时照旧把链接插进聊天框。物品名字没缓存时先请求，到齐了再搜。
 --------------------------------------------------------------------------------
 
-local function AuctionOpen()
-    return AuctionHouseFrame and AuctionHouseFrame.IsShown and AuctionHouseFrame:IsShown() or false
-end
+local AuctionSearch = ns.AuctionSearch
+local AuctionOpen = AuctionSearch.IsOpen
 Recipes.AuctionOpen = AuctionOpen
-
-local function UsesAuctionator()
-    return type(Auctionator) == "table" and type(Auctionator.API) == "table"
-        and type(Auctionator.API.v1) == "table" or false
-end
 
 local function SearchEnabled()
     return ns:GetModuleSettings(Module).auctionSearch ~= false
 end
 Recipes.SearchEnabled = SearchEnabled
 
--- 正在聊天框里打字（光标在一个不是拍卖行搜索栏的输入框里）时，Shift 点击还是插入链接
-local function Typing()
-    local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
-    if not focus then
-        return false
-    end
-    local bar = AuctionHouseFrame and AuctionHouseFrame.SearchBar
-    return not (bar and focus == bar.SearchBox)
-end
-
--- 物品名字都到了以后调用 done(名字表)；没缓存的先请求（每件最多等一次，没到的跳过）
-local function WithNames(itemIDs, done)
-    local missing = 0
-    local function Finish()
-        local names = {}
-        for _, itemID in ipairs(itemIDs) do
-            names[itemID] = C_Item.GetItemInfo(itemID)
-        end
-        done(names)
-    end
-    for _, itemID in ipairs(itemIDs) do
-        if not C_Item.GetItemInfo(itemID) and Item and Item.CreateFromItemID then
-            local item = Item:CreateFromItemID(itemID)
-            if not item:IsItemEmpty() then
-                missing = missing + 1
-                item:ContinueOnItemLoad(function()
-                    missing = missing - 1
-                    if missing == 0 then
-                        Finish()
-                    end
-                end)
-            end
-        end
-    end
-    if missing == 0 then
-        Finish()
-    end
-end
-
--- 游戏拍卖行的搜索栏：不在“购买”页时先切过去
-local function NativeSearch(name)
-    local frame = AuctionHouseFrame
-    local bar = frame and frame.SearchBar
-    if not (bar and name) then
-        return false
-    end
-    if not bar:IsVisible() then
-        if frame.BuyTab and frame.BuyTab.Click then
-            frame.BuyTab:Click()
-        elseif frame.SetDisplayMode and AuctionHouseFrameDisplayMode and AuctionHouseFrameDisplayMode.Buy then
-            frame:SetDisplayMode(AuctionHouseFrameDisplayMode.Buy)
-        end
-    end
-    if bar.SetSearchText then
-        bar:SetSearchText(name)
-    elseif bar.SearchBox and bar.SearchBox.SetText then
-        bar.SearchBox:SetText(name)
-    else
-        return false
-    end
-    if bar.StartSearch then
-        bar:StartSearch()
-    elseif bar.SearchButton and bar.SearchButton.Click then
-        bar.SearchButton:Click()
-    else
-        return false
-    end
-    return true
-end
-
--- Auctionator 的公开接口：拍卖行没开等情况会报错，接住后改用游戏的搜索栏
-local function AuctionatorCall(method, terms)
-    local api = Auctionator.API.v1
-    if type(api[method]) ~= "function" then
-        return false
-    end
-    return pcall(api[method], L["Profession workbench"], terms)
-end
-
--- Auctionator 购物页开着时填进它的搜索栏（与它自己 Shift 点击物品的做法相同，精确匹配）
-local function AuctionatorShoppingSearch(name)
-    local frame = AuctionatorShoppingFrame
-    if not (frame and frame.IsVisible and frame:IsVisible() and frame.DoSearch
-        and frame.SearchOptions and frame.SearchOptions.SetSearchTerm) then
-        return false
-    end
-    local term = "\"" .. name .. "\""
-    frame:DoSearch({ term }, {})
-    frame.SearchOptions:SetSearchTerm(term)
-    local recents = Auctionator.Shopping and Auctionator.Shopping.Recents
-    if recents and type(recents.Save) == "function" then
-        recents.Save(term)
-    end
-    return true
-end
-
 local function SearchItem(itemID)
-    WithNames({ itemID }, function(names)
-        local name = names[itemID]
-        if not (name and AuctionOpen()) then
-            return
-        end
-        if UsesAuctionator() then
-            if AuctionatorShoppingSearch(name) then
-                return
-            end
-            local bar = AuctionHouseFrame.SearchBar
-            if not (bar and bar:IsVisible()) and AuctionatorCall("MultiSearchExact", { name }) then
-                return
-            end
-        end
-        NativeSearch(name)
-    end)
+    AuctionSearch.SearchItem(itemID, L["Profession workbench"])
 end
 
 -- 配方要搜的物品：没学的配方先放图纸，再放成品，再放材料（带每次制作的数量）
@@ -334,11 +215,11 @@ local function SearchRecipe(recipe)
     if #ids == 0 then
         return
     end
-    WithNames(ids, function(names)
+    AuctionSearch.WithNames(ids, function(names)
         if not AuctionOpen() then
             return
         end
-        if UsesAuctionator() then
+        if AuctionSearch.UsesAuctionator() then
             local terms, seen = {}, {}
             for _, itemID in ipairs(ids) do
                 local name = names[itemID]
@@ -347,17 +228,17 @@ local function SearchRecipe(recipe)
                     tinsert(terms, { searchString = name, isExact = true, quantity = counts[itemID] })
                 end
             end
-            if #terms > 0 and AuctionatorCall("MultiSearchAdvanced", terms) then
+            if #terms > 0 and AuctionSearch.AuctionatorCall(L["Profession workbench"], "MultiSearchAdvanced", terms) then
                 return
             end
         end
-        NativeSearch(names[recipe.makes] or names[ids[1]])
+        AuctionSearch.NativeSearch(names[recipe.makes] or names[ids[1]])
     end)
 end
 
 -- 行的 Shift 点击：拍卖行开着就搜索，返回 true；否则返回 false，由调用方插入聊天链接
 local function ShiftSearch(row)
-    if not (SearchEnabled() and AuctionOpen()) or Typing() then
+    if not (SearchEnabled() and AuctionSearch.Ready()) then
         return false
     end
     if row.item then

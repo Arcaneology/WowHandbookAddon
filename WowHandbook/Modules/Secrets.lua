@@ -284,6 +284,34 @@ local function Spots(step)
     return spots
 end
 
+-- 这一步的任务奖励（任务数据与补充数据里有的才有）
+local function StepRewards(row)
+    return row.questID and ns.QuestRewards(row.questID) or nil
+end
+
+-- 发到聊天的一步：任务给任务链接与奖励，不是任务的步骤给步骤名
+local function StepChatText(row)
+    if row.questID then
+        return ns.QuestChatText(row.questID)
+    end
+    return StepTitle(row)
+end
+
+-- 发到聊天的进度：“链名 3/10，下一步：[任务]”
+local function ProgressChatText(chain, result)
+    local text = L["%s: %d of %d steps"]:format(L[chain.title], result.done, result.total)
+    if result.first then
+        text = text .. "  " .. L["Next: %s"]:format(result.first.questID and ns.QuestLink(result.first.questID)
+            or StepTitle(result.first))
+    elseif chain.reward then
+        local _, link = C_Item.GetItemInfo(chain.reward)
+        if link then
+            text = text .. "  " .. L["Reward: %s"]:format(link)
+        end
+    end
+    return text
+end
+
 --------------------------------------------------------------------------------
 -- 选链
 --------------------------------------------------------------------------------
@@ -542,7 +570,11 @@ local function ListRow(index)
         if hint then
             GameTooltip:AddLine(hint, 1, 1, 1, true)
         end
-        GameTooltip:AddLine(L["Click: show this step · Right-click: menu"], 0.54, 0.51, 0.45)
+        local rewards = ns.RewardSummary(StepRewards(self.row))
+        if rewards then
+            GameTooltip:AddLine(rewards, 1, 0.82, 0, true)
+        end
+        GameTooltip:AddLine(L["Click: show this step · Shift-click: send to chat · Right-click: menu"], 0.54, 0.51, 0.45, true)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function(self)
@@ -558,11 +590,18 @@ local function ListRow(index)
             focus = stepRow.step.id
             Refresh()
         end
+        if button == "LeftButton" and IsModifiedClick and IsModifiedClick("CHATLINK") then
+            ns.InsertChat(StepChatText(stepRow))
+            return
+        end
         if button == "RightButton" then
-            -- 右键菜单：查看这一步；游戏判断不了的步骤可以手动标记完成或取消
+            -- 右键菜单：查看这一步、发到聊天；游戏判断不了的步骤可以手动标记完成或取消
             local entries = {
                 { kind = "title", text = StepTitle(stepRow) },
                 { kind = "action", text = L["Show this step"], onClick = ShowStep },
+                { kind = "action", text = L["Send to chat"], onClick = function()
+                    ns.InsertChat(StepChatText(stepRow))
+                end },
             }
             if stepRow.step.manual then
                 tinsert(entries, { kind = "action", text = stepRow.done and L["Mark as not done"] or L["Mark as done"],
@@ -588,6 +627,10 @@ local function WindowMenu()
             end
         end)
         tinsert(entries, { kind = "separator" })
+        tinsert(entries, { kind = "action", text = L["Send progress to chat"], onClick = function()
+            local chain = CurrentChain()
+            ns.InsertChat(ProgressChatText(chain, Evaluate(chain)))
+        end })
         if ns.MainFrame:HasTab("secrets") then
             tinsert(entries, { kind = "action", text = L["Open in WoW Handbook"], onClick = function()
                 ns.MainFrame:Open("secrets")
@@ -695,6 +738,15 @@ local function Create()
     f.focusState = UI:Text(f.focus, "Small")
     f.focusState:SetPoint("RIGHT", 0, 0)
     f.focusState:SetJustifyH("RIGHT")
+    -- Shift 点击“现在做什么”的标题：把这一步发到聊天
+    f.focus:EnableMouse(true)
+    f.focus:SetScript("OnMouseUp", function(_, button)
+        if button == "LeftButton" and f.focus.row and IsModifiedClick and IsModifiedClick("CHATLINK") then
+            ns.InsertChat(StepChatText(f.focus.row))
+        elseif button == "RightButton" then
+            WindowMenu()
+        end
+    end)
     f.hint = UI:Text(f, "Body")
     f.hint:SetWidth(WIDTH - PAD * 2)
     f.hint:SetWordWrap(true)
@@ -705,6 +757,9 @@ local function Create()
     f.objectives = UI:Text(f, "Small")
     f.objectives:SetWidth(WIDTH - PAD * 2)
     f.objectives:SetWordWrap(true)
+    f.rewards = UI:Text(f, "Small")
+    f.rewards:SetWidth(WIDTH - PAD * 2)
+    f.rewards:SetWordWrap(true)
     f.spotButtons = {}
     f.manual = UI:Button(f, "", 120, 20)
     f.manual:SetScript("OnClick", function(self)
@@ -798,6 +853,7 @@ function Refresh()
     frame.focus:SetPoint("TOPLEFT", PAD, -y)
     frame.focus:Show()
     local spots = {}
+    frame.focus.row = row
     if row then
         SetMarker(frame.focus, MarkerState(result, row))
         frame.focusTitle:SetText(StepTitle(row))
@@ -806,6 +862,7 @@ function Refresh()
         y = PlaceText(frame.hint, StepHint(row), y)
         y = PlaceText(frame.needs, table.concat(MissingNeeds(row), "\n"), y)
         y = PlaceText(frame.objectives, table.concat(ObjectiveLines(row), "\n"), y)
+        y = PlaceText(frame.rewards, not collapsed and ns.RewardSummary(StepRewards(row)) or nil, y)
         if not collapsed then
             spots = Spots(row.step)
         end
@@ -818,6 +875,7 @@ function Refresh()
         y = PlaceText(frame.hint, chain.ending and L[chain.ending], y)
         frame.needs:Hide()
         frame.objectives:Hide()
+        frame.rewards:Hide()
     end
     for index, spot in ipairs(spots) do
         local button = SpotButton(index)
@@ -1233,22 +1291,53 @@ local function MarkerIcon(state)
         math.floor(color[1] * 255 + 0.5), math.floor(color[2] * 255 + 0.5), math.floor(color[3] * 255 + 0.5))
 end
 
--- 需要玩家自己勾选的步骤：行右侧的勾选按钮
-local function ManualButtons(chain, row)
+-- 需要玩家自己勾选的步骤：行右侧的勾选按钮；withChat 时另加“发到聊天”
+local function ManualButtons(chain, row, withChat)
     local step = row.step
-    if not step.manual then
-        return nil
+    local buttons = {}
+    if withChat then
+        tinsert(buttons, { label = L["Send to chat"], variant = "ghost", onClick = function()
+            ns.InsertChat(StepChatText(row))
+        end })
     end
-    return { { label = ManualDone(chain, step) and L["Mark as not done"] or L["Mark as done"],
-        variant = row.done and "default" or "primary",
-        onClick = function() ToggleManual(chain, step) end } }
+    if step.manual then
+        tinsert(buttons, { label = ManualDone(chain, step) and L["Mark as not done"] or L["Mark as done"],
+            variant = row.done and "default" or "primary",
+            onClick = function() ToggleManual(chain, step) end })
+    end
+    return #buttons > 0 and buttons or nil
+end
+
+-- 页面上的奖励：物品用可悬停的物品行，经验与金钱一行文字
+local function RenderRewards(stack, rewards, indent)
+    if not rewards then
+        return
+    end
+    local items, choices = ns.RewardItemIDs(rewards)
+    local extra = {}
+    if rewards.xp then
+        tinsert(extra, (L["%d XP"]):format(rewards.xp))
+    end
+    local money = ns.Money(rewards.money)
+    if money then
+        tinsert(extra, money)
+    end
+    stack:Text(ns.Theme:Color(L["Rewards"], "gold") .. (#extra > 0 and ("   " .. table.concat(extra, "  ")) or ""),
+        "Small", indent, 4)
+    if #items > 0 then
+        stack:Items(items, indent, 24)
+    end
+    if #choices > 0 then
+        stack:Text(L["Choose one of:"], "Small", indent, 4)
+        stack:Items(choices, indent, 24)
+    end
 end
 
 -- “现在做什么”里的一张步骤卡片
 local function RenderCurrentStep(stack, chain, result, row)
     local accent = (row.state == "active" or row.state == "ready") and "blue" or "gold"
     stack:BeginBox(accent)
-    stack:Row(StepTitle(row) .. "   " .. StateLabel(result, row), ManualButtons(chain, row), "Heading")
+    stack:Row(StepTitle(row) .. "   " .. StateLabel(result, row), ManualButtons(chain, row, true), "Heading")
     local hint = StepHint(row)
     if hint then
         stack:Text(hint, "Body", 0, 6)
@@ -1260,6 +1349,7 @@ local function RenderCurrentStep(stack, chain, result, row)
     if #objectives > 0 then
         stack:Text(table.concat(objectives, "\n"), "Small", 0, 6)
     end
+    RenderRewards(stack, StepRewards(row), 0)
     local spots = Spots(row.step)
     if #spots > 0 then
         stack:Spacer(2)
@@ -1365,6 +1455,11 @@ function RefreshPage()
                     if hint then
                         stack:Text(ns.Theme:Color(hint, "muted"), "Small", 24, 6)
                     end
+                end
+                local rewards = StepRewards(row)
+                if rewards and ((rewards.items and #rewards.items > 0) or (rewards.choices and #rewards.choices > 0)) then
+                    local line = ns.RewardSummary({ items = rewards.items, choices = rewards.choices })
+                    stack:Text((line:gsub("\n", "   ")), "Small", 24, 6)
                 end
             end
         end

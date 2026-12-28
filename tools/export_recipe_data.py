@@ -107,21 +107,35 @@ def acquisition_fields(entry: dict | None) -> dict:
 
 
 FAVOR_SIDES = {"alliance": "A", "horde": "H"}
+FORMULA_PREFIXES = ("Formula: ", "Recipe: ", "Plans: ", "Pattern: ", "Schematic: ")
+
+
+def strip_formula_prefix(name: str | None) -> str | None:
+    """图纸物品名去掉英文前缀（Formula: / Recipe: 等），用于物品 ID 没对上时按配方名兜底关联。"""
+    if not name:
+        return None
+    for prefix in FORMULA_PREFIXES:
+        if name.startswith(prefix):
+            return name[len(prefix):]
+    return None
 
 
 def favor_offers(data: dict | None) -> dict:
     """网站 merchants-favor.json 的“商人青睐”货物：{图纸物品 ID: {cost 商人青睐数量, standing 所需声望档（英文小写，空为不限）,
-    gold 另收的铜, side 只有一个阵营卖时 A / H, role 专业, skill 所需技能}}。"""
+    gold 另收的铜, side 只有一个阵营卖时 A / H, role 专业, skill 所需技能, name 物品英文名}}。"""
+    items = (data or {}).get("items") or {}
     offers = {}
     for offering in (data or {}).get("offerings") or []:
+        item_id = int(offering["id"])
         sides = [FAVOR_SIDES[side] for side in offering.get("sides") or [] if side in FAVOR_SIDES]
-        offers[int(offering["id"])] = {
+        offers[item_id] = {
             "cost": offering.get("favor"),
             "standing": offering.get("standing"),
             "gold": offering.get("gold"),
             "side": sides[0] if len(sides) == 1 else None,
             "role": offering.get("role"),
             "skill": offering.get("skill"),
+            "name": (items.get(str(item_id)) or {}).get("name"),
         }
     return offers
 
@@ -132,20 +146,37 @@ def build_recipes(profession: dict, acquisition: dict | None = None, cooldowns: 
     cooldowns（recipe-cooldowns.json）与 tools（recipe-tools.json）给了才带 cooldown / tools 字段。"""
     if profession["slug"] in GATHERING:
         return [], []
+    raw_recipes = profession.get("recipes") or []
+    direct_ids = {r.get("learnedFrom") for r in raw_recipes if r.get("learnedFrom")}
+    favor_by_name = {}
+    for item_id, offer in sorted((favor or {}).items()):
+        if offer.get("role") == profession["slug"] and item_id not in direct_ids:
+            recipe_name = strip_formula_prefix(offer.get("name"))
+            if recipe_name:
+                favor_by_name[recipe_name.lower()] = (item_id, offer)
     recipes = []
-    for recipe in sorted(profession.get("recipes") or [], key=lambda r: ((r.get("skill") or [999])[0], r["id"])):
+    for recipe in sorted(raw_recipes, key=lambda r: ((r.get("skill") or [999])[0], r["id"])):
         creates = recipe.get("creates") or []
+        learned_from = recipe.get("learnedFrom")
+        offer = favor.get(learned_from) if favor and learned_from in favor else None
+        if offer is None and recipe.get("name"):
+            matched = favor_by_name.get(recipe["name"].lower())
+            if matched:
+                learned_from, offer = matched
+        acq = acquisition_fields(acquisition.get(str(recipe["id"]))) if acquisition is not None else {}
+        if offer and acquisition is not None and acq.get("learn") is None and offer.get("skill") is not None:
+            acq["learn"] = offer["skill"]
         recipes.append({
             "id": recipe["id"],
             "skill": recipe.get("skill"),
             "makes": creates[0] if creates else None,
             "count": creates[1] if len(creates) > 1 and creates[1] != 1 else None,
             "reagents": [value for item, count in recipe.get("reagents") or [] for value in (item, count)],
-            "learnedFrom": recipe.get("learnedFrom"),
+            "learnedFrom": learned_from,
             "new": True if recipe.get("new") else None,
-            "favor": ({key: value for key, value in favor[recipe["learnedFrom"]].items() if key not in ("role", "skill")}
-                      if favor and recipe.get("learnedFrom") in favor else None),
-            **(acquisition_fields(acquisition.get(str(recipe["id"]))) if acquisition is not None else {}),
+            "favor": ({key: value for key, value in offer.items() if key not in ("role", "skill", "name")}
+                      if offer else None),
+            **acq,
             **({"cooldown": cooldowns.get(str(recipe["id"]))} if cooldowns is not None else {}),
             **({"tools": tools.get(str(recipe["id"]))} if tools is not None else {}),
         })
@@ -189,11 +220,13 @@ def handbook_routes(site: Path) -> dict:
 
 def build_formulas(slug: str, recipes: list, favor: dict) -> list | None:
     """商人青睐卖的图纸里，网站还没有对应配方的（只知道图纸物品）：[{item, favor, standing, skill, side}]。
-    工作台的配方页把它们列出来，名称向客户端读图纸物品。"""
+    工作台的配方页把它们列出来，名称向客户端读图纸物品；专业认证书（Certification）不是配方，不列。"""
     known = {recipe["learnedFrom"] for recipe in recipes if recipe.get("learnedFrom")}
     rows = [{"item": item, "favor": offer["cost"], "standing": offer["standing"], "skill": offer["skill"],
              "side": offer["side"]}
-            for item, offer in sorted(favor.items()) if offer["role"] == slug and item not in known]
+            for item, offer in sorted(favor.items())
+            if offer["role"] == slug and item not in known
+            and not (offer.get("name") or "").endswith(" Certification")]
     return rows or None
 
 

@@ -62,6 +62,27 @@ class RecipeGuideTest(unittest.TestCase):
                          [{"item": 901, "favor": 60, "standing": None, "skill": 300, "side": "H"}])
         self.assertIsNone(recipe_export.build_formulas("tailoring", recipes, favor))
 
+    def test_merchant_favor_matches_by_name_and_skips_certifications(self) -> None:
+        favor = recipe_export.favor_offers({
+            "offerings": [
+                {"id": 274398, "role": "enchanting", "favor": 240, "gold": None, "standing": "honored", "skill": 300,
+                 "sides": ["alliance", "horde"]},
+                {"id": 271624, "role": "enchanting", "favor": 1000, "gold": None, "standing": None, "skill": 300,
+                 "sides": ["alliance", "horde"]},
+            ],
+            "items": {
+                "274398": {"name": "Formula: Enchant Gloves - Superior Strength"},
+                "271624": {"name": "Enchanting Certification"},
+            },
+        })
+        recipes, _ = recipe_export.build_recipes({"slug": "enchanting", "recipes": [
+            {"id": 1248640, "name": "Enchant Gloves - Superior Strength", "skill": [300, 320, 340],
+             "reagents": [[20725, 2]], "learnedFrom": 249533}]}, {}, None, None, favor)
+        self.assertEqual(recipes[0]["learnedFrom"], 274398)
+        self.assertEqual(recipes[0]["learn"], 300)
+        self.assertEqual(recipes[0]["favor"], {"cost": 240, "standing": "honored", "gold": None, "side": None})
+        self.assertIsNone(recipe_export.build_formulas("enchanting", recipes, favor))
+
     def test_cooldowns_and_tools_are_added_when_given(self) -> None:
         recipes, _ = recipe_export.build_recipes({"slug": "alchemy", "recipes": [
             {"id": 7, "skill": [20, 25, 30], "reagents": []},

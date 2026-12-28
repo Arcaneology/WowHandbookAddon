@@ -1,7 +1,8 @@
 local ADDON_NAME, ns = ...
 
 -- 解谜助手的长任务链定义（手工维护的“步骤脚本”，不是 tools/ 生成的数据表）。
--- 内容与 wowhandbook.com 上这两条线的攻略一致；任务与物品 ID 按客户端 1.60.1 数据核对。
+-- 舒适的睡袋、黎明唤醒者，以及网站“跨图解谜与寻宝线索”里能逐步跟进的石刻钥匙、高岭越货案、染血的地图（只给部落），
+-- 内容与 wowhandbook.com 上这几篇攻略一致；任务与物品 ID 按客户端 1.60.1 数据核对。
 --
 -- 每条链：id、title（本地化键）、site（网站攻略 slug，复制链接用）、minLevel、reward（奖励物品 ID）、
 --   groups（阶段：id、title、parallel = 阶段内各步可按任意顺序做）、steps、ending（全部完成后的说明）。
@@ -237,4 +238,147 @@ ns.SecretChains = {
         },
         ending = "You reached the end of the known trail. Shen'dralar reputation is the open lead for Eluvi'tor.",
     },
+    {
+        id = "stoneKey",
+        title = "The Stone Key",
+        site = "stone-key-riddle-walkthrough",
+        reward = 281358,
+        groups = {
+            { id = "wall", title = "Thoradin's Wall" },
+            { id = "sewers", title = "Undercity sewers" },
+            { id = "riverglades", title = "Riverglades" },
+            { id = "leads", title = "Open leads", parallel = true },
+        },
+        steps = {
+            {
+                id = "page", group = "wall", title = "Read the Burnt Page at Thoradin's Wall", manual = true,
+                after = { "fragment" },
+                todo = "Inside the hidden chamber where the Cozy Sleeping Bag trail ends, read the Burnt Page in the barrel beside the Messenger Bag. You can also climb up from the Hillsbrad side.",
+                spots = {
+                    { 1417, 22.69, 24.17, "Burnt Page" },
+                    { 1424, 87.61, 47.91, "Thoradin's Wall climb" },
+                },
+            },
+            {
+                id = "fragment", group = "sewers", title = "Get the Keystone Fragment",
+                items = { { 281350, 1 } }, after = { "key" },
+                todo = "Take the back entrance into the Undercity sewers and click the knife beside the torn page. Alliance: expect guards on the way in.",
+                spots = { { 1458, 22.86, 36.19, "Torn page and knife" } },
+            },
+            {
+                id = "key", group = "riverglades", title = "Claim the Stone Key",
+                items = { { 281358, 1 } }, needs = { { item = 281350 } },
+                todo = "With the fragment in your bags, drop in from the upper jump-off point and open the small pack behind the sleeping Twilight Peon.",
+                spots = {
+                    { 2548, 26.72, 47.74, "Jump-off point" },
+                    { 2548, 26.56, 45.58, "Stone Key pack" },
+                },
+            },
+            {
+                id = "blasted", group = "leads", title = "Read the Dreadmaul Hold page", manual = true,
+                needs = { { item = 281358 } },
+                todo = "Carry the Stone Key into Dreadmaul Hold in the Blasted Lands and read the next Burnt Page. Its riddle has no confirmed answer yet.",
+                spots = { { 1419, 45.19, 16.47, "Burnt Page" } },
+            },
+            {
+                id = "stash", group = "leads", title = "Find the torch-lit stash in Un'Goro", manual = true,
+                needs = { { item = 280612 } },
+                todo = "Equip and light the Night Watchman's Torch, step into the cave and inspect the Hidden Stash, which only appears by torchlight.",
+                spots = {
+                    { 1449, 52.48, 51.10, "Cave entrance" },
+                    { 1449, 52.16, 49.64, "Hidden Stash" },
+                },
+            },
+            {
+                id = "brittle", group = "leads", title = "Brittle Key side puzzle (optional)", manual = true, optional = true,
+                todo = "Loot the Brittle Key from the Stonetalon stash and open the Traveler's Cache in Stranglethorn Vale within one hour. Line up fast travel first.",
+                spots = {
+                    { 1442, 40.71, 52.75, "Hidden Stash" },
+                    { 1434, 14.43, 27.15, "Traveler's Cache" },
+                },
+            },
+        },
+        ending = "You reached the end of the known trail. The Stone Key's lock is still unknown: keep the key in your bank.",
+    },
+    {
+        id = "highwayRobbery",
+        title = "Highway Robbery",
+        site = "highway-robbery-desolace-quest-chain",
+        minLevel = 30,
+        groups = {
+            { id = "desolace", title = "Desolace" },
+            { id = "bootyBay", title = "Booty Bay" },
+            { id = "arathi", title = "Arathi Highlands" },
+        },
+        steps = {
+            {
+                id = "robbery", group = "desolace", quest = 79229, after = { "lam" },
+                todo = "Click the Extinguished Campfire near the Kodo Graveyard in central Desolace.",
+                active = "Follow the trail north to Bibbly F'utzbuckle at Kormek's Hut.",
+                spots = {
+                    { 1443, 47.0, 54.0, "Extinguished Campfire" },
+                    { 1443, 62.3, 39.0, "Bibbly F'utzbuckle" },
+                },
+            },
+            {
+                id = "lam", group = "bootyBay", quest = 79235, after = { "cherry" },
+                todo = "Bibbly F'utzbuckle gives you this one.",
+                active = "Sail to Booty Bay and talk to Tokal in the inn.",
+                spots = { { 1434, 27.0, 77.2, "Tokal" } },
+            },
+            {
+                id = "cherry", group = "bootyBay", quest = 79236, after = { "honor" },
+                todo = "Tokal gives you this one.",
+                active = "Buy one Cherry Grog from Nixxrax Fillamug beside the inn and hand it to Tokal.",
+                spots = {
+                    { 1434, 27.1, 77.3, "Nixxrax Fillamug" },
+                    { 1434, 27.0, 77.2, "Tokal" },
+                },
+            },
+            {
+                id = "honor", group = "arathi", quest = 79242,
+                todo = "Tokal gives you this one.",
+                active = "Board the rowboat below Thandol Span on the Wetlands side, defeat Illari Duskfeather on the eastern shore and open her chest with her key.",
+                spots = {
+                    { 1417, 53.0, 91.0, "Rowboat" },
+                    { 1417, 93.8, 71.4, "Illari Duskfeather" },
+                },
+            },
+        },
+        ending = "Done! Pick your item level 45 reward from Illari's chest.",
+    },
 }
+
+-- 染血的地图只有部落能接，联盟角色不放这条
+local faction = UnitFactionGroup and ns.PlayerFaction() or nil
+if faction ~= "A" then
+    tinsert(ns.SecretChains, {
+        id = "bloodyMap",
+        title = "The Bloody Map",
+        site = "bloody-map-excavation-site-wetlands",
+        minLevel = 24,
+        reward = 271745,
+        groups = {
+            { id = "hammerfall", title = "Hammerfall" },
+            { id = "maw", title = "Excavation Site: Wetlands" },
+        },
+        steps = {
+            {
+                id = "rumors", group = "hammerfall", quest = 95663, after = { "maw" },
+                todo = "Talk to Zaruk in Hammerfall, Arathi Highlands.",
+                active = "Ride south into the Wetlands and find the Deathstalker Agent in the hills above the Dragonmaw camp.",
+                spots = {
+                    { 1417, 74.54, 35.64, "Zaruk" },
+                    { 1437, 51.4, 59.2, "Deathstalker Agent" },
+                },
+            },
+            {
+                id = "maw", group = "maw", quest = 95682,
+                todo = "The Deathstalker Agent gives you this one.",
+                active = "Bring a group into Excavation Site: Wetlands. The Dragonmaw Dispatch drops from Dragonmaw Thaumaturgists in the Lost Dig Site. Turn in to the Deathstalker Agent outside.",
+                spots = { { 1437, 51.4, 59.2, "Deathstalker Agent" } },
+            },
+        },
+        ending = "Done! The Bloody Map is yours. Where its X leads is still unknown: keep it in your bank.",
+    })
+end
