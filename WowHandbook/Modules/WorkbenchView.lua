@@ -762,6 +762,9 @@ local function RouteSection(t, step, index, byRecipe, closed)
         local last = ns.LevelingPlan.Chance(recipe, step.to - 1)
         t:Detail(Color((L["Skill-up chance %d%% to %d%%, about %s crafts for %d points"]):format(
             floor(first * 100 + 0.5), floor(last * 100 + 0.5), Count(step.crafts), step.to - step.from), "muted"))
+        if step.ahead then
+            t:Detail(Color(L["Make the whole batch now while it gives skill: the steps after it use it"], "muted"))
+        end
     end
     if step.commission then
         t:Detail(Color(L["Enchant other players' gear with their materials: no cost to you"], "green"))
@@ -785,6 +788,9 @@ local function LearnSection(t, recipe, side)
     end
     if recipe.learn then
         t:Detail((L["Needs skill %d to learn"]):format(recipe.learn))
+    end
+    if R.SpecName(recipe) then
+        t:Detail((L["Needs the %s specialization"]):format(R.SpecName(recipe)))
     end
     if recipe.auto then
         t:Detail(L["Comes with the rank"])
@@ -947,12 +953,12 @@ local function TrainerSpotText(trainer)
     return ("%s  %s"):format(map, Color(L["spot not recorded yet"], "muted"))
 end
 
--- 这位训练师教的配方里你还没学的：不是随档位自带、也不是图纸学的；有等级的训练师只算他那一档以内的
+-- 这位训练师教的配方里你还没学的：不是随档位自带、不是图纸学的，也不是专精导师才教的；有等级的训练师只算他那一档以内的
 local function TrainerRecipes(profession, trainer)
     local cap = trainer.rank and RANK_CAP[trainer.rank]
     local rows = {}
     for _, recipe in ipairs(profession.recipes or {}) do
-        if not recipe.auto and not recipe.learnedFrom and not KnownRecipe(recipe)
+        if not recipe.auto and not recipe.learnedFrom and not recipe.spec and not KnownRecipe(recipe)
             and (not cap or (recipe.learn or 1) <= cap) then
             tinsert(rows, recipe)
         end
@@ -1284,6 +1290,9 @@ local function StepEntry(id, step, index)
         tags = Color(step.forced and L["Tool"] or L["Stock up"], "gold") .. "  x" .. Count(step.crafts)
     else
         tags = ("%d-%d  x%s"):format(step.from, step.to, Count(step.crafts))
+    end
+    if step.ahead and not step.stock then
+        tags = Color(L["For the steps after"], "gold") .. "  " .. tags
     end
     if step.commission then
         tags = Color(L["Customer's materials"], "green") .. "  " .. tags

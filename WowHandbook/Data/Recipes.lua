@@ -211,7 +211,7 @@ ns.Data.recipes = {
                 makes = 247239,
                 reagents = { 3371, 1, 2450, 1, 730, 1 },
                 new = true,
-                learn = 85,
+                learn = 55,
             },
             {
                 id = 1251742,
@@ -276,6 +276,7 @@ ns.Data.recipes = {
                 reagents = { 2449, 2, 785, 2, 3371, 1 },
                 learnedFrom = 2556,
                 new = true,
+                learn = 100,
             },
             {
                 id = 1250780,
@@ -358,11 +359,11 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "vendor" },
                 buy = {
-                    A = 720,
-                    H = 720,
+                    A = 842,
+                    H = 842,
                 },
                 spot = {
-                    A = { 1431, 81.4, 19.8 },
+                    A = { 1432, 82.4, 63.2 },
                     H = { 1431, 81.4, 19.8 },
                 },
             },
@@ -379,7 +380,7 @@ ns.Data.recipes = {
                 makes = 249430,
                 reagents = { 249424, 2, 3372, 1 },
                 new = true,
-                learn = 130,
+                learn = 120,
             },
             {
                 id = 3172,
@@ -396,7 +397,7 @@ ns.Data.recipes = {
                 makes = 247240,
                 reagents = { 3372, 1, 2453, 1, 730, 1 },
                 new = true,
-                learn = 135,
+                learn = 110,
             },
             {
                 id = 1251743,
@@ -516,6 +517,7 @@ ns.Data.recipes = {
                 learnedFrom = 250370,
                 new = true,
                 learn = 150,
+                via = { "drop" },
             },
             {
                 id = 1250798,
@@ -525,6 +527,7 @@ ns.Data.recipes = {
                 learnedFrom = 250385,
                 new = true,
                 learn = 150,
+                via = { "drop" },
             },
             {
                 id = 7256,
@@ -535,8 +538,8 @@ ns.Data.recipes = {
                 learn = 135,
                 via = { "vendor" },
                 buy = {
-                    H = 900,
-                    A = 947,
+                    H = 952,
+                    A = 952,
                 },
                 spot = {
                     H = { 1424, 62.2, 19 },
@@ -563,7 +566,7 @@ ns.Data.recipes = {
                 id = 1250796,
                 skill = { 170, 172, 175 },
                 makes = 250347,
-                reagents = { 8836, 3, 8831, 2, 8925, 1 },
+                reagents = { 8836, 2, 8831, 2, 8925, 1 },
                 learnedFrom = 250383,
                 new = true,
                 favor = {
@@ -591,12 +594,12 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    H = 1800,
-                    A = 1800,
+                    H = 1894,
+                    A = 1894,
                 },
                 spot = {
-                    H = { 1454, 56.2, 34.2 },
-                    A = { 1443, 60.2, 38.2 },
+                    H = { 1454, 56, 33.4 },
+                    A = { 1457, 55.4, 23.2 },
                 },
             },
             {
@@ -605,7 +608,7 @@ ns.Data.recipes = {
                 makes = 247241,
                 reagents = { 3372, 1, 3356, 1, 730, 1 },
                 new = true,
-                learn = 175,
+                learn = 155,
             },
             {
                 id = 3452,
@@ -618,7 +621,7 @@ ns.Data.recipes = {
                 id = 1250790,
                 skill = { 180, 182, 185 },
                 makes = 250341,
-                reagents = { 8839, 3, 8836, 2, 8925, 1 },
+                reagents = { 8839, 2, 8836, 1, 8925, 1 },
                 learnedFrom = 250377,
                 new = true,
                 favor = {
@@ -654,12 +657,12 @@ ns.Data.recipes = {
                 learn = 165,
                 via = { "vendor" },
                 buy = {
-                    A = 1500,
-                    H = 1500,
+                    A = 1578,
+                    H = 1578,
                 },
                 spot = {
-                    A = { 1443, 60.2, 38.2 },
-                    H = { 1441, 45, 50.4 },
+                    A = { 1431, 18, 54.4 },
+                    H = { 1431, 18, 54.4 },
                 },
             },
             {
@@ -669,7 +672,6 @@ ns.Data.recipes = {
                 reagents = { 6370, 1, 3357, 1, 3372, 1 },
                 learnedFrom = 288206,
                 learn = 180,
-                nip = true,
             },
             {
                 id = 1251732,
@@ -699,8 +701,8 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 1900,
-                    A = 1800,
+                    H = 2117,
+                    A = 2117,
                 },
                 spot = {
                     H = { 1454, 46, 46 },
@@ -734,12 +736,13 @@ ns.Data.recipes = {
                 learnedFrom = 250363,
                 new = true,
                 learn = 195,
+                via = { "drop" },
             },
             {
                 id = 1250782,
                 skill = { 200, 202, 205 },
                 makes = 250333,
-                reagents = { 8836, 3, 8831, 1, 8925, 1 },
+                reagents = { 8836, 2, 8831, 1, 8925, 1 },
                 learnedFrom = 250369,
                 new = true,
                 favor = {
@@ -758,12 +761,12 @@ ns.Data.recipes = {
                 learn = 190,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
-                    H = 2000,
+                    A = 2105,
+                    H = 2105,
                 },
                 spot = {
                     A = { 1417, 46.4, 47 },
-                    H = { 1417, 46.4, 47 },
+                    H = { 1434, 28, 78 },
                 },
             },
             {
@@ -780,12 +783,13 @@ ns.Data.recipes = {
                 reagents = { 3818, 3, 3358, 1, 3372, 1 },
                 learnedFrom = 250362,
                 new = true,
+                learn = 205,
             },
             {
                 id = 1250784,
                 skill = { 205, 207, 210 },
                 makes = 250335,
-                reagents = { 8838, 4, 8925, 1 },
+                reagents = { 8838, 3, 8925, 1 },
                 learnedFrom = 250371,
                 new = true,
                 favor = {
@@ -804,12 +808,12 @@ ns.Data.recipes = {
                 learn = 165,
                 via = { "vendor" },
                 buy = {
-                    A = 1500,
-                    H = 1500,
+                    A = 1578,
+                    H = 1578,
                 },
                 spot = {
                     A = { 1424, 50.8, 57 },
-                    H = { 1424, 50.8, 57 },
+                    H = { 1442, 47.4, 61.8 },
                 },
             },
             {
@@ -821,8 +825,8 @@ ns.Data.recipes = {
                 learn = 190,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
-                    H = 2000,
+                    A = 2105,
+                    H = 2105,
                 },
                 spot = {
                     A = { 1434, 28, 78 },
@@ -865,11 +869,9 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 2631,
-                    H = 2631,
                 },
                 spot = {
                     A = { 1416, 38.4, 38.8 },
-                    H = { 1416, 38.4, 38.8 },
                 },
             },
             {
@@ -898,7 +900,7 @@ ns.Data.recipes = {
                 skill = { 225, 245, 265 },
                 makes = 9030,
                 reagents = { 7067, 1, 3821, 1, 8925, 1 },
-                learn = 210,
+                learn = 225,
             },
             {
                 id = 11453,
@@ -949,7 +951,7 @@ ns.Data.recipes = {
                 makes = 247242,
                 reagents = { 8925, 1, 8838, 1, 730, 1 },
                 new = true,
-                learn = 230,
+                learn = 215,
             },
             {
                 id = 1249632,
@@ -957,7 +959,7 @@ ns.Data.recipes = {
                 makes = 249431,
                 reagents = { 249274, 2, 8925, 1 },
                 new = true,
-                learn = 230,
+                learn = 215,
             },
             {
                 id = 1251745,
@@ -967,6 +969,7 @@ ns.Data.recipes = {
                 learnedFrom = 250992,
                 new = true,
                 learn = 230,
+                via = { "drop" },
             },
             {
                 id = 11459,
@@ -1015,8 +1018,8 @@ ns.Data.recipes = {
                 learn = 225,
                 via = { "vendor" },
                 buy = {
-                    A = 8000,
-                    H = 8000,
+                    A = 8421,
+                    H = 8421,
                 },
                 spot = {
                     A = { 1446, 50.8, 27 },
@@ -1035,6 +1038,7 @@ ns.Data.recipes = {
                 learnedFrom = 250980,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 11460,
@@ -1058,6 +1062,7 @@ ns.Data.recipes = {
                 learnedFrom = 250986,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 11461,
@@ -1133,7 +1138,7 @@ ns.Data.recipes = {
                 id = 1250778,
                 skill = { 255, 257, 260 },
                 makes = 250329,
-                reagents = { 13464, 2, 8838, 4, 8925, 1 },
+                reagents = { 13464, 2, 8838, 2, 8925, 1 },
                 learnedFrom = 250365,
                 new = true,
                 favor = {
@@ -1162,11 +1167,11 @@ ns.Data.recipes = {
                 learn = 245,
                 via = { "vendor" },
                 buy = {
-                    A = 9000,
-                    H = 9000,
+                    A = 9473,
+                    H = 9473,
                 },
                 spot = {
-                    A = { 1444, 76, 43.4 },
+                    A = { 1444, 32.4, 44 },
                     H = { 1444, 76, 43.4 },
                 },
             },
@@ -1174,22 +1179,31 @@ ns.Data.recipes = {
                 id = 1244421,
                 skill = { 260, 265, 270 },
                 makes = 246948,
-                reagents = { 3819, 4, 8846, 2, 3372, 1 },
+                reagents = { 3819, 4, 8846, 1, 3372, 1 },
                 learnedFrom = 236754,
                 new = true,
                 learn = 250,
+                via = { "vendor" },
+                buy = {
+                    A = 9000,
+                    H = 9000,
+                },
+                spot = {
+                    A = { 1448, 65.2, 2.6 },
+                    H = { 1448, 65.2, 2.6 },
+                },
             },
             {
                 id = 11476,
                 skill = { 265, 285, 305 },
                 makes = 9264,
-                reagents = { 8845, 3, 8925, 1 },
+                reagents = { 8845, 2, 8925, 1 },
                 learnedFrom = 9301,
                 learn = 250,
                 via = { "vendor" },
                 buy = {
                     A = 10526,
-                    H = 10000,
+                    H = 10526,
                 },
                 spot = {
                     A = { 1453, 55.6, 85.4 },
@@ -1205,12 +1219,12 @@ ns.Data.recipes = {
                 learn = 250,
                 via = { "vendor" },
                 buy = {
-                    H = 10000,
+                    H = 10526,
                     A = 10526,
                 },
                 spot = {
                     H = { 1435, 45.4, 57 },
-                    A = { 1419, 66.8, 18.2 },
+                    A = { 1419, 66.8, 18.4 },
                 },
             },
             {
@@ -1233,7 +1247,7 @@ ns.Data.recipes = {
                 id = 17552,
                 skill = { 270, 290, 310 },
                 makes = 13442,
-                reagents = { 8846, 3, 8925, 1 },
+                reagents = { 8846, 2, 8925, 1 },
                 learnedFrom = 13476,
                 learn = 255,
                 via = { "drop" },
@@ -1286,7 +1300,7 @@ ns.Data.recipes = {
                 id = 17553,
                 skill = { 275, 295, 315 },
                 makes = 13443,
-                reagents = { 8838, 2, 8839, 2, 8925, 1 },
+                reagents = { 8838, 1, 8839, 1, 8925, 1 },
                 learnedFrom = 13477,
                 learn = 260,
                 via = { "vendor" },
@@ -1308,8 +1322,8 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 15000,
-                    H = 15000,
+                    A = 16875,
+                    H = 16875,
                 },
                 spot = {
                     A = { 1420, 83.2, 68.2 },
@@ -1350,8 +1364,8 @@ ns.Data.recipes = {
                     H = 15000,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
                 cooldown = 82800,
                 tools = {
@@ -1439,6 +1453,7 @@ ns.Data.recipes = {
                 learnedFrom = 284871,
                 new = true,
                 learn = 275,
+                via = { "drop" },
                 cooldown = 169200,
                 tools = {
                     { 9149, 13503 },
@@ -1453,11 +1468,11 @@ ns.Data.recipes = {
                 learn = 265,
                 via = { "vendor" },
                 buy = {
-                    H = 13000,
+                    H = 13684,
                     A = 13684,
                 },
                 spot = {
-                    H = { 1454, 56.2, 34.2 },
+                    H = { 1454, 56, 33.4 },
                     A = { 1455, 66.4, 54.4 },
                 },
             },
@@ -1465,7 +1480,7 @@ ns.Data.recipes = {
                 id = 1250777,
                 skill = { 280, 282, 285 },
                 makes = 250328,
-                reagents = { 13463, 3, 8846, 2, 8925, 1 },
+                reagents = { 13463, 3, 8846, 1, 8925, 1 },
                 learnedFrom = 250364,
                 new = true,
                 favor = {
@@ -1479,7 +1494,7 @@ ns.Data.recipes = {
                 id = 1250787,
                 skill = { 280, 282, 285 },
                 makes = 250338,
-                reagents = { 13463, 4, 13464, 2, 18256, 1 },
+                reagents = { 13463, 3, 13464, 2, 8925, 1 },
                 learnedFrom = 250374,
                 new = true,
                 favor = {
@@ -1493,7 +1508,7 @@ ns.Data.recipes = {
                 id = 1250797,
                 skill = { 280, 282, 285 },
                 makes = 250348,
-                reagents = { 13463, 3, 8846, 1, 8925, 1 },
+                reagents = { 13463, 2, 8846, 1, 8925, 1 },
                 learnedFrom = 250384,
                 new = true,
                 favor = {
@@ -1507,7 +1522,7 @@ ns.Data.recipes = {
                 id = 1250799,
                 skill = { 280, 282, 285 },
                 makes = 250350,
-                reagents = { 8846, 3, 8845, 1, 8925, 1 },
+                reagents = { 8846, 2, 8845, 1, 8925, 1 },
                 learnedFrom = 250386,
                 new = true,
                 favor = {
@@ -1544,7 +1559,7 @@ ns.Data.recipes = {
                 id = 1250786,
                 skill = { 285, 287, 290 },
                 makes = 250337,
-                reagents = { 13463, 4, 13465, 2, 18256, 1 },
+                reagents = { 13463, 3, 13465, 2, 8925, 1 },
                 learnedFrom = 250373,
                 new = true,
                 favor = {
@@ -1558,7 +1573,7 @@ ns.Data.recipes = {
                 id = 1251747,
                 skill = { 285, 287, 290 },
                 makes = 250949,
-                reagents = { 13463, 3, 8838, 1, 18256, 1 },
+                reagents = { 13463, 2, 8838, 1, 8925, 1 },
                 learnedFrom = 250993,
                 new = true,
                 favor = {
@@ -1590,6 +1605,15 @@ ns.Data.recipes = {
                 learnedFrom = 250999,
                 new = true,
                 learn = 280,
+                via = { "vendor" },
+                buy = {
+                    A = 9529,
+                    H = 9529,
+                },
+                spot = {
+                    A = { 1453, 55.6, 85.4 },
+                    H = { 1458, 51.4, 74.4 },
+                },
             },
             {
                 id = 17557,
@@ -1598,7 +1622,7 @@ ns.Data.recipes = {
                 reagents = { 8846, 2, 13466, 2, 8925, 1 },
                 learnedFrom = 13481,
                 learn = 275,
-                via = { "quest" },
+                via = { "drop", "quest" },
             },
             {
                 id = 24365,
@@ -1635,10 +1659,19 @@ ns.Data.recipes = {
                 },
             },
             {
+                id = 1231583,
+                skill = { 290, 310, 330 },
+                makes = 241650,
+                reagents = { 8925, 1, 13466, 1, 730, 1 },
+                learnedFrom = 241651,
+                new = true,
+                learn = 250,
+            },
+            {
                 id = 1250785,
                 skill = { 290, 292, 295 },
                 makes = 250336,
-                reagents = { 13464, 3, 13463, 2, 8925, 1 },
+                reagents = { 13464, 3, 13463, 1, 8925, 1 },
                 learnedFrom = 250372,
                 new = true,
                 favor = {
@@ -1652,7 +1685,7 @@ ns.Data.recipes = {
                 id = 1250792,
                 skill = { 290, 292, 295 },
                 makes = 250343,
-                reagents = { 13464, 4, 8838, 2, 8925, 1 },
+                reagents = { 13464, 3, 8838, 1, 8925, 1 },
                 learnedFrom = 250379,
                 new = true,
                 favor = {
@@ -1666,7 +1699,7 @@ ns.Data.recipes = {
                 id = 1251734,
                 skill = { 290, 292, 295 },
                 makes = 250937,
-                reagents = { 13463, 2, 13465, 1, 18256, 1 },
+                reagents = { 13463, 2, 13465, 1, 8925, 1 },
                 learnedFrom = 250981,
                 new = true,
                 favor = {
@@ -1698,7 +1731,7 @@ ns.Data.recipes = {
                 id = 1251740,
                 skill = { 295, 297, 300 },
                 makes = 250943,
-                reagents = { 13466, 3, 8839, 2, 18256, 1 },
+                reagents = { 13466, 2, 8839, 2, 8925, 1 },
                 learnedFrom = 250987,
                 new = true,
                 favor = {
@@ -1721,7 +1754,7 @@ ns.Data.recipes = {
                 id = 17573,
                 skill = { 300, 320, 340 },
                 makes = 13454,
-                reagents = { 13463, 3, 13465, 1, 8925, 1 },
+                reagents = { 13463, 2, 13465, 1, 8925, 1 },
                 learnedFrom = 13493,
                 learn = 285,
                 via = { "drop" },
@@ -1751,6 +1784,7 @@ ns.Data.recipes = {
                 learnedFrom = 273112,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 25146,
@@ -1823,7 +1857,6 @@ ns.Data.recipes = {
                 learnedFrom = 13500,
                 learn = 290,
                 nip = true,
-                via = { "drop" },
             },
             {
                 id = 24368,
@@ -1846,7 +1879,7 @@ ns.Data.recipes = {
                 id = 1250800,
                 skill = { 305, 307, 310 },
                 makes = 250351,
-                reagents = { 8846, 3, 8839, 1, 8925, 1 },
+                reagents = { 8846, 2, 8839, 1, 8925, 1 },
                 learnedFrom = 250387,
                 new = true,
                 favor = {
@@ -1860,7 +1893,7 @@ ns.Data.recipes = {
                 id = 17580,
                 skill = { 310, 330, 350 },
                 makes = 13444,
-                reagents = { 13463, 3, 13467, 2, 8925, 1 },
+                reagents = { 13463, 2, 13467, 1, 8925, 1 },
                 learnedFrom = 13501,
                 learn = 295,
                 via = { "drop", "vendor" },
@@ -1913,7 +1946,7 @@ ns.Data.recipes = {
                 reagents = { 13423, 30, 13465, 10, 13468, 1, 8925, 1 },
                 learnedFrom = 13518,
                 learn = 300,
-                via = { "drop", "vendor" },
+                via = { "drop" },
                 tools = {
                     { 9149, 13503 },
                 },
@@ -1922,37 +1955,37 @@ ns.Data.recipes = {
                 id = 17635,
                 skill = { 315, 322, 330 },
                 makes = 13510,
-                reagents = { 8846, 30, 13423, 10, 13468, 1, 8925, 1 },
+                reagents = { 8846, 20, 13423, 6, 13468, 1, 8925, 1 },
                 learnedFrom = 13519,
                 learn = 300,
-                via = { "drop", "vendor" },
+                via = { "drop" },
             },
             {
                 id = 17636,
                 skill = { 315, 322, 330 },
                 makes = 13511,
-                reagents = { 13463, 30, 13467, 10, 13468, 1, 8925, 1 },
+                reagents = { 13463, 20, 13467, 6, 13468, 1, 8925, 1 },
                 learnedFrom = 13520,
                 learn = 300,
-                via = { "drop", "vendor" },
+                via = { "drop" },
             },
             {
                 id = 17637,
                 skill = { 315, 322, 330 },
                 makes = 13512,
-                reagents = { 13463, 30, 13465, 10, 13468, 1, 8925, 1 },
+                reagents = { 13463, 20, 13465, 6, 13468, 1, 8925, 1 },
                 learnedFrom = 13521,
                 learn = 300,
-                via = { "drop", "vendor" },
+                via = { "drop" },
             },
             {
                 id = 17638,
                 skill = { 315, 322, 330 },
                 makes = 13513,
-                reagents = { 13467, 30, 13465, 10, 13468, 1, 8925, 1 },
+                reagents = { 13467, 20, 13465, 6, 13468, 1, 8925, 1 },
                 learnedFrom = 13522,
                 learn = 300,
-                via = { "drop", "vendor" },
+                via = { "drop" },
             },
             {
                 id = 22430,
@@ -1972,6 +2005,15 @@ ns.Data.recipes = {
                 makes = 19931,
                 count = 3,
                 reagents = { 12938, 1, 19943, 1, 12804, 6, 13468, 1 },
+                learn = 315,
+            },
+            {
+                id = 1277779,
+                skill = { 315, 315, 315 },
+                makes = 266144,
+                reagents = { 266138, 1, 13468, 12, 13463, 32 },
+                learnedFrom = 266132,
+                new = true,
                 learn = 300,
             },
             {
@@ -2298,8 +2340,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2319,8 +2361,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2340,8 +2382,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2361,8 +2403,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2402,8 +2444,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2423,8 +2465,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2444,8 +2486,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2465,8 +2507,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2529,8 +2571,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -2547,8 +2589,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2568,8 +2610,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2589,8 +2631,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -2731,6 +2773,7 @@ ns.Data.recipes = {
                 learnedFrom = 251340,
                 new = true,
                 learn = 80,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2756,6 +2799,7 @@ ns.Data.recipes = {
                 learnedFrom = 251342,
                 new = true,
                 learn = 80,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2768,6 +2812,7 @@ ns.Data.recipes = {
                 learnedFrom = 251343,
                 new = true,
                 learn = 80,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2780,6 +2825,7 @@ ns.Data.recipes = {
                 learnedFrom = 251344,
                 new = true,
                 learn = 80,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2925,6 +2971,7 @@ ns.Data.recipes = {
                 learnedFrom = 251345,
                 new = true,
                 learn = 95,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2937,6 +2984,7 @@ ns.Data.recipes = {
                 learnedFrom = 251346,
                 new = true,
                 learn = 95,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2949,6 +2997,7 @@ ns.Data.recipes = {
                 learnedFrom = 251347,
                 new = true,
                 learn = 95,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2961,6 +3010,7 @@ ns.Data.recipes = {
                 learnedFrom = 251348,
                 new = true,
                 learn = 95,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -2973,6 +3023,7 @@ ns.Data.recipes = {
                 learnedFrom = 251349,
                 new = true,
                 learn = 95,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3008,7 +3059,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 80,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3024,7 +3075,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 80,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3040,7 +3091,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 80,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3056,7 +3107,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 80,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3072,7 +3123,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 80,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3317,7 +3368,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 95,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3333,7 +3384,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 95,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3349,7 +3400,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 95,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3365,7 +3416,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 95,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3381,7 +3432,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 95,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3454,7 +3505,7 @@ ns.Data.recipes = {
                 learnedFrom = 251350,
                 new = true,
                 learn = 125,
-                nip = true,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3467,7 +3518,7 @@ ns.Data.recipes = {
                 learnedFrom = 251351,
                 new = true,
                 learn = 125,
-                nip = true,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3480,7 +3531,7 @@ ns.Data.recipes = {
                 learnedFrom = 251352,
                 new = true,
                 learn = 125,
-                nip = true,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3493,7 +3544,7 @@ ns.Data.recipes = {
                 learnedFrom = 251353,
                 new = true,
                 learn = 125,
-                nip = true,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3506,7 +3557,7 @@ ns.Data.recipes = {
                 learnedFrom = 251354,
                 new = true,
                 learn = 125,
-                nip = true,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3784,12 +3835,12 @@ ns.Data.recipes = {
                 learn = 130,
                 via = { "vendor" },
                 buy = {
-                    A = 3000,
-                    H = 3000,
+                    A = 3157,
+                    H = 3157,
                 },
                 spot = {
                     A = { 1417, 46, 47.4 },
-                    H = { 1417, 46, 47.4 },
+                    H = { 1443, 55.6, 56.4 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -3800,7 +3851,7 @@ ns.Data.recipes = {
                 skill = { 155, 167, 180 },
                 makes = 3842,
                 reagents = { 3575, 8, 3486, 1, 2605, 1 },
-                learn = 155,
+                learn = 130,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3822,7 +3873,7 @@ ns.Data.recipes = {
                 skill = { 155, 170, 185 },
                 makes = 7956,
                 reagents = { 2841, 8, 3466, 1, 2319, 1 },
-                learn = 125,
+                learn = 100,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3863,7 +3914,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3879,7 +3930,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3895,7 +3946,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3911,7 +3962,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -3927,7 +3978,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4015,10 +4066,10 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 3000,
-                    H = 3000,
+                    H = 3157,
                 },
                 spot = {
-                    A = { 1434, 27.4, 77.4 },
+                    A = { 1453, 63.4, 37.7 },
                     H = { 1434, 27.4, 77.4 },
                 },
                 tools = {
@@ -4066,7 +4117,7 @@ ns.Data.recipes = {
                 skill = { 165, 177, 190 },
                 makes = 3835,
                 reagents = { 3575, 6, 2605, 1 },
-                learn = 165,
+                learn = 140,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4100,7 +4151,7 @@ ns.Data.recipes = {
                 skill = { 170, 182, 195 },
                 makes = 3836,
                 reagents = { 3575, 12, 3864, 1, 2605, 1 },
-                learn = 170,
+                learn = 145,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4236,7 +4287,7 @@ ns.Data.recipes = {
                 skill = { 180, 192, 205 },
                 makes = 3844,
                 reagents = { 3575, 20, 3486, 4, 1529, 2, 1206, 2, 4255, 1 },
-                learn = 180,
+                learn = 155,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4268,7 +4319,7 @@ ns.Data.recipes = {
                 skill = { 180, 192, 205 },
                 makes = 12259,
                 reagents = { 3859, 10, 3466, 2, 1206, 1, 7067, 1, 4234, 1 },
-                learn = 180,
+                learn = 155,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4282,11 +4333,11 @@ ns.Data.recipes = {
                 learn = 160,
                 via = { "vendor" },
                 buy = {
-                    H = 4400,
-                    A = 4400,
+                    H = 4631,
+                    A = 4631,
                 },
                 spot = {
-                    H = { 1434, 35.6, 10.6 },
+                    H = { 1434, 32.2, 28 },
                     A = { 1434, 35.6, 10.6 },
                 },
                 tools = {
@@ -4310,7 +4361,7 @@ ns.Data.recipes = {
                 skill = { 185, 197, 210 },
                 makes = 6040,
                 reagents = { 3859, 5, 3486, 2 },
-                learn = 185,
+                learn = 160,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4335,6 +4386,7 @@ ns.Data.recipes = {
                 learnedFrom = 251387,
                 new = true,
                 learn = 160,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4347,6 +4399,7 @@ ns.Data.recipes = {
                 learnedFrom = 251457,
                 new = true,
                 learn = 160,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4361,9 +4414,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
                 tools = {
@@ -4380,9 +4435,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
                 tools = {
@@ -4399,10 +4456,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -4418,10 +4475,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -4491,6 +4548,7 @@ ns.Data.recipes = {
                 learnedFrom = 251388,
                 new = true,
                 learn = 165,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4574,7 +4632,7 @@ ns.Data.recipes = {
                 skill = { 200, 212, 225 },
                 makes = 7963,
                 reagents = { 3859, 16, 3486, 3 },
-                learn = 200,
+                learn = 175,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4584,7 +4642,7 @@ ns.Data.recipes = {
                 skill = { 200, 210, 220 },
                 makes = 7918,
                 reagents = { 3860, 8, 4234, 6 },
-                learn = 205,
+                learn = 180,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4594,7 +4652,7 @@ ns.Data.recipes = {
                 skill = { 200, 210, 220 },
                 makes = 7919,
                 reagents = { 3860, 6, 4338, 4 },
-                learn = 205,
+                learn = 180,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4643,6 +4701,7 @@ ns.Data.recipes = {
                 learnedFrom = 251391,
                 new = true,
                 learn = 175,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4740,6 +4799,7 @@ ns.Data.recipes = {
                 learnedFrom = 251459,
                 new = true,
                 learn = 180,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4759,7 +4819,7 @@ ns.Data.recipes = {
                 skill = { 205, 215, 225 },
                 makes = 7920,
                 reagents = { 3860, 12 },
-                learn = 205,
+                learn = 185,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4784,6 +4844,7 @@ ns.Data.recipes = {
                 learnedFrom = 251398,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4796,6 +4857,7 @@ ns.Data.recipes = {
                 learnedFrom = 251399,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4808,6 +4870,7 @@ ns.Data.recipes = {
                 learnedFrom = 251400,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4820,6 +4883,7 @@ ns.Data.recipes = {
                 learnedFrom = 251401,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4832,6 +4896,7 @@ ns.Data.recipes = {
                 learnedFrom = 251402,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4841,7 +4906,7 @@ ns.Data.recipes = {
                 skill = { 210, 220, 230 },
                 makes = 7922,
                 reagents = { 3859, 14, 7966, 1 },
-                learn = 215,
+                learn = 190,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4856,7 +4921,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 6000,
-                    H = 5684,
+                    H = 6000,
                 },
                 spot = {
                     A = { 1425, 13.4, 44 },
@@ -4883,7 +4948,7 @@ ns.Data.recipes = {
                 skill = { 210, 222, 235 },
                 makes = 7941,
                 reagents = { 3860, 12, 3864, 2, 7966, 1, 4234, 4 },
-                learn = 210,
+                learn = 185,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4898,10 +4963,12 @@ ns.Data.recipes = {
                 learn = 190,
                 via = { "vendor" },
                 buy = {
-                    A = 7500,
+                    A = 7894,
+                    H = 7894,
                 },
                 spot = {
                     A = { 2548, 64.2, 84 },
+                    H = { 2548, 64.2, 84 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -4951,6 +5018,7 @@ ns.Data.recipes = {
                 learnedFrom = 251392,
                 new = true,
                 learn = 195,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4963,6 +5031,7 @@ ns.Data.recipes = {
                 learnedFrom = 251393,
                 new = true,
                 learn = 195,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -4988,6 +5057,7 @@ ns.Data.recipes = {
                 learnedFrom = 251462,
                 new = true,
                 learn = 195,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5009,7 +5079,7 @@ ns.Data.recipes = {
                 skill = { 220, 230, 240 },
                 makes = 7938,
                 reagents = { 3860, 10, 6037, 8, 7909, 3, 3864, 3, 5966, 1, 7966, 2 },
-                learn = 225,
+                learn = 200,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5046,7 +5116,13 @@ ns.Data.recipes = {
                 reagents = { 3860, 12, 7067, 1 },
                 learnedFrom = 7994,
                 learn = 205,
-                via = { "quest" },
+                via = { "quest", "vendor" },
+                buy = {
+                    H = 529,
+                },
+                spot = {
+                    H = { 1454, 82.4, 23.4 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5056,7 +5132,7 @@ ns.Data.recipes = {
                 skill = { 225, 235, 245 },
                 makes = 7930,
                 reagents = { 3860, 16 },
-                learn = 230,
+                learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5066,7 +5142,7 @@ ns.Data.recipes = {
                 skill = { 225, 235, 245 },
                 makes = 7931,
                 reagents = { 3860, 10, 4338, 6 },
-                learn = 230,
+                learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5112,7 +5188,7 @@ ns.Data.recipes = {
                 skill = { 230, 240, 250 },
                 makes = 7933,
                 reagents = { 3860, 14, 4304, 4 },
-                learn = 235,
+                learn = 210,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5134,7 +5210,7 @@ ns.Data.recipes = {
                 skill = { 230, 242, 255 },
                 makes = 7945,
                 reagents = { 3860, 16, 7971, 1, 1210, 4, 7966, 1, 4304, 2 },
-                learn = 230,
+                learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5264,7 +5340,7 @@ ns.Data.recipes = {
                 makes = 7935,
                 reagents = { 3860, 16, 6037, 6, 7077, 1, 7966, 1 },
                 learnedFrom = 7986,
-                learn = 220,
+                learn = 240,
                 via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -5290,7 +5366,7 @@ ns.Data.recipes = {
                     4304,
                     4,
                 },
-                learn = 235,
+                learn = 210,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5303,6 +5379,7 @@ ns.Data.recipes = {
                 learnedFrom = 251395,
                 new = true,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5315,6 +5392,7 @@ ns.Data.recipes = {
                 learnedFrom = 251464,
                 new = true,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5324,7 +5402,7 @@ ns.Data.recipes = {
                 skill = { 240, 250, 260 },
                 makes = 7939,
                 reagents = { 3860, 12, 6037, 24, 7910, 4, 7971, 4, 7966, 2 },
-                learn = 245,
+                learn = 220,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5335,7 +5413,7 @@ ns.Data.recipes = {
                 makes = 7936,
                 reagents = { 3860, 14, 6037, 2, 4304, 4, 7966, 1, 7909, 1 },
                 learnedFrom = 7988,
-                learn = 225,
+                learn = 245,
                 via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -5347,7 +5425,7 @@ ns.Data.recipes = {
                 makes = 7937,
                 reagents = { 3860, 16, 6037, 2, 7971, 1, 7966, 1 },
                 learnedFrom = 7987,
-                learn = 225,
+                learn = 245,
                 via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -5373,6 +5451,7 @@ ns.Data.recipes = {
                 learnedFrom = 251396,
                 new = true,
                 learn = 220,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5385,6 +5464,7 @@ ns.Data.recipes = {
                 learnedFrom = 251397,
                 new = true,
                 learn = 220,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5409,7 +5489,7 @@ ns.Data.recipes = {
                     4304,
                     2,
                 },
-                learn = 245,
+                learn = 220,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5455,7 +5535,7 @@ ns.Data.recipes = {
                 skill = { 250, 262, 275 },
                 makes = 7959,
                 reagents = { 3860, 28, 7972, 10, 6037, 10, 7966, 6, 4304, 6 },
-                learn = 250,
+                learn = 225,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5618,6 +5698,7 @@ ns.Data.recipes = {
                 learnedFrom = 251403,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5630,6 +5711,7 @@ ns.Data.recipes = {
                 learnedFrom = 251404,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5642,6 +5724,7 @@ ns.Data.recipes = {
                 learnedFrom = 251405,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5654,6 +5737,7 @@ ns.Data.recipes = {
                 learnedFrom = 251406,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5666,6 +5750,7 @@ ns.Data.recipes = {
                 learnedFrom = 251407,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5675,7 +5760,7 @@ ns.Data.recipes = {
                 skill = { 260, 272, 285 },
                 makes = 7960,
                 reagents = { 3860, 30, 6037, 16, 7910, 6, 7081, 4, 7966, 8, 4304, 6 },
-                learn = 260,
+                learn = 235,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5821,6 +5906,7 @@ ns.Data.recipes = {
                 learnedFrom = 251438,
                 new = true,
                 learn = 240,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5833,6 +5919,7 @@ ns.Data.recipes = {
                 learnedFrom = 251439,
                 new = true,
                 learn = 240,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -5881,6 +5968,7 @@ ns.Data.recipes = {
                 learnedFrom = 251440,
                 new = true,
                 learn = 245,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6136,6 +6224,7 @@ ns.Data.recipes = {
                 learnedFrom = 251441,
                 new = true,
                 learn = 255,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6148,6 +6237,7 @@ ns.Data.recipes = {
                 learnedFrom = 251442,
                 new = true,
                 learn = 255,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6193,6 +6283,7 @@ ns.Data.recipes = {
                 reagents = { 12359, 40, 12662, 10, 12361, 4, 7910, 4 },
                 learnedFrom = 12696,
                 learn = 260,
+                via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6235,6 +6326,7 @@ ns.Data.recipes = {
                 reagents = { 12655, 10, 7078, 4, 7077, 4, 12800, 2, 12644, 2 },
                 learnedFrom = 12825,
                 learn = 255,
+                via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6247,6 +6339,7 @@ ns.Data.recipes = {
                 learnedFrom = 251467,
                 new = true,
                 learn = 260,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6258,6 +6351,7 @@ ns.Data.recipes = {
                 reagents = { 12359, 20, 12655, 6, 7078, 2, 7910, 4 },
                 learnedFrom = 12699,
                 learn = 265,
+                via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6279,8 +6373,17 @@ ns.Data.recipes = {
                 skill = { 285, 295, 305 },
                 makes = 12625,
                 reagents = { 12359, 20, 12360, 4, 12364, 2, 7080, 2 },
-                learnedFrom = 227891,
+                learnedFrom = 12698,
                 learn = 265,
+                via = { "vendor" },
+                buy = {
+                    A = 24750,
+                    H = 24750,
+                },
+                spot = {
+                    A = { 1420, 83.2, 68.2 },
+                    H = { 1420, 83.2, 68.2 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6313,8 +6416,17 @@ ns.Data.recipes = {
                 skill = { 285, 295, 305 },
                 makes = 19051,
                 reagents = { 12359, 8, 6037, 6, 12811, 1 },
-                learnedFrom = 227893,
+                learnedFrom = 19203,
                 learn = 265,
+                via = { "vendor" },
+                buy = {
+                    A = 23157,
+                    H = 23157,
+                },
+                spot = {
+                    A = { 1420, 83.2, 68.2 },
+                    H = { 1420, 83.2, 68.2 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6434,6 +6546,7 @@ ns.Data.recipes = {
                 learnedFrom = 251443,
                 new = true,
                 learn = 270,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6446,6 +6559,7 @@ ns.Data.recipes = {
                 learnedFrom = 251444,
                 new = true,
                 learn = 270,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6464,8 +6578,8 @@ ns.Data.recipes = {
                     H = 100000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -6481,8 +6595,8 @@ ns.Data.recipes = {
                 learn = 285,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6502,8 +6616,8 @@ ns.Data.recipes = {
                 learn = 285,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6629,6 +6743,7 @@ ns.Data.recipes = {
                 learnedFrom = 251445,
                 new = true,
                 learn = 275,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6643,8 +6758,8 @@ ns.Data.recipes = {
                 learn = 290,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6664,8 +6779,8 @@ ns.Data.recipes = {
                 learn = 295,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6685,8 +6800,8 @@ ns.Data.recipes = {
                 learn = 290,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6706,8 +6821,8 @@ ns.Data.recipes = {
                 learn = 295,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    A = 78947,
+                    H = 78947,
                 },
                 spot = {
                     A = { 1451, 51.2, 38.8 },
@@ -6761,6 +6876,7 @@ ns.Data.recipes = {
                 learnedFrom = 251446,
                 new = true,
                 learn = 280,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -6773,6 +6889,7 @@ ns.Data.recipes = {
                 learnedFrom = 273113,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 16731,
@@ -6895,6 +7012,15 @@ ns.Data.recipes = {
                 },
             },
             {
+                id = 1277780,
+                skill = { 315, 315, 315 },
+                makes = 266145,
+                reagents = { 266139, 1, 12360, 12, 11371, 8 },
+                learnedFrom = 266133,
+                new = true,
+                learn = 300,
+            },
+            {
                 id = 16729,
                 skill = { 320, 330, 340 },
                 makes = 12640,
@@ -6911,8 +7037,9 @@ ns.Data.recipes = {
                 skill = { 320, 330, 340 },
                 makes = 12639,
                 reagents = { 12360, 15, 12655, 20, 7076, 10, 12361, 4, 12799, 4 },
-                learnedFrom = 228118,
+                learnedFrom = 12720,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7106,8 +7233,17 @@ ns.Data.recipes = {
                 skill = { 320, 330, 340 },
                 makes = 19057,
                 reagents = { 12360, 2, 6037, 10, 12811, 1 },
-                learnedFrom = 227892,
+                learnedFrom = 19205,
                 learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 45000,
+                    H = 45000,
+                },
+                spot = {
+                    A = { 1420, 83.2, 68.2 },
+                    H = { 1420, 83.2, 68.2 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7319,6 +7455,7 @@ ns.Data.recipes = {
                 reagents = { 12359, 12, 20520, 6, 6037, 6, 12810, 2 },
                 learnedFrom = 20553,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7342,6 +7479,7 @@ ns.Data.recipes = {
                 reagents = { 12359, 20, 20520, 10, 6037, 10 },
                 learnedFrom = 20554,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7352,6 +7490,16 @@ ns.Data.recipes = {
                 makes = 22197,
                 reagents = { 22202, 14, 12655, 4, 7076, 2 },
                 learnedFrom = 22209,
+                learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 51.2, 38.8 },
+                    H = { 1451, 51.2, 38.8 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7390,6 +7538,16 @@ ns.Data.recipes = {
                 makes = 22195,
                 reagents = { 22202, 14, 12810, 4 },
                 learnedFrom = 22214,
+                learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 51.2, 38.8 },
+                    H = { 1451, 51.2, 38.8 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7497,6 +7655,16 @@ ns.Data.recipes = {
                 makes = 22762,
                 reagents = { 12655, 12, 19726, 2, 12360, 2, 12803, 2 },
                 learnedFrom = 22766,
+                learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 51.2, 38.8 },
+                    H = { 1451, 51.2, 38.8 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7507,6 +7675,16 @@ ns.Data.recipes = {
                 makes = 22763,
                 reagents = { 12655, 8, 19726, 1, 12803, 2 },
                 learnedFrom = 22767,
+                learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 51.2, 38.8 },
+                    H = { 1451, 51.2, 38.8 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7517,6 +7695,16 @@ ns.Data.recipes = {
                 makes = 22764,
                 reagents = { 12655, 6, 12803, 2 },
                 learnedFrom = 22768,
+                learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 51.2, 38.8 },
+                    H = { 1451, 51.2, 38.8 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7592,6 +7780,7 @@ ns.Data.recipes = {
                 learnedFrom = 251451,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7604,6 +7793,7 @@ ns.Data.recipes = {
                 learnedFrom = 251452,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7616,6 +7806,7 @@ ns.Data.recipes = {
                 learnedFrom = 251453,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7628,6 +7819,15 @@ ns.Data.recipes = {
                 learnedFrom = 251469,
                 new = true,
                 learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 95294,
+                    H = 95294,
+                },
+                spot = {
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7640,6 +7840,15 @@ ns.Data.recipes = {
                 learnedFrom = 251470,
                 new = true,
                 learn = 300,
+                via = { "vendor" },
+                buy = {
+                    A = 95294,
+                    H = 95294,
+                },
+                spot = {
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
+                },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -7927,6 +8136,7 @@ ns.Data.recipes = {
                 makes = 12795,
                 reagents = { 12655, 10, 12360, 10, 12662, 8, 7910, 10, 12644, 2 },
                 learnedFrom = 12831,
+                learn = 300,
                 nip = true,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -7938,6 +8148,7 @@ ns.Data.recipes = {
                 makes = 12802,
                 reagents = { 12655, 20, 12804, 20, 12364, 2, 12800, 2, 12644, 2 },
                 learnedFrom = 12832,
+                learn = 300,
                 nip = true,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -7965,6 +8176,7 @@ ns.Data.recipes = {
                 },
                 learnedFrom = 18592,
                 learn = 300,
+                via = { "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -8025,14 +8237,8 @@ ns.Data.recipes = {
             {
                 recipe = 2668,
                 from = 90,
-                to = 110,
-                crafts = 20,
-            },
-            {
-                recipe = 2671,
-                from = 110,
                 to = 125,
-                crafts = 17,
+                crafts = 36,
             },
             {
                 recipe = 8768,
@@ -8097,26 +8303,20 @@ ns.Data.recipes = {
             {
                 recipe = 10001,
                 from = 230,
-                to = 243,
-                crafts = 18,
+                to = 250,
+                crafts = 39,
             },
             {
-                recipe = 16960,
-                from = 243,
+                recipe = 16969,
+                from = 250,
                 to = 270,
-                crafts = 30,
+                crafts = 20,
             },
             {
-                recipe = 16960,
+                recipe = 16969,
                 from = 270,
-                to = 273,
-                crafts = 6,
-            },
-            {
-                recipe = 16649,
-                from = 273,
                 to = 280,
-                crafts = 17,
+                crafts = 11,
             },
             {
                 recipe = 16657,
@@ -8188,9 +8388,17 @@ ns.Data.recipes = {
                 skill = { 30, 47, 65 },
                 makes = 20744,
                 reagents = { 10940, 1, 17034, 1, 3371, 1 },
-                learnedFrom = 20751,
+                learnedFrom = 20758,
                 learn = 5,
                 via = { "vendor" },
+                buy = {
+                    A = 500,
+                    H = 500,
+                },
+                spot = {
+                    A = { 1453, 53.0, 74.2 },
+                    H = { 1433, 11.1, 71.7 },
+                },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8229,14 +8437,14 @@ ns.Data.recipes = {
                 reagents = { 10938, 1 },
                 learnedFrom = 6342,
                 learn = 20,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
-                    A = 270,
-                    H = 270,
+                    A = 300,
+                    H = 300,
                 },
                 spot = {
                     A = { 1453, 53.0, 74.2 },
-                    H = { 1456, 45, 38.4 },
+                    H = { 1433, 11.1, 71.7 },
                 },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
@@ -8284,6 +8492,7 @@ ns.Data.recipes = {
                 reagents = { 10938, 1 },
                 learnedFrom = 6344,
                 learn = 60,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8315,6 +8524,7 @@ ns.Data.recipes = {
                 learnedFrom = 249474,
                 new = true,
                 learn = 70,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8325,7 +8535,7 @@ ns.Data.recipes = {
                 reagents = { 10938, 2 },
                 learnedFrom = 6346,
                 learn = 80,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     H = 421,
                 },
@@ -8351,6 +8561,7 @@ ns.Data.recipes = {
                 reagents = { 10940, 3 },
                 learnedFrom = 6347,
                 learn = 80,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8361,6 +8572,7 @@ ns.Data.recipes = {
                 reagents = { 10940, 2, 10939, 1 },
                 learnedFrom = 6348,
                 learn = 90,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8381,6 +8593,7 @@ ns.Data.recipes = {
                 learnedFrom = 249475,
                 new = true,
                 learn = 90,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8402,7 +8615,7 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "vendor" },
                 buy = {
-                    H = 500,
+                    H = 526,
                     A = 526,
                 },
                 spot = {
@@ -8435,6 +8648,7 @@ ns.Data.recipes = {
                 reagents = { 10998, 1, 10940, 3 },
                 learnedFrom = 11038,
                 learn = 110,
+                via = { "drop" },
                 tools = {
                     { 6218, 6339, 11130, 11145, 16207 },
                 },
@@ -8445,9 +8659,9 @@ ns.Data.recipes = {
                 reagents = { 10998, 1 },
                 learnedFrom = 11039,
                 learn = 110,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
-                    A = 800,
+                    A = 842,
                     H = 842,
                 },
                 spot = {
@@ -8473,6 +8687,7 @@ ns.Data.recipes = {
                 reagents = { 10940, 1, 10978, 1 },
                 learnedFrom = 11081,
                 learn = 115,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8665,6 +8880,7 @@ ns.Data.recipes = {
                 reagents = { 10998, 1 },
                 learnedFrom = 6375,
                 learn = 120,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8696,8 +8912,8 @@ ns.Data.recipes = {
                 learn = 125,
                 via = { "vendor" },
                 buy = {
-                    H = 1000,
-                    A = 1000,
+                    H = 1052,
+                    A = 1052,
                 },
                 spot = {
                     H = { 1456, 45, 38.4 },
@@ -8731,6 +8947,7 @@ ns.Data.recipes = {
                 reagents = { 10998, 1, 6048, 1 },
                 learnedFrom = 11098,
                 learn = 135,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8745,11 +8962,11 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 3000,
-                    H = 2842,
+                    H = 3000,
                 },
                 spot = {
                     A = { 1453, 53.0, 74.2 },
-                    H = { 1456, 45, 38.4 },
+                    H = { 1433, 11.1, 71.7 },
                 },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
@@ -8772,7 +8989,7 @@ ns.Data.recipes = {
                 learn = 140,
                 via = { "vendor" },
                 buy = {
-                    A = 2500,
+                    A = 2631,
                     H = 2631,
                 },
                 spot = {
@@ -8828,6 +9045,7 @@ ns.Data.recipes = {
                 reagents = { 11083, 1, 2772, 1 },
                 learnedFrom = 11150,
                 learn = 145,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8838,6 +9056,7 @@ ns.Data.recipes = {
                 reagents = { 11083, 1, 3356, 1 },
                 learnedFrom = 11151,
                 learn = 145,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8848,6 +9067,7 @@ ns.Data.recipes = {
                 reagents = { 11083, 1, 6370, 1 },
                 learnedFrom = 11152,
                 learn = 145,
+                via = { "drop" },
                 tools = {
                     { 6339, 11130, 11145, 16207 },
                 },
@@ -8900,7 +9120,7 @@ ns.Data.recipes = {
                 skill = { 175, 195, 215 },
                 makes = 11289,
                 reagents = { 11291, 1, 11134, 1 },
-                learn = 175,
+                learn = 155,
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -8950,10 +9170,10 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 3176,
-                    H = 3000,
+                    H = 3176,
                 },
                 spot = {
-                    A = { 1424, 49, 55 },
+                    A = { 1424, 49, 55.2 },
                     H = { 1417, 74, 32.4 },
                 },
                 tools = {
@@ -8975,6 +9195,7 @@ ns.Data.recipes = {
                 reagents = { 5637, 1, 11138, 1 },
                 learnedFrom = 11164,
                 learn = 175,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -8985,6 +9206,7 @@ ns.Data.recipes = {
                 reagents = { 7067, 1, 11138, 1 },
                 learnedFrom = 11165,
                 learn = 175,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9003,7 +9225,7 @@ ns.Data.recipes = {
                 skill = { 195, 215, 235 },
                 makes = 217287,
                 reagents = { 11291, 1, 11134, 1, 11137, 1 },
-                learn = 195,
+                learn = 175,
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9043,6 +9265,7 @@ ns.Data.recipes = {
                 learnedFrom = 249487,
                 new = true,
                 learn = 185,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9053,6 +9276,7 @@ ns.Data.recipes = {
                 reagents = { 11134, 2 },
                 learnedFrom = 11167,
                 learn = 190,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9063,6 +9287,7 @@ ns.Data.recipes = {
                 reagents = { 11135, 1, 11137, 1, 11139, 1, 3819, 1 },
                 learnedFrom = 17725,
                 learn = 190,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9076,12 +9301,12 @@ ns.Data.recipes = {
                 learn = 200,
                 via = { "vendor" },
                 buy = {
-                    A = 3789,
-                    H = 3789,
+                    A = 4000,
+                    H = 4000,
                 },
                 spot = {
-                    A = { 1455, 60.4, 44.2 },
-                    H = { 1456, 45, 38.4 },
+                    A = { 1453, 53.0, 74.2 },
+                    H = { 1433, 11.1, 71.7 },
                 },
                 tools = {
                     { 11130, 11145, 16207 },
@@ -9093,6 +9318,7 @@ ns.Data.recipes = {
                 reagents = { 11135, 1, 11137, 1, 11139, 1 },
                 learnedFrom = 11168,
                 learn = 195,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9101,6 +9327,7 @@ ns.Data.recipes = {
                 id = 13693,
                 skill = { 215, 235, 255 },
                 reagents = { 11135, 1, 11139, 1 },
+                learn = 195,
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9120,6 +9347,7 @@ ns.Data.recipes = {
                 reagents = { 11137, 1, 7392, 1 },
                 learnedFrom = 11166,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9128,6 +9356,7 @@ ns.Data.recipes = {
                 id = 13700,
                 skill = { 220, 240, 260 },
                 reagents = { 11135, 1, 11137, 1, 11139, 1 },
+                learn = 200,
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9137,7 +9366,7 @@ ns.Data.recipes = {
                 skill = { 220, 240, 260 },
                 makes = 11145,
                 reagents = { 11144, 1, 7971, 1, 11135, 1, 11137, 1 },
-                learn = 220,
+                learn = 200,
             },
             {
                 id = 13746,
@@ -9164,6 +9393,7 @@ ns.Data.recipes = {
                 learnedFrom = 249488,
                 new = true,
                 learn = 190,
+                via = { "drop" },
                 tools = {
                     { 11130, 11145, 16207 },
                 },
@@ -9455,6 +9685,7 @@ ns.Data.recipes = {
                 reagents = { 11137, 2 },
                 learnedFrom = 11202,
                 learn = 210,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9475,6 +9706,7 @@ ns.Data.recipes = {
                 learnedFrom = 249511,
                 new = true,
                 learn = 210,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9494,6 +9726,7 @@ ns.Data.recipes = {
                 reagents = { 11137, 2, 6037, 1 },
                 learnedFrom = 11203,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9506,6 +9739,7 @@ ns.Data.recipes = {
                 learnedFrom = 249512,
                 new = true,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9516,6 +9750,7 @@ ns.Data.recipes = {
                 reagents = { 11174, 1, 11137, 1 },
                 learnedFrom = 11204,
                 learn = 220,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9536,6 +9771,7 @@ ns.Data.recipes = {
                 learnedFrom = 249513,
                 new = true,
                 learn = 220,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9546,6 +9782,7 @@ ns.Data.recipes = {
                 reagents = { 11137, 2, 8838, 1 },
                 learnedFrom = 11205,
                 learn = 225,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9556,6 +9793,7 @@ ns.Data.recipes = {
                 reagents = { 11174, 1 },
                 learnedFrom = 11206,
                 learn = 225,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9591,7 +9829,9 @@ ns.Data.recipes = {
                 id = 13915,
                 skill = { 250, 270, 290 },
                 reagents = { 11177, 1, 11176, 1, 9224, 1 },
-                learnedFrom = 215140,
+                learnedFrom = 11208,
+                learn = 230,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9633,7 +9873,7 @@ ns.Data.recipes = {
                 learn = 235,
                 via = { "vendor" },
                 buy = {
-                    H = 5800,
+                    H = 6105,
                     A = 6105,
                 },
                 spot = {
@@ -9650,6 +9890,7 @@ ns.Data.recipes = {
                 reagents = { 11178, 1, 3829, 1 },
                 learnedFrom = 11224,
                 learn = 235,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9690,12 +9931,11 @@ ns.Data.recipes = {
                 learn = 250,
                 via = { "vendor" },
                 buy = {
-                    A = 10000,
-                    H = 10000,
+                    A = 11250,
+                    H = 11250,
                 },
                 spot = {
                     A = { 1451, 52, 39.4 },
-                    H = { 1451, 52, 39.4 },
                 },
                 tools = {
                     { 11145, 16207 },
@@ -9708,6 +9948,7 @@ ns.Data.recipes = {
                 learnedFrom = 249514,
                 new = true,
                 learn = 240,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9736,6 +9977,7 @@ ns.Data.recipes = {
                 reagents = { 11176, 3 },
                 learnedFrom = 11225,
                 learn = 245,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9748,6 +9990,7 @@ ns.Data.recipes = {
                 learnedFrom = 249515,
                 new = true,
                 learn = 245,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9758,6 +10001,7 @@ ns.Data.recipes = {
                 reagents = { 11178, 1, 11176, 2 },
                 learnedFrom = 11226,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9778,6 +10022,7 @@ ns.Data.recipes = {
                 learnedFrom = 249516,
                 new = true,
                 learn = 250,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9788,6 +10033,7 @@ ns.Data.recipes = {
                 reagents = { 16202, 2 },
                 learnedFrom = 16214,
                 learn = 255,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9798,6 +10044,7 @@ ns.Data.recipes = {
                 reagents = { 11176, 6 },
                 learnedFrom = 16215,
                 learn = 260,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9820,6 +10067,7 @@ ns.Data.recipes = {
                 reagents = { 11177, 2, 7078, 1 },
                 learnedFrom = 11207,
                 learn = 265,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9839,6 +10087,7 @@ ns.Data.recipes = {
                 reagents = { 16202, 1, 7077, 1, 7075, 1, 7079, 1, 7081, 1, 7972, 1 },
                 learnedFrom = 16216,
                 learn = 265,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9851,8 +10100,8 @@ ns.Data.recipes = {
                 learn = 265,
                 via = { "vendor" },
                 buy = {
-                    A = 12631,
-                    H = 12631,
+                    A = 12705,
+                    H = 12705,
                 },
                 spot = {
                     A = { 1457, 61, 17.4 },
@@ -9871,12 +10120,11 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 20000,
-                    H = 20000,
+                    A = 22500,
+                    H = 22500,
                 },
                 spot = {
                     A = { 1451, 52, 39.4 },
-                    H = { 1451, 52, 39.4 },
                 },
                 tools = {
                     { 11145, 16207 },
@@ -9890,6 +10138,7 @@ ns.Data.recipes = {
                 learnedFrom = 249522,
                 new = true,
                 learn = 275,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9902,6 +10151,7 @@ ns.Data.recipes = {
                 learnedFrom = 249519,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 1249112,
@@ -9911,6 +10161,7 @@ ns.Data.recipes = {
                 learnedFrom = 249520,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 1249114,
@@ -9920,6 +10171,7 @@ ns.Data.recipes = {
                 learnedFrom = 249521,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 20009,
@@ -9927,6 +10179,7 @@ ns.Data.recipes = {
                 reagents = { 16202, 2, 11176, 7 },
                 learnedFrom = 16218,
                 learn = 270,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9937,6 +10190,7 @@ ns.Data.recipes = {
                 reagents = { 16202, 2, 16204, 2 },
                 learnedFrom = 16219,
                 learn = 270,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9947,6 +10201,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 2, 16202, 1 },
                 learnedFrom = 16220,
                 learn = 275,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -9957,7 +10212,7 @@ ns.Data.recipes = {
                 reagents = { 16204, 6, 14343, 1 },
                 learnedFrom = 16221,
                 learn = 275,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 16000,
                     H = 16000,
@@ -9977,6 +10232,7 @@ ns.Data.recipes = {
                 learnedFrom = 249523,
                 new = true,
                 learn = 290,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -9999,6 +10255,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 2, 16204, 4 },
                 learnedFrom = 16222,
                 learn = 280,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10011,6 +10268,7 @@ ns.Data.recipes = {
                 learnedFrom = 273116,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 20015,
@@ -10018,14 +10276,14 @@ ns.Data.recipes = {
                 reagents = { 16204, 8 },
                 learnedFrom = 16224,
                 learn = 285,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 20000,
                     H = 20000,
                 },
                 spot = {
-                    A = { 1450, 48.4, 40 },
-                    H = { 1450, 48.4, 40 },
+                    A = { 1450, 48.4, 40.2 },
+                    H = { 1450, 48.4, 40.2 },
                 },
                 tools = {
                     { 11145, 16207 },
@@ -10037,6 +10295,7 @@ ns.Data.recipes = {
                 reagents = { 14343, 4, 7080, 1, 7082, 1, 13467, 1 },
                 learnedFrom = 16223,
                 learn = 285,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10047,6 +10306,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 3, 14343, 1 },
                 learnedFrom = 16242,
                 learn = 290,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10064,8 +10324,8 @@ ns.Data.recipes = {
                     H = 22000,
                 },
                 spot = {
-                    A = { 1450, 48.4, 40 },
-                    H = { 1450, 48.4, 40 },
+                    A = { 1450, 48.4, 40.2 },
+                    H = { 1450, 48.4, 40.2 },
                 },
             },
             {
@@ -10095,8 +10355,8 @@ ns.Data.recipes = {
                     H = 31578,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
                 tools = {
                     { 16207 },
@@ -10110,8 +10370,8 @@ ns.Data.recipes = {
                 learn = 290,
                 via = { "vendor" },
                 buy = {
-                    A = 31578,
-                    H = 31578,
+                    A = 33750,
+                    H = 33750,
                 },
                 spot = {
                     A = { 1420, 83.2, 68.2 },
@@ -10173,8 +10433,8 @@ ns.Data.recipes = {
                     H = 25000,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
                 tools = {
                     { 16207 },
@@ -10240,6 +10500,7 @@ ns.Data.recipes = {
                 reagents = { 16204, 6, 16203, 6 },
                 learnedFrom = 16246,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10250,6 +10511,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 4, 16204, 4 },
                 learnedFrom = 16244,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10260,6 +10522,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 8 },
                 learnedFrom = 16245,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10270,6 +10533,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 16204, 10 },
                 learnedFrom = 16247,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10280,6 +10544,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 12808, 4 },
                 learnedFrom = 16248,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10291,9 +10556,19 @@ ns.Data.recipes = {
                 learnedFrom = 249524,
                 new = true,
                 learn = 295,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
+            },
+            {
+                id = 1277781,
+                skill = { 315, 315, 315 },
+                makes = 266146,
+                reagents = { 266140, 1, 20725, 12, 16203, 8 },
+                learnedFrom = 266134,
+                new = true,
+                learn = 300,
             },
             {
                 id = 20011,
@@ -10301,6 +10576,7 @@ ns.Data.recipes = {
                 reagents = { 16204, 15 },
                 learnedFrom = 16251,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 11145, 16207 },
                 },
@@ -10311,6 +10587,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 16204, 15, 16203, 10 },
                 learnedFrom = 16253,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10321,6 +10598,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 2, 16203, 10 },
                 learnedFrom = 16250,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10331,6 +10609,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 6, 12808, 6, 12803, 6 },
                 learnedFrom = 16254,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10341,6 +10620,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 12811, 2 },
                 learnedFrom = 16252,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10351,6 +10631,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 12, 14344, 2 },
                 learnedFrom = 16255,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10361,6 +10642,7 @@ ns.Data.recipes = {
                 reagents = { 16203, 12, 14344, 2 },
                 learnedFrom = 16249,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10371,6 +10653,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 16203, 12, 7078, 4, 7080, 4, 7082, 4, 13926, 2 },
                 learnedFrom = 18259,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10381,6 +10664,7 @@ ns.Data.recipes = {
                 reagents = { 14344, 4, 16203, 8, 12803, 6, 7080, 6, 12811, 1 },
                 learnedFrom = 18260,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10440,6 +10724,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 4, 14344, 6, 18512, 8 },
                 learnedFrom = 20726,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10450,6 +10735,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 10, 12808, 6 },
                 learnedFrom = 20727,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10460,6 +10746,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 10, 7080, 4 },
                 learnedFrom = 20728,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10470,6 +10757,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 2, 14344, 10, 7078, 4 },
                 learnedFrom = 20729,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10480,6 +10768,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 8, 12811, 1 },
                 learnedFrom = 20730,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10490,6 +10779,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 8, 7082, 4 },
                 learnedFrom = 20731,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10530,6 +10820,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 8, 13468, 2 },
                 learnedFrom = 20734,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10540,6 +10831,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 4, 14344, 6, 11754, 2 },
                 learnedFrom = 20735,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10550,6 +10842,7 @@ ns.Data.recipes = {
                 reagents = { 20725, 3, 14344, 8, 12809, 8 },
                 learnedFrom = 20736,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 16207 },
                 },
@@ -10737,6 +11030,7 @@ ns.Data.recipes = {
                     standing = "honored",
                 },
                 learn = 300,
+                via = { "vendor" },
                 tools = {
                     { 16207 },
                 },
@@ -10963,10 +11257,17 @@ ns.Data.recipes = {
                 crafts = 53,
             },
             {
-                recipe = 13501,
+                recipe = 7795,
                 from = 130,
+                to = 131,
+                crafts = 1,
+                forced = true,
+            },
+            {
+                recipe = 13501,
+                from = 131,
                 to = 150,
-                crafts = 20,
+                crafts = 19,
             },
             {
                 recipe = 13501,
@@ -10975,10 +11276,17 @@ ns.Data.recipes = {
                 crafts = 11,
             },
             {
-                recipe = 13637,
+                recipe = 13628,
                 from = 160,
+                to = 161,
+                crafts = 1,
+                forced = true,
+            },
+            {
+                recipe = 13637,
+                from = 161,
                 to = 191,
-                crafts = 33,
+                crafts = 32,
             },
             {
                 recipe = 13663,
@@ -10987,10 +11295,17 @@ ns.Data.recipes = {
                 crafts = 20,
             },
             {
-                recipe = 13815,
+                recipe = 13702,
                 from = 210,
+                to = 211,
+                crafts = 1,
+                forced = true,
+            },
+            {
+                recipe = 13815,
+                from = 211,
                 to = 225,
-                crafts = 15,
+                crafts = 14,
             },
             {
                 recipe = 13815,
@@ -11483,7 +11798,7 @@ ns.Data.recipes = {
                 makes = 249432,
                 reagents = { 249425, 2, 2996, 1 },
                 new = true,
-                learn = 130,
+                learn = 120,
             },
             {
                 id = 1266908,
@@ -11508,6 +11823,20 @@ ns.Data.recipes = {
                 reagents = { 4371, 1, 1206, 1 },
                 learn = 110,
                 tools = {
+                    { 6219, 282550, 260811 },
+                },
+            },
+            {
+                id = 424641,
+                skill = { 135, 140, 145 },
+                makes = 210147,
+                reagents = { 4382, 1, 4375, 2, 4234, 1 },
+                learnedFrom = 210178,
+                new = true,
+                learn = 135,
+                via = { "drop" },
+                tools = {
+                    { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
             },
@@ -11548,11 +11877,11 @@ ns.Data.recipes = {
                 learn = 120,
                 via = { "vendor" },
                 buy = {
-                    A = 1000,
-                    H = 1000,
+                    A = 1052,
+                    H = 1052,
                 },
                 spot = {
-                    A = { 1441, 77.6, 77.8 },
+                    A = { 1437, 26.2, 25.4 },
                     H = { 1441, 77.6, 77.8 },
                 },
                 tools = {
@@ -11612,7 +11941,7 @@ ns.Data.recipes = {
                 via = { "drop", "vendor" },
                 buy = {
                     A = 1200,
-                    H = 1200,
+                    H = 1263,
                 },
                 spot = {
                     A = { 1455, 67.9, 43.2 },
@@ -11653,7 +11982,7 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    H = 1800,
+                    H = 1894,
                 },
                 spot = {
                     H = { 1454, 75, 24.4 },
@@ -11669,10 +11998,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 1694,
+                    A = 1800,
                 },
                 spot = {
-                    A = { 1453, 42.6, 77 },
+                    A = { 1455, 67.9, 43.2 },
                 },
             },
             {
@@ -11685,12 +12014,12 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 1800,
-                    H = 1800,
+                    A = 1894,
+                    H = 1894,
                 },
                 spot = {
-                    A = { 1413, 62.6, 36.2 },
-                    H = { 1413, 62.6, 36.2 },
+                    A = { 1434, 28.2, 76.6 },
+                    H = { 1434, 28.2, 76.6 },
                 },
             },
             {
@@ -11701,6 +12030,7 @@ ns.Data.recipes = {
                 learnedFrom = 264208,
                 new = true,
                 learn = 150,
+                via = { "drop" },
             },
             {
                 id = 1286796,
@@ -11766,12 +12096,10 @@ ns.Data.recipes = {
                 learn = 140,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 1500,
-                    H = 1500,
+                    A = 1578,
                 },
                 spot = {
-                    A = { 1437, 26.4, 25.8 },
-                    H = { 1437, 26.4, 25.8 },
+                    A = { 1437, 26.2, 25.4 },
                 },
             },
             {
@@ -12110,7 +12438,7 @@ ns.Data.recipes = {
                 reagents = { 3860, 8, 4389, 4, 17202, 4, 3829, 1 },
                 learnedFrom = 17720,
                 learn = 190,
-                via = { "quest" },
+                via = { "drop", "quest" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12189,12 +12517,12 @@ ns.Data.recipes = {
                 learn = 180,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
-                    H = 2000,
+                    A = 2105,
+                    H = 2105,
                 },
                 spot = {
-                    A = { 1443, 40.4, 79.2 },
-                    H = { 1443, 40.4, 79.2 },
+                    A = { 1434, 28.4, 75 },
+                    H = { 1434, 28.4, 75 },
                 },
                 tools = {
                     { 6219, 282550, 260811 },
@@ -12232,12 +12560,12 @@ ns.Data.recipes = {
                 learn = 200,
                 via = { "vendor" },
                 buy = {
-                    A = 4500,
-                    H = 4500,
+                    A = 5263,
+                    H = 5263,
                 },
                 spot = {
-                    A = { 2548, 78.4, 53.6 },
-                    H = { 2548, 78.4, 53.6 },
+                    A = { 1446, 50.8, 27.4 },
+                    H = { 1446, 50.8, 27.4 },
                 },
             },
             {
@@ -12248,6 +12576,7 @@ ns.Data.recipes = {
                 learnedFrom = 264210,
                 new = true,
                 learn = 175,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12261,6 +12590,7 @@ ns.Data.recipes = {
                 learnedFrom = 264213,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12285,14 +12615,15 @@ ns.Data.recipes = {
                 makes = 10644,
                 reagents = { 10648, 1, 10647, 1 },
                 learn = 205,
+                spec = "goblin",
             },
             {
                 id = 12760,
                 skill = { 205, 225, 245 },
                 makes = 10646,
                 reagents = { 4338, 1, 10505, 3, 10560, 1 },
-                learnedFrom = 221338,
                 learn = 205,
+                spec = "goblin",
             },
             {
                 id = 12895,
@@ -12300,6 +12631,7 @@ ns.Data.recipes = {
                 makes = 10713,
                 reagents = { 10648, 1, 10647, 1 },
                 learn = 200,
+                spec = "gnomish",
             },
             {
                 id = 12900,
@@ -12325,6 +12657,7 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 15633,
@@ -12338,6 +12671,7 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 1308183,
@@ -12443,6 +12777,7 @@ ns.Data.recipes = {
                 learnedFrom = 264212,
                 new = true,
                 learn = 190,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12492,6 +12827,7 @@ ns.Data.recipes = {
                 learnedFrom = 264214,
                 new = true,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -12504,6 +12840,7 @@ ns.Data.recipes = {
                 learnedFrom = 264215,
                 new = true,
                 learn = 215,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12516,7 +12853,7 @@ ns.Data.recipes = {
                 reagents = { 4382, 1, 4387, 4, 4389, 4, 3864, 2, 7191, 1 },
                 learnedFrom = 13311,
                 learn = 200,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 10000,
                     H = 10000,
@@ -12583,43 +12920,43 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12717,
                 skill = { 225, 235, 245 },
                 makes = 10542,
                 reagents = { 3860, 8, 3864, 1, 7067, 4 },
-                learnedFrom = 221336,
                 learn = 205,
-                via = { "vendor" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12718,
                 skill = { 225, 235, 245 },
                 makes = 10543,
                 reagents = { 3860, 8, 3864, 1, 7068, 4 },
-                learnedFrom = 221335,
                 learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12899,
                 skill = { 225, 235, 245 },
                 makes = 10716,
                 reagents = { 10559, 1, 10560, 1, 3860, 4, 8151, 4, 1529, 2 },
-                learnedFrom = 221327,
                 learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 26423,
@@ -12690,12 +13027,12 @@ ns.Data.recipes = {
                 learn = 210,
                 via = { "vendor" },
                 buy = {
-                    A = 3000,
-                    H = 3000,
+                    A = 3157,
+                    H = 3157,
                 },
                 spot = {
-                    A = { 1434, 51, 35.2 },
-                    H = { 1434, 51, 35.2 },
+                    A = { 1434, 50.8, 35.8 },
+                    H = { 1434, 50.8, 35.8 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -12707,36 +13044,36 @@ ns.Data.recipes = {
                 skill = { 230, 250, 270 },
                 makes = 10587,
                 reagents = { 10561, 2, 10505, 4, 6037, 6, 10560, 1, 4407, 2 },
-                learnedFrom = 221340,
                 learn = 230,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12897,
                 skill = { 230, 240, 250 },
                 makes = 10545,
                 reagents = { 10500, 1, 10559, 1, 10558, 2, 8151, 2, 4234, 2 },
-                learnedFrom = 221328,
                 learn = 210,
                 tools = {
                     { 6219, 282550, 260811 },
                     { 10498, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 12902,
                 skill = { 230, 240, 250 },
                 makes = 10720,
                 reagents = { 10559, 1, 10285, 2, 4337, 4, 10505, 2, 3860, 4 },
-                learnedFrom = 221329,
                 learn = 210,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 1266920,
@@ -12773,7 +13110,6 @@ ns.Data.recipes = {
                 skill = { 235, 245, 255 },
                 makes = 10580,
                 reagents = { 10561, 1, 10505, 2, 10558, 1, 3860, 2 },
-                learn = 235,
                 nip = true,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -12786,24 +13122,24 @@ ns.Data.recipes = {
                 makes = 10586,
                 count = 2,
                 reagents = { 10561, 1, 9061, 1, 10507, 6, 10560, 1 },
-                learnedFrom = 221341,
                 learn = 235,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12903,
                 skill = { 235, 245, 255 },
                 makes = 10721,
                 reagents = { 7387, 1, 3860, 4, 6037, 2, 10560, 1, 7909, 2 },
-                learnedFrom = 221330,
                 learn = 215,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 1317960,
@@ -12850,7 +13186,6 @@ ns.Data.recipes = {
                 skill = { 240, 250, 260 },
                 makes = 10585,
                 reagents = { 10561, 1, 3860, 2, 4389, 1, 10560, 1 },
-                learn = 240,
                 nip = true,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -12862,7 +13197,6 @@ ns.Data.recipes = {
                 skill = { 240, 250, 260 },
                 makes = 10723,
                 reagents = { 10561, 1, 3860, 2, 4389, 1, 10560, 1 },
-                learn = 240,
                 nip = true,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -12877,6 +13211,7 @@ ns.Data.recipes = {
                 learnedFrom = 264218,
                 new = true,
                 learn = 240,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -12890,18 +13225,19 @@ ns.Data.recipes = {
                 learnedFrom = 264219,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 8895,
                 skill = { 245, 255, 265 },
                 makes = 7189,
                 reagents = { 10026, 1, 10559, 2, 4234, 4, 9061, 2, 10560, 1 },
-                learnedFrom = 221339,
-                learn = 130,
+                learn = 225,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12615,
@@ -12921,7 +13257,7 @@ ns.Data.recipes = {
                 skill = { 245, 255, 265 },
                 makes = 10518,
                 reagents = { 4339, 4, 10285, 2, 10560, 1, 10505, 4 },
-                learnedFrom = 215157,
+                learnedFrom = 10606,
                 learn = 225,
                 via = { "drop" },
                 tools = {
@@ -12945,12 +13281,12 @@ ns.Data.recipes = {
                 skill = { 245, 255, 265 },
                 makes = 10724,
                 reagents = { 10026, 1, 10559, 2, 4234, 4, 10505, 8, 4389, 4 },
-                learnedFrom = 221331,
                 learn = 225,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 26442,
@@ -13016,12 +13352,12 @@ ns.Data.recipes = {
                 skill = { 250, 260, 270 },
                 makes = 10725,
                 reagents = { 10561, 1, 6037, 6, 3860, 6, 9060, 2, 10558, 1, 1529, 2 },
-                learnedFrom = 221332,
                 learn = 230,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 19788,
@@ -13078,12 +13414,12 @@ ns.Data.recipes = {
                 skill = { 255, 265, 275 },
                 makes = 10726,
                 reagents = { 3860, 10, 6037, 4, 10558, 1, 7910, 2, 4338, 4 },
-                learnedFrom = 221333,
                 learn = 235,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 12620,
@@ -13103,24 +13439,24 @@ ns.Data.recipes = {
                 skill = { 260, 270, 280 },
                 makes = 10645,
                 reagents = { 10559, 2, 10560, 1, 12808, 1, 7972, 4, 9060, 1 },
-                learnedFrom = 221334,
                 learn = 240,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 12908,
                 skill = { 260, 270, 280 },
                 makes = 10727,
                 reagents = { 10559, 2, 9061, 4, 3860, 6, 6037, 6, 10560, 1 },
-                learnedFrom = 221342,
                 learn = 240,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 23129,
@@ -13133,6 +13469,7 @@ ns.Data.recipes = {
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 12622,
@@ -13150,12 +13487,12 @@ ns.Data.recipes = {
                 skill = { 265, 275, 285 },
                 makes = 10588,
                 reagents = { 10543, 1, 9061, 4, 3860, 4, 10560, 1 },
-                learnedFrom = 221343,
                 learn = 245,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 12624,
@@ -13164,7 +13501,7 @@ ns.Data.recipes = {
                 reagents = { 3860, 14, 7077, 4, 6037, 4, 9060, 2, 9061, 2, 7910, 2 },
                 learnedFrom = 10609,
                 learn = 250,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 4000,
                     H = 4000,
@@ -13234,7 +13571,7 @@ ns.Data.recipes = {
                 reagents = { 15994, 2, 15992, 3, 8170, 2, 159, 1 },
                 learnedFrom = 18656,
                 learn = 275,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 16842,
                     H = 16842,
@@ -13256,6 +13593,7 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 26426,
@@ -13312,6 +13650,7 @@ ns.Data.recipes = {
                 learnedFrom = 264223,
                 new = true,
                 learn = 275,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -13325,6 +13664,7 @@ ns.Data.recipes = {
                 learnedFrom = 264224,
                 new = true,
                 learn = 275,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13369,7 +13709,7 @@ ns.Data.recipes = {
                 learn = 260,
                 via = { "vendor" },
                 buy = {
-                    H = 12000,
+                    H = 12631,
                     A = 12000,
                 },
                 spot = {
@@ -13389,7 +13729,7 @@ ns.Data.recipes = {
                 learn = 260,
                 via = { "vendor" },
                 buy = {
-                    H = 12000,
+                    H = 12631,
                     A = 12000,
                 },
                 spot = {
@@ -13444,6 +13784,7 @@ ns.Data.recipes = {
                 learnedFrom = 284870,
                 new = true,
                 learn = 260,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13469,6 +13810,7 @@ ns.Data.recipes = {
                 learnedFrom = 18653,
                 learn = 265,
                 via = { "drop" },
+                spec = "goblin",
             },
             {
                 id = 23079,
@@ -13477,6 +13819,7 @@ ns.Data.recipes = {
                 reagents = { 16000, 2, 18631, 1, 14047, 2 },
                 learnedFrom = 18655,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 23486,
@@ -13488,6 +13831,7 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
             {
                 id = 23489,
@@ -13499,6 +13843,7 @@ ns.Data.recipes = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "gnomish",
             },
             {
                 id = 1266928,
@@ -13508,6 +13853,7 @@ ns.Data.recipes = {
                 learnedFrom = 264225,
                 new = true,
                 learn = 285,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13520,6 +13866,7 @@ ns.Data.recipes = {
                 learnedFrom = 264226,
                 new = true,
                 learn = 285,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13560,12 +13907,12 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 14400,
-                    H = 14400,
+                    A = 16842,
+                    H = 16842,
                 },
                 spot = {
-                    A = { 2548, 77.6, 50.8 },
-                    H = { 2548, 77.6, 50.8 },
+                    A = { 1452, 60.8, 38.4 },
+                    H = { 1452, 60.8, 38.4 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -13594,12 +13941,12 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 14400,
-                    H = 14400,
+                    A = 16842,
+                    H = 16842,
                 },
                 spot = {
-                    A = { 2548, 77.6, 50.8 },
-                    H = { 2548, 77.6, 50.8 },
+                    A = { 1452, 60.8, 38.4 },
+                    H = { 1452, 60.8, 38.4 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -13636,6 +13983,7 @@ ns.Data.recipes = {
                 learnedFrom = 273117,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 6219, 282550, 260811 },
                 },
@@ -13773,6 +14121,15 @@ ns.Data.recipes = {
                 },
             },
             {
+                id = 1277782,
+                skill = { 315, 315, 315 },
+                makes = 266147,
+                reagents = { 266141, 1, 16006, 12, 16000, 4, 7191, 5 },
+                learnedFrom = 266135,
+                new = true,
+                learn = 300,
+            },
+            {
                 id = 19830,
                 skill = { 320, 330, 340 },
                 makes = 16022,
@@ -13818,6 +14175,7 @@ ns.Data.recipes = {
                 reagents = { 12359, 12, 8170, 4, 7191, 1, 7067, 2, 7068, 1 },
                 learnedFrom = 18235,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -13922,7 +14280,7 @@ ns.Data.recipes = {
                 skill = { 320, 330, 340 },
                 makes = 21277,
                 reagents = { 15407, 1, 15994, 4, 7079, 2, 18631, 2, 10558, 1 },
-                learn = 300,
+                learn = 320,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -13936,6 +14294,7 @@ ns.Data.recipes = {
                 learnedFrom = 264227,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13948,6 +14307,7 @@ ns.Data.recipes = {
                 learnedFrom = 264228,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                 },
@@ -13960,6 +14320,7 @@ ns.Data.recipes = {
                 learnedFrom = 264229,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -13973,6 +14334,7 @@ ns.Data.recipes = {
                 learnedFrom = 264230,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -13986,6 +14348,7 @@ ns.Data.recipes = {
                 learnedFrom = 264231,
                 new = true,
                 learn = 300,
+                via = { "drop" },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
@@ -14023,8 +14386,8 @@ ns.Data.recipes = {
                     H = 100000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
@@ -14075,6 +14438,7 @@ ns.Data.recipes = {
                 learnedFrom = 264236,
                 new = true,
                 learn = 300,
+                nip = true,
                 tools = {
                     { 6219, 282550, 260811 },
                     { 10498, 260811 },
@@ -14141,10 +14505,12 @@ ns.Data.recipes = {
                 id = 13240,
                 makes = 10577,
                 reagents = { 10577, 1, 3860, 1, 10505, 3 },
+                learn = 205,
                 tools = {
                     { 5956, 281665, 285280, 285281, 260811 },
                     { 6219, 282550, 260811 },
                 },
+                spec = "goblin",
             },
         },
         guide = {
@@ -14367,10 +14733,10 @@ ns.Data.recipes = {
                 learn = 35,
                 via = { "vendor" },
                 buy = {
-                    A = 526,
+                    A = 529,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -14383,10 +14749,10 @@ ns.Data.recipes = {
                 learn = 35,
                 via = { "vendor" },
                 buy = {
-                    A = 526,
+                    A = 529,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -14399,10 +14765,10 @@ ns.Data.recipes = {
                 learn = 35,
                 via = { "vendor" },
                 buy = {
-                    A = 526,
+                    A = 529,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -14415,10 +14781,10 @@ ns.Data.recipes = {
                 learn = 35,
                 via = { "vendor" },
                 buy = {
-                    A = 526,
+                    A = 529,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -14431,9 +14797,11 @@ ns.Data.recipes = {
                 learn = 30,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 142,
+                    H = 158,
+                    A = 158,
                 },
                 spot = {
+                    H = { 1411, 52.8, 42 },
                     A = { 1457, 63.2, 22.6 },
                 },
             },
@@ -14486,8 +14854,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14504,8 +14872,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14522,8 +14890,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14540,8 +14908,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14558,8 +14926,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14576,8 +14944,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14594,8 +14962,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14612,8 +14980,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14639,8 +15007,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14657,8 +15025,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14675,8 +15043,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14693,8 +15061,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14711,8 +15079,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14729,8 +15097,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14747,8 +15115,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14765,8 +15133,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14799,8 +15167,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14817,8 +15185,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14835,8 +15203,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14853,8 +15221,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14871,8 +15239,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14889,8 +15257,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14907,8 +15275,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -14925,8 +15293,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -15004,6 +15372,7 @@ ns.Data.recipes = {
                 learnedFrom = 252776,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 1255132,
@@ -15013,6 +15382,7 @@ ns.Data.recipes = {
                 learnedFrom = 252775,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 1255133,
@@ -15022,6 +15392,7 @@ ns.Data.recipes = {
                 learnedFrom = 252774,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 1255134,
@@ -15031,6 +15402,7 @@ ns.Data.recipes = {
                 learnedFrom = 252773,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 1255135,
@@ -15040,6 +15412,7 @@ ns.Data.recipes = {
                 learnedFrom = 252772,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 1255136,
@@ -15049,20 +15422,21 @@ ns.Data.recipes = {
                 learnedFrom = 252771,
                 new = true,
                 learn = 75,
+                via = { "drop" },
             },
             {
                 id = 3763,
                 skill = { 85, 100, 115 },
                 makes = 4246,
                 reagents = { 2318, 6, 2320, 2 },
-                learn = 80,
+                learn = 55,
             },
             {
                 id = 2165,
                 skill = { 90, 97, 105 },
                 makes = 2313,
                 reagents = { 2319, 4, 2320, 1 },
-                learn = 100,
+                learn = 75,
             },
             {
                 id = 3761,
@@ -15076,7 +15450,7 @@ ns.Data.recipes = {
                 skill = { 90, 97, 105 },
                 makes = 4233,
                 reagents = { 4232, 1, 4289, 1 },
-                learn = 100,
+                learn = 75,
             },
             {
                 id = 8322,
@@ -15188,7 +15562,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     A = { 1436, 57.6, 54.0 },
-                    H = { 1421, 43.2, 40.6 },
+                    H = { 1421, 43, 40.4 },
                 },
             },
             {
@@ -15203,6 +15577,10 @@ ns.Data.recipes = {
                     A = 550,
                     H = 550,
                 },
+                spot = {
+                    A = { 1414, 51.8, 55.4 },
+                    H = { 1414, 51.8, 55.4 },
+                },
             },
             {
                 id = 1255123,
@@ -15214,12 +15592,12 @@ ns.Data.recipes = {
                 learn = 80,
                 via = { "vendor" },
                 buy = {
-                    H = 450,
-                    A = 450,
+                    H = 529,
+                    A = 529,
                 },
                 spot = {
                     H = { 1456, 43.4, 43.8 },
-                    A = { 1453, 67.2, 49.4 },
+                    A = { 1457, 63.2, 22.6 },
                 },
             },
             {
@@ -15232,12 +15610,12 @@ ns.Data.recipes = {
                 learn = 80,
                 via = { "vendor" },
                 buy = {
-                    H = 450,
-                    A = 450,
+                    H = 529,
+                    A = 529,
                 },
                 spot = {
                     H = { 1456, 43.4, 43.8 },
-                    A = { 1453, 67.2, 49.4 },
+                    A = { 1457, 63.2, 22.6 },
                 },
             },
             {
@@ -15245,7 +15623,7 @@ ns.Data.recipes = {
                 skill = { 100, 112, 125 },
                 makes = 2315,
                 reagents = { 2319, 4, 2321, 2, 4340, 1 },
-                learn = 100,
+                learn = 75,
             },
             {
                 id = 2169,
@@ -15279,7 +15657,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     A = { 1436, 57.6, 54.0 },
-                    H = { 1421, 43.2, 40.6 },
+                    H = { 1421, 43, 40.4 },
                 },
             },
             {
@@ -15287,7 +15665,7 @@ ns.Data.recipes = {
                 skill = { 100, 115, 130 },
                 makes = 7282,
                 reagents = { 2318, 10, 4231, 1, 2321, 1 },
-                learn = 95,
+                learn = 70,
             },
             {
                 id = 9070,
@@ -15298,12 +15676,10 @@ ns.Data.recipes = {
                 learn = 75,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 650,
-                    H = 650,
+                    A = 684,
                 },
                 spot = {
-                    A = { 1433, 83.8, 70.8 },
-                    H = { 1433, 83.8, 70.8 },
+                    A = { 1433, 83.8, 70.2 },
                 },
             },
             {
@@ -15315,12 +15691,10 @@ ns.Data.recipes = {
                 learn = 75,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 1400,
-                    H = 1400,
+                    A = 1482,
                 },
                 spot = {
                     A = { 1433, 23.8, 47.6 },
-                    H = { 1433, 23.8, 47.6 },
                 },
             },
             {
@@ -15334,7 +15708,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255126,
@@ -15347,7 +15721,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255127,
@@ -15360,7 +15734,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255128,
@@ -15373,7 +15747,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255129,
@@ -15386,7 +15760,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255130,
@@ -15399,7 +15773,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 75,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 7133,
@@ -15422,6 +15796,10 @@ ns.Data.recipes = {
                     A = 1500,
                     H = 1500,
                 },
+                spot = {
+                    A = { 1414, 51.8, 55.4 },
+                    H = { 1414, 51.8, 55.4 },
+                },
             },
             {
                 id = 1255110,
@@ -15431,6 +15809,7 @@ ns.Data.recipes = {
                 learnedFrom = 252797,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 1255111,
@@ -15440,6 +15819,7 @@ ns.Data.recipes = {
                 learnedFrom = 252796,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 1255112,
@@ -15449,6 +15829,7 @@ ns.Data.recipes = {
                 learnedFrom = 252795,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 1255113,
@@ -15458,6 +15839,7 @@ ns.Data.recipes = {
                 learnedFrom = 252794,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 1255114,
@@ -15467,6 +15849,7 @@ ns.Data.recipes = {
                 learnedFrom = 252793,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 1255115,
@@ -15476,6 +15859,7 @@ ns.Data.recipes = {
                 learnedFrom = 252792,
                 new = true,
                 learn = 100,
+                via = { "drop" },
             },
             {
                 id = 2168,
@@ -15594,7 +15978,7 @@ ns.Data.recipes = {
                 learn = 95,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 1600,
+                    A = 1684,
                 },
                 spot = {
                     A = { 1437, 25.6, 25.8 },
@@ -15646,12 +16030,12 @@ ns.Data.recipes = {
                 learn = 125,
                 via = { "vendor" },
                 buy = {
-                    H = 2000,
+                    H = 2105,
                     A = 2105,
                 },
                 spot = {
                     H = { 1454, 62.4, 45.4 },
-                    A = { 1455, 39.2, 33.2 },
+                    A = { 1455, 39.4, 33.4 },
                 },
             },
             {
@@ -15665,7 +16049,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 100,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255105,
@@ -15678,7 +16062,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 100,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255106,
@@ -15691,7 +16075,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 100,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255107,
@@ -15704,7 +16088,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 100,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255108,
@@ -15717,7 +16101,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 100,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255109,
@@ -15760,6 +16144,7 @@ ns.Data.recipes = {
                 learnedFrom = 252819,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 1255089,
@@ -15769,6 +16154,7 @@ ns.Data.recipes = {
                 learnedFrom = 252818,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 1255090,
@@ -15778,6 +16164,7 @@ ns.Data.recipes = {
                 learnedFrom = 252817,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 1255091,
@@ -15787,6 +16174,7 @@ ns.Data.recipes = {
                 learnedFrom = 252816,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 1255092,
@@ -15796,6 +16184,7 @@ ns.Data.recipes = {
                 learnedFrom = 252815,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 1255093,
@@ -15805,6 +16194,7 @@ ns.Data.recipes = {
                 learnedFrom = 252814,
                 new = true,
                 learn = 125,
+                via = { "drop" },
             },
             {
                 id = 3770,
@@ -15844,8 +16234,8 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
-                    H = 2000,
+                    A = 2105,
+                    H = 2105,
                 },
                 spot = {
                     A = { 1424, 50.4, 50.8 },
@@ -16029,8 +16419,8 @@ ns.Data.recipes = {
                 learn = 130,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
-                    H = 2000,
+                    A = 2105,
+                    H = 2105,
                 },
                 spot = {
                     A = { 1437, 25.6, 25.8 },
@@ -16048,7 +16438,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255083,
@@ -16061,7 +16451,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255084,
@@ -16074,7 +16464,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255085,
@@ -16087,7 +16477,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255086,
@@ -16100,7 +16490,7 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 1255087,
@@ -16113,21 +16503,21 @@ ns.Data.recipes = {
                     cost = 30,
                 },
                 learn = 125,
-                via = { "drop", "vendor" },
+                via = { "vendor" },
             },
             {
                 id = 3774,
                 skill = { 155, 165, 175 },
                 makes = 4257,
                 reagents = { 4236, 1, 4234, 5, 2321, 1, 2605, 1, 7071, 1 },
-                learn = 160,
+                learn = 135,
             },
             {
                 id = 7147,
                 skill = { 155, 165, 175 },
                 makes = 5962,
                 reagents = { 4234, 12, 4305, 2, 2321, 2 },
-                learn = 160,
+                learn = 135,
             },
             {
                 id = 23399,
@@ -16137,6 +16527,14 @@ ns.Data.recipes = {
                 learnedFrom = 18949,
                 learn = 130,
                 via = { "drop", "vendor" },
+                buy = {
+                    A = 2105,
+                    H = 2105,
+                },
+                spot = {
+                    A = { 1457, 63.2, 22.6 },
+                    H = { 1458, 70.2, 58 },
+                },
             },
             {
                 id = 1255075,
@@ -16148,10 +16546,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16164,10 +16562,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16180,10 +16578,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16196,10 +16594,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16212,10 +16610,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16228,10 +16626,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16244,10 +16642,10 @@ ns.Data.recipes = {
                 learn = 150,
                 via = { "vendor" },
                 buy = {
-                    A = 2105,
+                    A = 2117,
                 },
                 spot = {
-                    A = { 1455, 39, 32.4 },
+                    A = { 1455, 39.2, 33.4 },
                 },
             },
             {
@@ -16260,8 +16658,8 @@ ns.Data.recipes = {
                 learn = 135,
                 via = { "vendor" },
                 buy = {
-                    H = 1800,
-                    A = 1894,
+                    H = 2117,
+                    A = 2117,
                 },
                 spot = {
                     H = { 1456, 43.4, 43.8 },
@@ -16278,8 +16676,8 @@ ns.Data.recipes = {
                 learn = 135,
                 via = { "vendor" },
                 buy = {
-                    H = 1800,
-                    A = 1894,
+                    H = 2117,
+                    A = 2117,
                 },
                 spot = {
                     H = { 1456, 43.4, 43.8 },
@@ -16311,11 +16709,9 @@ ns.Data.recipes = {
                 via = { "drop", "vendor" },
                 buy = {
                     A = 2500,
-                    H = 2500,
                 },
                 spot = {
                     A = { 1417, 45, 46.8 },
-                    H = { 1417, 45, 46.8 },
                 },
             },
             {
@@ -16345,11 +16741,11 @@ ns.Data.recipes = {
                 learn = 145,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 684,
-                    H = 684,
+                    A = 688,
+                    H = 688,
                 },
                 spot = {
-                    A = { 1434, 28.2, 77.4 },
+                    A = { 1424, 49, 55.2 },
                     H = { 1424, 62.2, 19 },
                 },
             },
@@ -16362,12 +16758,12 @@ ns.Data.recipes = {
                 learn = 145,
                 via = { "vendor" },
                 buy = {
-                    A = 650,
-                    H = 650,
+                    A = 684,
+                    H = 684,
                 },
                 spot = {
                     A = { 1417, 46.4, 47.4 },
-                    H = { 1417, 46.4, 47.4 },
+                    H = { 1417, 74, 32.4 },
                 },
             },
             {
@@ -16384,14 +16780,14 @@ ns.Data.recipes = {
                 skill = { 170, 180, 190 },
                 makes = 5964,
                 reagents = { 4234, 8, 4236, 1, 2321, 2 },
-                learn = 175,
+                learn = 150,
             },
             {
                 id = 9196,
                 skill = { 170, 180, 190 },
                 makes = 7374,
                 reagents = { 4234, 10, 3824, 1, 2321, 2 },
-                learn = 175,
+                learn = 150,
             },
             {
                 id = 9197,
@@ -16417,14 +16813,14 @@ ns.Data.recipes = {
                 skill = { 175, 185, 195 },
                 makes = 4259,
                 reagents = { 4236, 2, 4234, 6, 2605, 1, 2321, 1 },
-                learn = 180,
+                learn = 155,
             },
             {
                 id = 9198,
                 skill = { 175, 185, 195 },
                 makes = 7377,
                 reagents = { 4234, 6, 7067, 2, 7070, 2, 2321, 2 },
-                learn = 180,
+                learn = 155,
             },
             {
                 id = 10482,
@@ -16449,12 +16845,12 @@ ns.Data.recipes = {
                 learn = 160,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 3000,
-                    H = 3000,
+                    A = 3157,
+                    H = 3157,
                 },
                 spot = {
-                    A = { 1443, 60.2, 38.2 },
-                    H = { 1443, 60.2, 38.2 },
+                    A = { 1434, 28.4, 76 },
+                    H = { 1434, 28.4, 76 },
                 },
             },
             {
@@ -16462,8 +16858,8 @@ ns.Data.recipes = {
                 skill = { 180, 190, 200 },
                 makes = 5965,
                 reagents = { 4234, 14, 4305, 2, 4291, 2 },
-                learnedFrom = 4295,
-                learn = 125,
+                learnedFrom = 5974,
+                learn = 160,
                 via = { "drop" },
             },
             {
@@ -16471,14 +16867,14 @@ ns.Data.recipes = {
                 skill = { 180, 190, 200 },
                 makes = 7378,
                 reagents = { 4234, 16, 2325, 1, 4291, 2 },
-                learn = 180,
+                learn = 160,
             },
             {
                 id = 6661,
                 skill = { 185, 195, 205 },
                 makes = 5739,
                 reagents = { 4234, 14, 2321, 2, 7071, 1 },
-                learn = 190,
+                learn = 165,
             },
             {
                 id = 6705,
@@ -16489,11 +16885,11 @@ ns.Data.recipes = {
                 learn = 165,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 2800,
+                    A = 2947,
                     H = 2947,
                 },
                 spot = {
-                    A = { 1445, 66.4, 51.4 },
+                    A = { 1434, 28.2, 77.4 },
                     H = { 1434, 28.2, 77.4 },
                 },
             },
@@ -16502,7 +16898,7 @@ ns.Data.recipes = {
                 skill = { 185, 195, 205 },
                 makes = 5966,
                 reagents = { 4234, 4, 4236, 1, 4291, 1 },
-                learn = 190,
+                learn = 165,
             },
             {
                 id = 9202,
@@ -16513,8 +16909,8 @@ ns.Data.recipes = {
                 learn = 165,
                 via = { "vendor" },
                 buy = {
-                    A = 2800,
-                    H = 2800,
+                    A = 2964,
+                    H = 2964,
                 },
                 spot = {
                     A = { 1457, 63.2, 22.6 },
@@ -16537,7 +16933,7 @@ ns.Data.recipes = {
                 reagents = { 4304, 6, 7428, 8, 7971, 2, 4236, 2, 1210, 4, 8343, 1 },
                 learnedFrom = 18239,
                 learn = 175,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 3500,
                     H = 3500,
@@ -16557,9 +16953,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -16573,9 +16971,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -16589,9 +16989,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -16605,9 +17007,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -16621,10 +17025,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -16637,10 +17041,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -16653,10 +17057,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -16669,10 +17073,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -16689,7 +17093,7 @@ ns.Data.recipes = {
                 skill = { 190, 200, 210 },
                 makes = 7387,
                 reagents = { 4234, 10, 4305, 2, 2325, 2, 7071, 1 },
-                learn = 195,
+                learn = 170,
             },
             {
                 id = 3779,
@@ -16705,7 +17109,7 @@ ns.Data.recipes = {
                 skill = { 195, 205, 215 },
                 makes = 7390,
                 reagents = { 4234, 8, 7428, 2, 3824, 1, 4291, 2 },
-                learnedFrom = 215150,
+                learnedFrom = 7452,
                 learn = 175,
                 via = { "drop" },
             },
@@ -16723,7 +17127,7 @@ ns.Data.recipes = {
                 skill = { 195, 205, 215 },
                 makes = 8173,
                 reagents = { 4304, 5, 4291, 1 },
-                learn = 200,
+                learn = 175,
             },
             {
                 id = 10490,
@@ -16837,14 +17241,14 @@ ns.Data.recipes = {
                 skill = { 200, 210, 220 },
                 makes = 8175,
                 reagents = { 4304, 7, 4291, 2 },
-                learn = 205,
+                learn = 180,
             },
             {
                 id = 10507,
                 skill = { 200, 210, 220 },
                 makes = 8176,
                 reagents = { 4304, 5, 4291, 2 },
-                learn = 205,
+                learn = 180,
             },
             {
                 id = 10509,
@@ -16856,7 +17260,7 @@ ns.Data.recipes = {
                 via = { "drop", "vendor" },
                 buy = {
                     A = 3705,
-                    H = 3500,
+                    H = 3705,
                 },
                 spot = {
                     A = { 1444, 30.4, 42.8 },
@@ -16868,7 +17272,7 @@ ns.Data.recipes = {
                 skill = { 205, 215, 225 },
                 makes = 8189,
                 reagents = { 4304, 6, 8167, 12, 8343, 1 },
-                learn = 210,
+                learn = 185,
             },
             {
                 id = 10516,
@@ -16880,7 +17284,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     H = 4210,
-                    A = 4000,
+                    A = 4210,
                 },
                 spot = {
                     H = { 1444, 74.4, 42.8 },
@@ -16892,7 +17296,7 @@ ns.Data.recipes = {
                 skill = { 205, 215, 225 },
                 makes = 8198,
                 reagents = { 4304, 8, 8167, 12, 8343, 1 },
-                learn = 210,
+                learn = 185,
             },
             {
                 id = 1255008,
@@ -16912,6 +17316,7 @@ ns.Data.recipes = {
                 learnedFrom = 252898,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1255010,
@@ -16921,6 +17326,7 @@ ns.Data.recipes = {
                 learnedFrom = 252897,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1255011,
@@ -16930,6 +17336,7 @@ ns.Data.recipes = {
                 learnedFrom = 252896,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1255060,
@@ -16969,6 +17376,7 @@ ns.Data.recipes = {
                 learnedFrom = 252844,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1255064,
@@ -16978,6 +17386,7 @@ ns.Data.recipes = {
                 learnedFrom = 252843,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1255073,
@@ -17080,28 +17489,28 @@ ns.Data.recipes = {
                 skill = { 220, 230, 240 },
                 makes = 8347,
                 reagents = { 4304, 24, 8165, 12, 8343, 4, 8172, 2 },
-                learn = 225,
+                learn = 200,
             },
             {
                 id = 10621,
                 skill = { 220, 230, 240 },
                 makes = 8345,
                 reagents = { 4304, 18, 8368, 2, 8146, 8, 8343, 4, 8172, 2 },
-                learn = 225,
+                learn = 200,
             },
             {
                 id = 14930,
                 skill = { 220, 230, 240 },
                 makes = 8217,
                 reagents = { 4304, 12, 8172, 1, 8949, 1, 4291, 4 },
-                learn = 225,
+                learn = 200,
             },
             {
                 id = 14932,
                 skill = { 220, 230, 240 },
                 makes = 8218,
                 reagents = { 4304, 10, 8172, 1, 8951, 1, 4291, 6 },
-                learn = 225,
+                learn = 200,
             },
             {
                 id = 1255000,
@@ -17220,7 +17629,7 @@ ns.Data.recipes = {
                 skill = { 225, 235, 245 },
                 makes = 8193,
                 reagents = { 4304, 14, 4291, 4 },
-                learn = 235,
+                learn = 205,
             },
             {
                 id = 10550,
@@ -17229,21 +17638,21 @@ ns.Data.recipes = {
                 reagents = { 4304, 12, 4291, 4 },
                 learnedFrom = 8388,
                 learn = 205,
-                nip = true,
+                via = { "drop" },
             },
             {
                 id = 10552,
                 skill = { 225, 235, 245 },
                 makes = 8191,
                 reagents = { 4304, 14, 8167, 24, 8343, 1 },
-                learn = 230,
+                learn = 205,
             },
             {
                 id = 10630,
                 skill = { 225, 235, 245 },
                 makes = 8346,
                 reagents = { 4304, 20, 7079, 8, 7075, 2, 8172, 1, 8343, 4 },
-                learn = 230,
+                learn = 205,
             },
             {
                 id = 19047,
@@ -17281,14 +17690,14 @@ ns.Data.recipes = {
                 skill = { 230, 240, 250 },
                 makes = 8185,
                 reagents = { 4304, 14, 8167, 28, 8343, 1 },
-                learn = 235,
+                learn = 210,
             },
             {
                 id = 10558,
                 skill = { 230, 240, 250 },
                 makes = 8197,
                 reagents = { 4304, 16, 8343, 2 },
-                learn = 235,
+                learn = 210,
             },
             {
                 id = 10560,
@@ -17397,8 +17806,8 @@ ns.Data.recipes = {
                 learn = 235,
                 via = { "vendor" },
                 buy = {
-                    H = 5500,
-                    A = 5500,
+                    H = 5823,
+                    A = 5823,
                 },
                 spot = {
                     H = { 1444, 74.4, 42.8 },
@@ -17469,14 +17878,14 @@ ns.Data.recipes = {
                 skill = { 245, 255, 265 },
                 makes = 8348,
                 reagents = { 4304, 40, 7077, 8, 7075, 4, 8172, 2, 8343, 4 },
-                learn = 250,
+                learn = 225,
             },
             {
                 id = 10647,
                 skill = { 245, 255, 265 },
                 makes = 8349,
                 reagents = { 4304, 40, 8168, 40, 7971, 2, 8172, 4, 8343, 4 },
-                learn = 250,
+                learn = 225,
             },
             {
                 id = 1255050,
@@ -17553,7 +17962,7 @@ ns.Data.recipes = {
                 skill = { 250, 260, 270 },
                 makes = 8367,
                 reagents = { 4304, 40, 8165, 30, 8343, 4, 8172, 4 },
-                learn = 255,
+                learn = 230,
             },
             {
                 id = 19048,
@@ -17580,6 +17989,7 @@ ns.Data.recipes = {
                 learnedFrom = 252909,
                 new = true,
                 learn = 230,
+                via = { "drop" },
             },
             {
                 id = 1254999,
@@ -17589,6 +17999,7 @@ ns.Data.recipes = {
                 learnedFrom = 252908,
                 new = true,
                 learn = 230,
+                via = { "drop" },
             },
             {
                 id = 19049,
@@ -17599,12 +18010,12 @@ ns.Data.recipes = {
                 learn = 235,
                 via = { "vendor" },
                 buy = {
-                    A = 12000,
-                    H = 12000,
+                    A = 12705,
+                    H = 12705,
                 },
                 spot = {
                     A = { 1422, 43, 84.2 },
-                    H = { 1422, 43, 84.2 },
+                    H = { 1420, 82.5, 70.7 },
                 },
             },
             {
@@ -17614,7 +18025,7 @@ ns.Data.recipes = {
                 reagents = { 8170, 20, 15412, 25, 14341, 2 },
                 learnedFrom = 15726,
                 learn = 235,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 12000,
                     H = 12000,
@@ -17632,6 +18043,7 @@ ns.Data.recipes = {
                 learnedFrom = 252921,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1254987,
@@ -17641,6 +18053,7 @@ ns.Data.recipes = {
                 learnedFrom = 252920,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1254988,
@@ -17650,6 +18063,7 @@ ns.Data.recipes = {
                 learnedFrom = 252919,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1254989,
@@ -17659,6 +18073,7 @@ ns.Data.recipes = {
                 learnedFrom = 252918,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1254994,
@@ -17724,6 +18139,7 @@ ns.Data.recipes = {
                 learnedFrom = 252871,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255037,
@@ -17733,6 +18149,7 @@ ns.Data.recipes = {
                 learnedFrom = 252870,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255038,
@@ -17742,6 +18159,7 @@ ns.Data.recipes = {
                 learnedFrom = 252869,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255039,
@@ -17751,6 +18169,7 @@ ns.Data.recipes = {
                 learnedFrom = 252868,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255040,
@@ -17760,6 +18179,7 @@ ns.Data.recipes = {
                 learnedFrom = 252867,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255043,
@@ -17839,6 +18259,7 @@ ns.Data.recipes = {
                 learnedFrom = 252859,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1255049,
@@ -17848,6 +18269,7 @@ ns.Data.recipes = {
                 learnedFrom = 252858,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 19051,
@@ -17892,6 +18314,7 @@ ns.Data.recipes = {
                 learnedFrom = 252915,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 1254993,
@@ -17901,6 +18324,7 @@ ns.Data.recipes = {
                 learnedFrom = 252914,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 1255041,
@@ -17910,6 +18334,7 @@ ns.Data.recipes = {
                 learnedFrom = 252866,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 1255042,
@@ -17919,6 +18344,7 @@ ns.Data.recipes = {
                 learnedFrom = 252865,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 16650,
@@ -17965,12 +18391,12 @@ ns.Data.recipes = {
                 learn = 245,
                 via = { "vendor" },
                 buy = {
-                    A = 13176,
-                    H = 13176,
+                    A = 14823,
+                    H = 14823,
                 },
                 spot = {
                     A = { 1444, 30.4, 42.8 },
-                    H = { 1444, 30.4, 42.8 },
+                    H = { 1444, 74.4, 42.8 },
                 },
             },
             {
@@ -17980,7 +18406,7 @@ ns.Data.recipes = {
                 reagents = { 8170, 24, 15420, 80, 1529, 2, 14341, 1 },
                 learnedFrom = 15735,
                 learn = 245,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 14000,
                     H = 14000,
@@ -18048,7 +18474,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     A = { 1422, 43, 84.2 },
-                    H = { 1422, 43, 84.2 },
+                    H = { 1420, 82.5, 70.7 },
                 },
             },
             {
@@ -18058,14 +18484,14 @@ ns.Data.recipes = {
                 reagents = { 8170, 28, 15419, 12, 14341, 1 },
                 learnedFrom = 20253,
                 learn = 250,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 16000,
                     H = 16000,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -18132,6 +18558,7 @@ ns.Data.recipes = {
                 learnedFrom = 252917,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1254991,
@@ -18141,6 +18568,7 @@ ns.Data.recipes = {
                 learnedFrom = 252916,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1255031,
@@ -18253,7 +18681,7 @@ ns.Data.recipes = {
                 skill = { 275, 285, 295 },
                 makes = 20296,
                 reagents = { 8170, 20, 15412, 30, 15407, 1, 14341, 2 },
-                learn = 280,
+                learn = 255,
             },
             {
                 id = 1254977,
@@ -18263,6 +18691,7 @@ ns.Data.recipes = {
                 learnedFrom = 252930,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1254978,
@@ -18272,6 +18701,7 @@ ns.Data.recipes = {
                 learnedFrom = 252929,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1254979,
@@ -18281,6 +18711,7 @@ ns.Data.recipes = {
                 learnedFrom = 252928,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1254980,
@@ -18290,6 +18721,7 @@ ns.Data.recipes = {
                 learnedFrom = 252927,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1254981,
@@ -18299,6 +18731,7 @@ ns.Data.recipes = {
                 learnedFrom = 252926,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1255029,
@@ -18308,6 +18741,7 @@ ns.Data.recipes = {
                 learnedFrom = 252878,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1255030,
@@ -18323,8 +18757,8 @@ ns.Data.recipes = {
                     H = 100000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
             },
             {
@@ -18361,7 +18795,7 @@ ns.Data.recipes = {
                 reagents = { 8170, 28, 15415, 30, 15407, 1, 14341, 1 },
                 learnedFrom = 15751,
                 learn = 260,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 20000,
                     H = 20000,
@@ -18402,8 +18836,8 @@ ns.Data.recipes = {
                     H = 20000,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -18414,6 +18848,7 @@ ns.Data.recipes = {
                 learnedFrom = 252932,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 1254976,
@@ -18423,6 +18858,7 @@ ns.Data.recipes = {
                 learnedFrom = 252931,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 1255026,
@@ -18432,6 +18868,7 @@ ns.Data.recipes = {
                 learnedFrom = 252881,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 1255027,
@@ -18441,6 +18878,7 @@ ns.Data.recipes = {
                 learnedFrom = 252880,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 1255028,
@@ -18450,6 +18888,7 @@ ns.Data.recipes = {
                 learnedFrom = 252879,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 19081,
@@ -18473,8 +18912,8 @@ ns.Data.recipes = {
                     H = 22000,
                 },
                 spot = {
-                    A = { 1423, 80.4, 57.6 },
-                    H = { 1423, 80.4, 57.6 },
+                    A = { 1423, 70.8, 48.2 },
+                    H = { 1423, 70.8, 48.2 },
                 },
             },
             {
@@ -18493,7 +18932,7 @@ ns.Data.recipes = {
                 reagents = { 8170, 30, 15417, 8, 14341, 1 },
                 learnedFrom = 15758,
                 learn = 265,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 22000,
                     H = 22000,
@@ -18530,7 +18969,7 @@ ns.Data.recipes = {
                 skill = { 285, 290, 295 },
                 makes = 18258,
                 reagents = { 8170, 4, 14048, 2, 18240, 1, 14341, 1 },
-                learn = 270,
+                learn = 285,
             },
             {
                 id = 23628,
@@ -18545,8 +18984,8 @@ ns.Data.recipes = {
                     H = 23157,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -18562,8 +19001,8 @@ ns.Data.recipes = {
                     H = 23157,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -18571,8 +19010,17 @@ ns.Data.recipes = {
                 skill = { 285, 295, 305 },
                 makes = 19052,
                 reagents = { 8170, 30, 12809, 2, 7080, 4, 15407, 2, 14341, 2 },
-                learnedFrom = 227894,
+                learnedFrom = 19328,
                 learn = 265,
+                via = { "vendor" },
+                buy = {
+                    A = 23157,
+                    H = 23157,
+                },
+                spot = {
+                    A = { 1420, 83.2, 68.2 },
+                    H = { 1420, 83.2, 68.2 },
+                },
             },
             {
                 id = 1255024,
@@ -18582,6 +19030,7 @@ ns.Data.recipes = {
                 learnedFrom = 252883,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 1255025,
@@ -18591,6 +19040,7 @@ ns.Data.recipes = {
                 learnedFrom = 252882,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 16661,
@@ -18670,6 +19120,7 @@ ns.Data.recipes = {
                 learnedFrom = 252934,
                 new = true,
                 learn = 270,
+                via = { "drop" },
             },
             {
                 id = 1254974,
@@ -18685,8 +19136,8 @@ ns.Data.recipes = {
                     H = 100000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
             },
             {
@@ -18697,6 +19148,7 @@ ns.Data.recipes = {
                 learnedFrom = 252886,
                 new = true,
                 learn = 270,
+                via = { "drop" },
             },
             {
                 id = 1255022,
@@ -18706,6 +19158,7 @@ ns.Data.recipes = {
                 learnedFrom = 252885,
                 new = true,
                 learn = 270,
+                via = { "drop" },
             },
             {
                 id = 1255023,
@@ -18715,6 +19168,7 @@ ns.Data.recipes = {
                 learnedFrom = 252884,
                 new = true,
                 learn = 270,
+                via = { "drop" },
             },
             {
                 id = 1297126,
@@ -18724,6 +19178,15 @@ ns.Data.recipes = {
                 learnedFrom = 275586,
                 new = true,
                 learn = 285,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297129,
@@ -18733,6 +19196,15 @@ ns.Data.recipes = {
                 learnedFrom = 275589,
                 new = true,
                 learn = 285,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297132,
@@ -18742,6 +19214,15 @@ ns.Data.recipes = {
                 learnedFrom = 275592,
                 new = true,
                 learn = 285,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297135,
@@ -18751,6 +19232,15 @@ ns.Data.recipes = {
                 learnedFrom = 275595,
                 new = true,
                 learn = 285,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 16746,
@@ -18787,6 +19277,7 @@ ns.Data.recipes = {
                 learnedFrom = 252888,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1255020,
@@ -18796,6 +19287,7 @@ ns.Data.recipes = {
                 learnedFrom = 252887,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1297127,
@@ -18805,6 +19297,15 @@ ns.Data.recipes = {
                 learnedFrom = 275587,
                 new = true,
                 learn = 290,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297128,
@@ -18814,6 +19315,15 @@ ns.Data.recipes = {
                 learnedFrom = 275588,
                 new = true,
                 learn = 295,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297130,
@@ -18823,6 +19333,15 @@ ns.Data.recipes = {
                 learnedFrom = 275590,
                 new = true,
                 learn = 290,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297131,
@@ -18832,6 +19351,15 @@ ns.Data.recipes = {
                 learnedFrom = 275591,
                 new = true,
                 learn = 295,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297133,
@@ -18841,6 +19369,15 @@ ns.Data.recipes = {
                 learnedFrom = 275593,
                 new = true,
                 learn = 290,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297134,
@@ -18850,6 +19387,15 @@ ns.Data.recipes = {
                 learnedFrom = 275594,
                 new = true,
                 learn = 295,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297136,
@@ -18859,6 +19405,15 @@ ns.Data.recipes = {
                 learnedFrom = 275596,
                 new = true,
                 learn = 290,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1297137,
@@ -18868,6 +19423,15 @@ ns.Data.recipes = {
                 learnedFrom = 275597,
                 new = true,
                 learn = 295,
+                via = { "vendor" },
+                buy = {
+                    A = 67500,
+                    H = 67500,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 19098,
@@ -18909,8 +19473,8 @@ ns.Data.recipes = {
                     H = 42105,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -18921,6 +19485,7 @@ ns.Data.recipes = {
                 learnedFrom = 252936,
                 new = true,
                 learn = 280,
+                via = { "drop" },
             },
             {
                 id = 1254972,
@@ -18930,6 +19495,7 @@ ns.Data.recipes = {
                 learnedFrom = 252935,
                 new = true,
                 learn = 280,
+                via = { "drop" },
             },
             {
                 id = 1255017,
@@ -18939,6 +19505,7 @@ ns.Data.recipes = {
                 learnedFrom = 252890,
                 new = true,
                 learn = 280,
+                via = { "drop" },
             },
             {
                 id = 1255018,
@@ -18948,6 +19515,7 @@ ns.Data.recipes = {
                 learnedFrom = 252889,
                 new = true,
                 learn = 280,
+                via = { "drop" },
             },
             {
                 id = 1263079,
@@ -18957,6 +19525,7 @@ ns.Data.recipes = {
                 learnedFrom = 273121,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 19102,
@@ -18982,7 +19551,16 @@ ns.Data.recipes = {
                 makes = 20480,
                 reagents = { 20500, 2, 20498, 30, 7078, 2, 15407, 1 },
                 learnedFrom = 20507,
-                learn = 290,
+                learn = 305,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 19054,
@@ -19054,6 +19632,7 @@ ns.Data.recipes = {
                 reagents = { 8170, 12, 7082, 6, 11754, 4, 15407, 2, 14341, 4 },
                 learnedFrom = 18515,
                 learn = 290,
+                via = { "drop" },
             },
             {
                 id = 22923,
@@ -19077,7 +19656,16 @@ ns.Data.recipes = {
                 makes = 20481,
                 reagents = { 20500, 1, 20498, 20, 7078, 2 },
                 learnedFrom = 20506,
-                learn = 295,
+                learn = 310,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 24848,
@@ -19085,7 +19673,16 @@ ns.Data.recipes = {
                 makes = 20479,
                 reagents = { 20500, 3, 20498, 40, 7078, 2, 15407, 2 },
                 learnedFrom = 20508,
-                learn = 295,
+                learn = 310,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 24849,
@@ -19093,7 +19690,16 @@ ns.Data.recipes = {
                 makes = 20476,
                 reagents = { 20501, 1, 20498, 20, 18512, 2 },
                 learnedFrom = 20509,
-                learn = 295,
+                learn = 310,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 24850,
@@ -19101,7 +19707,16 @@ ns.Data.recipes = {
                 makes = 20477,
                 reagents = { 20501, 2, 20498, 30, 18512, 2, 15407, 1 },
                 learnedFrom = 20510,
-                learn = 295,
+                learn = 310,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 24851,
@@ -19109,7 +19724,16 @@ ns.Data.recipes = {
                 makes = 20478,
                 reagents = { 20501, 3, 20498, 40, 18512, 2, 15407, 2 },
                 learnedFrom = 20511,
-                learn = 295,
+                learn = 310,
+                via = { "vendor" },
+                buy = {
+                    A = 40000,
+                    H = 40000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 26279,
@@ -19209,8 +19833,8 @@ ns.Data.recipes = {
                     H = 42105,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -19222,11 +19846,22 @@ ns.Data.recipes = {
                 learn = 300,
             },
             {
+                id = 1277783,
+                skill = { 315, 315, 315 },
+                makes = 266149,
+                reagents = { 266142, 1, 15407, 12, 8170, 48 },
+                learnedFrom = 266136,
+                new = true,
+                learn = 300,
+            },
+            {
                 id = 19093,
                 skill = { 320, 330, 340 },
                 makes = 15138,
                 reagents = { 15410, 1, 14044, 1, 14341, 1 },
                 learnedFrom = 15769,
+                learn = 320,
+                via = { "quest" },
             },
             {
                 id = 19106,
@@ -19234,6 +19869,7 @@ ns.Data.recipes = {
                 makes = 15141,
                 reagents = { 8170, 40, 15410, 12, 15416, 60, 14341, 2 },
                 learnedFrom = 15780,
+                learn = 300,
                 nip = true,
             },
             {
@@ -19441,6 +20077,16 @@ ns.Data.recipes = {
                 makes = 20380,
                 reagents = { 12810, 12, 20381, 6, 12803, 4, 15407, 4, 14227, 6 },
                 learnedFrom = 20382,
+                learn = 320,
+                via = { "vendor" },
+                buy = {
+                    A = 60000,
+                    H = 60000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 28219,
@@ -19448,6 +20094,7 @@ ns.Data.recipes = {
                 makes = 22661,
                 reagents = { 22682, 7, 12810, 16, 7080, 2, 15407, 4, 14227, 4 },
                 learnedFrom = 22692,
+                learn = 320,
             },
             {
                 id = 28220,
@@ -19455,6 +20102,7 @@ ns.Data.recipes = {
                 makes = 22662,
                 reagents = { 22682, 5, 12810, 12, 7080, 2, 15407, 3, 14227, 4 },
                 learnedFrom = 22694,
+                learn = 320,
             },
             {
                 id = 28221,
@@ -19462,6 +20110,7 @@ ns.Data.recipes = {
                 makes = 22663,
                 reagents = { 22682, 4, 12810, 12, 7080, 2, 15407, 2, 14227, 4 },
                 learnedFrom = 22695,
+                learn = 320,
             },
             {
                 id = 28222,
@@ -19469,6 +20118,7 @@ ns.Data.recipes = {
                 makes = 22664,
                 reagents = { 22682, 7, 15408, 24, 7080, 2, 15407, 4, 14227, 4 },
                 learnedFrom = 22696,
+                learn = 320,
             },
             {
                 id = 28223,
@@ -19476,6 +20126,7 @@ ns.Data.recipes = {
                 makes = 22666,
                 reagents = { 22682, 5, 15408, 16, 7080, 2, 15407, 3, 14227, 4 },
                 learnedFrom = 22697,
+                learn = 320,
             },
             {
                 id = 28224,
@@ -19483,6 +20134,7 @@ ns.Data.recipes = {
                 makes = 22665,
                 reagents = { 22682, 4, 15408, 16, 7080, 2, 15407, 2, 14227, 4 },
                 learnedFrom = 22698,
+                learn = 320,
             },
             {
                 id = 28472,
@@ -19490,6 +20142,16 @@ ns.Data.recipes = {
                 makes = 22759,
                 reagents = { 12810, 12, 19726, 2, 12803, 2, 15407, 2 },
                 learnedFrom = 22771,
+                learn = 320,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 28473,
@@ -19497,6 +20159,16 @@ ns.Data.recipes = {
                 makes = 22760,
                 reagents = { 12810, 6, 18512, 2, 12803, 2, 15407, 2 },
                 learnedFrom = 22770,
+                learn = 320,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 28474,
@@ -19504,6 +20176,16 @@ ns.Data.recipes = {
                 makes = 22761,
                 reagents = { 12810, 4, 12803, 2, 15407, 1 },
                 learnedFrom = 22769,
+                learn = 320,
+                via = { "vendor" },
+                buy = {
+                    A = 50000,
+                    H = 50000,
+                },
+                spot = {
+                    A = { 1451, 62.4, 50 },
+                    H = { 1451, 62.4, 50 },
+                },
             },
             {
                 id = 1254967,
@@ -19528,6 +20210,7 @@ ns.Data.recipes = {
                 learnedFrom = 252940,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1254968,
@@ -19552,6 +20235,7 @@ ns.Data.recipes = {
                 learnedFrom = 252939,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1254969,
@@ -19576,6 +20260,7 @@ ns.Data.recipes = {
                 learnedFrom = 252938,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1254970,
@@ -19600,6 +20285,7 @@ ns.Data.recipes = {
                 learnedFrom = 252937,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1255012,
@@ -19624,6 +20310,7 @@ ns.Data.recipes = {
                 learnedFrom = 252895,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1255013,
@@ -19633,6 +20320,7 @@ ns.Data.recipes = {
                 learnedFrom = 252894,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1255014,
@@ -19657,6 +20345,7 @@ ns.Data.recipes = {
                 learnedFrom = 252893,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1255015,
@@ -19681,6 +20370,7 @@ ns.Data.recipes = {
                 learnedFrom = 252892,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1255016,
@@ -19705,6 +20395,7 @@ ns.Data.recipes = {
                 learnedFrom = 252891,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1292920,
@@ -20068,6 +20759,7 @@ ns.Data.recipes = {
             },
             {
                 id = 44953,
+                skill = { 285, 285, 285 },
                 makes = 34086,
                 reagents = { 2840, 1, 2997, 1, 8170, 4, 14341, 1 },
                 learnedFrom = 34262,
@@ -20269,6 +20961,7 @@ ns.Data.recipes = {
                 learnedFrom = 273097,
                 new = true,
                 learn = 140,
+                via = { "drop" },
             },
             {
                 id = 3569,
@@ -20303,6 +20996,7 @@ ns.Data.recipes = {
                 skill = { 230, 230, 230 },
                 makes = 11371,
                 reagents = { 11370, 8 },
+                learn = 230,
             },
             {
                 id = 16153,
@@ -20327,6 +21021,7 @@ ns.Data.recipes = {
                 learnedFrom = 273122,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 1306126,
@@ -20341,6 +21036,7 @@ ns.Data.recipes = {
                 skill = { 310, 315, 320 },
                 makes = 17771,
                 reagents = { 18562, 1, 12360, 10, 17010, 1, 18567, 3 },
+                learn = 310,
             },
         },
         guide = {
@@ -20421,12 +21117,12 @@ ns.Data.recipes = {
                 learn = 5,
                 via = { "vendor" },
                 buy = {
-                    A = 135,
-                    H = 135,
+                    A = 150,
+                    H = 150,
                 },
                 spot = {
-                    A = { 1424, 62, 21 },
-                    H = { 1424, 62, 21 },
+                    A = { 1453, 53.3, 81.8 },
+                    H = { 2521, 44.8, 44.3 },
                 },
             },
             {
@@ -20568,8 +21264,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20586,8 +21282,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20604,8 +21300,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20622,8 +21318,8 @@ ns.Data.recipes = {
                     H = 903,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20659,7 +21355,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 200,
-                    H = 210,
+                    H = 211,
                 },
                 spot = {
                     A = { 1429, 41.9, 67.1 },
@@ -20680,8 +21376,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20698,8 +21394,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20716,8 +21412,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20734,8 +21430,8 @@ ns.Data.recipes = {
                     H = 1045,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20773,8 +21469,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20791,8 +21487,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20809,8 +21505,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20827,8 +21523,8 @@ ns.Data.recipes = {
                     H = 1188,
                 },
                 spot = {
-                    A = { 2521, 63.7, 38 },
-                    H = { 2521, 63.7, 38 },
+                    A = { 2521, 63.3, 38.1 },
+                    H = { 2521, 63.3, 38.1 },
                 },
             },
             {
@@ -20854,12 +21550,12 @@ ns.Data.recipes = {
                 learn = 45,
                 via = { "vendor" },
                 buy = {
-                    A = 300,
-                    H = 300,
+                    A = 315,
+                    H = 315,
                 },
                 spot = {
-                    A = { 1413, 61.8, 38.6 },
-                    H = { 1413, 61.8, 38.6 },
+                    A = { 1429, 83, 66.4 },
+                    H = { 1413, 52.2, 31.6 },
                 },
             },
             {
@@ -20903,12 +21599,12 @@ ns.Data.recipes = {
                 learn = 70,
                 via = { "vendor" },
                 buy = {
-                    A = 225,
-                    H = 225,
+                    A = 250,
+                    H = 250,
                 },
                 spot = {
-                    A = { 1424, 62, 21 },
-                    H = { 1424, 62, 21 },
+                    A = { 1453, 53.3, 81.8 },
+                    H = { 2521, 44.8, 44.3 },
                 },
             },
             {
@@ -21144,11 +21840,11 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 400,
-                    H = 421,
+                    H = 423,
                 },
                 spot = {
                     A = { 1436, 57.6, 54.0 },
-                    H = { 1424, 62, 21 },
+                    H = { 1424, 62, 20.8 },
                 },
             },
             {
@@ -21430,11 +22126,11 @@ ns.Data.recipes = {
                 via = { "drop", "vendor" },
                 buy = {
                     A = 500,
-                    H = 500,
+                    H = 526,
                 },
                 spot = {
                     A = { 1433, 24.1, 47.3 },
-                    H = { 1424, 50.4, 50.8 },
+                    H = { 1454, 63, 51.2 },
                 },
             },
             {
@@ -21446,8 +22142,8 @@ ns.Data.recipes = {
                 learn = 90,
                 via = { "vendor" },
                 buy = {
-                    A = 800,
-                    H = 800,
+                    A = 847,
+                    H = 847,
                 },
                 spot = {
                     A = { 1437, 8, 55.8 },
@@ -21472,7 +22168,7 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "vendor" },
                 buy = {
-                    A = 800,
+                    A = 847,
                 },
                 spot = {
                     A = { 1431, 75.8, 45.4 },
@@ -21615,12 +22311,12 @@ ns.Data.recipes = {
                 learn = 120,
                 via = { "vendor" },
                 buy = {
-                    A = 1100,
-                    H = 1100,
+                    H = 1164,
+                    A = 1164,
                 },
                 spot = {
+                    H = { 1424, 62, 20.8 },
                     A = { 1431, 75.6, 45.4 },
-                    H = { 1443, 40.4, 79.2 },
                 },
             },
             {
@@ -21833,8 +22529,8 @@ ns.Data.recipes = {
                 learn = 120,
                 via = { "vendor" },
                 buy = {
-                    A = 1000,
-                    H = 1000,
+                    A = 1052,
+                    H = 1052,
                 },
                 spot = {
                     A = { 1437, 25.6, 25.8 },
@@ -21919,7 +22615,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     A = 10000,
-                    H = 10526,
+                    H = 10588,
                 },
                 spot = {
                     A = { 1453, 53.3, 81.8 },
@@ -22067,12 +22763,12 @@ ns.Data.recipes = {
                 learn = 130,
                 via = { "vendor" },
                 buy = {
-                    A = 1000,
-                    H = 1000,
+                    A = 1052,
+                    H = 1052,
                 },
                 spot = {
-                    A = { 1443, 40.4, 79.2 },
-                    H = { 1443, 40.4, 79.2 },
+                    A = { 1434, 28.6, 76.8 },
+                    H = { 1434, 28.6, 76.8 },
                 },
             },
             {
@@ -22105,7 +22801,7 @@ ns.Data.recipes = {
                 skill = { 155, 170, 185 },
                 makes = 7051,
                 reagents = { 4305, 3, 7067, 1, 2321, 2 },
-                learn = 170,
+                learn = 135,
             },
             {
                 id = 12093,
@@ -22116,8 +22812,8 @@ ns.Data.recipes = {
                 learn = 140,
                 via = { "vendor" },
                 buy = {
-                    H = 5000,
-                    A = 5000,
+                    H = 5294,
+                    A = 5294,
                 },
                 spot = {
                     H = { 1458, 70.4, 29.4 },
@@ -22156,14 +22852,14 @@ ns.Data.recipes = {
                 skill = { 160, 175, 190 },
                 makes = 7052,
                 reagents = { 4305, 4, 7070, 1, 6260, 2, 2321, 2, 7071, 1 },
-                learn = 175,
+                learn = 140,
             },
             {
                 id = 8772,
                 skill = { 160, 175, 190 },
                 makes = 7055,
                 reagents = { 4305, 4, 7071, 1, 2604, 2, 4291, 1 },
-                learn = 175,
+                learn = 140,
             },
             {
                 id = 8786,
@@ -22174,8 +22870,8 @@ ns.Data.recipes = {
                 learn = 140,
                 via = { "vendor" },
                 buy = {
-                    H = 1500,
-                    A = 1500,
+                    H = 1588,
+                    A = 1588,
                 },
                 spot = {
                     H = { 1417, 72.6, 36.4 },
@@ -22190,6 +22886,7 @@ ns.Data.recipes = {
                 learnedFrom = 254000,
                 new = true,
                 learn = 140,
+                via = { "drop" },
             },
             {
                 id = 3863,
@@ -22205,7 +22902,7 @@ ns.Data.recipes = {
                 skill = { 165, 180, 195 },
                 makes = 7057,
                 reagents = { 4305, 5, 4291, 2 },
-                learn = 180,
+                learn = 145,
             },
             {
                 id = 8789,
@@ -22216,8 +22913,8 @@ ns.Data.recipes = {
                 learn = 145,
                 via = { "vendor" },
                 buy = {
-                    A = 1200,
-                    H = 1200,
+                    A = 1263,
+                    H = 1263,
                 },
                 spot = {
                     A = { 1434, 28.6, 76.8 },
@@ -22231,7 +22928,7 @@ ns.Data.recipes = {
                 reagents = { 4305, 5, 2605, 4, 4291, 1 },
                 learnedFrom = 17724,
                 learn = 155,
-                via = { "quest" },
+                via = { "drop", "quest" },
             },
             {
                 id = 1257432,
@@ -22241,13 +22938,14 @@ ns.Data.recipes = {
                 learnedFrom = 254014,
                 new = true,
                 learn = 145,
+                via = { "drop" },
             },
             {
                 id = 3861,
                 skill = { 170, 185, 200 },
                 makes = 4326,
                 reagents = { 4305, 4, 3827, 1, 4291, 1 },
-                learn = 185,
+                learn = 150,
             },
             {
                 id = 6695,
@@ -22263,7 +22961,43 @@ ns.Data.recipes = {
                 skill = { 170, 180, 190 },
                 makes = 7058,
                 reagents = { 4305, 4, 2604, 2, 2321, 2 },
-                learn = 185,
+                learn = 150,
+            },
+            {
+                id = 435841,
+                skill = { 170, 185, 200 },
+                makes = 215366,
+                reagents = { 4305, 3, 1210, 1, 2321, 1, 4340, 1 },
+                learnedFrom = 215369,
+                new = true,
+                learn = 150,
+                via = { "vendor" },
+                buy = {
+                    H = 736,
+                    A = 736,
+                },
+                spot = {
+                    H = { 1454, 63, 51.2 },
+                    A = { 1457, 64.2, 21.4 },
+                },
+            },
+            {
+                id = 435848,
+                skill = { 170, 185, 200 },
+                makes = 215365,
+                reagents = { 4305, 4, 4340, 4, 2321, 1, 6260, 4 },
+                learnedFrom = 215370,
+                new = true,
+                learn = 150,
+                via = { "vendor" },
+                buy = {
+                    H = 700,
+                    A = 736,
+                },
+                spot = {
+                    H = { 1454, 63, 51.2 },
+                    A = { 1457, 64.2, 21.4 },
+                },
             },
             {
                 id = 1257433,
@@ -22273,6 +23007,7 @@ ns.Data.recipes = {
                 learnedFrom = 254016,
                 new = true,
                 learn = 150,
+                via = { "drop" },
             },
             {
                 id = 3873,
@@ -22296,7 +23031,7 @@ ns.Data.recipes = {
                 skill = { 175, 190, 205 },
                 makes = 7054,
                 reagents = { 4339, 2, 7067, 2, 7070, 2, 7068, 2, 7069, 2, 4291, 2 },
-                learn = 190,
+                learn = 155,
             },
             {
                 id = 8793,
@@ -22330,7 +23065,7 @@ ns.Data.recipes = {
                 skill = { 180, 190, 200 },
                 makes = 7062,
                 reagents = { 4305, 4, 2604, 2, 4291, 2 },
-                learn = 195,
+                learn = 160,
             },
             {
                 id = 1257434,
@@ -22340,6 +23075,7 @@ ns.Data.recipes = {
                 learnedFrom = 254018,
                 new = true,
                 learn = 160,
+                via = { "drop" },
             },
             {
                 id = 3862,
@@ -22348,14 +23084,14 @@ ns.Data.recipes = {
                 reagents = { 4339, 3, 4291, 2, 3829, 1, 4337, 2 },
                 learnedFrom = 4355,
                 learn = 165,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
-                    A = 1500,
-                    H = 1500,
+                    A = 1578,
+                    H = 1578,
                 },
                 spot = {
-                    A = { 1424, 49, 55 },
-                    H = { 1424, 49, 55 },
+                    A = { 1424, 49, 55.2 },
+                    H = { 1445, 35.2, 30.8 },
                 },
             },
             {
@@ -22376,8 +23112,8 @@ ns.Data.recipes = {
                 learn = 170,
                 via = { "vendor" },
                 buy = {
-                    A = 5000,
-                    H = 5000,
+                    A = 5263,
+                    H = 5263,
                 },
                 spot = {
                     A = { 1446, 51, 27.4 },
@@ -22389,14 +23125,14 @@ ns.Data.recipes = {
                 skill = { 185, 200, 215 },
                 makes = 9998,
                 reagents = { 4339, 2, 4291, 3 },
-                learn = 205,
+                learn = 170,
             },
             {
                 id = 12049,
                 skill = { 185, 200, 215 },
                 makes = 9999,
                 reagents = { 4339, 2, 4291, 3 },
-                learn = 205,
+                learn = 170,
             },
             {
                 id = 12059,
@@ -22412,7 +23148,7 @@ ns.Data.recipes = {
                 skill = { 185, 190, 195 },
                 makes = 10056,
                 reagents = { 4339, 1, 6261, 1, 8343, 1 },
-                learn = 200,
+                learn = 180,
             },
             {
                 id = 1257435,
@@ -22432,6 +23168,7 @@ ns.Data.recipes = {
                 learnedFrom = 254022,
                 new = true,
                 learn = 165,
+                via = { "drop" },
             },
             {
                 id = 1257437,
@@ -22523,9 +23260,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -22539,9 +23278,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 90000,
+                    A = 105263,
+                    H = 105263,
                 },
                 spot = {
+                    A = { 1412, 34.4, 22.8 },
                     H = { 1412, 34.4, 22.8 },
                 },
             },
@@ -22555,10 +23296,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -22571,10 +23312,10 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 94736,
+                    A = 95000,
                 },
                 spot = {
-                    A = { 1416, 14, 63.2 },
+                    A = { 1416, 13.8, 63.6 },
                 },
             },
             {
@@ -22582,21 +23323,21 @@ ns.Data.recipes = {
                 skill = { 190, 205, 220 },
                 makes = 7064,
                 reagents = { 4305, 6, 7068, 2, 6371, 2, 4304, 2, 2604, 4, 4291, 2 },
-                learn = 210,
+                learn = 175,
             },
             {
                 id = 12050,
                 skill = { 190, 205, 220 },
                 makes = 10001,
                 reagents = { 4339, 3, 8343, 1 },
-                learn = 210,
+                learn = 175,
             },
             {
                 id = 12052,
                 skill = { 190, 205, 220 },
                 makes = 10002,
                 reagents = { 4339, 3, 10285, 2, 8343, 1 },
-                learn = 210,
+                learn = 200,
             },
             {
                 id = 12064,
@@ -22620,14 +23361,14 @@ ns.Data.recipes = {
                 skill = { 195, 210, 225 },
                 makes = 10003,
                 reagents = { 4339, 2, 8343, 2 },
-                learn = 215,
+                learn = 180,
             },
             {
                 id = 12055,
                 skill = { 195, 210, 225 },
                 makes = 10004,
                 reagents = { 4339, 3, 10285, 2, 8343, 1 },
-                learn = 215,
+                learn = 200,
             },
             {
                 id = 12056,
@@ -22657,7 +23398,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     H = 4210,
-                    A = 4000,
+                    A = 4210,
                 },
                 spot = {
                     H = { 1454, 63, 51.2 },
@@ -22672,6 +23413,7 @@ ns.Data.recipes = {
                 learnedFrom = 254038,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 1257445,
@@ -22681,6 +23423,7 @@ ns.Data.recipes = {
                 learnedFrom = 254040,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 1257446,
@@ -22690,6 +23433,7 @@ ns.Data.recipes = {
                 learnedFrom = 254042,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 1257447,
@@ -22699,6 +23443,7 @@ ns.Data.recipes = {
                 learnedFrom = 254044,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 1257448,
@@ -22708,6 +23453,7 @@ ns.Data.recipes = {
                 learnedFrom = 254046,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 1257449,
@@ -22717,24 +23463,24 @@ ns.Data.recipes = {
                 learnedFrom = 254048,
                 new = true,
                 learn = 190,
+                via = { "drop" },
             },
             {
                 id = 12062,
                 skill = { 200, 215, 230 },
                 makes = 10010,
                 reagents = { 4339, 4, 7079, 2, 8343, 2 },
-                learnedFrom = 10303,
+                learnedFrom = 254681,
                 learn = 185,
-                nip = true,
+                via = { "drop" },
             },
             {
                 id = 12063,
                 skill = { 200, 215, 230 },
                 makes = 10011,
                 reagents = { 4339, 3, 7079, 2, 8343, 2 },
-                learnedFrom = 10304,
+                learnedFrom = 254682,
                 learn = 185,
-                nip = true,
                 via = { "vendor" },
             },
             {
@@ -22742,7 +23488,7 @@ ns.Data.recipes = {
                 skill = { 200, 205, 210 },
                 makes = 10053,
                 reagents = { 4339, 3, 2325, 1, 8343, 1, 2324, 1 },
-                learn = 200,
+                learn = 195,
             },
             {
                 id = 12080,
@@ -22754,7 +23500,7 @@ ns.Data.recipes = {
                 via = { "vendor" },
                 buy = {
                     H = 4210,
-                    A = 4000,
+                    A = 4210,
                 },
                 spot = {
                     H = { 1454, 63, 51.2 },
@@ -22766,7 +23512,7 @@ ns.Data.recipes = {
                 skill = { 205, 220, 235 },
                 makes = 10050,
                 reagents = { 4339, 4, 4291, 2 },
-                learn = 225,
+                learn = 190,
             },
             {
                 id = 12066,
@@ -22782,58 +23528,57 @@ ns.Data.recipes = {
                 skill = { 205, 220, 235 },
                 makes = 10019,
                 reagents = { 4339, 4, 8153, 4, 10286, 2, 8343, 2 },
-                learn = 225,
+                learn = 190,
             },
             {
                 id = 12068,
                 skill = { 205, 220, 235 },
                 makes = 10020,
                 reagents = { 4339, 5, 7079, 3, 8343, 2 },
-                learnedFrom = 10313,
+                learnedFrom = 254683,
                 learn = 190,
-                nip = true,
             },
             {
                 id = 12069,
                 skill = { 205, 220, 235 },
                 makes = 10042,
                 reagents = { 4339, 5, 7077, 2, 8343, 2 },
-                learn = 225,
+                learn = 190,
             },
             {
                 id = 12070,
                 skill = { 205, 220, 235 },
                 makes = 10021,
                 reagents = { 4339, 6, 8153, 6, 10286, 2, 8343, 2 },
-                learn = 225,
+                learn = 190,
             },
             {
                 id = 12071,
                 skill = { 205, 220, 235 },
                 makes = 10023,
                 reagents = { 4339, 5, 10285, 5, 8343, 2 },
-                learn = 225,
+                learn = 200,
             },
             {
                 id = 12072,
                 skill = { 205, 220, 235 },
                 makes = 10024,
                 reagents = { 4339, 3, 8343, 2 },
-                learn = 230,
+                learn = 190,
             },
             {
                 id = 12073,
                 skill = { 205, 220, 235 },
                 makes = 10026,
                 reagents = { 4339, 3, 8343, 2, 4304, 2 },
-                learn = 230,
+                learn = 190,
             },
             {
                 id = 12074,
                 skill = { 205, 220, 235 },
                 makes = 10027,
                 reagents = { 4339, 3, 8343, 2 },
-                learn = 230,
+                learn = 190,
             },
             {
                 id = 12085,
@@ -22844,8 +23589,8 @@ ns.Data.recipes = {
                 learn = 200,
                 via = { "vendor" },
                 buy = {
-                    H = 4500,
-                    A = 4500,
+                    H = 4764,
+                    A = 4764,
                 },
                 spot = {
                     H = { 1458, 70.4, 29.4 },
@@ -22861,8 +23606,8 @@ ns.Data.recipes = {
                 learn = 140,
                 via = { "vendor" },
                 buy = {
-                    H = 4500,
-                    A = 4500,
+                    H = 4764,
+                    A = 4764,
                 },
                 spot = {
                     H = { 1458, 70.4, 29.4 },
@@ -22883,7 +23628,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     A = { 1453, 53.0, 74.2 },
-                    H = { 1456, 45, 38.4 },
+                    H = { 1433, 11.1, 71.7 },
                 },
             },
             {
@@ -22905,7 +23650,7 @@ ns.Data.recipes = {
                 skill = { 210, 225, 240 },
                 makes = 10028,
                 reagents = { 4339, 5, 10285, 4, 8343, 2 },
-                learn = 235,
+                learn = 200,
             },
             {
                 id = 12078,
@@ -22921,7 +23666,7 @@ ns.Data.recipes = {
                 skill = { 210, 225, 240 },
                 makes = 10051,
                 reagents = { 4339, 5, 2604, 2, 8343, 2 },
-                learn = 235,
+                learn = 195,
             },
             {
                 id = 18401,
@@ -23021,7 +23766,7 @@ ns.Data.recipes = {
                 reagents = { 4339, 3, 4589, 6, 8343, 2 },
                 learnedFrom = 10318,
                 learn = 200,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 7000,
                     H = 7000,
@@ -23036,16 +23781,16 @@ ns.Data.recipes = {
                 skill = { 215, 230, 245 },
                 makes = 10031,
                 reagents = { 4339, 6, 10285, 6, 8343, 3, 4304, 2 },
-                learn = 240,
+                learn = 200,
             },
             {
                 id = 12083,
                 skill = { 215, 230, 245 },
                 makes = 10032,
                 reagents = { 4339, 4, 7079, 4, 8343, 2 },
-                learnedFrom = 10319,
+                learnedFrom = 254684,
                 learn = 200,
-                nip = true,
+                via = { "drop" },
             },
             {
                 id = 12084,
@@ -23070,9 +23815,9 @@ ns.Data.recipes = {
                 skill = { 215, 230, 245 },
                 makes = 10038,
                 reagents = { 4339, 5, 7079, 6, 8343, 3 },
-                learnedFrom = 10322,
+                learnedFrom = 254685,
                 learn = 200,
-                nip = true,
+                via = { "drop" },
             },
             {
                 id = 12088,
@@ -23086,9 +23831,9 @@ ns.Data.recipes = {
                 skill = { 220, 235, 250 },
                 makes = 10039,
                 reagents = { 4339, 6, 7079, 6, 8343, 3, 4304, 2 },
-                learnedFrom = 10324,
+                learnedFrom = 254686,
                 learn = 205,
-                nip = true,
+                via = { "drop" },
             },
             {
                 id = 12092,
@@ -23231,7 +23976,7 @@ ns.Data.recipes = {
                 reagents = { 14048, 5, 8170, 2, 14341, 1 },
                 learnedFrom = 14468,
                 learn = 215,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 12000,
                     H = 12000,
@@ -23294,8 +24039,8 @@ ns.Data.recipes = {
                 learn = 215,
                 via = { "vendor" },
                 buy = {
-                    A = 12000,
-                    H = 12000,
+                    A = 12631,
+                    H = 12631,
                 },
                 spot = {
                     A = { 1446, 51, 27.4 },
@@ -23310,6 +24055,7 @@ ns.Data.recipes = {
                 learnedFrom = 254074,
                 new = true,
                 learn = 215,
+                via = { "drop" },
             },
             {
                 id = 1257463,
@@ -23319,6 +24065,7 @@ ns.Data.recipes = {
                 learnedFrom = 254076,
                 new = true,
                 learn = 215,
+                via = { "drop" },
             },
             {
                 id = 1257464,
@@ -23328,6 +24075,7 @@ ns.Data.recipes = {
                 learnedFrom = 254078,
                 new = true,
                 learn = 215,
+                via = { "drop" },
             },
             {
                 id = 1257465,
@@ -23506,6 +24254,7 @@ ns.Data.recipes = {
                 learnedFrom = 254094,
                 new = true,
                 learn = 225,
+                via = { "drop" },
             },
             {
                 id = 1257473,
@@ -23515,6 +24264,7 @@ ns.Data.recipes = {
                 learnedFrom = 254096,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1257474,
@@ -23524,6 +24274,7 @@ ns.Data.recipes = {
                 learnedFrom = 254098,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1257475,
@@ -23533,6 +24284,7 @@ ns.Data.recipes = {
                 learnedFrom = 254100,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1257476,
@@ -23542,6 +24294,7 @@ ns.Data.recipes = {
                 learnedFrom = 254102,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1257477,
@@ -23551,6 +24304,7 @@ ns.Data.recipes = {
                 learnedFrom = 254104,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 1257478,
@@ -23560,6 +24314,7 @@ ns.Data.recipes = {
                 learnedFrom = 254106,
                 new = true,
                 learn = 235,
+                via = { "drop" },
             },
             {
                 id = 18417,
@@ -23600,8 +24355,8 @@ ns.Data.recipes = {
                     H = 16000,
                 },
                 spot = {
-                    A = { 1450, 48.4, 40 },
-                    H = { 1450, 48.4, 40 },
+                    A = { 1450, 48.4, 40.2 },
+                    H = { 1450, 48.4, 40.2 },
                 },
             },
             {
@@ -23631,12 +24386,11 @@ ns.Data.recipes = {
                 learn = 230,
                 via = { "vendor" },
                 buy = {
-                    A = 20000,
-                    H = 20000,
+                    A = 22500,
+                    H = 22500,
                 },
                 spot = {
                     A = { 1451, 52, 39.4 },
-                    H = { 1451, 52, 39.4 },
                 },
             },
             {
@@ -23648,11 +24402,9 @@ ns.Data.recipes = {
                 learn = 230,
                 via = { "vendor" },
                 buy = {
-                    A = 22500,
                     H = 22500,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -23828,6 +24580,7 @@ ns.Data.recipes = {
                 learnedFrom = 254120,
                 new = true,
                 learn = 240,
+                via = { "drop" },
             },
             {
                 id = 18436,
@@ -23871,7 +24624,7 @@ ns.Data.recipes = {
                 makes = 21341,
                 reagents = { 14256, 12, 12810, 6, 20520, 2, 14227, 4 },
                 learnedFrom = 21369,
-                learn = 245,
+                learn = 285,
                 via = { "drop" },
             },
             {
@@ -23882,6 +24635,7 @@ ns.Data.recipes = {
                 learnedFrom = 254126,
                 new = true,
                 learn = 245,
+                via = { "drop" },
             },
             {
                 id = 18444,
@@ -23900,6 +24654,7 @@ ns.Data.recipes = {
                 learnedFrom = 254122,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1257487,
@@ -23915,8 +24670,8 @@ ns.Data.recipes = {
                     H = 100000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
             },
             {
@@ -23927,6 +24682,7 @@ ns.Data.recipes = {
                 learnedFrom = 254128,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 1257490,
@@ -23936,6 +24692,7 @@ ns.Data.recipes = {
                 learnedFrom = 254130,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 18440,
@@ -23995,8 +24752,8 @@ ns.Data.recipes = {
                     H = 23157,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -24025,11 +24782,9 @@ ns.Data.recipes = {
                 learn = 255,
                 via = { "vendor" },
                 buy = {
-                    A = 56250,
                     H = 56250,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24041,6 +24796,7 @@ ns.Data.recipes = {
                 learnedFrom = 254132,
                 new = true,
                 learn = 255,
+                via = { "drop" },
             },
             {
                 id = 1257492,
@@ -24087,6 +24843,7 @@ ns.Data.recipes = {
                 learnedFrom = 254136,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 1257494,
@@ -24096,6 +24853,7 @@ ns.Data.recipes = {
                 learnedFrom = 254138,
                 new = true,
                 learn = 260,
+                via = { "drop" },
             },
             {
                 id = 18453,
@@ -24120,14 +24878,14 @@ ns.Data.recipes = {
                 skill = { 285, 300, 315 },
                 makes = 15802,
                 reagents = { 14048, 6, 14342, 4, 7971, 2, 14341, 1 },
-                learn = 270,
+                learn = 285,
             },
             {
                 id = 22813,
                 skill = { 285, 290, 295 },
                 makes = 18258,
                 reagents = { 14048, 2, 8170, 4, 18240, 1, 14341, 1 },
-                learn = 270,
+                learn = 285,
             },
             {
                 id = 18448,
@@ -24145,7 +24903,7 @@ ns.Data.recipes = {
                 reagents = { 14048, 6, 14342, 4, 13926, 2, 14341, 2 },
                 learnedFrom = 18487,
                 learn = 275,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     A = 40000,
                     H = 40000,
@@ -24161,11 +24919,9 @@ ns.Data.recipes = {
                 learn = 285,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24179,11 +24935,9 @@ ns.Data.recipes = {
                 learn = 285,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24242,11 +24996,9 @@ ns.Data.recipes = {
                 learn = 290,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24260,11 +25012,9 @@ ns.Data.recipes = {
                 learn = 295,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24278,11 +25028,9 @@ ns.Data.recipes = {
                 learn = 290,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24296,11 +25044,9 @@ ns.Data.recipes = {
                 learn = 295,
                 via = { "vendor" },
                 buy = {
-                    A = 75000,
-                    H = 75000,
+                    H = 78947,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24320,6 +25066,7 @@ ns.Data.recipes = {
                 reagents = { 14048, 2, 20520, 6, 14256, 2, 12810, 2, 14227, 2 },
                 learnedFrom = 20548,
                 learn = 285,
+                via = { "drop" },
             },
             {
                 id = 24903,
@@ -24328,6 +25075,7 @@ ns.Data.recipes = {
                 reagents = { 14048, 4, 20520, 6, 14256, 4, 12810, 2, 14227, 2 },
                 learnedFrom = 20547,
                 learn = 285,
+                via = { "drop" },
             },
             {
                 id = 1263080,
@@ -24337,6 +25085,7 @@ ns.Data.recipes = {
                 learnedFrom = 273124,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 23663,
@@ -24351,8 +25100,8 @@ ns.Data.recipes = {
                     H = 42105,
                 },
                 spot = {
-                    A = { 1448, 65.4, 2.8 },
-                    H = { 1448, 65.4, 2.8 },
+                    A = { 1448, 65.2, 1.5 },
+                    H = { 1448, 65.2, 1.5 },
                 },
             },
             {
@@ -24643,8 +25392,8 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 52941,
-                    H = 52941,
+                    A = 56250,
+                    H = 56250,
                 },
                 spot = {
                     A = { 1434, 15, 16 },
@@ -24683,6 +25432,7 @@ ns.Data.recipes = {
                 makes = 22654,
                 reagents = { 22682, 5, 14048, 4, 7080, 4, 14227, 4 },
                 learnedFrom = 22684,
+                learn = 300,
             },
             {
                 id = 28207,
@@ -24690,6 +25440,7 @@ ns.Data.recipes = {
                 makes = 22652,
                 reagents = { 22682, 7, 14048, 8, 7080, 6, 14227, 8 },
                 learnedFrom = 22686,
+                learn = 300,
             },
             {
                 id = 28208,
@@ -24697,6 +25448,7 @@ ns.Data.recipes = {
                 makes = 22658,
                 reagents = { 22682, 5, 14048, 4, 7080, 2, 14227, 4 },
                 learnedFrom = 236691,
+                learn = 300,
             },
             {
                 id = 28209,
@@ -24704,6 +25456,7 @@ ns.Data.recipes = {
                 makes = 22655,
                 reagents = { 22682, 4, 14048, 2, 7080, 2, 14227, 4 },
                 learnedFrom = 22687,
+                learn = 300,
             },
             {
                 id = 28210,
@@ -24714,11 +25467,9 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 95294,
                     H = 95294,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24731,11 +25482,9 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 52941,
                     H = 52941,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24748,11 +25497,9 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 52941,
                     H = 52941,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24765,11 +25512,9 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 52941,
                     H = 52941,
                 },
                 spot = {
-                    A = { 1451, 49.8, 36.4 },
                     H = { 1451, 49.8, 36.4 },
                 },
             },
@@ -24794,6 +25539,16 @@ ns.Data.recipes = {
                     5,
                 },
                 learnedFrom = 254140,
+                new = true,
+                learn = 300,
+                via = { "drop" },
+            },
+            {
+                id = 1277784,
+                skill = { 315, 315, 315 },
+                makes = 266150,
+                reagents = { 266143, 1, 14342, 12, 14048, 32 },
+                learnedFrom = 266137,
                 new = true,
                 learn = 300,
             },
@@ -25148,6 +25903,7 @@ ns.Data.recipes = {
                 id = 818,
                 skill = { 25, 50, 75 },
                 reagents = { 4470, 1 },
+                learn = 25,
                 tools = {
                     { 4471 },
                 },
@@ -25233,7 +25989,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     A = { 1429, 41.9, 67.1 },
-                    H = { 1420, 65.8, 59.4 },
+                    H = { 2521, 60.7, 72.7 },
                 },
             },
             {
@@ -25245,12 +26001,12 @@ ns.Data.recipes = {
                 learn = 1,
                 via = { "vendor" },
                 buy = {
-                    A = 40,
                     H = 40,
+                    A = 40,
                 },
                 spot = {
-                    A = { 1420, 65.8, 59.4 },
-                    H = { 1420, 65.8, 59.4 },
+                    H = { 2521, 60.7, 72.7 },
+                    A = { 1438, 56.3, 92.4 },
                 },
             },
             {
@@ -25318,10 +26074,10 @@ ns.Data.recipes = {
                 learn = 25,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 227,
+                    A = 254,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25333,7 +26089,7 @@ ns.Data.recipes = {
                 learn = 20,
                 via = { "vendor" },
                 buy = {
-                    H = 147,
+                    H = 148,
                 },
                 spot = {
                     H = { 1411, 51.2, 42.4 },
@@ -25381,12 +26137,12 @@ ns.Data.recipes = {
                 learn = 40,
                 via = { "vendor" },
                 buy = {
-                    A = 263,
-                    H = 225,
+                    A = 264,
+                    H = 264,
                 },
                 spot = {
                     A = { 1432, 35.4, 48.8 },
-                    H = { 1421, 43.2, 40.6 },
+                    H = { 1421, 43, 40.4 },
                 },
             },
             {
@@ -25406,6 +26162,7 @@ ns.Data.recipes = {
                 reagents = { 10284, 5 },
                 learnedFrom = 263505,
                 new = true,
+                learn = 80,
             },
             {
                 id = 2541,
@@ -25423,10 +26180,10 @@ ns.Data.recipes = {
                 learn = 50,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 378,
+                    A = 423,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25455,11 +26212,9 @@ ns.Data.recipes = {
                 learn = 50,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 440,
                     H = 440,
                 },
                 spot = {
-                    A = { 1413, 51.6, 30 },
                     H = { 1413, 51.6, 30 },
                 },
             },
@@ -25479,12 +26234,12 @@ ns.Data.recipes = {
                 learn = 50,
                 via = { "vendor" },
                 buy = {
-                    A = 378,
-                    H = 360,
+                    A = 400,
+                    H = 400,
                 },
                 spot = {
-                    A = { 1438, 57.2, 61.2 },
-                    H = { 1456, 50.2, 51.6 },
+                    A = { 1429, 41.9, 67.1 },
+                    H = { 2521, 60.7, 72.7 },
                 },
             },
             {
@@ -25496,7 +26251,7 @@ ns.Data.recipes = {
                 learn = 50,
                 via = { "vendor" },
                 buy = {
-                    A = 400,
+                    A = 421,
                 },
                 spot = {
                     A = { 1432, 39.4, 39.2 },
@@ -25511,12 +26266,12 @@ ns.Data.recipes = {
                 learn = 50,
                 via = { "vendor" },
                 buy = {
-                    A = 360,
-                    H = 360,
+                    A = 400,
+                    H = 423,
                 },
                 spot = {
-                    A = { 2548, 78.4, 55 },
-                    H = { 2548, 78.4, 55 },
+                    A = { 1453, 55.1, 69.6 },
+                    H = { 1413, 62.8, 38.2 },
                 },
             },
             {
@@ -25545,10 +26300,10 @@ ns.Data.recipes = {
                 learn = 60,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 378,
+                    A = 423,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25592,10 +26347,10 @@ ns.Data.recipes = {
                 learn = 75,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 189,
+                    A = 211,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25631,10 +26386,10 @@ ns.Data.recipes = {
                 learn = 80,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 378,
+                    A = 423,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25646,12 +26401,12 @@ ns.Data.recipes = {
                 learn = 80,
                 via = { "vendor" },
                 buy = {
-                    A = 450,
-                    H = 450,
+                    A = 500,
+                    H = 500,
                 },
                 spot = {
-                    A = { 1434, 28.2, 74.4 },
-                    H = { 1434, 28.2, 74.4 },
+                    A = { 1433, 21.7, 43.5 },
+                    H = { 2521, 43.8, 43.9 },
                 },
             },
             {
@@ -25663,10 +26418,10 @@ ns.Data.recipes = {
                 learn = 85,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 378,
+                    A = 423,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25697,10 +26452,10 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "drop", "vendor" },
                 buy = {
-                    A = 378,
+                    A = 423,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25712,10 +26467,10 @@ ns.Data.recipes = {
                 learn = 90,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1515,
+                    A = 1694,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25737,12 +26492,10 @@ ns.Data.recipes = {
                 learn = 90,
                 via = { "vendor" },
                 buy = {
-                    A = 757,
-                    H = 757,
+                    A = 847,
                 },
                 spot = {
-                    A = { 1439, 37, 56.2 },
-                    H = { 1439, 37, 56.2 },
+                    A = { 1436, 36.2, 90 },
                 },
             },
             {
@@ -25754,10 +26507,10 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 757,
+                    A = 847,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25783,10 +26536,10 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1515,
+                    A = 1694,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25799,11 +26552,9 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "vendor" },
                 buy = {
-                    A = 400,
                     H = 400,
                 },
                 spot = {
-                    A = { 1413, 51.6, 30 },
                     H = { 1413, 51.6, 30 },
                 },
             },
@@ -25816,12 +26567,12 @@ ns.Data.recipes = {
                 learn = 100,
                 via = { "vendor" },
                 buy = {
-                    A = 1080,
-                    H = 1080,
+                    A = 1200,
+                    H = 1270,
                 },
                 spot = {
-                    A = { 2548, 78.4, 55 },
-                    H = { 1456, 50.2, 51.6 },
+                    A = { 1424, 50.1, 62.7 },
+                    H = { 1424, 63, 19.4 },
                 },
             },
             {
@@ -25846,10 +26597,10 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1515,
+                    A = 1694,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25861,12 +26612,12 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1600,
-                    H = 1600,
+                    A = 1694,
+                    H = 1694,
                 },
                 spot = {
                     A = { 1440, 50, 66.4 },
-                    H = { 1440, 50, 66.4 },
+                    H = { 1443, 40.4, 79.2 },
                 },
             },
             {
@@ -25879,12 +26630,12 @@ ns.Data.recipes = {
                 learn = 110,
                 via = { "vendor" },
                 buy = {
-                    A = 1200,
-                    H = 1200,
+                    A = 1270,
+                    H = 1270,
                 },
                 spot = {
                     A = { 1440, 50, 66.4 },
-                    H = { 1440, 50, 66.4 },
+                    H = { 1443, 60.2, 38 },
                 },
             },
             {
@@ -25906,10 +26657,10 @@ ns.Data.recipes = {
                 learn = 120,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1515,
+                    A = 1694,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                 },
             },
             {
@@ -25960,11 +26711,11 @@ ns.Data.recipes = {
                 learn = 130,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1515,
-                    H = 1515,
+                    A = 1694,
+                    H = 1694,
                 },
                 spot = {
-                    A = { 1453, 77.4, 52.8 },
+                    A = { 1453, 77.2, 52.4 },
                     H = { 1434, 32.6, 29.2 },
                 },
             },
@@ -25982,7 +26733,7 @@ ns.Data.recipes = {
                 },
                 spot = {
                     H = { 1413, 52.4, 29.8 },
-                    A = { 1443, 60.2, 38.2 },
+                    A = { 1443, 60.2, 38 },
                 },
             },
             {
@@ -26017,11 +26768,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 1980,
-                    H = 1980,
+                    A = 2200,
+                    H = 2315,
                 },
                 spot = {
-                    A = { 1434, 28.2, 74.4 },
+                    A = { 1424, 50.1, 62.7 },
                     H = { 1434, 28.2, 74.4 },
                 },
             },
@@ -26033,6 +26784,7 @@ ns.Data.recipes = {
                 learnedFrom = 249882,
                 new = true,
                 learn = 180,
+                via = { "drop" },
             },
             {
                 id = 1250155,
@@ -26042,6 +26794,7 @@ ns.Data.recipes = {
                 learnedFrom = 250186,
                 new = true,
                 learn = 175,
+                via = { "drop" },
             },
             {
                 id = 1250151,
@@ -26063,9 +26816,11 @@ ns.Data.recipes = {
                 learn = 185,
                 via = { "vendor" },
                 buy = {
-                    A = 2000,
+                    H = 2105,
+                    A = 2105,
                 },
                 spot = {
+                    H = { 2548, 70.6, 28 },
                     A = { 2548, 64.2, 84 },
                 },
             },
@@ -26077,6 +26832,7 @@ ns.Data.recipes = {
                 learnedFrom = 273101,
                 new = true,
                 learn = 200,
+                via = { "drop" },
                 tools = {
                     { 4471 },
                 },
@@ -26107,12 +26863,12 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "quest", "vendor" },
                 buy = {
-                    A = 1000,
-                    H = 1000,
+                    A = 1058,
+                    H = 1058,
                 },
                 spot = {
                     A = { 1417, 45.4, 47.4 },
-                    H = { 1417, 45.4, 47.4 },
+                    H = { 1443, 40.4, 79.2 },
                 },
             },
             {
@@ -26138,7 +26894,7 @@ ns.Data.recipes = {
                 makes = 10841,
                 count = 4,
                 reagents = { 3821, 1, 159, 1 },
-                learn = 175,
+                learn = 215,
             },
             {
                 id = 15855,
@@ -26149,11 +26905,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 4736,
-                    H = 4736,
+                    A = 5294,
+                    H = 5294,
                 },
                 spot = {
-                    A = { 1434, 32.6, 29.2 },
+                    A = { 1434, 38, 3 },
                     H = { 1434, 32.6, 29.2 },
                 },
             },
@@ -26166,11 +26922,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 5000,
-                    H = 5000,
+                    A = 5294,
+                    H = 5294,
                 },
                 spot = {
-                    A = { 1443, 40.4, 79.2 },
+                    A = { 1444, 31.2, 43.4 },
                     H = { 1444, 74.4, 42.8 },
                 },
             },
@@ -26184,11 +26940,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 2842,
-                    H = 2842,
+                    A = 3176,
+                    H = 3176,
                 },
                 spot = {
-                    A = { 1434, 32.6, 29.2 },
+                    A = { 1434, 38, 3 },
                     H = { 1434, 32.6, 29.2 },
                 },
             },
@@ -26201,12 +26957,12 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    H = 5000,
-                    A = 5000,
+                    H = 5294,
+                    A = 5294,
                 },
                 spot = {
-                    H = { 1443, 60.2, 38.2 },
-                    A = { 1443, 60.2, 38.2 },
+                    H = { 1435, 44.4, 57 },
+                    A = { 1443, 60.2, 38 },
                 },
             },
             {
@@ -26218,8 +26974,8 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 3000,
-                    H = 3000,
+                    A = 3176,
+                    H = 3176,
                 },
                 spot = {
                     A = { 1445, 66.4, 51.4 },
@@ -26235,11 +26991,11 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 1980,
-                    H = 1980,
+                    A = 2200,
+                    H = 2315,
                 },
                 spot = {
-                    A = { 1434, 28.2, 74.4 },
+                    A = { 1424, 50.1, 62.7 },
                     H = { 1434, 28.2, 74.4 },
                 },
             },
@@ -26252,12 +27008,12 @@ ns.Data.recipes = {
                 learn = 175,
                 via = { "vendor" },
                 buy = {
-                    A = 4500,
-                    H = 4500,
+                    A = 5000,
+                    H = 5000,
                 },
                 spot = {
-                    A = { 1434, 28.2, 74.4 },
-                    H = { 1434, 28.2, 74.4 },
+                    A = { 1433, 21.7, 43.5 },
+                    H = { 2521, 43.8, 43.9 },
                 },
             },
             {
@@ -26282,6 +27038,7 @@ ns.Data.recipes = {
                 learnedFrom = 249883,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1295805,
@@ -26291,6 +27048,15 @@ ns.Data.recipes = {
                 learnedFrom = 274972,
                 new = true,
                 learn = 200,
+                via = { "vendor" },
+                buy = {
+                    A = 2105,
+                    H = 2105,
+                },
+                spot = {
+                    A = { 2548, 79, 54.2 },
+                    H = { 2548, 79, 54.2 },
+                },
             },
             {
                 id = 1250142,
@@ -26300,6 +27066,15 @@ ns.Data.recipes = {
                 learnedFrom = 250173,
                 new = true,
                 learn = 225,
+                via = { "vendor" },
+                buy = {
+                    A = 21052,
+                    H = 21052,
+                },
+                spot = {
+                    A = { 1452, 61.2, 37.2 },
+                    H = { 1452, 61.2, 37.2 },
+                },
             },
             {
                 id = 1250153,
@@ -26309,6 +27084,7 @@ ns.Data.recipes = {
                 learnedFrom = 250184,
                 new = true,
                 learn = 225,
+                via = { "drop" },
             },
             {
                 id = 15906,
@@ -26317,7 +27093,7 @@ ns.Data.recipes = {
                 reagents = { 12037, 1, 4402, 1, 2692, 1 },
                 learnedFrom = 12239,
                 learn = 200,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     H = 7000,
                     A = 7000,
@@ -26337,12 +27113,12 @@ ns.Data.recipes = {
                 learn = 200,
                 via = { "vendor" },
                 buy = {
-                    A = 7000,
-                    H = 7000,
+                    A = 7368,
+                    H = 7368,
                 },
                 spot = {
                     A = { 1443, 66.2, 6.6 },
-                    H = { 1443, 60.2, 38.2 },
+                    H = { 1443, 51, 53.4 },
                 },
             },
             {
@@ -26360,6 +27136,7 @@ ns.Data.recipes = {
                 learnedFrom = 286153,
                 new = true,
                 learn = 225,
+                via = { "drop" },
             },
             {
                 id = 1249968,
@@ -26383,6 +27160,7 @@ ns.Data.recipes = {
                 learnedFrom = 249884,
                 new = true,
                 learn = 250,
+                via = { "drop" },
             },
             {
                 id = 15915,
@@ -26393,11 +27171,11 @@ ns.Data.recipes = {
                 learn = 225,
                 via = { "vendor" },
                 buy = {
-                    H = 11368,
-                    A = 12631,
+                    H = 12705,
+                    A = 12705,
                 },
                 spot = {
-                    H = { 1434, 31.4, 28 },
+                    H = { 1435, 44.4, 57 },
                     A = { 1436, 36.2, 90 },
                 },
             },
@@ -26410,12 +27188,12 @@ ns.Data.recipes = {
                 learn = 225,
                 via = { "vendor" },
                 buy = {
-                    A = 12000,
-                    H = 12000,
+                    A = 12705,
+                    H = 12705,
                 },
                 spot = {
                     A = { 1448, 62.2, 25.4 },
-                    H = { 1448, 62.2, 25.4 },
+                    H = { 1448, 34.6, 53 },
                 },
             },
             {
@@ -26479,12 +27257,12 @@ ns.Data.recipes = {
                 learn = 225,
                 via = { "vendor" },
                 buy = {
-                    A = 2700,
-                    H = 2700,
+                    A = 3157,
+                    H = 3157,
                 },
                 spot = {
-                    A = { 2548, 76.6, 53.2 },
-                    H = { 2548, 76.6, 53.2 },
+                    A = { 1446, 67, 22 },
+                    H = { 1446, 67, 22 },
                 },
             },
             {
@@ -26496,8 +27274,8 @@ ns.Data.recipes = {
                 learn = 225,
                 via = { "vendor" },
                 buy = {
-                    A = 12000,
-                    H = 12000,
+                    A = 12631,
+                    H = 12631,
                 },
                 spot = {
                     A = { 1425, 14.4, 42.4 },
@@ -26555,6 +27333,7 @@ ns.Data.recipes = {
                 learnedFrom = 250175,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1250145,
@@ -26564,6 +27343,7 @@ ns.Data.recipes = {
                 learnedFrom = 250176,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1250147,
@@ -26573,6 +27353,7 @@ ns.Data.recipes = {
                 learnedFrom = 250178,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1250148,
@@ -26582,6 +27363,7 @@ ns.Data.recipes = {
                 learnedFrom = 250179,
                 new = true,
                 learn = 275,
+                via = { "quest" },
             },
             {
                 id = 1250149,
@@ -26591,6 +27373,7 @@ ns.Data.recipes = {
                 learnedFrom = 250180,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1250150,
@@ -26600,6 +27383,7 @@ ns.Data.recipes = {
                 learnedFrom = 250181,
                 new = true,
                 learn = 180,
+                via = { "drop" },
             },
             {
                 id = 1250152,
@@ -26609,6 +27393,7 @@ ns.Data.recipes = {
                 learnedFrom = 250183,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1250158,
@@ -26618,6 +27403,7 @@ ns.Data.recipes = {
                 learnedFrom = 250189,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 1294014,
@@ -26637,6 +27423,7 @@ ns.Data.recipes = {
                 learnedFrom = 250177,
                 new = true,
                 learn = 275,
+                via = { "drop" },
             },
             {
                 id = 18243,
@@ -26680,6 +27467,7 @@ ns.Data.recipes = {
                 learnedFrom = 273115,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
             {
                 id = 18245,
@@ -26690,12 +27478,12 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 20000,
-                    H = 20000,
+                    A = 21176,
+                    H = 21176,
                 },
                 spot = {
                     A = { 1444, 31.2, 43.4 },
-                    H = { 1444, 31.2, 43.4 },
+                    H = { 1444, 74.4, 42.8 },
                 },
             },
             {
@@ -26707,8 +27495,8 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 21052,
-                    H = 20000,
+                    A = 21176,
+                    H = 21176,
                 },
                 spot = {
                     A = { 1444, 31.2, 43.4 },
@@ -26724,8 +27512,8 @@ ns.Data.recipes = {
                 learn = 275,
                 via = { "vendor" },
                 buy = {
-                    A = 21052,
-                    H = 20000,
+                    A = 21176,
+                    H = 21176,
                 },
                 spot = {
                     A = { 1444, 31.2, 43.4 },
@@ -26746,7 +27534,7 @@ ns.Data.recipes = {
                 skill = { 325, 345, 365 },
                 makes = 20452,
                 reagents = { 20424, 1, 3713, 1 },
-                learn = 300,
+                learn = 325,
             },
             {
                 id = 25659,
@@ -26756,6 +27544,7 @@ ns.Data.recipes = {
                 reagents = { 2692, 1, 9061, 1, 8150, 1, 21024, 1 },
                 learnedFrom = 21025,
                 learn = 300,
+                via = { "quest" },
             },
             {
                 id = 1255241,
@@ -26968,7 +27757,7 @@ ns.Data.recipes = {
                 learnedFrom = 273105,
                 new = true,
                 learn = 140,
-                via = { "vendor" },
+                via = { "drop", "vendor" },
                 buy = {
                     H = 1350,
                 },
@@ -26999,6 +27788,7 @@ ns.Data.recipes = {
                 learnedFrom = 255723,
                 new = true,
                 learn = 155,
+                via = { "drop" },
             },
             {
                 id = 7929,
@@ -27009,8 +27799,8 @@ ns.Data.recipes = {
                 learn = 180,
                 via = { "vendor" },
                 buy = {
-                    A = 1980,
-                    H = 2200,
+                    A = 2329,
+                    H = 2329,
                 },
                 spot = {
                     A = { 1417, 27, 58.8 },
@@ -27026,8 +27816,8 @@ ns.Data.recipes = {
                 learn = 210,
                 via = { "vendor" },
                 buy = {
-                    A = 5000,
-                    H = 5000,
+                    A = 5294,
+                    H = 5294,
                 },
                 spot = {
                     A = { 1417, 27, 58.8 },
@@ -27042,6 +27832,7 @@ ns.Data.recipes = {
                 learnedFrom = 255726,
                 new = true,
                 learn = 200,
+                via = { "drop" },
             },
             {
                 id = 1259344,
@@ -27052,6 +27843,7 @@ ns.Data.recipes = {
                 learnedFrom = 255727,
                 new = true,
                 learn = 210,
+                via = { "drop" },
             },
             {
                 id = 1244435,
@@ -27061,6 +27853,7 @@ ns.Data.recipes = {
                 learnedFrom = 255725,
                 new = true,
                 learn = 215,
+                via = { "drop" },
             },
             {
                 id = 1259341,
@@ -27095,6 +27888,7 @@ ns.Data.recipes = {
                 learnedFrom = 255730,
                 new = true,
                 learn = 265,
+                via = { "drop" },
             },
             {
                 id = 18630,
@@ -27117,8 +27911,8 @@ ns.Data.recipes = {
                     H = 80000,
                 },
                 spot = {
-                    A = { 2482, 58.8, 41.8 },
-                    H = { 2482, 58.8, 41.8 },
+                    A = { 2482, 46.8, 80.4 },
+                    H = { 2482, 46.8, 80.4 },
                 },
             },
             {
@@ -27130,6 +27924,7 @@ ns.Data.recipes = {
                 learnedFrom = 255731,
                 new = true,
                 learn = 280,
+                via = { "quest" },
             },
             {
                 id = 23787,
@@ -27141,8 +27936,8 @@ ns.Data.recipes = {
                 learn = 300,
                 via = { "vendor" },
                 buy = {
-                    A = 105263,
-                    H = 105263,
+                    A = 112500,
+                    H = 112500,
                 },
                 spot = {
                     A = { 1420, 83.2, 68.2 },
@@ -27156,7 +27951,6 @@ ns.Data.recipes = {
                 count = 4,
                 reagents = { 23567, 1, 14047, 10 },
                 learnedFrom = 23689,
-                learn = 300,
             },
             {
                 id = 1263001,
@@ -27166,6 +27960,7 @@ ns.Data.recipes = {
                 learnedFrom = 273118,
                 new = true,
                 learn = 300,
+                via = { "drop" },
             },
         },
         guide = {

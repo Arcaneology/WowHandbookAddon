@@ -36,14 +36,16 @@ local function FactionOK(dungeon)
         or (dungeon.faction == "alliance" and faction == "A") or (dungeon.faction == "horde" and faction == "H")
 end
 
-local function QuestClassOK(quest)
-    return not quest.classRestriction or quest.classRestriction:lower() == ns.PlayerClass()
-end
-
+-- 职业任务的标签：列出能接的职业
 local function QuestClassLabel(quest)
-    if quest.classRestriction == "PALADIN" then
-        return L["Paladin class quest"]
+    if not quest.classes then
+        return nil
     end
+    local names = {}
+    for _, classFile in ipairs(quest.classes) do
+        tinsert(names, ns.ItemFilter.ClassName(classFile))
+    end
+    return (L["%s class quest"]):format(table.concat(names, " / "))
 end
 
 -- 本阵营（或通用）的任务：总数、已完成数、现在可接（还没接）的数量、已接未交的数量，
@@ -57,7 +59,7 @@ local function QuestSummary(dungeon)
     local own, info = {}, {}
     for _, questID in ipairs(dungeon.quests or {}) do
         local quest = ns.Data.quests[questID]
-        local counted = quest and not quest.extra and not quest.relatedExternal and QuestClassOK(quest)
+        local counted = quest and not quest.extra and not quest.relatedExternal and ns.QuestAllowed(quest)
         if counted and quest.faction and faction and quest.faction ~= faction then
             others = others + 1
         elseif counted and not info[questID] then
@@ -449,7 +451,8 @@ end
 -- 任务表：每个副本任务归入一种情况，并给出去哪接 / 去哪交 / 任务链从哪继续
 --------------------------------------------------------------------------------
 
--- “完成其中一个即可”的一组前置：已完成的那个优先，否则取第一个本阵营能接的
+-- “完成其中一个即可”的一组前置：已完成的那个优先，否则取第一个本职业、本阵营能接的；
+-- 一个都接不了时返回 nil，这一步不列进任务链
 local function PickAny(group)
     local fallback
     for _, id in ipairs(group) do
@@ -457,11 +460,12 @@ local function PickAny(group)
         if status == "done" or status == "active" then
             return id
         end
-        if not fallback and status ~= "faction" then
+        local quest = ns.Data.quests[id]
+        if not fallback and (not quest or ns.QuestFits(quest)) then
             fallback = id
         end
     end
-    return fallback or group[1]
+    return fallback
 end
 
 -- 任务链：沿“前置”一路往上找，返回从最早一步到该任务的有序列表（不含重复，防止环）
@@ -477,7 +481,10 @@ local function ChainOf(questID)
             Visit(before)
         end
         for _, group in ipairs(quest and quest.beforeAny or {}) do
-            Visit(PickAny(group))
+            local version = PickAny(group)
+            if version then
+                Visit(version)
+            end
         end
         tinsert(order, id)
     end
@@ -609,9 +616,10 @@ local function QuestEntries(dungeon)
     local list, others, info = {}, 0, {}
     for _, questID in ipairs(dungeon.quests or {}) do
         local quest = ns.Data.quests[questID]
-        if quest and quest.faction and faction and quest.faction ~= faction then
+        local counted = quest and ns.QuestAllowed(quest)
+        if counted and quest.faction and faction and quest.faction ~= faction then
             others = others + 1
-        elseif quest and QuestClassOK(quest) and not info[questID] then
+        elseif counted and not info[questID] then
             local kind, chain, nextStep, doneSteps = Classify(questID)
             info[questID] = { kind = kind, chain = chain, nextStep = nextStep, doneSteps = doneSteps }
             tinsert(list, questID)
@@ -812,9 +820,9 @@ local function RenderQuestDetail(view, questID, item)
         stack:Text(K.blue .. headline .. "|r", "Body", 0, 6)
         local step = ns.Data.quests[nextStep]
         if step and ns.QuestStatus(nextStep) == "active" then
-            PlaceRow(stack, "Turn in:", step.finish or step.start, true)
+            PlaceRow(stack, "Turn in:", step.finish or ns.QuestStart(step), true)
         elseif step then
-            PlaceRow(stack, "Pick up:", step.start, true)
+            PlaceRow(stack, "Pick up:", ns.QuestStart(step), true)
         end
         stack:Spacer(4)
     elseif kind == "low" and quest.min then
@@ -837,8 +845,9 @@ local function RenderQuestDetail(view, questID, item)
 
     -- 接交任务
     stack:Heading(L["Where to go"])
-    PlaceRow(stack, "Pick up:", quest.start, kind == "ready")
-    if quest.finish and quest.finish.id ~= (quest.start and quest.start.id) then
+    local start = ns.QuestStart(quest)
+    PlaceRow(stack, "Pick up:", start, kind == "ready")
+    if quest.finish and quest.finish.id ~= (start and start.id) then
         PlaceRow(stack, "Turn in:", quest.finish, kind == "active")
     end
 
@@ -852,11 +861,14 @@ local function RenderQuestDetail(view, questID, item)
                 K[style[1]], L[style[2]], marker), "Body", 0, 4)
         end
     end
-    if #(quest.after or {}) > 0 then
-        local names = {}
-        for _, id in ipairs(quest.after) do
+    -- 后续任务只列当前角色能做的（同一步按职业、阵营分成多个任务时只剩自己的那个）
+    local names = {}
+    for _, id in ipairs(quest.after or {}) do
+        if not ns.Data.quests[id] or ns.QuestFits(ns.Data.quests[id]) then
             tinsert(names, ns.QuestTitle(id))
         end
+    end
+    if #names > 0 then
         stack:Text((K.muted .. "%s|r %s"):format(L["Leads to:"], table.concat(names, ", ")), "Small", 0, 4)
         if quest.newInForeverChain then
             for _, id in ipairs(quest.after) do
@@ -864,7 +876,7 @@ local function RenderQuestDetail(view, questID, item)
                 if followup then
                     local note = ns.Name(followup.summary)
                     if note and note ~= "" then stack:Text(note, "Body", 0, 4) end
-                    if followup.start then PlaceRow(stack, "Pick up:", followup.start, false) end
+                    PlaceRow(stack, "Pick up:", ns.QuestStart(followup), false)
                 end
             end
         end
@@ -1309,11 +1321,9 @@ function Module.Summary(recommendCount, levelsAhead)
         local entry = { index = index, name = DungeonName(dungeon), levels = dungeon.levels,
             total = total, done = done, available = available, prep = 0 }
         tinsert(summary.recommended, entry)
-        local faction = ns.PlayerFaction()
         for _, questID in ipairs(dungeon.quests or {}) do
             local quest = ns.Data.quests[questID]
-            if quest and not quest.extra and not quest.relatedExternal and QuestClassOK(quest)
-            and not (quest.faction and faction and quest.faction ~= faction) then
+            if quest and not quest.extra and not quest.relatedExternal and ns.QuestFits(quest) then
                 local kind, chain, nextStep = Classify(questID)
                 local target
                 if kind == "ready" and not quest.inside then

@@ -3,7 +3,8 @@ local L = ns.L
 
 -- 邮件助手：
 -- 1. 在原生寄信界面的收件人输入框右侧增加暴雪原生风格下拉按钮（WowStyle1DropdownTemplate），
---    可选择同服同阵营的自己角色、游戏好友与同服同阵营在线战网好友，支持无限版双名（如“影 无双”）。
+--    可选择同服同阵营的自己角色、近期寄过信的人、游戏好友与同服同阵营在线战网好友，支持无限版双名（如“影 无双”）。
+--    近期收件人在寄信成功后自动记下，点行尾叉号移除，再寄一次又会记回来。
 -- 2. 在邮箱右侧停靠模板面板（不设上限，支持滚动；每个模板可单独设为账号共享或仅本角色独立），
 --    支持一键填入收件人（可选）、邮件标题、金额与背包里的物品附件（支持指定数量或全部），
 --    也支持直接从当前寄信栏一键保存为模板或拖放背包物品编辑模板。
@@ -16,10 +17,14 @@ local DROPDOWN_TEMPLATE = "WowStyle1DropdownTemplate"
 local PANEL_WIDTH = 276
 local PANEL_HEIGHT = 424
 local MAX_ATTACHMENTS = 12
+local MAX_RECENT = 20
+local CROSS_SIZE = 16
 
 local recipientButton
 local panel
 local hooked = false
+local sendHooked = false
+local pendingRecipient -- 已点寄出、还没收到结果的收件人
 local editing -- 当前编辑状态：{ isNew, origShared, origIndex, draft = { ... } }
 local itemRowPool = {}
 local cardPool = {}
@@ -183,11 +188,62 @@ local function NormalizeCharacterName(fullName)
     return name
 end
 
+-- 比较名字用的键：连字符与空格写法、多余空格、英文大小写都视为同一人
+local function NameKey(name)
+    return (NormalizeCharacterName(name):gsub("%s+", " "):lower())
+end
+
+-- 近期收件人：账号共享，按服务器与阵营分开，最近寄过的在前
+local function RecentStore()
+    local all = ns.db.mailRecent or {}
+    ns.db.mailRecent = all
+    local key = RealmFactionKey()
+    all[key] = all[key] or {}
+    return all[key]
+end
+
+local function ForgetRecipient(name)
+    local list, nameKey = RecentStore(), NameKey(name)
+    for index = #list, 1, -1 do
+        if NameKey(list[index].name) == nameKey then
+            tremove(list, index)
+        end
+    end
+end
+
+local function IsOwnCharacter(name)
+    local nameKey = NameKey(name)
+    if nameKey == NameKey(PlayerFullName()) then
+        return true
+    end
+    local chars = ns.db.mailChars and ns.db.mailChars[RealmFactionKey()]
+    for own in pairs(chars or {}) do
+        if NameKey(own) == nameKey then
+            return true
+        end
+    end
+    return false
+end
+
+local function RememberRecipient(name)
+    local clean = NormalizeCharacterName(name):gsub("%s+", " ")
+    if clean == "" or IsOwnCharacter(clean) then
+        return
+    end
+    ForgetRecipient(clean)
+    local list = RecentStore()
+    tinsert(list, 1, { name = clean, lastSent = time() })
+    for index = #list, MAX_RECENT + 1, -1 do
+        tremove(list, index)
+    end
+end
+
+-- 返回自己的角色、游戏好友、战网好友、近期收件人；同一个人只出现在最靠前的一类里
 local function CollectRecipients()
-    local alts, friends, bnet = {}, {}, {}
+    local alts, friends, bnet, recent = {}, {}, {}, {}
     local selfName = PlayerFullName()
     local key = RealmFactionKey()
-    local seen = {}
+    local seen = { [NameKey(selfName)] = true }
 
     -- 同服同阵营的其他自己角色
     local chars = ns.db and ns.db.mailChars and ns.db.mailChars[key]
@@ -199,7 +255,7 @@ local function CollectRecipients()
                     class = info.class,
                     level = info.level,
                 })
-                seen[name] = true
+                seen[NameKey(name)] = true
             end
         end
         table.sort(alts, function(a, b) return a.name < b.name end)
@@ -212,14 +268,14 @@ local function CollectRecipients()
             local info = C_FriendList.GetFriendInfoByIndex(i)
             if info and type(info.name) == "string" and info.name ~= "" and not ns.IsSecret(info.name) then
                 local short = NormalizeCharacterName(info.name)
-                if short ~= "" and short ~= selfName then
+                if short ~= "" and not seen[NameKey(short)] then
                     tinsert(friends, {
                         name = short,
                         level = info.level,
                         connected = info.connected == true,
                         notes = info.notes,
                     })
-                    seen[short] = true
+                    seen[NameKey(short)] = true
                 end
             end
         end
@@ -229,14 +285,14 @@ local function CollectRecipients()
             local name, level, _, _, connected, _, notes = GetFriendInfo(i)
             if type(name) == "string" and name ~= "" and not ns.IsSecret(name) then
                 local short = NormalizeCharacterName(name)
-                if short ~= "" and short ~= selfName then
+                if short ~= "" and not seen[NameKey(short)] then
                     tinsert(friends, {
                         name = short,
                         level = level,
                         connected = connected == true,
                         notes = notes,
                     })
-                    seen[short] = true
+                    seen[NameKey(short)] = true
                 end
             end
         end
@@ -262,20 +318,28 @@ local function CollectRecipients()
                 and (myRealm == "" or gameRealm == "" or gameRealm == myRealm)
                 and (not myFaction or not game.factionName or game.factionName == myFaction) then
                 local charName = NormalizeCharacterName(game.characterName)
-                if charName ~= "" and charName ~= selfName and not seen[charName] then
+                if charName ~= "" and not seen[NameKey(charName)] then
                     tinsert(bnet, {
                         name = charName,
                         accountName = acc.accountName,
                         level = game.characterLevel,
                     })
-                    seen[charName] = true
+                    seen[NameKey(charName)] = true
                 end
             end
         end
         table.sort(bnet, function(a, b) return a.name < b.name end)
     end
 
-    return alts, friends, bnet
+    for _, entry in ipairs(ns.db and RecentStore() or {}) do
+        local nameKey = NameKey(entry.name)
+        if not seen[nameKey] then
+            tinsert(recent, { name = entry.name })
+            seen[nameKey] = true
+        end
+    end
+
+    return alts, friends, bnet, recent
 end
 
 --------------------------------------------------------------------------------
@@ -749,33 +813,26 @@ local function SelectRecipient(name)
     end
 end
 
-local function RemoveSavedCharacter(name)
-    if not (ns.db and ns.db.mailChars and type(name) == "string" and name ~= "") then
-        return false
-    end
-    local removed = false
-    local key = RealmFactionKey()
-    local chars = ns.db.mailChars[key]
-    if type(chars) == "table" and chars[name] ~= nil then
-        chars[name] = nil
-        removed = true
-    end
-    -- 同时清理空服务器键下的同名残留
-    local fallbackKey = "|" .. (ns.PlayerFaction() or "N")
-    if fallbackKey ~= key then
-        local fallback = ns.db.mailChars[fallbackKey]
-        if type(fallback) == "table" and fallback[name] ~= nil then
-            fallback[name] = nil
-            removed = true
-        end
-    end
-    return removed
+-- 在菜单行右侧放一个一直显示的叉号，点它移除这一行（不会触发选中收件人）
+local function AttachRemoveCross(description, onRemove)
+    description:AddInitializer(function(row)
+        local cross = MenuTemplates.AttachBasicButton(row, CROSS_SIZE, CROSS_SIZE)
+        cross:SetPoint("RIGHT")
+        local icon = cross:AttachTexture()
+        icon:SetAllPoints()
+        icon:SetTexture(MenuVariants.CancelButtonTexture)
+        MenuTemplates.SetUtilityButtonTooltipText(cross, L["Remove"])
+        MenuTemplates.SetUtilityButtonClickHandler(cross, onRemove)
+        -- 行宽加上叉号的位置，名字不会被盖住
+        local text = row.fontString
+        return text:GetWidth() + CROSS_SIZE + 12, math.max(text:GetHeight(), CROSS_SIZE)
+    end)
 end
 
-local function PopulateRecipientMenu(root, onPick)
+local function PopulateRecipientMenu(dropdown, root, onPick)
     RequestFriendList()
     local pick = onPick or SelectRecipient
-    local alts, friends, bnet = CollectRecipients()
+    local alts, friends, bnet, recent = CollectRecipients()
 
     root:CreateTitle(L["My characters"])
     if #alts == 0 then
@@ -789,14 +846,23 @@ local function PopulateRecipientMenu(root, onPick)
             if alt.level and alt.level > 0 then
                 label = label .. " " .. Theme:Color(("Lv.%d"):format(alt.level), "muted")
             end
-            local btn = root:CreateButton(label, function()
+            root:CreateButton(label, function()
                 pick(alt.name)
             end)
-            if btn and btn.CreateButton then
-                btn:CreateButton(Theme:Color(L["Remove"], "red"), function()
-                    RemoveSavedCharacter(alt.name)
-                end)
-            end
+        end
+    end
+
+    if #recent > 0 then
+        root:CreateDivider()
+        root:CreateTitle(L["Recent recipients"])
+        for _, entry in ipairs(recent) do
+            local row = root:CreateButton(entry.name, function()
+                pick(entry.name)
+            end)
+            AttachRemoveCross(row, function()
+                ForgetRecipient(entry.name)
+                dropdown:GenerateMenu() -- 菜单开着时会就地刷新，不关闭
+            end)
         end
     end
 
@@ -852,7 +918,7 @@ local function CreateNativeRecipientDropdown(parent, onPick)
         dropdown:OverrideText("")
     end
     dropdown:SetupMenu(function(_, root)
-        PopulateRecipientMenu(root, function(name)
+        PopulateRecipientMenu(dropdown, root, function(name)
             (onPick or SelectRecipient)(name)
             if dropdown.OverrideText then
                 dropdown:OverrideText("")
@@ -862,7 +928,7 @@ local function CreateNativeRecipientDropdown(parent, onPick)
     dropdown:HookScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["Pick recipient"], 1, 0.82, 0)
-        GameTooltip:AddLine(L["Choose one of your characters or a friend"], 1, 1, 1, true)
+        GameTooltip:AddLine(L["Choose one of your characters, a recent recipient or a friend"], 1, 1, 1, true)
         GameTooltip:Show()
     end)
     dropdown:HookScript("OnLeave", GameTooltip_Hide)
@@ -1358,6 +1424,29 @@ local function HookSendMail()
     SendMailFrame:HookScript("OnHide", UpdateVisibility)
 end
 
+-- 寄信成功时暴雪会先清空输入框，所以在寄出那一刻记下名字，收到成功事件再存
+local function HookSendAction()
+    if sendHooked or not SendMail then
+        return
+    end
+    sendHooked = true
+    hooksecurefunc("SendMail", function(recipient)
+        pendingRecipient = Module.enabled and recipient or nil
+    end)
+end
+
+local function OnMailSent()
+    local name = pendingRecipient
+    pendingRecipient = nil
+    if name then
+        RememberRecipient(name)
+    end
+end
+
+local function OnMailFailed()
+    pendingRecipient = nil
+end
+
 local function OnMailShow()
     RecordSelf()
     RequestFriendList()
@@ -1393,7 +1482,10 @@ end
 function Module:OnEnable()
     RecordSelf()
     HookSendMail()
+    HookSendAction()
     ns:RegisterEvent("MAIL_SHOW", OnMailShow)
+    ns:RegisterEvent("MAIL_SEND_SUCCESS", OnMailSent)
+    ns:RegisterEvent("MAIL_FAILED", OnMailFailed)
     ns:RegisterEvent("MAIL_CLOSED", OnMailClosed)
     ns:RegisterEvent("FRIENDLIST_UPDATE", OnFriendListUpdate)
     ns:RegisterEvent("PLAYER_LEVEL_UP", OnPlayerLevelUp)
@@ -1404,7 +1496,10 @@ function Module:OnEnable()
 end
 
 function Module:OnDisable()
+    pendingRecipient = nil
     ns:UnregisterEvent("MAIL_SHOW", OnMailShow)
+    ns:UnregisterEvent("MAIL_SEND_SUCCESS", OnMailSent)
+    ns:UnregisterEvent("MAIL_FAILED", OnMailFailed)
     ns:UnregisterEvent("MAIL_CLOSED", OnMailClosed)
     ns:UnregisterEvent("FRIENDLIST_UPDATE", OnFriendListUpdate)
     ns:UnregisterEvent("PLAYER_LEVEL_UP", OnPlayerLevelUp)
@@ -1414,7 +1509,6 @@ end
 Module.PlayerFullName = PlayerFullName
 Module.NormalizeCharacterName = NormalizeCharacterName
 Module.RecordSelf = RecordSelf
-Module.RemoveSavedCharacter = RemoveSavedCharacter
 Module.CollectRecipients = CollectRecipients
 Module.ListTemplates = ListTemplates
 Module.SaveTemplate = SaveTemplate

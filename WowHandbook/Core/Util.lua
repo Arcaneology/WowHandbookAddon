@@ -464,6 +464,36 @@ function ns.QuestTitle(questID)
     return quest and ns.Name(quest.name) or (L["Quest"] .. " " .. questID)
 end
 
+-- 任务限定的职业、种族是否包含当前角色；没有限定即可。classes 与 races 是客户端的职业、种族标识
+local function Includes(list, value)
+    if not list then
+        return true
+    end
+    for _, entry in ipairs(list) do
+        if entry == value then
+            return true
+        end
+    end
+    return false
+end
+
+function ns.QuestAllowed(quest)
+    local class = ns.PlayerClass()
+    return Includes(quest.classes, class and class:upper()) and Includes(quest.races, select(2, UnitRace("player")))
+end
+
+-- 当前角色能做的任务：职业、种族与阵营都符合
+function ns.QuestFits(quest)
+    local faction = ns.PlayerFaction()
+    return ns.QuestAllowed(quest) and not (quest.faction and faction and quest.faction ~= faction)
+end
+
+-- 接任务的地方：两个阵营接任务人不同的任务取本阵营的
+function ns.QuestStart(quest)
+    local faction = ns.PlayerFaction()
+    return quest.starts and faction and quest.starts[faction] or quest.start
+end
+
 -- 任务状态：done（已完成）、active（在任务日志里）、available（可接）、low（等级不够）、faction（对方阵营）
 function ns.QuestStatus(questID)
     local quest = ns.Data.quests[questID]

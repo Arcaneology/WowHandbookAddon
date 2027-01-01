@@ -1,7 +1,8 @@
 local ADDON_NAME, ns = ...
 
 -- 冲级路线的计算（不碰界面与游戏接口，价格与物品分类由调用方传入，便于测试）。
--- 源自 wowhandbook.com 专业攻略页的冲级计算（网站另有分段与指定制作，插件不带这两项）。
+-- 与 wowhandbook.com 专业攻略页的冲级计算（网站 src/lib/levelingPlan.ts）同一套算法，改一边要同步另一边
+-- （网站另有分段与指定制作，插件不带这两项）。
 -- 背包归高流通由调用方的分档决定（Modules/Workbench.lua 的 CLASS_TIER）。
 -- 也能给一条现成的路线计价（input.fixed，手册路线）：顺序和次数照给的走，不选配方，只算要买什么、花多少、回收多少。
 --
@@ -10,22 +11,26 @@ local ADDON_NAME, ns = ...
 -- 涨点概率：没到变黄点 100%，之后按 (变灰点 − 当前技能) ÷ (变灰点 − 变黄点) 线性下降，到变灰点为 0。
 -- 能赚钱的配方（成品回收比材料还多）净花费为负，排在所有要花钱的配方前面，几个都赚钱时选每个技能点赚得多的：
 --   又赚钱又涨点，变灰之前一直做（例：裁缝 133 点的红色毛纺包）。
---   拍卖行吃得下的件数（流通档 cap）会让回收降到卖店价，做到上限就自然换配方，不会建议挂几十件。
+--   拍卖行吃得下的件数（流通档与 market.cap）会让回收降到卖店价，做到上限就自然换配方，不会建议挂几十件。
 --
 -- 材料：商人价与拍卖行阶梯价取低者，买得多时逐档往上吃；拍卖行在售不够又没有商人卖的，记为缺口。
 --       路线里先做出来的东西留在库存，后面的配方优先用；本专业现在能做、而且自己做更便宜的中间材料改为自己做。
+-- 成批做中间材料：布卷这类中间材料随用随做时，做到后面已经变黄变灰；一能做就成批做完，每个都还是橙色。
+--       路线算好后再按“提前成批做”算一遍，花费加时间成本更低（或差不多）时用这一遍（Plan.Build）。
+-- 专精配方（recipe.spec，侏儒 / 地精工程学）：只在选了这个专精（options.spec）且技能到 200 后才用；
+--       玩家已经学会的不受专精限制。
 -- 工具（附魔棒、铁匠锤等）：配方要的工具背包里没有时，先做一个（本专业能做）或买一个，取便宜的；
 --       做出来的第一件留着用，不卖也不当材料。
 -- 有冷却的配方（转化、月布等）不能连做，路线不用。
 -- 回收按成品的流通性分档（调用方给每件成品定档）：
---   high  中间材料、消耗品等，卖得动：按拍卖价（扣 5% 手续费），数量不限
+--   high  中间材料、消耗品等，卖得动：按拍卖价（扣 5% 手续费），流通档本身不限数量，由 market.cap 限
 --   mid   背包等：前 cap 件按拍卖价，其余卖店
 --   low   装备：汇总的预计回收里前 cap 件按拍卖价，其余卖店；选配方时只按卖店价（要考虑流通率，
 --         装备的拍卖价不能让它排到背包前面）
 --   拍卖价不另打折扣（利润就是卖价扣手续费减材料）；流通性只靠 cap 体现。
 --   none  绑定的：只能卖店（附魔到装备上没有成品，不回收）
 --   同一种成品做得越多，后面的回收越低，路线会自己换配方，不会建议做几十件装备全挂拍卖。
---   调用方还可以给 market.sale（卖出价与买入价不同）与 market.cap（拍卖行一天吃得下多少件）。
+--   调用方还可以给 market.sale（卖出价与买入价不同）与 market.cap（拍卖行吃得下多少件，见 Plan.SaleCap）。
 -- 代工：没有成品的配方（附魔）按客人出材料算，材料花费为 0；可以全部算，也可以只算选中的几个。
 --       只在配方还是橙色或黄色时算：变绿以后一个技能点要找太多客人。
 local Plan = {}
@@ -42,6 +47,23 @@ Plan.TIERS = {
     low = { factor = 1, cap = 2 },
     none = { factor = 0, cap = 0 },
 }
+-- 一件成品能指望在拍卖行卖掉几件（与网站 src/lib/ahPrices.ts 的 saleCap 同一规则）：一天销量的四分之一，
+-- 其余让给已经挂着的和别的制造者。客户端看不到成交数，一天销量按在售数量的四成估，网站在没有成交数据的市场
+-- 也是这样估。不设上限时，做几十件挂单价虚高的冷门成品会被算成大赚。
+Plan.SALE_SHARE = 0.25
+Plan.SOLD_PER_LISTED = 0.4
+-- 只知道价格、不知道在售数量（价格来自 Auctionator）时最多按这么多件算，与 mid 档相同
+Plan.UNKNOWN_CAP = 10
+function Plan.SaleCap(listed)
+    if not listed then
+        return Plan.UNKNOWN_CAP
+    end
+    return math.floor(listed * Plan.SOLD_PER_LISTED * Plan.SALE_SHARE)
+end
+
+-- 专精配方要求的最低技能（学专精要到 200）
+local SPEC_SKILL = 200
+
 -- 路线的取向：每多做一次制作折合多少钱（时间成本，铜）。技能点高时配方多半已不是橙色，
 -- 每个技能点要做好几次；按时间算，必涨的配方哪怕花点钱也比便宜但要做三四次的划算。
 --   saving   省钱优先：不算时间，只比钱
@@ -195,12 +217,35 @@ local function SaleTotal(ctx, item, count)
     return expected, info.tier == "high" and expected or count * info.vendor, atAuction
 end
 
+-- 玩家学会了没有、图纸的拍卖价：选配方时每个技能点都要问，一次计算里只向客户端与价格库查一次
+local function Known(ctx, recipe)
+    local known = ctx.knownCache[recipe.id]
+    if known == nil then
+        known = ctx.known(recipe) and true or false
+        ctx.knownCache[recipe.id] = known
+    end
+    return known
+end
+
+local function PaperPrice(ctx, item)
+    local price = ctx.papers[item]
+    if price == nil then
+        price = ctx.market.auction(item) or false
+        ctx.papers[item] = price
+    end
+    return price or nil
+end
+
 -- 这个配方现在能不能用：返回 可用, 要先花的图纸钱（没有时为 nil）, 图纸钱的来源（"vendor" / "auction"）
 local function Usable(ctx, recipe, skill)
     if recipe.nip or recipe.cooldown or not recipe.skill then
         return false
     end
-    if ctx.known(recipe) or ctx.owned[recipe.id] then
+    local known = Known(ctx, recipe)
+    if recipe.spec and (skill < SPEC_SKILL or not (known or ctx.options.spec == recipe.spec)) then
+        return false
+    end
+    if known or ctx.owned[recipe.id] then
         return true
     end
     if recipe.auto then
@@ -216,7 +261,7 @@ local function Usable(ctx, recipe, skill)
         return false
     end
     local vendor = recipe.buy and recipe.buy[ctx.faction]
-    local auction = ctx.market.auction(recipe.learnedFrom)
+    local auction = PaperPrice(ctx, recipe.learnedFrom)
     if vendor and (not auction or vendor <= auction) then
         return true, vendor, "vendor"
     elseif auction then
@@ -497,16 +542,18 @@ end
 --   market = { levels(item) 阶梯价 {{单价, 数量}}, auction(item) 拍卖最低单价, vendorBuy(item) 商人卖价,
 --              vendorSell(item) 卖店价, tier(item) 流通档,
 --              sale(item) 卖出价（不给时用 auction）, cap(item) 拍卖行吃得下的件数（不给时只按流通档） },
---   options = { recovery 计入回收, commission 代工：true 全部附魔 / { 配方 ID, ... } 只算这几个, buyRecipes 可买图纸 },
---   fixed = { { recipe 配方 ID, from, to, crafts, stock, keepBelow, forced } } 给了就按它计价，不再选配方：
+--   options = { recovery 计入回收, commission 代工：true 全部附魔 / { 配方 ID, ... } 只算这几个, buyRecipes 可买图纸,
+--               priority 取向（Plan.PRIORITY）, spec 专精（"gnomish" / "goblin"，没有时不用专精配方） },
+--   fixed = { { recipe 配方 ID, from, to, crafts, stock, keepBelow, forced, ahead } } 给了就按它计价，不再选配方：
 --           stock 为后面的步骤备料，不涨点，玩家技能低于 keepBelow 时保留（until 是 Lua 的保留字）；
---           forced 是做一件留着的工具（已有就跳过）；
+--           forced 是做一件留着的工具（已有就跳过）；步骤要的工具没有时自动补做一件；
 --           玩家技能在一步中间时，次数按剩下的技能点折算,
 -- }
 -- 返回 {
 --   steps = { { recipe, from, to, crafts, cash 材料现金, commission, alternatives,
 --               bought = { { 物品, 数量, 花费 } } 这一步买的, used = { { 物品, 数量 } } 用掉前面做的,
 --               prepared = { { 配方 ID, 次数 } } 这一步先自己做的中间材料,
+--               ahead 为真：趁它还涨点成批做给后面几步用的中间材料,
 --               stock 为真：不涨点（forced 也为真是先做一件工具，否则是给后面备料）,
 --               unpriced 有材料没价格，这一步的花费算不出（只在 fixed 时） }
 --             或 { gap = true, from, to } },
@@ -517,11 +564,19 @@ end
 --   blocked 第一个没有配方可用的技能点, unpriced 因材料没价格没法比较的配方数,
 --   missing = { { from, to } } 汇总没算进去的技能区间（断档或缺价），有就是部分预算,
 -- }
-function Plan.Build(input)
+-- 上面是 Plan.Build 的输入与返回。Plan.Once 只算一遍；ahead = { { id = 中间材料的配方 ID, count = 要做几个 }, ... }
+-- 是一能做就成批做完的中间材料，做好进库存给后面的步骤用（count 会被扣减）。cache 让同一次计算的几遍共用价格与已学状态。
+local function NewCache()
+    return { prices = {}, sales = {}, known = {}, papers = {} }
+end
+
+function Plan.Once(input, ahead, cache)
+    cache = cache or NewCache()
     local ctx = {
         recipes = input.recipes or {}, to = input.to, faction = input.faction, market = input.market,
         known = input.known or function() return false end, options = input.options or {},
-        prices = {}, sales = {}, stock = {}, made = {}, consumed = {}, bought = {}, spent = {}, short = {},
+        prices = cache.prices, sales = cache.sales, knownCache = cache.known, papers = cache.papers,
+        stock = {}, made = {}, consumed = {}, bought = {}, spent = {}, short = {},
         unknownDepth = {}, owned = {}, prepared = {}, unpriced = {}, makers = {}, tools = {}, toolItems = {},
         commission = function() return false end,
     }
@@ -583,7 +638,33 @@ function Plan.Build(input)
     for _, recipe in ipairs(ctx.recipes) do
         byID[recipe.id] = recipe
     end
-    for _, entry in ipairs(input.fixed or {}) do
+    local PriceFixed
+    -- 固定路线这一步要的工具（附魔棒）背包里没有、前面也没做过：先补做一件，步骤和花费都不能漏。
+    -- 能做的几种里取便宜的；都没价格时也照样列出来，标缺价
+    local function MakeFixedTools(recipe, skill)
+        for _, options in ipairs(recipe.tools or {}) do
+            local have = false
+            for _, item in ipairs(options) do
+                have = have or ctx.tools[item]
+            end
+            local pick, pickCost
+            for _, item in ipairs(have and {} or options) do
+                local made = Maker(ctx, item, skill)
+                if made then
+                    local cash, opportunity = MaterialCost(ctx, made, 1, skill, false)
+                    local cost = cash and cash + opportunity or huge
+                    if not pick or cost < pickCost then
+                        pick, pickCost = made, cost
+                    end
+                end
+            end
+            if pick then
+                PriceFixed({ recipe = pick.id, from = skill, to = skill, crafts = 1, stock = true,
+                    keepBelow = huge, forced = true })
+            end
+        end
+    end
+    PriceFixed = function(entry)
         local recipe = byID[entry.recipe]
         local from, to = max(entry.from, input.from), min(entry.to, input.to)
         local crafts = entry.crafts
@@ -599,6 +680,7 @@ function Plan.Build(input)
             keep = false
         end
         if keep then
+            MakeFixedTools(recipe, from)
             local feeMissing = false
             if not ctx.owned[recipe.id] and recipe.learnedFrom and not recipe.auto and not ctx.known(recipe) then
                 local vendor = recipe.buy and recipe.buy[ctx.faction]
@@ -615,7 +697,7 @@ function Plan.Build(input)
             ctx.owned[recipe.id] = true
             local step = NewStep(recipe, entry.stock and entry.from or from)
             step.to = entry.stock and entry.from or to
-            step.stock, step.forced = entry.stock or nil, entry.forced or nil
+            step.stock, step.forced, step.ahead = entry.stock or nil, entry.forced or nil, entry.ahead or nil
             -- 图纸没价格：材料照常计价，这一步仍标缺价
             step.unpriced = feeMissing or nil
             -- 固定路线上勾选的附魔不论颜色都按客人出材料算：次数是路线定好的
@@ -627,11 +709,32 @@ function Plan.Build(input)
                 step.unpriced, step.crafts = true, crafts
                 ctx.unpriced[recipe.id] = true
                 -- 后面的步骤照样用它做出来的东西，但不算卖钱：成本不知道，卖钱会算出路线未必有的利润
-                if recipe.makes then
+                if recipe.makes and ctx.toolItems[recipe.makes] then
+                    ctx.tools[recipe.makes] = true
+                elseif recipe.makes then
                     ctx.stock[recipe.makes] = (ctx.stock[recipe.makes] or 0) + crafts * Yield(recipe)
                 end
             end
             insert(plan.steps, step)
+        end
+    end
+    for _, entry in ipairs(input.fixed or {}) do
+        PriceFixed(entry)
+    end
+    -- 还没做完、现在能涨点的成批中间材料：先做它
+    local function AheadPick(skill)
+        for _, batch in ipairs(ahead or {}) do
+            local recipe = byID[batch.id]
+            if recipe and batch.count > 1e-6 then
+                if Plan.Chance(recipe, skill) <= 0 then
+                    batch.count = 0 -- 变灰了：剩下的等用到时再做
+                else
+                    local usable, fee, feeSource = Usable(ctx, recipe, skill)
+                    if usable and MaterialCost(ctx, recipe, 1, skill, false) then
+                        return { recipe = recipe, fee = fee, feeSource = feeSource, ahead = batch }
+                    end
+                end
+            end
         end
     end
     -- 工具和多出来的期望点数里还没用掉的部分：满 1 点就把路线往前推一点
@@ -640,6 +743,7 @@ function Plan.Build(input)
     local last = input.fixed and input.from or input.to
     local rounds = 0
     while skill < last do
+        local advance = 1
         rounds = rounds + 1
         if rounds > 100000 then
             break
@@ -648,7 +752,7 @@ function Plan.Build(input)
             credit = credit - 1
             plan.steps[#plan.steps].to = skill + 1
         else
-            local best = Best(ctx, skill)
+            local best = AheadPick(skill) or Best(ctx, skill)
             -- 先备好工具：自己做的单独成一步，买的记在要用它的那一步上；做工具也是一次制作，同样涨点
             local toolsToBuy, made = {}, nil
             for _, need in ipairs(best and best.get or {}) do
@@ -683,10 +787,15 @@ function Plan.Build(input)
                     plan.recipeCost = plan.recipeCost + best.fee
                 end
                 ctx.owned[recipe.id] = true
-                ctx.last = recipe
+                local batch = best.ahead
+                if not batch then
+                    ctx.last = recipe
+                end
                 local onCommission = IsCommission(ctx, recipe, skill)
-                if not step or step.recipe ~= recipe or step.forced or (step.commission or false) ~= onCommission then
+                if not step or step.recipe ~= recipe or step.forced or (step.ahead or false) ~= (batch ~= nil)
+                    or (step.commission or false) ~= onCommission then
                     step = NewStep(recipe, skill)
+                    step.ahead = batch and true or nil
                     if onCommission then
                         step.commission = true
                         step.alternatives = Alternatives(ctx, skill, recipe)
@@ -701,17 +810,24 @@ function Plan.Build(input)
                 -- 整次制作，直到这一点挣到：每次给它的涨点概率，加上先做的中间材料的点数；
                 -- 多出来的留给后面的点（不再有半次制作）
                 local done = 0
-                while credit < 1 - 1e-6 and done < 1000 do
+                while credit < 1 - 1e-6 and done < 1000 and not (batch and batch.count <= 1e-6) do
                     local level = skill + math.floor(credit)
                     local gained = Craft(step, recipe, 1, level, true)
                     credit = credit + gained + Plan.Chance(recipe, level + math.floor(gained))
+                    if batch then
+                        batch.count = batch.count - Yield(recipe)
+                    end
                     done = done + 1
                 end
-                credit = credit - 1
-                step.to = skill + 1
+                if batch and credit < 1 - 1e-6 then
+                    advance = 0 -- 这一批做完了还没满一点：在同一个技能上接着选下一个配方
+                else
+                    credit = credit - 1
+                    step.to = skill + 1
+                end
             end
         end
-        skill = skill + 1
+        skill = skill + advance
     end
 
     plan.shopping, plan.materials = {}, 0
@@ -764,4 +880,67 @@ function Plan.Build(input)
         plan.unpriced = plan.unpriced + 1
     end
     return plan
+end
+
+-- 整条路线的花费加时间成本（中间材料的制作也算），与逐点选配方时比的是同一个数
+function Plan.Score(plan)
+    local time = 0
+    for _, step in ipairs(plan.steps) do
+        if step.recipe and not step.commission then
+            local crafts = step.crafts
+            for _, entry in ipairs(step.prepared) do
+                crafts = crafts + entry[2]
+            end
+            time = time + TimeCost(plan.options.priority, step.from) * crafts
+        end
+    end
+    return plan.net + time
+end
+
+-- 算路线（输入与返回见上）。随用随做的路线算好后，把其中自己做的中间材料改成一能做就成批做完，再算一遍比较。
+-- 提前做的路线可能用得更多（多做了几个包），不够的加进这一批再算，最多三遍
+function Plan.Build(input)
+    local cache = NewCache()
+    local plain = Plan.Once(input, nil, cache)
+    if input.fixed or #plain.prepared == 0 then
+        return plain
+    end
+    local batches, byID = {}, {}
+    for _, entry in ipairs(plain.prepared) do
+        local batch = { id = entry.recipe.id, count = entry.crafts * Yield(entry.recipe) }
+        insert(batches, batch)
+        byID[batch.id] = batch
+    end
+    local best, bestScore
+    for _ = 1, 3 do
+        local copy = {}
+        for _, batch in ipairs(batches) do
+            insert(copy, { id = batch.id, count = batch.count })
+        end
+        local tried = Plan.Once(input, copy, cache)
+        if tried.blocked and (not plain.blocked or tried.blocked < plain.blocked) then
+            break
+        end
+        local score = Plan.Score(tried)
+        if not best or score < bestScore - 1e-6 then
+            best, bestScore = tried, score
+        end
+        local short = false
+        for _, entry in ipairs(tried.prepared) do
+            local batch = byID[entry.recipe.id]
+            if batch and entry.crafts > 0.5 then
+                batch.count = batch.count + entry.crafts * Yield(entry.recipe)
+                short = true
+            end
+        end
+        if not short then
+            break
+        end
+    end
+    -- 差不多时用提前成批做的：实际玩就是先做一批布卷再做成品，不是每步前零星做几个
+    local plainScore = Plan.Score(plain)
+    if best and bestScore <= plainScore + math.abs(plainScore) * STICKY then
+        return best
+    end
+    return plain
 end

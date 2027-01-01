@@ -86,6 +86,9 @@ C_QuestLog = {
     GetNumQuestLogEntries = function() return 0 end,
 }
 GetMoneyString = function(c) return tostring(c) end
+GetMoney = function() return 5000 end
+SendMail = function() end
+BreakUpLargeNumbers = function(n) return tostring(n) end
 C_CVar = { GetCVar = function() return "0" end, SetCVar = function() end }
 
 -- 主插件功能模块用到的接口
@@ -1624,6 +1627,46 @@ check("profession workbench: two columns, three lenses, recipe detail and route 
             "unlocking does not clear the saved route")
     end
 
+    -- 件数上限：按记下的在售数量估；只有价格没有数量时按 10 件
+    P.RecordAuction({ [990001] = { 500, 60 }, [990002] = { 500 } })
+    assert(R.Market().cap(990001) == 6 and R.Market().cap(990002) == 10, "sale cap does not follow the listed quantity")
+
+    -- 成批做的中间材料：列表上标“给后面几步用”；锁定后标记与次数都留着，不满一点的零头按备料存
+    do
+        local bolt, shirtRecipe = tailoring.recipes[1], tailoring.recipes[2]
+        R.LockRoute(tailoring, { steps = {
+            { recipe = bolt, from = 1, to = 20, crafts = 19, ahead = true },
+            { recipe = bolt, from = 20, to = 20, crafts = 2, ahead = true },
+            { recipe = shirtRecipe, from = 20, to = 30, crafts = 10 },
+        } }, 1, 30)
+        local saved = main.charDB.lockedRoutes[tailoring.slug].steps
+        assert(#saved == 3 and saved[1].ahead and not saved[1].stock and saved[2].stock and saved[2].crafts == 2
+            and saved[2].keepBelow == 30, "a batch made ahead is not locked whole")
+        R.Invalidate()
+        R.Refresh()
+        local row = byPrefix("s:")[1]
+        assert(row.step.ahead and row.tags:find(L["For the steps after"], 1, true), "batch step not marked in the list")
+        R.Select(row.id)
+        assert(has(L["Make the whole batch now while it gives skill: the steps after it use it"]), "batch step not explained")
+        R.UnlockRoute(tailoring)
+        R.Invalidate()
+        R.Refresh()
+        R.Select("overview")
+    end
+
+    -- 专精：没学时认不出专精（路线就不带专精配方），学了侏儒或地精工程学就认出来
+    do
+        local engineering = bySlug.engineering
+        local savedSpell = IsPlayerSpell
+        IsPlayerSpell = function() return false end
+        assert(R.Specialization(engineering) == nil and R.Specialization(tailoring) == nil, "specialization out of nowhere")
+        IsPlayerSpell = function(id) return id == 20219 end
+        assert(R.Specialization(engineering) == "gnomish", "gnomish engineering not recognised")
+        IsPlayerSpell = function(id) return id == 20222 end
+        assert(R.Specialization(engineering) == "goblin", "goblin engineering not recognised")
+        IsPlayerSpell = savedSpell
+    end
+
     -- 手册路线：有攻略的专业可以换成固定顺序；总览里不再有“买图纸”
     assert(tailoring.route and #tailoring.route > 0, "no handbook route for tailoring")
     bench.mode.onChange("handbook")
@@ -1665,28 +1708,28 @@ check("profession workbench: two columns, three lenses, recipe detail and route 
     end
     assert(#byPrefix("r:") == total, ("sources lens shows %d of %d recipes"):format(#byPrefix("r:"), total))
     assert(entries()[1].divider, "sources lens does not start with a group title")
-    local sold
+    local sold -- 测试角色是部落：取本阵营有商人位置的图纸
     for _, recipe in ipairs(tailoring.recipes) do
-        if recipe.spot and recipe.spot.A and recipe.buy and recipe.buy.A then sold = recipe break end
+        if recipe.spot and recipe.spot.H and recipe.buy and recipe.buy.H then sold = recipe break end
     end
     assert(sold, "no tailoring pattern with a vendor position in the data")
-    local _, price, spot = R.Source(sold, "A")
-    assert(price:find(tostring(sold.buy.A), 1, true) and spot == sold.spot.A, "vendor price or position missing")
-    assert(select(2, R.Source({ id = 1, skill = { 1, 2, 3 } }, "A")) == "", "trainer recipe should have no price")
+    local _, price, spot = R.Source(sold, "H")
+    assert(price:find(tostring(sold.buy.H), 1, true) and spot == sold.spot.H, "vendor price or position missing")
+    assert(select(2, R.Source({ id = 1, skill = { 1, 2, 3 } }, "H")) == "", "trainer recipe should have no price")
     R.Select("r:" .. sold.id)
     local vendorLine
     for _, row in ipairs(shownRows()) do
         if row.spot then vendorLine = row end
     end
-    assert(vendorLine and vendorLine.spot[1] == sold.spot.A[1], "pattern detail has no vendor line to click")
-    assert(bench.mapButton:IsShown() and bench.mapButton.spot[1] == sold.spot.A[1], "no map button for the vendor")
+    assert(vendorLine and vendorLine.spot[1] == sold.spot.H[1], "pattern detail has no vendor line to click")
+    assert(bench.mapButton:IsShown() and bench.mapButton.spot[1] == sold.spot.H[1], "no map button for the vendor")
     local savedShow, marked = main.Waypoints.ShowOnMap, nil
     main.Waypoints.ShowOnMap = function(_, map) marked = map return true end
     bench.mapButton.scripts.OnClick(bench.mapButton)
-    assert(marked == sold.spot.A[1], "map button does not mark the vendor")
+    assert(marked == sold.spot.H[1], "map button does not mark the vendor")
     marked = nil
     vendorLine.scripts.OnClick(vendorLine)
-    assert(marked == sold.spot.A[1], "vendor line does not mark the vendor")
+    assert(marked == sold.spot.H[1], "vendor line does not mark the vendor")
     main.Waypoints.ShowOnMap = savedShow
     -- 选中的配方在三个视角间保留：图纸里选的，在赚钱视角里照样显示（不在列表里也能看）
     -- 商人青睐：来源写“商人青睐”，价格写数量与所需声望
@@ -5055,12 +5098,12 @@ check("external class quests have their own section and do not inflate dungeon r
     local savedQuest, savedClass = main.Data.quests[1654], playerClass
     local savedFaction = UnitFactionGroup
     UnitFactionGroup = function() return "Alliance" end
-    main.Data.quests[1654] = { min = 20, relatedExternal = true, classRestriction = "PALADIN" }
+    main.Data.quests[1654] = { min = 20, relatedExternal = true, classes = { "PALADIN" } }
     local dungeon = { quests = { 1654 } }
     playerClass = { "Paladin", "PALADIN" }
     local entries = D.QuestEntries(dungeon)
     assert(#entries == 2 and entries[1].id == "section:external", "external quest missing its section")
-    assert(entries[2].id == 1654 and entries[2].tags:find(main.L["Paladin class quest"], 1, true),
+    assert(entries[2].id == 1654 and entries[2].tags:find(main.L["%s class quest"]:format(main.ItemFilter.ClassName("PALADIN")), 1, true),
         "external quest missing class label")
     local total, done, ready, active = D.QuestSummary(dungeon)
     assert(total == 0 and done == 0 and ready == 0 and active == 0, "external quest counted as ordinary dungeon quest")
@@ -5071,6 +5114,79 @@ check("external class quests have their own section and do not inflate dungeon r
     assert(#D.QuestEntries(dungeon) == 0, "paladin quest offered to another class")
     main.Data.quests[1654], playerClass = savedQuest, savedClass
     UnitFactionGroup = savedFaction
+end)
+check("class quests show only to their class, with the pickup and chain of the player's faction", function()
+    local D, Tracker = main.modules.Dungeons, main.modules.InstanceTracker
+    local savedClass, savedFaction = playerClass, UnitFactionGroup
+    local quests = main.Data.quests
+    local function Has(dungeon, questID)
+        local _, info = D.QuestEntries(dungeon)
+        return info[questID] ~= nil
+    end
+    local uldaman = { quests = { 1956 } }
+    playerClass = { "Warrior", "WARRIOR" }
+    UnitFactionGroup = function() return "Alliance" end
+    assert(not Has(uldaman, 1956), "mage quest shown to a warrior")
+    assert(D.QuestSummary(uldaman) == 0, "mage quest counted for a warrior")
+    playerClass = { "Mage", "MAGE" }
+    assert(Has(uldaman, 1956), "mage quest hidden from a mage")
+    local _, chain, nextStep = D.Classify(1956)
+    assert(chain[1] == 1953 and nextStep == 1953, "wrong first step")
+    assert(main.QuestStart(quests[1953]).map == 1453 and Tracker.TrackTarget(1953).map == 1453, "alliance mage not sent to Stormwind")
+    UnitFactionGroup = function() return "Horde" end
+    assert(main.QuestStart(quests[1953]).map == 1454 and Tracker.TrackTarget(1953).map == 1454, "horde mage not sent to Orgrimmar")
+
+    -- 种族限制：《堕落者纲要》亡灵接不了
+    local savedRace, monastery = UnitRace, { quests = { 1049 } }
+    UnitRace = function() return "Undead", "Scourge" end
+    assert(not Has(monastery, 1049) and D.QuestSummary(monastery) == 0, "Compendium of the Fallen shown to undead")
+    UnitRace = function() return "Tauren", "Tauren" end
+    assert(Has(monastery, 1049), "Compendium of the Fallen hidden from tauren")
+    UnitRace = savedRace
+    -- 无限服有亡灵圣骑士与矮人萨满：厄运之槌的典籍任务两个阵营都能接
+    playerClass = { "Paladin", "PALADIN" }
+    assert(Has({ quests = { 7501 } }, 7501), "paladin tome hidden from horde paladins")
+    playerClass = { "Shaman", "SHAMAN" }
+    UnitFactionGroup = function() return "Alliance" end
+    assert(Has({ quests = { 7505 } }, 7505), "shaman tome hidden from alliance shamans")
+
+    -- 每个种族、职业组合：列出的任务与任务链每一步都必须是自己能做的
+    local classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
+    local races = { Alliance = { "Human", "Dwarf", "NightElf", "Gnome", "Skyborne" },
+        Horde = { "Orc", "Scourge", "Tauren", "Troll", "Skyborne" } }
+    local combos = {}
+    for side, list in pairs(races) do
+        for _, race in ipairs(list) do
+            for _, class in ipairs(classes) do
+                tinsert(combos, { side, race, class })
+            end
+        end
+    end
+    do
+        for _, combo in ipairs(combos) do
+            local side, race, class = unpack(combo)
+            UnitFactionGroup = function() return side end
+            UnitRace = function() return race, race end
+            playerClass = { class, class }
+            for _, dungeon in ipairs(main.Data.dungeons) do
+                local _, info = D.QuestEntries(dungeon)
+                for questID, item in pairs(info) do
+                    for _, stepID in ipairs(item.chain) do
+                        assert(not quests[stepID] or main.QuestFits(quests[stepID]),
+                            ("%s %s: quest %d has step %d"):format(race, class, questID, stepID))
+                    end
+                end
+            end
+        end
+    end
+    -- T0.5 链：部落法师走自己的版本
+    UnitFactionGroup, UnitRace = function() return "Horde" end, savedRace
+    playerClass = { "Mage", "MAGE" }
+    local steps = {}
+    for _, id in ipairs(select(2, D.Classify(8948))) do steps[id] = true end
+    assert(steps[8915] and steps[8923] and steps[8978] and steps[8939] and steps[8930], "horde mage versions missing")
+    assert(not steps[8905] and not steps[8926], "alliance druid versions left in the chain")
+    playerClass, UnitFactionGroup, UnitRace = savedClass, savedFaction, savedRace
 end)
 check("dungeon card: a dungeon whose quests are all for the other faction says so", function()
     local D = main.modules.Dungeons
@@ -8255,6 +8371,7 @@ check("mail helper: native dropdown, full two-part names, unlimited templates, s
         CreateDivider = function() end,
         CreateButton = function(_, label, onClick)
             local item = { label = label, onClick = onClick, sub = {}, SetEnabled = function() end, SetTooltip = function() end }
+            item.AddInitializer = function(_, initializer) item.initializer = initializer end
             item.CreateButton = function(_, subLabel, subClick)
                 local sub = { label = subLabel, onClick = subClick }
                 tinsert(item.sub, sub)
@@ -8265,26 +8382,89 @@ check("mail helper: native dropdown, full two-part names, unlimited templates, s
         end,
     }
     btn.generator(btn, fakeRoot)
-    local clickedAlt, removedAlt, clearedRec = false, false, false
+    local clickedAlt, clearedRec = false, false
     for _, item in ipairs(menuButtons) do
         if item.label and item.label:find("云 无双", 1, true) then
             item.onClick()
             clickedAlt = true
-            -- 通过子菜单删除已保存收件人
-            if item.sub[1] then
-                item.sub[1].onClick()
-                removedAlt = true
-            end
+            assert(#item.sub == 0 and not item.initializer, "own characters must not be removable")
         elseif item.label and item.label:find("清空收件人", 1, true) then
             clearedRec = true
         end
     end
     assert(clickedAlt and SendMailNameEditBox:GetText() == "云 无双", "clicking native dropdown alt should fill recipient")
-    assert(removedAlt and main.db.mailChars["CN5Realm1PvP|H"]["云 无双"] == nil, "submenu remove should delete saved character")
     assert(clearedRec, "menu should include clear recipient button")
     -- 测试清空收件人
     menuButtons[#menuButtons].onClick()
     assert(SendMailNameEditBox:GetText() == "", "clear recipient should empty SendMailNameEditBox")
+    -- 近期收件人：寄信成功才记；自己的角色、好友不重复；写法不同视为同一人
+    local function mailTo(name, event)
+        SendMail(name, "Hi", "")
+        fireAll(event or "MAIL_SEND_SUCCESS")
+    end
+    local function recentNames()
+        local names = {}
+        for _, entry in ipairs((select(4, Mail.CollectRecipients()))) do tinsert(names, entry.name) end
+        return table.concat(names, ",")
+    end
+    mailTo("风 无痕", "MAIL_FAILED")
+    fireAll("MAIL_SEND_SUCCESS")
+    assert(recentNames() == "", "failed mail must not be remembered")
+    mailTo("风 无痕")
+    mailTo("Bob  Smith")
+    mailTo("风-无痕-CN5Realm1PvP")
+    mailTo("bob smith")
+    mailTo("云 无双")
+    mailTo("影 无双")
+    assert(#main.db.mailRecent["CN5Realm1PvP|H"] == 2, "own characters must not be stored as recent")
+    mailTo("仓 无双")
+    assert(recentNames() == "bob smith,风 无痕", "recent list wrong: " .. recentNames())
+    -- 先寄过信、后来登录过的自己角色只算自己的角色
+    main.db.mailChars["CN5Realm1PvP|H"]["风 无痕"] = { class = "MAGE", level = 5 }
+    assert(recentNames() == "bob smith", "own character must be hidden from recent")
+    main.db.mailChars["CN5Realm1PvP|H"]["风 无痕"] = nil
+    -- 自己的角色同时是好友时只列一次
+    main.db.mailChars["CN5Realm1PvP|H"]["冥 无双"] = { class = "MAGE", level = 30 }
+    assert(#select(2, Mail.CollectRecipients()) == 1, "own character must not repeat under friends")
+    main.db.mailChars["CN5Realm1PvP|H"]["冥 无双"] = nil
+    -- 行尾叉号：点击移除并就地刷新菜单，再寄一次重新加入
+    local crossClick
+    local savedTemplates, savedVariants = MenuTemplates, MenuVariants
+    MenuVariants = { CancelButtonTexture = "cross" }
+    MenuTemplates = {
+        AttachBasicButton = function()
+            local cross = CreateFrame("Button")
+            cross.AttachTexture = function(self) return self:CreateTexture() end
+            return cross
+        end,
+        SetUtilityButtonTooltipText = function() end,
+        SetUtilityButtonClickHandler = function(_, handler) crossClick = handler end,
+    }
+    wipe(menuButtons)
+    btn.generator(btn, fakeRoot)
+    local crossRows = 0
+    for _, item in ipairs(menuButtons) do
+        if item.initializer then
+            crossRows = crossRows + 1
+            if item.label == "风 无痕" then
+                local rowWidth = item.initializer({ fontString = {
+                    GetWidth = function() return 60 end, GetHeight = function() return 20 end } })
+                assert(rowWidth > 76, "row must leave room for the cross")
+            end
+        end
+    end
+    assert(crossRows == 2 and crossClick, "only recent recipients should have a cross")
+    local regenerated = 0
+    local savedGenerate = btn.GenerateMenu
+    btn.GenerateMenu = function() regenerated = regenerated + 1 end
+    crossClick()
+    btn.GenerateMenu = savedGenerate
+    assert(regenerated == 1 and recentNames() == "bob smith", "cross should remove the recipient and refresh the menu")
+    mailTo("风 无痕")
+    assert(recentNames() == "风 无痕,bob smith", "mailing again should add the recipient back")
+    for i = 1, 25 do mailTo("Pal" .. i) end
+    assert(#main.db.mailRecent["CN5Realm1PvP|H"] == 20, "recent list should be capped")
+    MenuTemplates, MenuVariants = savedTemplates, savedVariants
     -- 恢复测试数据供后续捕获使用
     SendMailNameEditBox:SetText("云 无双")
 
@@ -8621,6 +8801,121 @@ check("loot: rolls show who rolled what and who has not rolled; loot popups", fu
     main:EnableModule(Module)
     for _, name in ipairs(names) do _G[name] = saved[name] end
     C_Item.GetItemCount, Enum.EncounterLootDropRollState = savedCount, savedDraw
+end)
+check("loot: currency gains by area and hour; records are kept for 24 hours", function()
+    local Module = main.modules.Loot
+    local View, Rolls, Feed, Wallet = Module.View, Module.Rolls, Module.Feed, Module.Wallet
+    local names = { "GetMoney", "C_CurrencyInfo", "PanelTemplates_SetTab", "PanelTemplates_SetNumTabs", "ScrollUtil",
+        "GetInstanceInfo", "GetRealZoneText", "time", "C_LootHistory" }
+    local saved = {}
+    for _, name in ipairs(names) do saved[name] = _G[name] end
+    PanelTemplates_SetTab, PanelTemplates_SetNumTabs = function() end, function() end
+    ScrollUtil = { InitScrollFrameWithScrollBar = function() end }
+    local savedCount = C_Item.GetItemCount
+    C_Item.GetItemCount = function() return 1 end
+    local clock = os.time({ year = 2026, month = 12, day = 29, hour = 14, min = 10 })
+    time = function() return clock end
+    local copper, zone = 10000, "Durotar"
+    GetMoney = function() return copper end
+    GetInstanceInfo = function() return "Kalimdor", "none", 0, "", 0, 0, false, 1 end
+    GetRealZoneText = function() return zone end
+    local infos = { [1792] = { name = "Honor", iconFileID = 0 }, [3468] = { name = "Rank", iconFileID = 5 },
+        [50] = { name = "Hidden counter", iconFileID = 0 } }
+    C_CurrencyInfo = { GetCurrencyInfo = function(id) return infos[id] end }
+    main:DisableModule(Module)
+    main:EnableModule(Module)
+    Module.ClearRecords()
+    local function Money(change) copper = copper + change fireAll("PLAYER_MONEY") end
+
+    Money(300) Money(-200) Money(50) -- 只记获得
+    fireAll("CURRENCY_DISPLAY_UPDATE", 1792, 160, 60)
+    fireAll("CURRENCY_DISPLAY_UPDATE", 1792, 100, 60) -- 花费：数量变少，变化量的正负不论
+    fireAll("CURRENCY_DISPLAY_UPDATE", 1792, 90, -10)
+    fireAll("CURRENCY_DISPLAY_UPDATE", 1792, 90, 0)
+    fireAll("CURRENCY_DISPLAY_UPDATE", 50, 1, 1)
+    fireAll("CURRENCY_DISPLAY_UPDATE")
+    clock = clock + 3600
+    fireAll("CURRENCY_DISPLAY_UPDATE", 1792, 110, 20)
+    zone = "Ashenvale"
+    Money(1000)
+    fireAll("CURRENCY_DISPLAY_UPDATE", 3468, 5, 5)
+    local groups = Wallet.Groups()
+    assert(#groups == 2, "expected two areas")
+    local durotar = groups[1].name == "Durotar" and groups[1] or groups[2]
+    assert(durotar.money == 350 and durotar.honor == 80 and #durotar.entries == 3, "area totals wrong")
+    assert(durotar.entries[1].amount == 20 and durotar.entries[2].amount == 350 and durotar.entries[3].amount == 60,
+        "hours should be newest first, gold before honor")
+    clock = clock + 60
+    Money(1)
+    assert(Wallet.Groups()[1].name == "Ashenvale" and Wallet.Groups()[1].money == 1001, "latest area first")
+
+    View.SetShown(true)
+    View.SelectTab(3)
+    local function shown(pool)
+        local n = 0
+        for _, widget in ipairs(pool) do if widget.shown then n = n + 1 end end
+        return n
+    end
+    assert(shown(View.heads) == 2 and shown(View.logRows) == 2, "only the latest area should be open")
+    assert(View.logRows[1].name.text == "+1001" and View.logRows[1].detail.text == "15:00–16:00", "gold row wrong")
+    assert(View.logRows[2].name.text == "Rank +5", "currency row wrong")
+    View.logRows[2].icon.scripts.OnEnter(View.logRows[2].icon)
+    View.heads[2]:Click()
+    assert(shown(View.logRows) == 5, "clicking an area should open it")
+
+    -- 重载：三种记录都在，掷骰带着结果
+    fireAll("CHAT_MSG_LOOT", "You receive loot: |cffffffff|Hitem:2589::::|h[Linen Cloth]|h|r.")
+    Rolls.Add({ source = "history", itemID = 7, link = "x", encounterID = 1, lootListKey = 2, startTime = 3, done = true,
+        infos = { { name = SECRET, state = "pass" }, { name = "Bob", state = "need", roll = 9, isWinner = true } } })
+    fireAll("PLAYER_LOGOUT")
+    local records = main.charDB.lootRecords
+    assert(#records.log == 1 and #records.gains == 5 and #records.rolls == 1, "records not saved")
+    assert(records.rolls[1].infos[1].name == "?", "secret names cannot be saved")
+    Module.LoadRecords()
+    assert(#Rolls.list == 1 and Rolls.list[1].winner.name == "Bob" and #Feed.log == 1 and #Wallet.log == 5,
+        "records not restored")
+    View.SelectTab(1)
+    -- 客户端重新给出同一次掷骰时不重复
+    C_LootHistory = { GetAllEncounterInfos = function() return {} end, GetLootHistoryTime = function() return 0 end,
+        GetSortedInfoForDrop = function() return { lootListKey = 2, itemHyperlink = "|Hitem:7|h[x]|h", startTime = 3,
+            rollInfos = {}, winner = {} } end }
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 1, 2)
+    assert(#Rolls.list == 1, "restored roll was duplicated")
+
+    -- 第二天：不是今天的写明昨天；满 24 小时自动清除
+    clock = clock + 12 * 3600
+    View.SelectTab(3)
+    assert(View.logRows[1].detail.text:find(main.L["Yesterday"], 1, true), "yesterday not labelled")
+    clock = clock + 11 * 3600
+    Money(7)
+    runTimers(61)
+    View.Tick()
+    assert(#Wallet.log == 4, "gains older than 24 hours should be removed, newer ones kept: " .. #Wallet.log)
+    clock = clock + 2 * 3600
+    runTimers(61)
+    View.Tick()
+    assert(#Wallet.log == 1 and #Feed.log == 0 and #Rolls.list == 0, "expired records should be removed")
+    fireAll("LOOT_HISTORY_UPDATE_DROP", 1, 2)
+    assert(#Rolls.list == 0, "an expired roll came back from the client history")
+
+    -- 大量记录只画看得到的行
+    for index = 1, 500 do Feed.Add({ itemID = 2589, quality = 1, count = 1, name = "n" .. index }) end
+    View.SelectTab(2)
+    assert(shown(View.logRows) < 40, "off-screen rows should not be created")
+    -- 预览有自己的货币记录，不进真实记录
+    local real = #Wallet.log
+    Module.Demo()
+    assert(#Wallet.Groups() == 3 and Wallet.Groups()[1].honor == 165 and #Wallet.log == real, "preview wrong")
+    Rolls.ClearDemo()
+    assert(#Wallet.demo == 0 and Module.HasRecords(), "preview not cleared")
+    Module.ClearRecords()
+    assert(not Module.HasRecords() and #main.charDB.lootRecords.gains == 0, "clearing should empty the saved records")
+    runTimers(22)
+    C_Item.GetItemCount = savedCount
+    View.HideAll()
+    for _, name in ipairs(names) do _G[name] = saved[name] end
+    main:DisableModule(Module)
+    main:EnableModule(Module)
 end)
 check("no hardcoded inline colors in pages: they come from the theme", function()
     local Theme = main.Theme

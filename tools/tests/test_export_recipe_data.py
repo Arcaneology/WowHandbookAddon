@@ -49,6 +49,29 @@ class RecipeGuideTest(unittest.TestCase):
         self.assertEqual((by_id[9]["auto"], by_id[9]["nip"], by_id[9]["learn"]), (True, True, None))
         self.assertIsNone(by_id[10]["learn"])
 
+    def test_recipe_without_client_skill_uses_the_pattern_requirement(self) -> None:
+        # 寒冬长靴：客户端的变色技能点全是 0，图纸写明 285；没有图纸的（迫击炮：重载）仍不列出
+        profession = {"slug": "leatherworking", "recipes": [
+            {"id": 44953, "creates": [34086, 1], "learnedFrom": 34262}, {"id": 13240, "creates": [10577, 1]}]}
+        acquisition = {"44953": {"item": 34262, "learn": [285, "client"], "via": []},
+                       "13240": {"trainer": True, "learn": [205, "df"]}}
+        skills = {r["id"]: r["skill"] for r in recipe_export.build_recipes(profession, acquisition)[0]}
+        self.assertEqual(skills, {44953: [285, 285, 285], 13240: None})
+
+    def test_specialization_recipes_are_tagged_and_lose_the_virtual_schematic(self) -> None:
+        recipes = [
+            {"id": 1, "learn": 130, "learnedFrom": 221327, "via": ["vendor"], "buy": {"A": 1}, "spot": {"A": [1, 2, 3]}},
+            {"id": 2, "learn": 285, "learnedFrom": 18661, "via": ["drop"], "buy": None, "spot": None},
+            {"id": 3, "learn": 50, "learnedFrom": 900, "via": ["vendor"], "buy": {"A": 5}, "spot": None},
+        ]
+        plain = dict(recipes[2])
+        recipe_export.apply_specs(recipes, {"1": {"spec": "gnomish", "learn": 205},
+                                            "2": {"spec": "gnomish", "learn": 285, "learnedFrom": 18661}})
+        self.assertEqual(recipes[0], {"id": 1, "spec": "gnomish", "learn": 205, "learnedFrom": None, "via": None,
+                                      "buy": None, "spot": None})
+        self.assertEqual((recipes[1]["spec"], recipes[1]["learnedFrom"], recipes[1]["via"]), ("gnomish", 18661, ["drop"]))
+        self.assertEqual(recipes[2], plain)
+
     def test_merchant_favor_offers_mark_recipes_and_list_unmatched_formulas(self) -> None:
         favor = recipe_export.favor_offers({"offerings": [
             {"id": 900, "role": "alchemy", "favor": 45, "gold": None, "standing": "honored", "skill": 20,

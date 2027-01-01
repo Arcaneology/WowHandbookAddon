@@ -337,7 +337,32 @@ PREREQUISITE_FIXES: dict[int, tuple[list[int], list[list[int]]]] = {
     96332: ([95285], []),  # 有仇必报 ← 阴差阳错
     96334: ([95285], []),  # 血红头巾 ← 阴差阳错
     95454: ([95309], []),  # 库卡隆的荣耀 ← 一个兽人都不能少
+    # 部落的《沉没的神庙》（3380）只是指路，联盟做不了；QuestieDB 的前置只有《石环》（3444）
+    3446: ([3444], []),  # 深入神庙
+    3447: ([3444, 3446], []),  # 雕像群的秘密（保留网站给的 3446）
+    # T0.5 任务链：网站只收录联盟德鲁伊的任务 ID，实际每个职业、阵营各有一个版本，完成自己的那个即可（QuestieDB）
+    8922: ([], [[8905, *range(8906, 8913)]]),
+    8923: ([], [[*range(8913, 8921)]]),
+    8921: ([], [[8922, 8923]]),
+    8978: ([8928], []),
+    **{qid: ([8977], []) for qid in (8926, *range(8931, 8938))},
+    **{qid: ([8978], []) for qid in (8927, *range(8938, 8945))},
+    8929: ([], [[8926, *range(8931, 8938)]]),
+    8930: ([], [[8927, *range(8938, 8945)]]),
+    8948: ([8947], []),
+    8949: ([8948], []),
+    8950: ([8949], []),
+    **{qid: ([9015], []) for qid in (*range(8951, 8960), *range(9016, 9023))},
+    8960: ([], [[*range(8951, 8957), 8958, 8959]]),
+    9032: ([], [[8957, *range(9016, 9023)]]),
+    8961: ([], [[8960, 9032]]),
+    **{qid: ([9251], []) for qid in (9257, 9269, 9270, 9271)},  # 埃提耶什：四个职业各一个任务
+    # 元素援助（部落萨满）← 空气的召唤：天裔做 96136，其他种族做 1531 或 1532（都交给元素援助的发布人）
+    79360: ([], [[96136, 1531, 1532]]),
 }
+
+# 埃提耶什各职业版本的奖励（无限图鉴任务页，来自 QuestieDB）；经验与牧师版相同
+VERSION_REWARD_ITEMS = {9269: 22632, 9270: 22589, 9271: 22630}
 
 # 网站与参照数据都没有的任务链步骤：只作链上节点（chainOnly + extra），名称运行时向客户端取，这里的中文名仅作回退。
 # 来源：无限副本手册 2.1.88 的 Data_DungeonQuests / Data_QuestStartLoc（2026-11-30；其余 4 个奥卡兹步骤已于 2026-12-01 进入网站 quest-chains.json）。
@@ -360,8 +385,62 @@ CHAIN_STEPS_IN_DUNGEON = {
 }
 
 
+def apply_eligibility(quests: dict, eligibility: dict) -> None:
+    """职业、阵营限制与分阵营的接任务人（tools/data/quest-eligibility.json，见 dump_quest_eligibility.py）。"""
+    for key, info in (eligibility.get("quests") or {}).items():
+        qid, base = int(key), quests.get(info["versionOf"])
+        if qid in quests or base is None:
+            continue
+        same_name = (base.get("name") or {}).get("enUS") == info["en"]
+        quests[qid] = {
+            "name": dict(base["name"]) if same_name else {"enUS": info["en"]},
+            "level": info["level"], "min": info["min"],
+            "faction": info.get("faction"), "classes": info.get("classes") or None,
+            "start": info.get("start"), "before": [], "after": [],
+            **{k: base.get(k) for k in ("extra", "chainOnly", "instances", "sectionSlugs", "inside")},
+        }
+        if qid in VERSION_REWARD_ITEMS:
+            quests[qid]["rewards"] = {"xp": (base.get("rewards") or {}).get("xp"),
+                                      "items": [{"id": VERSION_REWARD_ITEMS[qid]}]}
+    for key, classes in (eligibility.get("classes") or {}).items():
+        if int(key) in quests:
+            quests[int(key)]["classes"] = list(classes)
+    for key, races in (eligibility.get("races") or {}).items():
+        if int(key) in quests:
+            quests[int(key)]["races"] = list(races)
+    for key in eligibility.get("anyFaction") or {}:
+        if int(key) in quests:
+            quests[int(key)]["faction"] = None
+    for key, faction in (eligibility.get("factions") or {}).items():
+        if int(key) in quests and not quests[int(key)].get("faction"):
+            quests[int(key)]["faction"] = faction
+    for key, sides in (eligibility.get("starts") or {}).items():
+        quest = quests.get(int(key))
+        if quest is None:
+            continue
+        if len(sides) == 1:
+            quest["start"] = next(iter(sides.values()))
+        else:
+            quest["starts"] = sides
+
+
+def inherit_classes(quests: dict) -> None:
+    """必做的前置只给某些职业时，后面的任务也只有这些职业做得到（如《恶魔熔炉》← 《洛拉克斯的故事》）。"""
+    changed = True
+    while changed:
+        changed = False
+        for quest in quests.values():
+            if quest.get("classes"):
+                continue
+            for before in quest.get("before") or []:
+                classes = (quests.get(before) or {}).get("classes")
+                if classes:
+                    quest["classes"], changed = list(classes), True
+                    break
+
+
 def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: dict, zone_by_name: dict,
-                 reference_quests: list | None = None) -> dict:
+                 reference_quests: list | None = None, eligibility: dict | None = None) -> dict:
     quests = {}
     references = {int(q["id"]): q for q in reference_quests or []}
     for quest in dungeon_quests:
@@ -382,7 +461,7 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
             "sectionSlugs": quest.get("sectionSlugs") or None,
             "relatedExternal": quest.get("relatedExternal") or None,
             "newInForeverChain": chain.get("newInForever") or None,
-            "classRestriction": (quest.get("classRestriction") or "").upper() or None,
+            "classes": sorted(c.upper() for c in quest.get("classes") or [quest.get("classRestriction") or ""] if c) or None,
             "start": place(start, zone_by_name, zh_start, reference.get("start")),
             "inside": (not quest.get("pickupBefore") and starts_inside(start, quest.get("instances") or [quest.get("instance")])) or None,
             "finish": place(finish, zone_by_name, zh_finish),
@@ -505,6 +584,7 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
         for field in ("before", "start", "finish", "rewards"):
             if quest is not None and not quest.get(field) and info.get(field):
                 quest[field] = info[field]
+    apply_eligibility(quests, eligibility or {})
     # 网站不作为前置发布的任务链步骤与参照任务：按 QuestieDB 的前置字段改正（见 PREREQUISITE_FIXES）
     for qid, (required, any_of) in PREREQUISITE_FIXES.items():
         if qid in quests:
@@ -520,6 +600,7 @@ def build_quests(dungeon_quests: list, zh_quests: dict, chains: dict, zh_steps: 
     for qid in BREADCRUMB_QUESTS:
         if qid in quests:
             quests[qid]["extra"] = True
+    inherit_classes(quests)
     # 参照前置补进来后，给前置任务补上 after
     for qid, quest in quests.items():
         for before in (quest.get("before") or []) + [i for group in quest.get("beforeAny") or [] for i in group]:
@@ -1863,7 +1944,10 @@ def build_bis_gear(raw: dict, talents: dict, dungeons: list, professions: list, 
             "restricted": restricted, "classes": classes}
 
 
-def export(site: Path) -> dict:
+def export(site: Path, eligibility: dict | None = None) -> dict:
+    path = REPO_ROOT / "tools" / "data" / "quest-eligibility.json"
+    if eligibility is None:
+        eligibility = load(path) if path.exists() else {}
     generated = site / "src" / "data" / "generated"
     zones = load(generated / "zones.json")["maps"]
     zh_names = load(generated / "zh" / "zone-names.json")["names"]
@@ -1879,7 +1963,7 @@ def export(site: Path) -> dict:
     zone_table, zone_by_name = build_zones(zones, zh_names)
     zone_slug_to_map = {entry["slug"]: entry.get("uiMapId") for entry in zones if entry.get("uiMapId")}
     quests = build_quests(dungeon_quests, zh_quests, chains, zh_chains.get("steps", {}), zone_by_name,
-                          dungeon_quests_data.get("referenceQuests"))
+                          dungeon_quests_data.get("referenceQuests"), eligibility)
     dungeons = build_dungeons(zones, zh_names, boss_loot, quests, zone_slug_to_map,
                               boss_loot_data.get("dropDetails"), boss_loot_data.get("bossDetails"),
                               load_boss_names(site, boss_loot, zones))

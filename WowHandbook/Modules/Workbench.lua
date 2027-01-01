@@ -131,6 +131,27 @@ local function KnownRecipe(recipe)
 end
 Recipes.KnownRecipe = KnownRecipe
 
+-- 专精配方（目前是工程学的侏儒 / 地精，数据里的 spec）对应的专精技能，学了这个技能就是有这个专精
+local SPEC_SPELLS = { gnomish = 20219, goblin = 20222 }
+
+-- 这个角色在这个专业上的专精（"gnomish" / "goblin"）；没有时返回 nil，路线就不用专精配方
+local function Specialization(profession)
+    for _, recipe in ipairs(profession.recipes or {}) do
+        local spell = recipe.spec and SPEC_SPELLS[recipe.spec]
+        if spell and IsPlayerSpell and IsPlayerSpell(spell) then
+            return recipe.spec
+        end
+    end
+end
+Recipes.Specialization = Specialization
+
+-- 专精名称（客户端的技能名，如“侏儒工程师”）；不是专精配方时返回 nil
+local function SpecName(recipe)
+    local spell = recipe.spec and SPEC_SPELLS[recipe.spec]
+    return spell and (C_Spell.GetSpellName(spell) or recipe.spec) or nil
+end
+Recipes.SpecName = SpecName
+
 -- 按当前技能的难度：还没到变黄点是橙色（每次必涨），到变绿点前黄色，到变灰点前绿色，之后灰色
 local function Difficulty(recipe, skill)
     local points = recipe.skill
@@ -160,6 +181,9 @@ local function ShowRecipeTooltip(owner, recipe, anchor)
     end
     if recipe.learn then
         GameTooltip:AddLine((L["Needs skill %d to learn"]):format(recipe.learn), 1, 1, 1)
+    end
+    if SpecName(recipe) then
+        GameTooltip:AddLine((L["Needs the %s specialization"]):format(SpecName(recipe)), 1, 1, 1)
     end
     if recipe.learnedFrom then
         GameTooltip:AddLine((L["Learned from %s"]):format(ItemLink(recipe.learnedFrom)), 0.85, 0.8, 0.69)
@@ -373,8 +397,11 @@ local function Market()
         vendorBuy = VendorBuy,
         vendorSell = VendorSell,
         tier = function(item) return (Tier(item)) end,
+        -- 拍卖行吃得下几件：按自己扫描记下的在售数量估（LevelingPlan.SaleCap）
+        cap = function(item) return ns.LevelingPlan.SaleCap(prices.Available and prices.Available(item)) end,
     }
 end
+Recipes.Market = Market -- 供测试使用
 
 local function HasCommissions(profession)
     for _, recipe in ipairs(profession.recipes or {}) do
@@ -443,14 +470,16 @@ function Recipes.LockedRoute(profession)
     return profession and Locks()[profession.slug] or nil
 end
 
--- 把算好的路线存成固定路线：备料（stock）步骤保留到用它的下一步做完为止
+-- 把算好的路线存成固定路线：备料（stock）步骤保留到用它的下一步做完为止。
+-- 成批做的中间材料（ahead）涨点，照普通步骤存；一批做完还不满一点的那几个没有技能区间，按备料存，次数不能漏
 function Recipes.LockRoute(profession, plan, from, to)
     local steps, list = {}, plan.steps or {}
     for index, step in ipairs(list) do
-        if not step.gap and step.recipe and (step.stock or step.to > step.from) then
+        local stock = step.stock or (step.ahead and step.to == step.from)
+        if not step.gap and step.recipe and (stock or step.to > step.from) then
             local entry = { recipe = step.recipe.id, from = step.from, to = step.to, crafts = step.crafts,
-                stock = step.stock or nil, forced = step.forced or nil }
-            if step.stock then
+                stock = stock or nil, forced = step.forced or nil, ahead = step.ahead or nil }
+            if stock then
                 for later = index + 1, #list do
                     local following = list[later]
                     if not following.gap and not following.stock then
@@ -484,7 +513,7 @@ local function BuildRoute(profession, skill, from, to, live)
         known = KnownRecipe, hasTool = HasTool, market = Market(),
         fixed = settings.mode == "handbook" and profession.route or (lock and lock.steps) or nil,
         options = { recovery = settings.recovery, buyRecipes = settings.buyRecipes, priority = settings.priority,
-            commission = ChosenCommissions(profession) },
+            commission = ChosenCommissions(profession), spec = Specialization(profession) },
     }), from, to
 end
 Recipes.BuildRoute = BuildRoute

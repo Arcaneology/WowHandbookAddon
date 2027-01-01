@@ -5,11 +5,12 @@ local L = ns.L
 -- 都取客户端自带的模板和贴图（与暴雪的掷骰记录窗口 GroupLootHistoryFrame 同一套），框架是插件自己的。
 --   掷骰窗口：有人开始掷骰时弹出。每件物品一张卡片（进度、领先者、剩余时间），下面逐人列出选了什么、
 --     掷了多少；没掷的带黄色问号。团队人多，没掷的与放弃的各并成一段名单。全部有结果后自动收起。
---   已获得：窗口的第二个标签，本次登录获得的物品与钱，与掷骰一样按副本或大地图分组，
+--   已获得：窗口的第二个标签，最近 24 小时获得的物品与钱，与掷骰一样按副本或大地图分组，
 --     点组名收起或展开。
+--   货币：窗口的第三个标签，最近 24 小时获得的金币、荣誉与其他货币，按地区分组、按小时汇总。
 --   获得提示：获得物品时在屏幕上叠放的小卡片，过几秒淡出；短时间内获得同一种物品合并计数。
 local Module = ns.modules.Loot
-local Rolls, Feed = Module.Rolls, Module.Feed
+local Rolls, Feed, Wallet = Module.Rolls, Module.Feed, Module.Wallet
 
 local View = {}
 Module.View = View
@@ -34,7 +35,7 @@ local STATES = {
 local MONEY_ICON = "Interface\\Icons\\INV_Misc_Coin_01"
 
 local frame, scroll, content, ticker
-local tab = 1         -- 1 掷骰，2 已获得
+local tab = 1         -- 1 掷骰，2 已获得，3 货币
 local openedByRoll    -- 窗口是掷骰时自动弹出的（会自动收起），不是玩家打开的
 local cards, rows, notes, logRows, heads = {}, {}, {}, {}, {}
 
@@ -87,6 +88,10 @@ local function CreateIcon(parent, size)
                 GameTooltip:SetItemByID(self.item.itemID)
             end
             GameTooltip:Show()
+        elseif self.item and self.item.currencyID then
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+            GameTooltip:SetCurrencyByID(self.item.currencyID)
+            GameTooltip:Show()
         end
     end)
     icon:SetScript("OnLeave", GameTooltip_Hide)
@@ -100,8 +105,8 @@ end
 
 local function SetIcon(icon, item)
     icon.item = item
-    icon.texture:SetTexture(item.money and MONEY_ICON or C_Item.GetItemIconByID(item.itemID))
-    local atlas = not item.money and ColorManager and ColorManager.GetAtlasDataForLootBorderItemQuality
+    icon.texture:SetTexture(item.money and MONEY_ICON or item.icon or C_Item.GetItemIconByID(item.itemID))
+    local atlas = item.itemID and ColorManager and ColorManager.GetAtlasDataForLootBorderItemQuality
         and ColorManager.GetAtlasDataForLootBorderItemQuality(ItemQuality(item))
     icon.border:SetShown(atlas ~= nil and atlas ~= false)
     if atlas then
@@ -371,6 +376,10 @@ local function SetHead(head, group, folded)
     if group.money > 0 then
         tinsert(parts, GetMoneyString(group.money, true))
     end
+    if (group.honor or 0) > 0 then
+        local _, icon = Wallet.Describe(Wallet.HONOR_ID)
+        tinsert(parts, ("|T%s:12|t %s"):format(icon, BreakUpLargeNumbers(group.honor)))
+    end
     head.total:SetText(table.concat(parts, "  "))
 end
 
@@ -409,6 +418,21 @@ local function DrawRolls()
     return y
 end
 
+-- 24 小时的记录可能有上千行：只给滚动窗口里看得到的行（上下各留几行）建控件，滚动时重画
+local function InView(y)
+    local offset = scroll:GetVerticalScroll() or 0
+    return y >= offset - LOG_HEIGHT * 4 and y <= offset + MAX_CONTENT + LOG_HEIGHT * 4
+end
+
+-- 时刻；不是今天的写明昨天（记录只留 24 小时，不会更早）
+local function TimeText(when)
+    local text = date("%H:%M", when)
+    if date("%Y%m%d", when) ~= date("%Y%m%d", time()) then
+        return L["Yesterday"] .. " " .. text
+    end
+    return text
+end
+
 local function CreateLogRow()
     local row = CreateFrame("Frame", nil, content)
     row:SetSize(CONTENT_WIDTH, LOG_HEIGHT)
@@ -431,28 +455,74 @@ local function DrawLog()
         local folded
         y, folded = DrawHead(group, index, y)
         for _, entry in ipairs(folded and {} or group.entries) do
-            local row
-            row, usedLog = Acquire(logRows, usedLog, CreateLogRow)
-            SetIcon(row.icon, entry)
-            SetItemText(row.name, entry)
-            local when = date("%H:%M", entry.time)
-            row.detail:SetText(entry.owner and (ClassName(entry.owner, entry.class) .. "  " .. when) or when)
-            Place(row, 0, y)
+            if InView(y) then
+                local row
+                row, usedLog = Acquire(logRows, usedLog, CreateLogRow)
+                SetIcon(row.icon, entry)
+                SetItemText(row.name, entry)
+                local when = TimeText(entry.time)
+                row.detail:SetText(entry.owner and (ClassName(entry.owner, entry.class) .. "  " .. when) or when)
+                Place(row, 0, y)
+            end
             y = y + LOG_HEIGHT
         end
     end
     if y == 0 then
-        y = Note(L["Nothing looted since you logged in."], y)
+        y = Note(L["Nothing looted in the last 24 hours."], y)
     end
     return y
 end
 
+-- 货币：每个地区一组，组内每小时每种货币一行
+local function DrawWallet()
+    local y = 0
+    if #Wallet.demo > 0 then
+        y = Note(L["Preview"], y)
+    end
+    for index, group in ipairs(Wallet.Groups()) do
+        local folded
+        y, folded = DrawHead(group, index, y)
+        for _, entry in ipairs(folded and {} or group.entries) do
+            if InView(y) then
+                local row
+                row, usedLog = Acquire(logRows, usedLog, CreateLogRow)
+                local name, icon = "", nil
+                if entry.currencyID then
+                    name, icon = Wallet.Describe(entry.currencyID)
+                end
+                SetIcon(row.icon, { money = not entry.currencyID and entry.amount or nil,
+                    currencyID = entry.currencyID, icon = icon })
+                row.name:SetText(entry.currencyID and name .. " +" .. BreakUpLargeNumbers(entry.amount)
+                    or "+" .. GetMoneyString(entry.amount, true))
+                row.name:SetTextColor(1, 1, 1)
+                row.detail:SetText(TimeText(entry.hour) .. "–" .. date("%H:%M", entry.hour + 3600))
+                Place(row, 0, y)
+            end
+            y = y + LOG_HEIGHT
+        end
+    end
+    if y == 0 then
+        y = Note(L["No gold, honor or other currency gained in the last 24 hours."], y)
+    end
+    return y
+end
+
+local DRAW = { DrawRolls, DrawLog, DrawWallet }
+
+local drawing = false -- 重画时会改内容高度与滚动位置，不再触发重画
 function View.Refresh()
     if not (frame and frame:IsShown()) then
         return
     end
+    drawing = true
     usedCards, usedRows, usedNotes, usedLog, usedHeads = 0, 0, 0, 0, 0
-    local height = tab == 1 and DrawRolls() or DrawLog()
+    local height = DRAW[tab]()
+    local limit = math.max(0, height - MAX_CONTENT)
+    if (scroll:GetVerticalScroll() or 0) > limit then -- 内容变短（收起、清空、过期）后滚动位置超出，拉回来再画
+        scroll:SetVerticalScroll(limit)
+        usedCards, usedRows, usedNotes, usedLog, usedHeads = 0, 0, 0, 0, 0
+        height = DRAW[tab]()
+    end
     HideRest(cards, usedCards)
     HideRest(rows, usedRows)
     HideRest(notes, usedNotes)
@@ -461,6 +531,7 @@ function View.Refresh()
     content:SetHeight(height)
     frame:SetHeight(math.max(MIN_CONTENT, math.min(MAX_CONTENT, height)) + 68)
     frame.clear:SetEnabled(Module.HasRecords())
+    drawing = false
 end
 
 --------------------------------------------------------------------------------
@@ -485,8 +556,14 @@ local function WindowMenu()
 end
 
 -- 每 0.1 秒走一次计时条，只在窗口显示时运行；顺带收起自动弹出、已经全部有结果的窗口
+local nextPrune = 0
 local function Tick()
-    if Rolls.Expire() then
+    local expired = false
+    if GetTime() >= nextPrune then -- 窗口一直开着时，每分钟清一次过期记录
+        nextPrune = GetTime() + 60
+        expired = Module.Prune()
+    end
+    if Rolls.Expire() or expired then
         View.Refresh()
     end
     if tab == 1 then
@@ -567,8 +644,13 @@ local function Create()
     bar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 4, 2)
     bar:SetHideIfUnscrollable(true)
     ScrollUtil.InitScrollFrameWithScrollBar(scroll, bar)
+    scroll:HookScript("OnVerticalScroll", function()
+        if tab ~= 1 and not drawing then
+            View.Refresh()
+        end
+    end)
 
-    -- 清空记录：掷骰结果与已获得一起清，还在掷的留着；没有可清的时候按钮变灰
+    -- 清空记录：掷骰结果、已获得与货币记录一起清，还在掷的留着；没有可清的时候按钮变灰
     local clear = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
     clear:SetSize(110, 22)
     clear:SetPoint("BOTTOMRIGHT", -10, 10)
@@ -580,7 +662,7 @@ local function Create()
     frame.clear = clear
 
     -- 模板的 parentArray 会把标签放进 frame.Tabs，暴雪的标签函数按它找标签
-    for id, label in ipairs({ L["Rolls"], L["Received"] }) do
+    for id, label in ipairs({ L["Rolls"], L["Received"], L["Currency"] }) do
         local button = CreateFrame("Button", "WowHandbookLootFrameTab" .. id, frame, "PanelTabButtonTemplate")
         button:SetText(label)
         button:SetScript("OnClick", function()
@@ -591,9 +673,10 @@ local function Create()
             button:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2)
         end
     end
-    PanelTemplates_SetNumTabs(frame, 2)
+    PanelTemplates_SetNumTabs(frame, 3)
 
     frame:SetScript("OnShow", function()
+        Module.Prune()
         ticker = ticker or C_Timer.NewTicker(0.1, Tick)
         View.Refresh()
     end)

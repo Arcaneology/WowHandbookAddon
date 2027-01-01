@@ -6,6 +6,8 @@ local L = ns.L
 --     首选客户端的掷骰记录 C_LootHistory（首领掉落，状态 NoRoll 就是还没掷）；
 --     记录里没有的（小怪掉落等）从 START_LOOT_ROLL 开始，名单取当前队伍，再按聊天里的掷骰信息逐个更新。
 --   获得：从拾取聊天信息认出自己与队友得到的物品、自己得到的钱。
+--   货币：获得金币、荣誉与其他货币的记录，按地区与整点小时汇总。
+-- 三种记录都按角色存档，保留最近 24 小时，超过的自动清除。
 -- 聊天格式一律取客户端自己的格式串（LOOT_ITEM_SELF 等），不按语言写死；客户端没有的格式串跳过。
 -- 不替换、不改动暴雪的需求 / 贪婪 / 放弃按钮。
 local Module = ns:NewModule("Loot", {
@@ -17,11 +19,12 @@ local Module = ns:NewModule("Loot", {
 
 local MATCH_WINDOW = 15  -- 秒：同一件物品的 START_LOOT_ROLL 与掷骰记录在这么久之内出现，算同一次掷骰
 local EXPIRE_GRACE = 5   -- 秒：时间到了仍没有结果，再等这么久就当作结束
-local MAX_DROPS, MAX_LOG = 40, 300
+local KEEP_SECONDS = 24 * 3600 -- 秒：记录保留最近 24 小时
+local MAX_DROPS, MAX_LOG = 300, 3000 -- 24 小时之内的条数上限，防止存档无限增大
 local LINK_RETRIES = 10  -- 物品链接还没取到时每半秒再问一次，最多问这么多次
 
-local Rolls, Feed = {}, {}
-Module.Rolls, Module.Feed = Rolls, Feed
+local Rolls, Feed, Wallet = {}, {}, {}
+Module.Rolls, Module.Feed, Module.Wallet = Rolls, Feed, Wallet
 
 --------------------------------------------------------------------------------
 -- 聊天格式串 → 匹配
@@ -274,6 +277,7 @@ function Rolls.ClearDemo()
         end
     end
     wipe(Feed.demo)
+    wipe(Wallet.demo)
 end
 
 local function AddDrop(drop)
@@ -286,7 +290,7 @@ local function AddDrop(drop)
     if not Rolls.AnyPending() then
         batch = batch + 1
     end
-    drop.batch, drop.seen = batch, GetTime()
+    drop.batch, drop.seen, drop.time = batch, GetTime(), time()
     tinsert(drops, drop)
     while #drops > MAX_DROPS do
         table.remove(drops, 1)
@@ -420,6 +424,7 @@ local function FindCounterpart(source, itemID)
 end
 
 -- 玩家清空过的掷骰记录：客户端自己还留着，过图时会重新读到，按“首领、物品、开始时间”认出来跳过
+-- （HistoryKey → 清掉的时间，随存档保留）
 local cleared = {}
 local function HistoryKey(encounterID, lootListKey, startTime)
     return ("%s:%s:%s"):format(tostring(encounterID), tostring(lootListKey), tostring(startTime))
@@ -585,9 +590,10 @@ end
 -- entry = { itemID, link, name, quality, count, owner（nil 为自己）, class, money, time, area, areaName }
 --------------------------------------------------------------------------------
 
-local log = {} -- 本次登录获得的战利品，新的在后
+local log = {} -- 最近 24 小时获得的战利品，新的在后；启用时换成存档里的表
 Feed.log = log
-Feed.demo = {} -- 预览用的假记录：与真实记录分开存，预览时“已获得”只列这些
+-- 预览用的假记录：与真实记录分开存，预览时“已获得”与“货币”只列这些
+Feed.demo, Wallet.demo = {}, {}
 local QUALITY_LIMITS = { all = 0, uncommon = 2, rare = 3 }
 local GROUP_QUALITY = 2 -- 队友获得的物品至少优秀才提示
 
@@ -618,6 +624,7 @@ local function AddEntry(entry)
     entry.time = time()
     entry.area, entry.areaName = CurrentArea()
     wipe(Feed.demo) -- 真的有收获，预览让位
+    wipe(Wallet.demo)
     tinsert(log, entry)
     if #log > MAX_LOG then
         table.remove(log, 1)
@@ -660,9 +667,225 @@ local function OnLootMessage(_, text)
         count = result.number or 1, owner = not entry.self and result.name or nil, class = class })
 end
 
+--------------------------------------------------------------------------------
+-- 货币：获得金币、荣誉与其他货币的记录
+-- entry = { currencyID（nil 为金币）, amount, hour（整点时间）, time（最近一次）, area, areaName }
+-- 同一地区、同一小时、同一种货币合成一条；只记获得，不记花费
+--------------------------------------------------------------------------------
+
+local HONOR_ID = Constants and Constants.CurrencyConsts and Constants.CurrencyConsts.HONOR_CURRENCY_ID or 1792
+
+local gains = {} -- 新的在后；启用时换成存档里的表
+Wallet.log = gains
+local balance    -- 上次看到的钱数（铜）
+local known = {} -- 货币 ID → 上次看到的数量
+
+local function CurrencyInfo(currencyID)
+    return C_CurrencyInfo and C_CurrencyInfo.GetCurrencyInfo(currencyID)
+end
+
+-- 名称与图标在显示时向客户端取；客户端数据里荣誉没有图标，用阵营的荣誉图标
+function Wallet.Describe(currencyID)
+    local info = CurrencyInfo(currencyID)
+    local icon = info and info.iconFileID
+    if currencyID == HONOR_ID and (not icon or icon == 0) then
+        icon = UnitFactionGroup("player") == "Horde" and 463451 or 463450
+    end
+    return info and info.name or "", icon
+end
+
+-- 对一遍现有的数量，不产生记录：没在统计的时候（登录前、模块关着）的变化不算获得
+local function SyncWallet()
+    balance = GetMoney()
+    wipe(known)
+end
+
+-- 按本地时间取整点（有的时区与标准时间差半小时，不能直接按 3600 取整）
+local function HourStart(when)
+    return when - tonumber(date("%M", when)) * 60 - tonumber(date("%S", when))
+end
+
+local function AddGain(currencyID, amount)
+    local now = time()
+    local hour = HourStart(now)
+    local area, areaName = CurrentArea()
+    wipe(Feed.demo) -- 真的有收获，预览让位
+    wipe(Wallet.demo)
+    for index = #gains, 1, -1 do
+        local entry = gains[index]
+        if entry.hour ~= hour then
+            break
+        elseif entry.area == area and entry.currencyID == currencyID then
+            entry.amount, entry.time = entry.amount + amount, now
+            Changed()
+            return
+        end
+    end
+    tinsert(gains, { currencyID = currencyID, amount = amount, hour = hour, time = now, area = area, areaName = areaName })
+    Changed()
+end
+
+local function OnMoneyChanged()
+    local before = balance
+    balance = GetMoney()
+    if before and balance > before then
+        AddGain(nil, balance - before)
+    end
+end
+
+-- 用事件自带的变化量，不用前后数量之差：登录时数量可能还没到，差值会把原有的全算成获得。
+-- 花费时变化量的正负不确定，所以数量没有增加的不记。没有名称或图标的是客户端内部计数，不记
+local function OnCurrencyChanged(_, currencyID, quantity, change)
+    if not currencyID or not quantity then
+        return
+    end
+    local before = known[currencyID]
+    known[currencyID] = quantity
+    if not change or change <= 0 or (before and quantity <= before) then
+        return
+    end
+    local name, icon = Wallet.Describe(currencyID)
+    if name ~= "" and icon and icon ~= 0 then
+        AddGain(currencyID, change)
+    end
+end
+
+-- 按地区归组：最近有收获的地区在前；组内新的小时在前，同一小时金币在前。
+-- 每组 { key, name, entries, count, money = 金币合计, honor = 荣誉合计 }
+function Wallet.Groups()
+    local list = {}
+    for index, entry in ipairs(#Wallet.demo > 0 and Wallet.demo or gains) do
+        list[index] = entry
+    end
+    table.sort(list, function(a, b)
+        if a.hour ~= b.hour then
+            return a.hour > b.hour
+        end
+        return (a.currencyID or 0) < (b.currencyID or 0)
+    end)
+    local groups, byArea = {}, {}
+    for _, entry in ipairs(list) do
+        local group = byArea[entry.area]
+        if not group then
+            group = { key = "wallet:" .. entry.area, name = entry.areaName, entries = {}, count = 0, money = 0,
+                honor = 0, latest = 0 }
+            byArea[entry.area] = group
+            tinsert(groups, group)
+        end
+        tinsert(group.entries, entry)
+        group.latest = math.max(group.latest, entry.time)
+        if not entry.currencyID then
+            group.money = group.money + entry.amount
+        elseif entry.currencyID == HONOR_ID then
+            group.honor = group.honor + entry.amount
+        end
+    end
+    table.sort(groups, function(a, b)
+        if a.latest ~= b.latest then
+            return a.latest > b.latest
+        end
+        return a.key < b.key
+    end)
+    return groups
+end
+Wallet.HONOR_ID = HONOR_ID
+
+--------------------------------------------------------------------------------
+-- 存档：ns.charDB.lootRecords = { log, gains, rolls, cleared }
+--------------------------------------------------------------------------------
+
+-- 去掉过期的，保持次序；canRemove 返回 false 的留着
+local function RemoveExpired(list, cutoff, canRemove)
+    local kept, total = 0, #list
+    for index = 1, total do
+        local entry = list[index]
+        if entry.time >= cutoff or (canRemove and not canRemove(entry)) then
+            kept = kept + 1
+            list[kept] = entry
+        end
+    end
+    for index = kept + 1, total do
+        list[index] = nil
+    end
+    return total - kept
+end
+
+-- 清除 24 小时以前的记录；清掉了东西时返回 true
+function Module.Prune()
+    local cutoff = time() - KEEP_SECONDS
+    local removed = RemoveExpired(log, cutoff) + RemoveExpired(gains, cutoff)
+        + RemoveExpired(drops, cutoff, function(drop)
+            if not drop.done or drop.source == "demo" then
+                return false
+            end
+            if drop.source == "history" then -- 客户端可能还留着，别再读回来
+                cleared[HistoryKey(drop.encounterID, drop.lootListKey, drop.startTime)] = time()
+            end
+            return true
+        end)
+    for key, when in pairs(cleared) do
+        if when < cutoff then
+            cleared[key] = nil
+        end
+    end
+    return removed > 0
+end
+
+-- 加密的名字与点数不能写进存档
+local function Plain(value, fallback)
+    if ns.IsSecret(value) then
+        return fallback
+    end
+    return value
+end
+
+-- 已获得与货币的表就在存档里；掷骰记录带着运行时才有意义的字段，退出时把有结果的抄一份
+function Module.SaveRecords()
+    Module.Prune()
+    local saved = {}
+    for _, drop in ipairs(drops) do
+        if drop.done and drop.source ~= "demo" then
+            local copy = { source = drop.source, itemID = drop.itemID, link = drop.link, time = drop.time,
+                batch = drop.batch, area = drop.area, areaName = drop.areaName, allPassed = drop.allPassed,
+                encounterID = drop.encounterID, lootListKey = drop.lootListKey, startTime = drop.startTime, infos = {} }
+            for index, info in ipairs(drop.infos) do
+                copy.infos[index] = { name = Plain(info.name, "?"), class = Plain(info.class), state = info.state,
+                    roll = Plain(info.roll), isSelf = Plain(info.isSelf), isWinner = Plain(info.isWinner) }
+            end
+            tinsert(saved, copy)
+        end
+    end
+    ns.charDB.lootRecords.rolls = saved
+end
+
+local recordsLoaded = false
+function Module.LoadRecords()
+    recordsLoaded = true
+    local records = ns.charDB.lootRecords or {}
+    ns.charDB.lootRecords = records
+    for _, key in ipairs({ "log", "gains", "rolls", "cleared" }) do
+        records[key] = records[key] or {}
+    end
+    log, gains, cleared = records.log, records.gains, records.cleared
+    Feed.log, Wallet.log = log, gains
+    wipe(drops)
+    for _, drop in ipairs(records.rolls) do
+        drop.done, drop.paired, drop.seen = true, true, 0 -- 不再与新的掷骰配对
+        for _, info in ipairs(drop.infos) do
+            if info.isWinner then
+                drop.winner = info
+            end
+        end
+        batch = math.max(batch, drop.batch)
+        tinsert(drops, drop)
+    end
+    records.rolls = {}
+    Module.Prune()
+end
+
 -- 有没有可以清空的记录（还在掷的不算）
 function Module.HasRecords()
-    if #log > 0 then
+    if #log > 0 or #gains > 0 then
         return true
     end
     for _, drop in ipairs(drops) do
@@ -673,20 +896,21 @@ function Module.HasRecords()
     return false
 end
 
--- 清空掷骰结果与已获得列表；还在掷的留着，等有了结果再清
+-- 清空掷骰结果、已获得列表与货币记录；还在掷的留着，等有了结果再清
 function Module.ClearRecords()
     Rolls.ClearDemo()
     for index = #drops, 1, -1 do
         local drop = drops[index]
         if drop.done then
             if drop.source == "history" then
-                cleared[HistoryKey(drop.encounterID, drop.lootListKey, drop.startTime)] = true
+                cleared[HistoryKey(drop.encounterID, drop.lootListKey, drop.startTime)] = time()
             end
             table.remove(drops, index)
         end
     end
     wipe(log)
     wipe(Feed.folded)
+    wipe(gains)
     Changed()
 end
 
@@ -739,6 +963,9 @@ local DEMO_LOG = {
     { 1, 1, { itemID = 5191, quality = 3, count = 1 } },
 }
 
+-- “货币”的预览记录：第几个地区、几小时前、货币 ID（nil 为金币）、数量
+local DEMO_GAINS = { { 3, 2, nil, 385 }, { 2, 1, nil, 612 }, { 1, 1, HONOR_ID, 45 }, { 1, 0, nil, 1234 }, { 1, 0, HONOR_ID, 120 } }
+
 function Module.Demo()
     Rolls.ClearDemo()
     for key in pairs(Feed.folded) do
@@ -754,6 +981,11 @@ function Module.Demo()
             entry[key] = value
         end
         tinsert(Feed.demo, entry)
+    end
+    for _, sample in ipairs(DEMO_GAINS) do
+        local when = time() - sample[2] * 3600
+        tinsert(Wallet.demo, { time = when, hour = HourStart(when), currencyID = sample[3], amount = sample[4],
+            area = areas[sample[1]].area, areaName = areas[sample[1]].areaName })
     end
     for _, itemID in ipairs(DEMO_ITEMS) do
         ns.RequestItem(itemID)
@@ -810,6 +1042,7 @@ end
 
 -- 登录或重载界面后补上仍在进行的掷骰
 local function OnEnterWorld()
+    SyncWallet()
     restoring = true
     for _, encounter in ipairs(C_LootHistory and C_LootHistory.GetAllEncounterInfos() or {}) do
         OnHistoryEncounter(nil, encounter.encounterID)
@@ -825,6 +1058,9 @@ local EVENTS = {
     START_LOOT_ROLL = OnStartRoll,
     CHAT_MSG_LOOT = OnLootMessage,
     CHAT_MSG_MONEY = OnMoneyMessage,
+    PLAYER_MONEY = OnMoneyChanged,
+    CURRENCY_DISPLAY_UPDATE = OnCurrencyChanged,
+    PLAYER_LOGOUT = function() Module.SaveRecords() end, -- 退出与重载界面时都会触发
 }
 if C_LootHistory then
     EVENTS.LOOT_HISTORY_UPDATE_DROP = OnHistoryDrop
@@ -843,6 +1079,10 @@ local function WhenEnabled(run)
 end
 
 function Module:OnEnable()
+    if not recordsLoaded then
+        Module.LoadRecords()
+    end
+    SyncWallet()
     for event, handler in pairs(EVENTS) do
         ns:RegisterEvent(event, handler)
     end
@@ -859,6 +1099,7 @@ function Module:OnDisable()
     for event, handler in pairs(EVENTS) do
         ns:UnregisterEvent(event, handler)
     end
+    Module.SaveRecords()
     Module.View.HideAll()
 end
 

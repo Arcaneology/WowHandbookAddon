@@ -3501,6 +3501,7 @@ ns.Data.quests = {
         min = 55,
         instances = { "blackrock-spire" },
         sectionSlugs = { "unassigned" },
+        classes = { "PALADIN", "SHAMAN", "WARRIOR" },
         start = {
             kind = "npc",
             id = 10918,
@@ -3768,6 +3769,7 @@ ns.Data.quests = {
         min = 55,
         instances = { "blackrock-spire" },
         sectionSlugs = { "upper", "lower" },
+        classes = { "PALADIN", "SHAMAN", "WARRIOR" },
         start = {
             kind = "npc",
             id = 10918,
@@ -4821,6 +4823,7 @@ ns.Data.quests = {
         min = 60,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "WARLOCK" },
         start = {
             kind = "npc",
             id = 14436,
@@ -5276,6 +5279,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "east", "west", "north" },
+        classes = { "HUNTER" },
         start = {
             kind = "item",
             id = 18361,
@@ -6177,6 +6181,7 @@ ns.Data.quests = {
         },
         level = 15,
         min = 10,
+        faction = "A",
         instances = { "hall-of-thanes" },
         start = {
             kind = "npc",
@@ -6216,6 +6221,7 @@ ns.Data.quests = {
         },
         level = 15,
         min = 10,
+        faction = "A",
         instances = { "hall-of-thanes" },
         start = {
             kind = "npc",
@@ -7757,6 +7763,7 @@ ns.Data.quests = {
         min = 20,
         faction = "A",
         instances = { "razorfen-kraul" },
+        classes = { "WARRIOR" },
         start = {
             kind = "npc",
             id = 5413,
@@ -7797,6 +7804,7 @@ ns.Data.quests = {
         min = 20,
         faction = "H",
         instances = { "razorfen-kraul" },
+        classes = { "WARRIOR" },
         start = {
             kind = "npc",
             id = 5878,
@@ -9021,6 +9029,7 @@ ns.Data.quests = {
                 },
             },
         },
+        races = { "Orc", "Tauren", "Troll" },
     },
     [1050] = {
         name = {
@@ -9213,6 +9222,7 @@ ns.Data.quests = {
         min = 30,
         instances = { "scarlet-monastery" },
         sectionSlugs = { "library", "armory", "cathedral", "graveyard" },
+        classes = { "MAGE" },
         start = {
             kind = "npc",
             id = 6548,
@@ -9535,6 +9545,7 @@ ns.Data.quests = {
         min = 58,
         faction = "H",
         instances = { "scholomance" },
+        classes = { "SHAMAN" },
         start = {
             kind = "npc",
             id = 13417,
@@ -9795,6 +9806,7 @@ ns.Data.quests = {
         level = 25,
         min = 20,
         instances = { "shadowfang-keep", "blackfathom-deeps" },
+        classes = { "WARLOCK" },
         start = {
             kind = "npc",
             id = 6247,
@@ -11030,7 +11042,7 @@ ns.Data.quests = {
                 zhCN = "哈卡祭坛",
             },
         },
-        before = { 3380, 3444 },
+        before = { 3444 },
         after = { 3447 },
         summary = {
             enUS = "Find the Altar of Hakkar in the Sunken Temple in Swamp of Sorrows.",
@@ -11067,7 +11079,7 @@ ns.Data.quests = {
                 zhCN = "哈卡神像",
             },
         },
-        before = { 3380, 3444, 3446 },
+        before = { 3444, 3446 },
         summary = {
             enUS = "Travel into the Sunken Temple and discover the secret hidden in the circle of statues.",
             zhCN = "到沉没的神庙去，揭开雕像群中隐藏的秘密。",
@@ -11678,6 +11690,7 @@ ns.Data.quests = {
         level = 40,
         min = 35,
         instances = { "uldaman" },
+        classes = { "MAGE" },
         start = {
             kind = "npc",
             id = 6546,
@@ -17081,7 +17094,6 @@ ns.Data.quests = {
             x = 27.0,
             y = 77.2,
         },
-        after = { 95791 },
         summary = {
             enUS = "Collect ten voodoo-infused artifacts.",
             zhCN = "收集十件注入巫毒的神器。",
@@ -17143,7 +17155,6 @@ ns.Data.quests = {
         level = 40,
         min = 34,
         instances = { "drowned-city" },
-        newInForeverChain = true,
         start = {
             kind = "npc",
             id = 773,
@@ -17166,7 +17177,6 @@ ns.Data.quests = {
             x = 27.0,
             y = 77.2,
         },
-        before = { 95789 },
         summary = {
             enUS = "Defeat Captain Dreadrise and three Saltseer Coroners in the Drowned City.",
             zhCN = "击杀德雷德莱斯船长和三名盐水先知验尸官。",
@@ -19255,6 +19265,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "ROGUE" },
         start = {
             kind = "item",
             id = 18356,
@@ -19311,6 +19322,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "WARRIOR" },
         start = {
             kind = "item",
             id = 18357,
@@ -19367,6 +19379,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "MAGE" },
         start = {
             kind = "item",
             id = 18358,
@@ -19421,9 +19434,9 @@ ns.Data.quests = {
         },
         level = 60,
         min = 54,
-        faction = "A",
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "PALADIN" },
         start = {
             kind = "item",
             id = 18359,
@@ -19480,6 +19493,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "WARLOCK" },
         start = {
             kind = "item",
             id = 18360,
@@ -19536,6 +19550,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "PRIEST" },
         start = {
             kind = "item",
             id = 18362,
@@ -19590,9 +19605,9 @@ ns.Data.quests = {
         },
         level = 60,
         min = 54,
-        faction = "H",
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "SHAMAN" },
         start = {
             kind = "item",
             id = 18363,
@@ -19649,6 +19664,7 @@ ns.Data.quests = {
         min = 54,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "DRUID" },
         start = {
             kind = "item",
             id = 18364,
@@ -19705,6 +19721,7 @@ ns.Data.quests = {
         min = 60,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "PALADIN", "WARRIOR" },
         start = {
             kind = "item",
             id = 18401,
@@ -19754,6 +19771,7 @@ ns.Data.quests = {
         min = 60,
         instances = { "dire-maul" },
         sectionSlugs = { "west" },
+        classes = { "PALADIN", "WARRIOR" },
         start = {
             kind = "item",
             id = 18513,
@@ -19810,7 +19828,7 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        before = { 8922, 8921, 8924, 8925, 8928, 8977, 8926, 8929, 8945, 8946, 8947 },
+        before = { 8947 },
         after = { 8949, 8950 },
         summary = {
             enUS = "Deliver the unfinished banner of provocation.",
@@ -19851,7 +19869,7 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        before = { 8922, 8921, 8924, 8925, 8928, 8977, 8926, 8929, 8945, 8946, 8947, 8948 },
+        before = { 8948 },
         after = { 8950 },
         summary = {
             enUS = "Collect twenty-five Ogre Warbeads.",
@@ -19901,21 +19919,7 @@ ns.Data.quests = {
                 zhCN = "法尔林·树影",
             },
         },
-        before = {
-            8922,
-            8921,
-            8924,
-            8925,
-            8928,
-            8977,
-            8926,
-            8929,
-            8945,
-            8946,
-            8947,
-            8948,
-            8949,
-        },
+        before = { 8949 },
         after = { 9015 },
         summary = {
             enUS = "Bring the ghostly essence, four Dark Runes and eight Large Brilliant Shards.",
@@ -20610,7 +20614,7 @@ ns.Data.quests = {
         faction = "A",
         instances = { "deadmines" },
         relatedExternal = true,
-        classRestriction = "PALADIN",
+        classes = { "PALADIN" },
         start = {
             kind = "npc",
             id = 6181,
@@ -21229,6 +21233,31 @@ ns.Data.quests = {
         },
         after = { 1951 },
         chainOnly = true,
+        classes = { "MAGE" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5497,
+                name = {
+                    enUS = "Jennea Cannon",
+                    zhCN = "詹妮亚·坎农",
+                },
+                map = 1453,
+                x = 49.6,
+                y = 85.8,
+            },
+            H = {
+                kind = "npc",
+                id = 5885,
+                name = {
+                    enUS = "Deino",
+                    zhCN = "迪诺",
+                },
+                map = 1454,
+                x = 38.5,
+                y = 86.1,
+            },
+        },
     },
     [1949] = {
         name = {
@@ -21249,6 +21278,7 @@ ns.Data.quests = {
         },
         after = { 1951 },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1950] = {
         name = {
@@ -21269,6 +21299,7 @@ ns.Data.quests = {
         },
         after = { 1951 },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1952] = {
         name = {
@@ -21288,6 +21319,7 @@ ns.Data.quests = {
             y = 57.09,
         },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1953] = {
         name = {
@@ -21308,6 +21340,31 @@ ns.Data.quests = {
         },
         after = { 1956 },
         chainOnly = true,
+        classes = { "MAGE" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5497,
+                name = {
+                    enUS = "Jennea Cannon",
+                    zhCN = "詹妮亚·坎农",
+                },
+                map = 1453,
+                x = 49.6,
+                y = 85.8,
+            },
+            H = {
+                kind = "npc",
+                id = 7311,
+                name = {
+                    enUS = "Uthel'nay",
+                    zhCN = "尤塞尔奈",
+                },
+                map = 1454,
+                x = 39.2,
+                y = 86.3,
+            },
+        },
     },
     [1954] = {
         name = {
@@ -21328,6 +21385,7 @@ ns.Data.quests = {
         },
         after = { 1956 },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1955] = {
         name = {
@@ -21348,6 +21406,7 @@ ns.Data.quests = {
         },
         after = { 1956 },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1957] = {
         name = {
@@ -21367,6 +21426,7 @@ ns.Data.quests = {
             y = 57.09,
         },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [1958] = {
         name = {
@@ -21386,6 +21446,7 @@ ns.Data.quests = {
             y = 57.09,
         },
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [2203] = {
         name = {
@@ -21870,7 +21931,6 @@ ns.Data.quests = {
             x = 74.42,
             y = 43.36,
         },
-        after = { 3446, 3447 },
         chainOnly = true,
     },
     [3441] = {
@@ -23182,6 +23242,7 @@ ns.Data.quests = {
             },
         },
         chainOnly = true,
+        classes = { "PALADIN", "WARRIOR" },
     },
     [7562] = {
         name = {
@@ -23202,6 +23263,31 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5520,
+                name = {
+                    enUS = "Spackle Thornberry",
+                    zhCN = "斯巴克尔",
+                },
+                map = 1453,
+                x = 39.5,
+                y = 84.8,
+            },
+            H = {
+                kind = "npc",
+                id = 5815,
+                name = {
+                    enUS = "Kurgul",
+                    zhCN = "库古尔",
+                },
+                map = 1454,
+                x = 47.52,
+                y = 46.72,
+            },
+        },
     },
     [7563] = {
         name = {
@@ -23222,6 +23308,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7564] = {
         name = {
@@ -23242,6 +23329,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7623] = {
         name = {
@@ -23262,6 +23350,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7624] = {
         name = {
@@ -23282,6 +23371,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7625] = {
         name = {
@@ -23302,6 +23392,7 @@ ns.Data.quests = {
         },
         after = { 7631, 7629 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7626] = {
         name = {
@@ -23322,6 +23413,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7627] = {
         name = {
@@ -23342,6 +23434,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7628] = {
         name = {
@@ -23362,6 +23455,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7629] = {
         name = {
@@ -23384,6 +23478,7 @@ ns.Data.quests = {
         before = { 7625 },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7630] = {
         name = {
@@ -23404,6 +23499,7 @@ ns.Data.quests = {
         },
         after = { 7631 },
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [7667] = {
         name = {
@@ -23425,6 +23521,7 @@ ns.Data.quests = {
         },
         after = { 8258 },
         chainOnly = true,
+        classes = { "SHAMAN" },
     },
     [8181] = {
         name = {
@@ -23484,7 +23581,9 @@ ns.Data.quests = {
             x = 43.53,
             y = 52.64,
         },
+        after = { 8922 },
         chainOnly = true,
+        classes = { "DRUID" },
     },
     [8921] = {
         name = {
@@ -23504,9 +23603,11 @@ ns.Data.quests = {
             x = 52.47,
             y = 27.23,
         },
-        before = { 8922 },
-        after = { 8948, 8949, 8950, 8924 },
+        after = { 8924 },
         chainOnly = true,
+        beforeAny = {
+            { 8922, 8923 },
+        },
     },
     [8922] = {
         name = {
@@ -23527,8 +23628,11 @@ ns.Data.quests = {
             x = 43.53,
             y = 52.64,
         },
-        after = { 8948, 8949, 8950, 8921 },
+        after = { 8921 },
         chainOnly = true,
+        beforeAny = {
+            { 8905, 8906, 8907, 8908, 8909, 8910, 8911, 8912 },
+        },
     },
     [8924] = {
         name = {
@@ -23549,7 +23653,7 @@ ns.Data.quests = {
             y = 27.23,
         },
         before = { 8921 },
-        after = { 8948, 8949, 8950, 8925 },
+        after = { 8925 },
         chainOnly = true,
     },
     [8925] = {
@@ -23571,7 +23675,7 @@ ns.Data.quests = {
             y = 27.23,
         },
         before = { 8924 },
-        after = { 8948, 8949, 8950, 8928 },
+        after = { 8928 },
         chainOnly = true,
     },
     [8926] = {
@@ -23594,8 +23698,9 @@ ns.Data.quests = {
             y = 52.64,
         },
         before = { 8977 },
-        after = { 8948, 8949, 8950, 8929 },
+        after = { 8929 },
         chainOnly = true,
+        classes = { "DRUID" },
     },
     [8928] = {
         name = {
@@ -23616,7 +23721,7 @@ ns.Data.quests = {
             y = 27.23,
         },
         before = { 8925 },
-        after = { 8948, 8949, 8950, 8977 },
+        after = { 8977, 8978 },
         chainOnly = true,
     },
     [8929] = {
@@ -23638,9 +23743,11 @@ ns.Data.quests = {
             x = 43.53,
             y = 52.64,
         },
-        before = { 8926 },
-        after = { 8948, 8949, 8950, 8945 },
+        after = { 8945 },
         chainOnly = true,
+        beforeAny = {
+            { 8926, 8931, 8932, 8933, 8934, 8935, 8936, 8937 },
+        },
     },
     [8945] = {
         name = {
@@ -23660,7 +23767,7 @@ ns.Data.quests = {
             x = 26.11,
             y = 11.3,
         },
-        after = { 8948, 8949, 8950, 8946 },
+        after = { 8946 },
         chainOnly = true,
         beforeAny = {
             { 8929, 8930 },
@@ -23682,7 +23789,7 @@ ns.Data.quests = {
             },
         },
         before = { 8945 },
-        after = { 8948, 8949, 8950, 8947 },
+        after = { 8947 },
         chainOnly = true,
     },
     [8947] = {
@@ -23704,7 +23811,7 @@ ns.Data.quests = {
             y = 11.3,
         },
         before = { 8946 },
-        after = { 8948, 8949, 8950 },
+        after = { 8948 },
         chainOnly = true,
     },
     [8951] = {
@@ -23729,6 +23836,7 @@ ns.Data.quests = {
         before = { 9015 },
         after = { 8960 },
         chainOnly = true,
+        classes = { "DRUID" },
     },
     [8977] = {
         name = {
@@ -23750,7 +23858,7 @@ ns.Data.quests = {
             y = 27.23,
         },
         before = { 8928 },
-        after = { 8948, 8949, 8950, 8926 },
+        after = { 8926, 8931, 8932, 8933, 8934, 8935, 8936, 8937 },
         chainOnly = true,
     },
     [9015] = {
@@ -23769,7 +23877,24 @@ ns.Data.quests = {
             },
         },
         before = { 8950 },
-        after = { 8951 },
+        after = {
+            8951,
+            8952,
+            8953,
+            8954,
+            8955,
+            8956,
+            8957,
+            8958,
+            8959,
+            9016,
+            9017,
+            9018,
+            9019,
+            9020,
+            9021,
+            9022,
+        },
         chainOnly = true,
     },
     [96391] = {
@@ -23782,6 +23907,7 @@ ns.Data.quests = {
             enUS = "Kill Dark Iron Spies east of him for the Dark Iron Map, then bring it back to him to get the dungeon quest.",
             zhCN = "到他东边不远处击杀黑铁间谍取得黑铁地图，交回给他后才会出现地下城任务。",
         },
+        faction = "A",
         start = {
             kind = "npc",
             id = 264936,
@@ -24208,6 +24334,7 @@ ns.Data.quests = {
         },
         after = { 1701, 1699 },
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [1699] = {
         name = {
@@ -24231,6 +24358,7 @@ ns.Data.quests = {
         before = { 1698 },
         after = { 1701, 1702 },
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [1702] = {
         name = {
@@ -24254,6 +24382,7 @@ ns.Data.quests = {
         before = { 1699 },
         after = { 1701 },
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [1823] = {
         name = {
@@ -24276,6 +24405,7 @@ ns.Data.quests = {
         },
         after = { 1838, 1824 },
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [1824] = {
         name = {
@@ -24299,6 +24429,7 @@ ns.Data.quests = {
         before = { 1823 },
         after = { 1838, 1825 },
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [3454] = {
         name = {
@@ -25551,7 +25682,6 @@ ns.Data.quests = {
         },
         level = 42,
         min = 29,
-        faction = "H",
         start = {
             kind = "npc",
             id = 4630,
@@ -25608,6 +25738,7 @@ ns.Data.quests = {
         after = { 1651 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [1651] = {
         name = {
@@ -25630,6 +25761,7 @@ ns.Data.quests = {
         after = { 1652 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [1652] = {
         name = {
@@ -25652,6 +25784,7 @@ ns.Data.quests = {
         after = { 1653 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [1653] = {
         name = {
@@ -25674,6 +25807,7 @@ ns.Data.quests = {
         after = { 1654 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [1825] = {
         name = {
@@ -25695,6 +25829,7 @@ ns.Data.quests = {
         before = { 1824 },
         extra = true,
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [2769] = {
         name = {
@@ -25735,6 +25870,30 @@ ns.Data.quests = {
         after = { 2846 },
         extra = true,
         chainOnly = true,
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5497,
+                name = {
+                    enUS = "Jennea Cannon",
+                    zhCN = "詹妮亚·坎农",
+                },
+                map = 1453,
+                x = 49.6,
+                y = 85.8,
+            },
+            H = {
+                kind = "npc",
+                id = 5885,
+                name = {
+                    enUS = "Deino",
+                    zhCN = "迪诺",
+                },
+                map = 1454,
+                x = 38.5,
+                y = 86.1,
+            },
+        },
     },
     [2925] = {
         name = {
@@ -26315,6 +26474,7 @@ ns.Data.quests = {
         extra = true,
         instances = { "dire-maul" },
         sectionSlugs = { "east" },
+        classes = { "MAGE" },
     },
     [7581] = {
         name = {
@@ -26338,6 +26498,7 @@ ns.Data.quests = {
         extra = true,
         instances = { "dire-maul" },
         sectionSlugs = { "east" },
+        classes = { "WARLOCK" },
     },
     [7621] = {
         name = {
@@ -26358,6 +26519,7 @@ ns.Data.quests = {
         after = { 7622 },
         extra = true,
         chainOnly = true,
+        classes = { "PRIEST" },
     },
     [7622] = {
         name = {
@@ -26387,6 +26549,7 @@ ns.Data.quests = {
         extra = true,
         instances = { "stratholme" },
         sectionSlugs = { "service-gate" },
+        classes = { "PRIEST" },
     },
     [7637] = {
         name = {
@@ -26408,6 +26571,7 @@ ns.Data.quests = {
         after = { 7639 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7639] = {
         name = {
@@ -26430,6 +26594,7 @@ ns.Data.quests = {
         after = { 7640 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7640] = {
         name = {
@@ -26452,6 +26617,7 @@ ns.Data.quests = {
         after = { 7641 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7641] = {
         name = {
@@ -26474,6 +26640,7 @@ ns.Data.quests = {
         after = { 7642 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7642] = {
         name = {
@@ -26496,6 +26663,7 @@ ns.Data.quests = {
         after = { 7643 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7643] = {
         name = {
@@ -26518,6 +26686,7 @@ ns.Data.quests = {
         after = { 7644 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7644] = {
         name = {
@@ -26537,6 +26706,7 @@ ns.Data.quests = {
         after = { 7646 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7646] = {
         name = {
@@ -26559,6 +26729,7 @@ ns.Data.quests = {
         after = { 7647 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [7647] = {
         name = {
@@ -26580,6 +26751,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "scholomance" },
+        classes = { "PALADIN" },
     },
     [8151] = {
         name = {
@@ -26600,6 +26772,31 @@ ns.Data.quests = {
         after = { 8153 },
         extra = true,
         chainOnly = true,
+        classes = { "HUNTER" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5516,
+                name = {
+                    enUS = "Ulfir Ironbeard",
+                    zhCN = "奥菲尔·铁须",
+                },
+                map = 1453,
+                x = 67.6,
+                y = 35.8,
+            },
+            H = {
+                kind = "npc",
+                id = 3352,
+                name = {
+                    enUS = "Ormak Grimshot",
+                    zhCN = "奥玛克",
+                },
+                map = 1454,
+                x = 66.0,
+                y = 18.5,
+            },
+        },
     },
     [8153] = {
         name = {
@@ -26621,6 +26818,7 @@ ns.Data.quests = {
         after = { 8231 },
         extra = true,
         chainOnly = true,
+        classes = { "HUNTER" },
     },
     [8231] = {
         name = {
@@ -26642,6 +26840,7 @@ ns.Data.quests = {
         after = { 8232 },
         extra = true,
         chainOnly = true,
+        classes = { "HUNTER" },
     },
     [8232] = {
         name = {
@@ -26676,6 +26875,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "HUNTER" },
     },
     [8233] = {
         name = {
@@ -26696,6 +26896,31 @@ ns.Data.quests = {
         after = { 8234 },
         extra = true,
         chainOnly = true,
+        classes = { "ROGUE" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 918,
+                name = {
+                    enUS = "Osborne the Night Man",
+                    zhCN = "夜行者奥斯伯",
+                },
+                map = 1453,
+                x = 77.3,
+                y = 65.4,
+            },
+            H = {
+                kind = "npc",
+                id = 3328,
+                name = {
+                    enUS = "Ormok",
+                    zhCN = "奥莫克",
+                },
+                map = 1454,
+                x = 43.9,
+                y = 54.6,
+            },
+        },
     },
     [8234] = {
         name = {
@@ -26717,6 +26942,7 @@ ns.Data.quests = {
         after = { 8235 },
         extra = true,
         chainOnly = true,
+        classes = { "ROGUE" },
     },
     [8235] = {
         name = {
@@ -26738,6 +26964,7 @@ ns.Data.quests = {
         after = { 8236 },
         extra = true,
         chainOnly = true,
+        classes = { "ROGUE" },
     },
     [8236] = {
         name = {
@@ -26772,6 +26999,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "ROGUE" },
     },
     [8250] = {
         name = {
@@ -26792,6 +27020,31 @@ ns.Data.quests = {
         after = { 8251 },
         extra = true,
         chainOnly = true,
+        classes = { "MAGE" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 331,
+                name = {
+                    enUS = "Maginor Dumas",
+                    zhCN = "玛吉诺·仲马",
+                },
+                map = 1453,
+                x = 49.2,
+                y = 87.8,
+            },
+            H = {
+                kind = "npc",
+                id = 7311,
+                name = {
+                    enUS = "Uthel'nay",
+                    zhCN = "尤塞尔奈",
+                },
+                map = 1454,
+                x = 39.2,
+                y = 86.3,
+            },
+        },
     },
     [8251] = {
         name = {
@@ -26813,6 +27066,7 @@ ns.Data.quests = {
         after = { 8252 },
         extra = true,
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [8252] = {
         name = {
@@ -26834,6 +27088,7 @@ ns.Data.quests = {
         after = { 8253 },
         extra = true,
         chainOnly = true,
+        classes = { "MAGE" },
     },
     [8253] = {
         name = {
@@ -26868,6 +27123,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "MAGE" },
     },
     [8254] = {
         name = {
@@ -26888,6 +27144,31 @@ ns.Data.quests = {
         after = { 8255 },
         extra = true,
         chainOnly = true,
+        classes = { "PRIEST" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5489,
+                name = {
+                    enUS = "Brother Joshua",
+                    zhCN = "乔舒修士",
+                },
+                map = 1453,
+                x = 49.5,
+                y = 45.2,
+            },
+            H = {
+                kind = "npc",
+                id = 6018,
+                name = {
+                    enUS = "Ur'kyo",
+                    zhCN = "乌尔库",
+                },
+                map = 1454,
+                x = 35.6,
+                y = 87.8,
+            },
+        },
     },
     [8255] = {
         name = {
@@ -26909,6 +27190,7 @@ ns.Data.quests = {
         after = { 8256 },
         extra = true,
         chainOnly = true,
+        classes = { "PRIEST" },
     },
     [8256] = {
         name = {
@@ -26930,6 +27212,7 @@ ns.Data.quests = {
         after = { 8257 },
         extra = true,
         chainOnly = true,
+        classes = { "PRIEST" },
     },
     [8257] = {
         name = {
@@ -26964,6 +27247,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "PRIEST" },
     },
     [8410] = {
         name = {
@@ -26985,6 +27269,7 @@ ns.Data.quests = {
         after = { 8412 },
         extra = true,
         chainOnly = true,
+        classes = { "SHAMAN" },
     },
     [8412] = {
         name = {
@@ -27007,6 +27292,7 @@ ns.Data.quests = {
         after = { 8413 },
         extra = true,
         chainOnly = true,
+        classes = { "SHAMAN" },
     },
     [8413] = {
         name = {
@@ -27042,6 +27328,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "SHAMAN" },
     },
     [8414] = {
         name = {
@@ -27064,6 +27351,7 @@ ns.Data.quests = {
         after = { 8416 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [8415] = {
         name = {
@@ -27085,6 +27373,7 @@ ns.Data.quests = {
         after = { 8414 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [8416] = {
         name = {
@@ -27107,6 +27396,7 @@ ns.Data.quests = {
         after = { 8418 },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [8417] = {
         name = {
@@ -27127,6 +27417,31 @@ ns.Data.quests = {
         after = { 8423 },
         extra = true,
         chainOnly = true,
+        classes = { "WARRIOR" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5479,
+                name = {
+                    enUS = "Wu Shen",
+                    zhCN = "武神",
+                },
+                map = 1453,
+                x = 80.5,
+                y = 59.9,
+            },
+            H = {
+                kind = "npc",
+                id = 3354,
+                name = {
+                    enUS = "Sorek",
+                    zhCN = "索瑞克",
+                },
+                map = 1454,
+                x = 80.4,
+                y = 32.4,
+            },
+        },
     },
     [8418] = {
         name = {
@@ -27165,6 +27480,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "PALADIN" },
     },
     [8419] = {
         name = {
@@ -27185,6 +27501,31 @@ ns.Data.quests = {
         after = { 8421 },
         extra = true,
         chainOnly = true,
+        classes = { "WARLOCK" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 461,
+                name = {
+                    enUS = "Demisette Cloyce",
+                    zhCN = "德米赛特·克劳斯",
+                },
+                map = 1453,
+                x = 39.3,
+                y = 84.8,
+            },
+            H = {
+                kind = "npc",
+                id = 3326,
+                name = {
+                    enUS = "Zevrost",
+                    zhCN = "泽弗洛斯特",
+                },
+                map = 1454,
+                x = 48.5,
+                y = 45.4,
+            },
+        },
     },
     [8421] = {
         name = {
@@ -27206,6 +27547,7 @@ ns.Data.quests = {
         after = { 8422 },
         extra = true,
         chainOnly = true,
+        classes = { "WARLOCK" },
     },
     [8422] = {
         name = {
@@ -27240,6 +27582,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "WARLOCK" },
     },
     [8423] = {
         name = {
@@ -27261,6 +27604,7 @@ ns.Data.quests = {
         after = { 8424 },
         extra = true,
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [8424] = {
         name = {
@@ -27282,6 +27626,7 @@ ns.Data.quests = {
         after = { 8425 },
         extra = true,
         chainOnly = true,
+        classes = { "WARRIOR" },
     },
     [8425] = {
         name = {
@@ -27316,6 +27661,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "WARRIOR" },
     },
     [8960] = {
         name = {
@@ -27326,18 +27672,21 @@ ns.Data.quests = {
         faction = "A",
         start = {
             kind = "npc",
-            id = 16012,
+            id = 16013,
             name = {
                 enUS = "Deliana",
+                zhCN = "德莉亚娜",
             },
-            map = 1454,
-            x = 34.8,
-            y = 38.0,
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
         },
-        before = { 8951 },
         after = { 8961 },
         extra = true,
         chainOnly = true,
+        beforeAny = {
+            { 8951, 8952, 8953, 8954, 8955, 8956, 8958, 8959 },
+        },
     },
     [8961] = {
         name = {
@@ -27352,10 +27701,12 @@ ns.Data.quests = {
                 enUS = "Bodley",
             },
         },
-        before = { 8960 },
         after = { 8962, 8963, 8964, 8965 },
         extra = true,
         chainOnly = true,
+        beforeAny = {
+            { 8960, 9032 },
+        },
     },
     [8962] = {
         name = {
@@ -27785,6 +28136,7 @@ ns.Data.quests = {
         after = { 9053 },
         extra = true,
         chainOnly = true,
+        classes = { "DRUID" },
     },
     [9052] = {
         name = {
@@ -27806,6 +28158,7 @@ ns.Data.quests = {
         after = { 9051 },
         extra = true,
         chainOnly = true,
+        classes = { "DRUID" },
     },
     [9053] = {
         name = {
@@ -27840,6 +28193,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "temple-of-atalhakkar" },
+        classes = { "DRUID" },
     },
     [9063] = {
         name = {
@@ -27860,6 +28214,31 @@ ns.Data.quests = {
         after = { 9052 },
         extra = true,
         chainOnly = true,
+        classes = { "DRUID" },
+        starts = {
+            A = {
+                kind = "npc",
+                id = 5505,
+                name = {
+                    enUS = "Theridran",
+                    zhCN = "塞瑞德兰",
+                },
+                map = 1453,
+                x = 36.1,
+                y = 64.4,
+            },
+            H = {
+                kind = "npc",
+                id = 3033,
+                name = {
+                    enUS = "Turak Runetotem",
+                    zhCN = "图拉克·符文图腾",
+                },
+                map = 1456,
+                x = 76.5,
+                y = 27.2,
+            },
+        },
     },
     [9251] = {
         name = {
@@ -27878,9 +28257,10 @@ ns.Data.quests = {
             y = 50.0,
         },
         before = { 9250 },
-        after = { 9257 },
+        after = { 9257, 9269, 9270, 9271 },
         extra = true,
         chainOnly = true,
+        classes = { "DRUID", "MAGE", "PRIEST", "WARLOCK" },
     },
     [9257] = {
         name = {
@@ -27910,6 +28290,7 @@ ns.Data.quests = {
         extra = true,
         instances = { "stratholme" },
         sectionSlugs = { "service-gate" },
+        classes = { "PRIEST" },
     },
     [79360] = {
         name = {
@@ -27926,12 +28307,15 @@ ns.Data.quests = {
             },
         },
         inside = true,
-        before = { 96136 },
         rewards = {
             xp = 6950,
         },
         extra = true,
         instances = { "razorfen-kraul" },
+        classes = { "SHAMAN" },
+        beforeAny = {
+            { 96136, 1531, 1532 },
+        },
     },
     [79987] = {
         level = 40,
@@ -28096,6 +28480,7 @@ ns.Data.quests = {
         },
         extra = true,
         instances = { "razorfen-kraul" },
+        classes = { "SHAMAN" },
     },
     [96770] = {
         level = 46,
@@ -28303,6 +28688,7 @@ ns.Data.quests = {
         },
         extra = true,
         chainOnly = true,
+        classes = { "PALADIN" },
     },
     [5514] = {
         name = {
@@ -28550,6 +28936,9 @@ ns.Data.quests = {
         },
         extra = true,
         chainOnly = true,
+        beforeAny = {
+            { 8927, 8938, 8939, 8940, 8941, 8942, 8943, 8944 },
+        },
     },
     [9250] = {
         name = {
@@ -28573,6 +28962,7 @@ ns.Data.quests = {
         },
         extra = true,
         chainOnly = true,
+        classes = { "DRUID", "MAGE", "PRIEST", "WARLOCK" },
     },
     [92914] = {
         name = {
@@ -28669,6 +29059,7 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [94789] = {
+        faction = "A",
         start = {
             kind = "npc",
             id = 258098,
@@ -28682,6 +29073,7 @@ ns.Data.quests = {
         after = { 96264 },
         extra = true,
         chainOnly = true,
+        classes = { "SHAMAN" },
     },
     [96010] = {
         name = {
@@ -28732,6 +29124,7 @@ ns.Data.quests = {
         chainOnly = true,
     },
     [96136] = {
+        faction = "H",
         start = {
             kind = "npc",
             id = 259119,
@@ -28741,6 +29134,1284 @@ ns.Data.quests = {
             map = 1412,
             x = 33.4,
             y = 22.4,
+        },
+        after = { 79360 },
+        extra = true,
+        chainOnly = true,
+        classes = { "SHAMAN" },
+        races = { "Skyborne" },
+    },
+    [8906] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8907] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8908] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PALADIN" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8909] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8910] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8911] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8912] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        after = { 8922 },
+        chainOnly = true,
+    },
+    [8913] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "DRUID" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8914] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8915] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8916] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8917] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8918] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "SHAMAN" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8919] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8920] = {
+        name = {
+            enUS = "An Earnest Proposition",
+            zhCN = "热心的建议",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8923 },
+        chainOnly = true,
+    },
+    [8923] = {
+        name = {
+            enUS = "A Supernatural Device",
+            zhCN = "超自然的设备",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8921 },
+        chainOnly = true,
+        beforeAny = {
+            { 8913, 8914, 8915, 8916, 8917, 8918, 8919, 8920 },
+        },
+    },
+    [8978] = {
+        name = {
+            enUS = "Return to Mokvar",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 16014,
+            name = {
+                enUS = "Mux Manascrambler",
+                zhCN = "穆克斯·玛纳斯卡波",
+            },
+            map = 1446,
+            x = 52.47,
+            y = 27.23,
+        },
+        before = { 8928 },
+        after = { 8927, 8938, 8939, 8940, 8941, 8942, 8943, 8944 },
+        chainOnly = true,
+    },
+    [8927] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "DRUID" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8931] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8932] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8933] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PALADIN" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8934] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8935] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8936] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8937] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16013,
+            name = {
+                enUS = "Deliana",
+                zhCN = "德莉亚娜",
+            },
+            map = 1455,
+            x = 43.53,
+            y = 52.64,
+        },
+        before = { 8977 },
+        after = { 8929 },
+        chainOnly = true,
+    },
+    [8938] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8939] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8940] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8941] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8942] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "SHAMAN" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8943] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8944] = {
+        name = {
+            enUS = "Just Compensation",
+            zhCN = "小小的补偿",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        before = { 8978 },
+        after = { 8930 },
+        chainOnly = true,
+    },
+    [8952] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8953] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8954] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PALADIN" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8955] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8956] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8957] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "SHAMAN" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [8958] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [8959] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "A",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 8960 },
+        chainOnly = true,
+    },
+    [9016] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "DRUID" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9017] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "HUNTER" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9018] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9019] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "PRIEST" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9020] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "ROGUE" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9021] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9022] = {
+        name = {
+            enUS = "Anthion's Parting Words",
+            zhCN = "告别安泰恩",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        classes = { "WARRIOR" },
+        start = {
+            kind = "npc",
+            id = 16016,
+            name = {
+                enUS = "Anthion Harmon",
+                zhCN = "安泰恩·哈尔蒙",
+            },
+            map = 1423,
+            x = 26.11,
+            y = 11.3,
+        },
+        before = { 9015 },
+        after = { 9032 },
+        chainOnly = true,
+    },
+    [9032] = {
+        name = {
+            enUS = "Bodley's Unfortunate Fate",
+        },
+        level = 60,
+        min = 58,
+        faction = "H",
+        start = {
+            kind = "npc",
+            id = 16012,
+            name = {
+                enUS = "Mokvar",
+                zhCN = "莫克瓦尔",
+            },
+            map = 1454,
+            x = 34.95,
+            y = 38.29,
+        },
+        after = { 8961 },
+        extra = true,
+        chainOnly = true,
+        beforeAny = {
+            { 8957, 9016, 9017, 9018, 9019, 9020, 9021, 9022 },
+        },
+    },
+    [9269] = {
+        name = {
+            enUS = "Atiesh, Greatstaff of the Guardian",
+        },
+        level = 60,
+        min = 60,
+        classes = { "DRUID" },
+        start = {
+            kind = "npc",
+            id = 15192,
+            name = {
+                enUS = "Anachronos",
+                zhCN = "阿纳克洛斯",
+            },
+            map = 1446,
+            x = 65.27,
+            y = 50.03,
+        },
+        before = { 9251 },
+        extra = true,
+        instances = { "stratholme" },
+        sectionSlugs = { "service-gate" },
+        rewards = {
+            xp = 9950,
+            items = {
+                {
+                    id = 22632,
+                },
+            },
+        },
+    },
+    [9270] = {
+        name = {
+            enUS = "Atiesh, Greatstaff of the Guardian",
+        },
+        level = 60,
+        min = 60,
+        classes = { "MAGE" },
+        start = {
+            kind = "npc",
+            id = 15192,
+            name = {
+                enUS = "Anachronos",
+                zhCN = "阿纳克洛斯",
+            },
+            map = 1446,
+            x = 65.27,
+            y = 50.03,
+        },
+        before = { 9251 },
+        extra = true,
+        instances = { "stratholme" },
+        sectionSlugs = { "service-gate" },
+        rewards = {
+            xp = 9950,
+            items = {
+                {
+                    id = 22589,
+                },
+            },
+        },
+    },
+    [9271] = {
+        name = {
+            enUS = "Atiesh, Greatstaff of the Guardian",
+        },
+        level = 60,
+        min = 60,
+        classes = { "WARLOCK" },
+        start = {
+            kind = "npc",
+            id = 15192,
+            name = {
+                enUS = "Anachronos",
+                zhCN = "阿纳克洛斯",
+            },
+            map = 1446,
+            x = 65.27,
+            y = 50.03,
+        },
+        before = { 9251 },
+        extra = true,
+        instances = { "stratholme" },
+        sectionSlugs = { "service-gate" },
+        rewards = {
+            xp = 9950,
+            items = {
+                {
+                    id = 22630,
+                },
+            },
+        },
+    },
+    [1531] = {
+        name = {
+            enUS = "Call of Air",
+        },
+        level = 30,
+        min = 30,
+        faction = "H",
+        classes = { "SHAMAN" },
+        start = {
+            kind = "npc",
+            id = 5892,
+            name = {
+                enUS = "Searn Firewarder",
+                zhCN = "希尔恩·火结",
+            },
+            map = 1454,
+            x = 37.96,
+            y = 37.73,
+        },
+        after = { 79360 },
+        extra = true,
+        chainOnly = true,
+    },
+    [1532] = {
+        name = {
+            enUS = "Call of Air",
+        },
+        level = 30,
+        min = 30,
+        faction = "H",
+        classes = { "SHAMAN" },
+        start = {
+            kind = "npc",
+            id = 5906,
+            name = {
+                enUS = "Xanis Flameweaver",
+                zhCN = "萨尼斯·织火",
+            },
+            map = 1456,
+            x = 25.16,
+            y = 20.51,
         },
         after = { 79360 },
         extra = true,

@@ -8,6 +8,7 @@
 learn 学会它需要的技能点；auto 随专业等级自动学会；nip 标为未实装；via 图纸物品的获取方式
 （vendor / drop / quest，空表为未知）；buy 图纸的商人金币价，按阵营 { A = 铜, H = 铜 }；
 spot 各阵营最便宜的图纸商人位置 { A = { 地图, x, y } }；
+spec 只有选了这个专精才能学的配方（工程学的 gnomish / goblin，来自网站 costPlanner.ts；读取方式同手册路线）；
 cooldown 冷却秒数（有冷却的不能连做，冲级路线不用）；tools 背包里要有的工具，每组任选其一 { { 物品, ... } }。
 
 ns.Data.reagentVendorPrices：材料的商人金币价 { [物品] = { A = 铜, H = 铜 } }（网站 vendor-stock.json）。
@@ -140,6 +141,14 @@ def favor_offers(data: dict | None) -> dict:
     return offers
 
 
+def recipe_skill(recipe: dict, learn: int | None) -> list | None:
+    """变黄 / 变绿 / 变灰的技能点。客户端没填（寒冬长靴：三个都是 0）但图纸写明了学习技能的，做它不涨技能，
+    三个都取学习技能，这样配方页会列出它，冲级路线不会用它。"""
+    if recipe.get("skill") or not learn or not recipe.get("learnedFrom"):
+        return recipe.get("skill")
+    return [learn] * 3
+
+
 def build_recipes(profession: dict, acquisition: dict | None = None, cooldowns: dict | None = None,
                   tools: dict | None = None, favor: dict | None = None) -> tuple[list, list]:
     """配方（按变黄的技能点排序）与冲级推荐 [{from, to, picks: [技能 ID]}]。名称、图标运行时向客户端取。
@@ -168,7 +177,7 @@ def build_recipes(profession: dict, acquisition: dict | None = None, cooldowns: 
             acq["learn"] = offer["skill"]
         recipes.append({
             "id": recipe["id"],
-            "skill": recipe.get("skill"),
+            "skill": recipe_skill(recipe, acq.get("learn")),
             "makes": creates[0] if creates else None,
             "count": creates[1] if len(creates) > 1 and creates[1] != 1 else None,
             "reagents": [value for item, count in recipe.get("reagents") or [] for value in (item, count)],
@@ -218,6 +227,40 @@ def handbook_routes(site: Path) -> dict:
         return {}
 
 
+# 专精配方写在网站 src/data/costPlanner.ts 里；plannerData 已经去掉专精导师直接教的配方上的虚拟图纸
+SPEC_SCRIPT = """
+const g = await import('./src/data/guides.ts');
+const c = await import('./src/data/costPlanner.ts');
+const out = {};
+for (const slug of Object.keys(g.professionGuides)) {
+  for (const r of c.plannerData(g.professionGuides[slug].slug, 'en').recipes) {
+    if (r.spec) out[r.id] = { spec: r.spec, learn: r.learn, learnedFrom: r.learnedFrom };
+  }
+}
+console.log(JSON.stringify(out));
+"""
+
+
+def spec_recipes(site: Path) -> dict:
+    """专精配方 {配方 ID（字符串）: {spec, learn, learnedFrom}}；读不到时报错退出：
+    没有这些标记，冲级路线会把专精配方推荐给所有人。"""
+    done = subprocess.run(["node", "--input-type=module", "-e", SPEC_SCRIPT], cwd=site, check=True,
+                          capture_output=True, text=True, timeout=120)
+    return json.loads(done.stdout.strip().splitlines()[-1])
+
+
+def apply_specs(recipes: list, specs: dict) -> None:
+    """给专精配方标上 spec 与学习技能；专精导师直接教的去掉虚拟图纸（以及图纸的来源、价格与位置）。"""
+    for recipe in recipes:
+        entry = specs.get(str(recipe["id"]))
+        if not entry:
+            continue
+        recipe["spec"] = entry["spec"]
+        recipe["learn"] = entry.get("learn")
+        if not entry.get("learnedFrom"):
+            recipe.update({"learnedFrom": None, "via": None, "buy": None, "spot": None})
+
+
 def build_formulas(slug: str, recipes: list, favor: dict) -> list | None:
     """商人青睐卖的图纸里，网站还没有对应配方的（只知道图纸物品）：[{item, favor, standing, skill, side}]。
     工作台的配方页把它们列出来，名称向客户端读图纸物品；专业认证书（Certification）不是配方，不列。"""
@@ -230,7 +273,7 @@ def build_formulas(slug: str, recipes: list, favor: dict) -> list | None:
     return rows or None
 
 
-def build(site: Path, routes: dict | None = None) -> list:
+def build(site: Path, routes: dict | None = None, specs: dict | None = None) -> list:
     generated = site / "src" / "data" / "generated"
     professions = load(generated / "professions.json")
     zh = {p["slug"]: p["name"] for p in load(generated / "zh" / "professions.json").get("professions", [])}
@@ -250,6 +293,7 @@ def build(site: Path, routes: dict | None = None) -> list:
         recipes, guide = build_recipes(profession, acquisition, cooldowns, tools, favor)
         if not recipes:
             continue
+        apply_specs(recipes, specs or {})
         out.append({
             "slug": profession["slug"],
             "kind": profession.get("kind"),
@@ -268,7 +312,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--site", type=Path, default=DEFAULT_SITE)
     args = parser.parse_args()
-    data = build(args.site, handbook_routes(args.site))
+    data = build(args.site, handbook_routes(args.site), spec_recipes(args.site))
     reagent_ids = {r["reagents"][i] for p in data for r in p["recipes"] for i in range(0, len(r.get("reagents") or []), 2)}
     stock_file = args.site / "src" / "data" / "generated" / "vendor-stock.json"
     vendor_prices = reagent_vendor_prices(load(stock_file) if stock_file.exists() else None, reagent_ids)

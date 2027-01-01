@@ -87,7 +87,7 @@ local SECTIONS = {
     { module = "Loot", category = "general", title = "Loot and rolls",
         note = "Who rolled what and who has not rolled yet, plus popups for everything you loot", options = {
         { key = "window", menuOnly = true, quick = "top", icon = "INV_Box_01", label = "Loot window",
-            tip = "Show or hide the window with the group's rolls and everything I looted",
+            tip = "Show or hide the window with the group's rolls and everything I gained in the last 24 hours",
             get = function() return ns.modules.Loot.View.IsShown() end,
             set = function(on) ns.modules.Loot.View.SetShown(on) end },
         { key = "rollWindow", quick = true, icon = "INV_Misc_Dice_01", label = "Roll window",
@@ -103,7 +103,7 @@ local SECTIONS = {
             tip = "Also show uncommon and better items that group members receive" },
     } },
     { module = "Mail", category = "general", title = "Mail",
-        note = "Recipient picker for your characters and friends, plus one-click mail templates",
+        note = "Recipient picker for your characters, recent recipients and friends, plus one-click mail templates",
         options = {} },
     { module = "FlightTimer", category = "general", title = "Flight timer",
         note = "Shows remaining flight time while flying and offers to play Azeroth Connections", options = {

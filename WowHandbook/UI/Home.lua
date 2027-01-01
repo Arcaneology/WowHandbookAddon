@@ -460,12 +460,13 @@ local function FillQuests(card, summary)
         if item.step then
             text = text .. " " .. Theme:Color(("(%s %d/%d)"):format(L["Chain"], item.step, item.steps), "muted")
         end
-        local who = quest.start and ns.Name(quest.start.name)
+        local start = ns.QuestStart(quest)
+        local who = start and ns.Name(start.name)
         tinsert(lines, {
             text = text,
             note = ns.Name(dungeon.name),
-            tooltip = { ns.QuestTitle(item.quest), ns.Name(dungeon.name), SourceTooltip("Pick up:", quest.start) },
-            action = MarkAction(quest.start, who),
+            tooltip = { ns.QuestTitle(item.quest), ns.Name(dungeon.name), SourceTooltip("Pick up:", start) },
+            action = MarkAction(start, who),
             onClick = function()
                 OpenDungeon(item.dungeon, item.quest)
             end,

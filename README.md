@@ -1,6 +1,6 @@
 # WoW Handbook
 
-An all-in-one companion addon for **World of Warcraft: Forever** (client 1.60.x). Version 0.11.0.
+An all-in-one companion addon for **World of Warcraft: Forever** (client 1.60.x). Version 0.12.0.
 
 ## Summary
 
@@ -23,7 +23,7 @@ WoW Handbook answers the questions you ask yourself every play session in World 
 ### Loot and rolls
 
 - **Roll window**: when your group rolls for an item, a window shows who chose need, greed or pass, what each player rolled and who has yet to roll, along with the current leader, the time left and the winner.
-- **Loot popups and history**: items and money you receive pop up as small cards, with the total in your bags. The window keeps this session's loot and rolls grouped by dungeon and zone. `/wh loot` opens it, or use the minimap button's right-click menu.
+- **Loot popups and history**: items and money you receive pop up as small cards, with the total in your bags. The window keeps the last 24 hours of loot and rolls grouped by dungeon and zone, and its Currency tab sums up the gold, honor and other currencies you gained, by area and hour. `/wh loot` opens it, or use the minimap button's right-click menu.
 
 ### Secrets
 
@@ -85,7 +85,7 @@ WoW Handbook answers the questions you ask yourself every play session in World 
 - **Quick settings**: right-click the minimap button for a compact menu: the most-used switches up front, everything else in groups.
 - **Right-click menus** across the handbook: mark on the map, open in the handbook, mark as done. Small windows can be locked and resized from their right-click menu.
 - **Main window**: remembers where you put it, and its size can be changed in Settings > Appearance. Each settings category starts with a list of its features and their switches, and changes that need a reload are marked.
-- **Mail helper**: pick a recipient from your own characters and friends, and save mail templates with recipient, money and attachments, for the whole account or one character.
+- **Mail helper**: pick a recipient from your own characters, people you mailed recently and friends, and save mail templates with recipient, money and attachments, for the whole account or one character.
 - Automatic sale of grey items at vendors.
 - One-click copy links to the full guides on wowhandbook.com.
 
@@ -108,7 +108,7 @@ WoW Handbook answers the questions you ask yourself every play session in World 
 
 ## 简体中文
 
-为《魔兽世界：无限》（客户端 1.60.x）打造的一站式游戏助手。当前版本 0.11.0。
+为《魔兽世界：无限》（客户端 1.60.x）打造的一站式游戏助手。当前版本 0.12.0。
 
 ### 简介
 
@@ -130,7 +130,7 @@ WoW 手册帮你解决每次上线都会遇到的问题：去哪升级、学什�
 #### 战利品与掷骰
 
 - **掷骰窗口**：队伍掷骰时弹出，逐人列出需求、贪婪、放弃与点数，谁还没掷一目了然，并显示领先者、剩余时间与赢家。
-- **获得提示与记录**：获得物品和钱时弹出小卡片，写出背包里的总数；窗口按副本与地图分组，保留本次登录的战利品与掷骰结果。`/wh loot` 打开，也可以从小地图按钮的右键菜单打开。
+- **获得提示与记录**：获得物品和钱时弹出小卡片，写出背包里的总数；窗口按副本与地图分组，保留最近 24 小时的战利品与掷骰结果；“货币”标签按地区与小时汇总获得的金币、荣誉等货币。`/wh loot` 打开，也可以从小地图按钮的右键菜单打开。
 
 #### 解谜
 
@@ -191,7 +191,7 @@ WoW 手册帮你解决每次上线都会遇到的问题：去哪升级、学什�
 - **快捷设置**：右键小地图按钮弹出精简菜单，最常用的开关直接列出，其余按分类折叠。
 - **右键菜单**：手册各处右键可在地图上标记、在手册中查看、标记完成；小窗右键可锁定位置、调整大小。
 - **主窗口**：记住拖动后的位置，可在“设置 → 外观”里调整大小；设置页每一类顶部集中列出功能与开关，需要重新载入的改动会标出来。
-- **邮件助手**：收件人从自己的角色与好友里选；邮件模板保存收件人、金额与附件，可以全账号共享或只给一个角色用。
+- **邮件助手**：收件人从自己的角色、近期寄过信的人与好友里选；邮件模板保存收件人、金额与附件，可以全账号共享或只给一个角色用。
 - 与商人对话时自动出售灰色物品。
 - 一键复制 wowhandbook.com 上对应的完整攻略链接。
 

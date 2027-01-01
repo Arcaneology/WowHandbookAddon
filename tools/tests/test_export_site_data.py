@@ -41,7 +41,7 @@ class DeadminesSiteSyncTest(unittest.TestCase):
         result = exporter.build_quests([paladin], zh, {"chains": {}, "steps": {}}, {},
                                        {"Dun Morogh": 1426})[1654]
         self.assertTrue(result["relatedExternal"])
-        self.assertEqual(result["classRestriction"], "PALADIN")
+        self.assertEqual(result["classes"], ["PALADIN"])
         self.assertEqual(result["before"], [1653])
         self.assertEqual(result["start"]["map"], 1426)
         self.assertEqual(result["name"]["zhCN"], "正义试炼")
@@ -69,6 +69,34 @@ class PrerequisiteFixesTest(unittest.TestCase):
         self.assertTrue(quests[95737]["extra"])
         self.assertEqual(quests[95647]["before"], [])
         self.assertNotIn("extra", quests[95647])
+
+
+class EligibilityTest(unittest.TestCase):
+    def test_classes_and_faction_starts_reach_the_quest(self) -> None:
+        site = [{"id": 1, "name": "Mage Quest", "classes": ["mage"], "prerequisites": []},
+                {"id": 2, "name": "Follow-up", "prerequisites": [{"id": 1}]}]
+        steps = {"3": {"name": "Return", "faction": "both"}, "4": {"name": "Tome", "faction": "alliance"}}
+        sides = {"A": {"kind": "npc", "id": 10, "map": 1453}, "H": {"kind": "npc", "id": 11, "map": 1454}}
+        quests = exporter.build_quests(site, {}, {"chains": {}, "steps": steps}, {}, {}, None, {
+            "classes": {"3": ["MAGE"]}, "factions": {"2": "A"}, "starts": {"3": sides},
+            "races": {"3": ["Orc"]}, "anyFaction": {"4": True}})
+        self.assertEqual(quests[1]["classes"], ["MAGE"])
+        self.assertEqual(quests[2]["classes"], ["MAGE"])
+        self.assertEqual(quests[2]["faction"], "A")
+        self.assertEqual(quests[3]["classes"], ["MAGE"])
+        self.assertEqual(quests[3]["starts"], sides)
+        self.assertEqual(quests[3]["races"], ["Orc"])
+        self.assertIsNone(quests[4]["faction"])
+
+    def test_versions_copy_the_base_quest_and_keep_their_own_class(self) -> None:
+        refs = [{"id": 9257, "name": "Atiesh", "role": "dungeon", "instanceSlugs": ["stratholme"], "rewards": None}]
+        quests = exporter.build_quests([], {}, {"chains": {}, "steps": {}}, {}, {}, refs, {
+            "classes": {"9257": ["PRIEST"]},
+            "quests": {"9270": {"versionOf": 9257, "en": "Atiesh", "level": 60, "min": 60, "faction": None,
+                                "classes": ["MAGE"], "start": None}}})
+        self.assertEqual(quests[9270]["instances"], ["stratholme"])
+        self.assertEqual(quests[9270]["classes"], ["MAGE"])
+        self.assertEqual(quests[9270]["rewards"]["items"], [{"id": 22589}])
 
 
 class ResolveMapTest(unittest.TestCase):

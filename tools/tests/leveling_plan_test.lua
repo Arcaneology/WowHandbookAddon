@@ -27,6 +27,12 @@ local function build(recipes, from, to, m, options, known)
         options = options or { recovery = true, buyRecipes = true }, known = known })
 end
 
+-- 只算一遍、中间材料随用随做（网站测试里的 once）；Build 会再拿它和“提前成批做”的比
+local function once(recipes, from, to, m, options)
+    return Plan.Once({ recipes = recipes, from = from, to = to, faction = "A", market = market(m),
+        options = options or { recovery = true, buyRecipes = true } })
+end
+
 -- 涨点概率
 local r = { skill = { 10, 20, 30 } }
 check("chance: orange always", Plan.Chance(r, 5) == 1)
@@ -115,7 +121,7 @@ check("intermediate: stock is used before buying", plan.steps[2].recipe.id == 2 
     and plan.materials == 9 * 20)
 -- 从 15 起布卷还是绿色，为配方 2 做的每个布卷也可能涨点：技能 s 时做一次配方 2 涨 1 + (20 - s) / 10 点，
 -- 所以五点只要四次整次制作、四个整布卷（审计 2026-11-18：不再有半次制作）
-plan = build({ recipes[1], recipes[2] }, 15, 20, m, { recovery = false })
+plan = once({ recipes[1], recipes[2] }, 15, 20, m, { recovery = false })
 check("intermediate: crafted when cheaper than buying, and its crafts count for skill", #plan.prepared == 1
     and plan.prepared[1].recipe.id == 1 and plan.prepared[1].crafts == 4
     and #plan.steps == 1 and plan.steps[1].from == 15 and plan.steps[1].to == 20 and plan.steps[1].crafts == 4
@@ -128,7 +134,7 @@ recipes = {
 }
 local bag = { auction = { [2589] = 33, [2996] = 500, [253664] = 700 }, vendorBuy = { [2320] = 10 },
     tier = { [2996] = "none", [253664] = "high" } }
-plan = build(recipes, 5, 12, bag)
+plan = once(recipes, 5, 12, bag)
 check("intermediate points: the bag is the pick", plan.steps[1].recipe.id == 1257013
     and near(plan.steps[1].crafts, 1) and near(plan.prepared[1].crafts, 6))
 plan = build(recipes, 50, 52, bag)
@@ -155,7 +161,7 @@ for _, to in ipairs({ 6, 11 }) do
 end
 
 -- 审计 2026-11-18：一批布卷做到一半变黄，后面几个少算点数（不按起点全算一点）
-plan = Plan.Build({ recipes = {
+plan = Plan.Once({ recipes = {
         { id = 1, skill = { 8, 15, 20 }, makes = 500, reagents = { 900, 1 }, learn = 1 },
         { id = 2, skill = { 30, 40, 50 }, makes = 501, reagents = { 500, 6 }, learn = 1 },
     }, from = 5, to = 12, faction = "A", options = { recovery = false },
@@ -376,6 +382,130 @@ plan = build({
 }, 1, 16, { vendorBuy = { [900] = 10 } })
 check("missing: a stretch with no priced recipe", #plan.missing == 1 and plan.missing[1][1] == 10
     and plan.missing[1][2] == 12)
+
+-- 2026-12-29：固定路线不能漏掉要用的工具（附魔棒）
+recipes = {
+    { id = 1, skill = { 5, 7, 10 }, makes = 201, reagents = { 900, 3 }, auto = true },
+    { id = 2, skill = { 20, 30, 40 }, makes = 202, reagents = { 900, 5 }, learn = 10 },
+    { id = 3, skill = { 1, 30, 60 }, reagents = { 901, 1 }, learn = 1, tools = { { 201, 202 } } },
+    { id = 4, skill = { 20, 30, 60 }, reagents = { 901, 1 }, learn = 10, tools = { { 202 } } },
+}
+fixed = { { recipe = 1, from = 1, to = 2, crafts = 1, forced = true }, { recipe = 3, from = 2, to = 12, crafts = 10 },
+    { recipe = 4, from = 12, to = 20, crafts = 8 } }
+m = { vendorBuy = { [900] = 10, [901] = 10 }, vendorSell = { [201] = 5, [202] = 5 } }
+plan = Plan.Build({ recipes = recipes, from = 1, to = 20, faction = "A", market = market(m), fixed = fixed,
+    options = { recovery = true } })
+check("fixed: a missing tool is made before the step that needs it", #plan.steps == 4
+    and plan.steps[3].recipe.id == 2 and plan.steps[3].forced and plan.steps[3].from == 12
+    and plan.materials == 30 + 100 + 50 + 80 and plan.recovery == 0)
+plan = Plan.Build({ recipes = recipes, from = 12, to = 20, faction = "A", market = market(m), fixed = fixed,
+    hasTool = function(item) return item == 202 end })
+check("fixed: a tool in the bag is not added", #plan.steps == 1 and plan.materials == 80)
+recipes[2].reagents = { 999, 1 }
+plan = Plan.Build({ recipes = recipes, from = 1, to = 20, faction = "A", market = market(m), fixed = fixed })
+check("fixed: an unpriced tool is still listed", #plan.steps == 4 and plan.steps[3].unpriced and #plan.missing == 1)
+
+-- 2026-12-30：件数上限。按在售数量估一天销量，再取四分之一；不知道在售数量时按 10 件
+check("sale cap: a tenth of what is listed, ten when unknown", Plan.SaleCap(100) == 10 and Plan.SaleCap(39) == 3
+    and Plan.SaleCap(9) == 0 and Plan.SaleCap(0) == 0 and Plan.SaleCap(nil) == 10)
+-- 高流通的成品挂单价虚高：不封顶会一直做它，封顶后做到上限就换便宜的配方，多的只按卖店价
+recipes = {
+    { id = 1, skill = { 50, 60, 70 }, makes = 101, reagents = { 900, 1 }, learn = 1 }, -- 材料 1000，挂 5000
+    { id = 2, skill = { 50, 60, 70 }, makes = 102, reagents = { 901, 1 }, learn = 1 }, -- 材料 100，卖店 10
+}
+m = { vendorBuy = { [900] = 1000, [901] = 100 }, vendorSell = { [101] = 10, [102] = 10 }, auction = { [101] = 5000 },
+    tier = { [101] = "high", [102] = "high" } }
+plan = build(recipes, 1, 31, m)
+check("sale cap: without one the dear product is made all the way", #plan.steps == 1 and plan.steps[1].crafts == 30)
+local capped = market(m)
+capped.cap = function(item) return item == 101 and Plan.SaleCap(40) or 0 end
+plan = Plan.Build({ recipes = recipes, from = 1, to = 31, faction = "A", market = capped,
+    options = { recovery = true, buyRecipes = true } })
+check("sale cap: past it the route changes recipe", #plan.steps == 2 and plan.steps[1].recipe.id == 1
+    and plan.steps[1].crafts == 4 and plan.steps[2].recipe.id == 2
+    and plan.products[1].auction == 4 and near(plan.recovery, 4 * 5000 * 0.95 + 26 * 10))
+
+-- 专精配方：只在选了这个专精、技能到 200 后才用（与网站同一用例）
+recipes = {
+    { id = 1, skill = { 220, 230, 240 }, reagents = { 900, 10 }, learn = 195 },                  -- 通用，贵
+    { id = 2, skill = { 220, 230, 240 }, reagents = { 900, 1 }, learn = 195, spec = "gnomish" }, -- 侏儒，便宜
+    { id = 3, skill = { 220, 230, 240 }, reagents = { 900, 2 }, learn = 205, spec = "goblin" },  -- 地精，便宜
+}
+m = { vendorBuy = { [900] = 10 } }
+check("spec: general route leaves both branches out", build(recipes, 205, 210, m).steps[1].recipe.id == 1)
+check("spec: gnomish", build(recipes, 205, 210, m, { spec = "gnomish" }).steps[1].recipe.id == 2)
+check("spec: goblin", build(recipes, 205, 210, m, { spec = "goblin" }).steps[1].recipe.id == 3)
+check("spec: not below skill 200", build(recipes, 195, 200, m, { spec = "gnomish" }).steps[1].recipe.id == 1)
+check("spec: a recipe already learned is used, but not below 200",
+    build(recipes, 205, 210, m, {}, function(recipe) return recipe.id == 3 end).steps[1].recipe.id == 3
+    and build(recipes, 195, 200, m, {}, function(recipe) return recipe.id == 3 end).steps[1].recipe.id == 1)
+
+-- 布卷一次做完：从 1 起成批做都是橙色，一直涨到 25，后面的包用这一批（与网站同一用例）
+recipes = {
+    { id = 2963, skill = { 25, 37, 50 }, makes = 2996, reagents = { 2589, 2 }, learn = 1 },
+    { id = 1257013, skill = { 30, 47, 65 }, makes = 253664, reagents = { 2996, 6, 2320, 6 }, learn = 5 },
+}
+local input = { recipes = recipes, from = 1, to = 40, faction = "A", market = market(bag),
+    options = { recovery = true, buyRecipes = true, priority = "balanced" } }
+plan = Plan.Build(input)
+local plain = Plan.Once(input)
+local usesBatch = false
+for _, step in ipairs(plan.steps) do
+    for _, entry in ipairs(step.used) do
+        usesBatch = usesBatch or (step.recipe.id == 1257013 and entry[1] == 2996)
+    end
+end
+check("ahead: bolts made in one batch first, the bags use them", plan.steps[1].recipe.id == 2963 and plan.steps[1].ahead
+    and plan.steps[1].to >= 25 and usesBatch)
+check("ahead: never worse than on demand by more than the tie margin",
+    Plan.Score(plan) <= Plan.Score(plain) + math.abs(Plan.Score(plain)) * 0.03)
+local solo = { recipes = { recipes[1] }, from = 1, to = 20, faction = "A", market = market(bag), options = input.options }
+check("ahead: nothing to make along the way, nothing changes", #Plan.Build(solo).steps == 1
+    and not Plan.Build(solo).steps[1].ahead and Plan.Build(solo).net == Plan.Once(solo).net)
+-- 锁定后照存下的步骤计价：成批做的标记与次数都在
+plan = Plan.Build({ recipes = recipes, from = 1, to = 40, faction = "A", market = market(bag),
+    fixed = { { recipe = 2963, from = 1, to = 25, crafts = 24, ahead = true }, { recipe = 1257013, from = 25, to = 29, crafts = 4 } } })
+check("ahead: a set route keeps the batch", plan.steps[1].ahead and plan.steps[2].used[1][1] == 2996
+    and plan.steps[2].used[1][2] == 24 and #plan.steps[2].prepared == 0)
+
+-- 真实数据：没有专精时，工程学路线里没有侏儒或地精的配方
+do
+    local real = {}
+    assert(loadfile("WowHandbook/Data/Recipes.lua"))("WowHandbook", real)
+    for _, profession in ipairs(real.Data.recipes) do
+        if profession.slug == "engineering" then
+            local tagged, priced = 0, setmetatable({}, { __index = function() return 100 end })
+            for _, recipe in ipairs(profession.recipes) do tagged = tagged + (recipe.spec and 1 or 0) end
+            local function branches(spec)
+                local count = 0
+                local route = Plan.Build({ recipes = profession.recipes, from = 200, to = 300, faction = "A",
+                    market = market({ vendorBuy = priced, auction = priced }), options = { buyRecipes = true, spec = spec } })
+                for _, step in ipairs(route.steps) do
+                    if step.recipe and step.recipe.spec and step.recipe.spec ~= spec then count = count + 1 end
+                end
+                return count
+            end
+            check("engineering data: specialization recipes tagged and kept out", tagged == 27 and branches(nil) == 0
+                and branches("gnomish") == 0 and branches("goblin") == 0)
+        end
+    end
+end
+
+-- 真实数据：附魔手册路线四根符文棒都在，且先于要用它们的步骤
+local data = {}
+assert(loadfile("WowHandbook/Data/Recipes.lua"))("WowHandbook", data)
+for _, profession in ipairs(data.Data.recipes) do
+    if profession.slug == "enchanting" then
+        plan = Plan.Build({ recipes = profession.recipes, from = 1, to = 300, faction = "A",
+            market = market({ vendorBuy = setmetatable({}, { __index = function() return 1 end }) }),
+            fixed = profession.route })
+        local rods = {}
+        for _, step in ipairs(plan.steps) do
+            if step.forced then table.insert(rods, step.recipe.id .. "@" .. step.from) end
+        end
+        check("enchanting route: all four rods", table.concat(rods, " ") == "7421@1 7795@130 13628@160 13702@210")
+    end
+end
 
 if failures > 0 then
     print(failures .. " failed")

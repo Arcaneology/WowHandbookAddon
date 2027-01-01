@@ -319,17 +319,12 @@ Module.Select = Select -- 供测试使用
 -- 任务
 --------------------------------------------------------------------------------
 
-local function QuestClassOK(quest)
-    return not quest.classRestriction or quest.classRestriction:lower() == ns.PlayerClass()
-end
-
 -- 副本内：返回 { 已接或副本内可接的任务 }, 已完成数, 需在副本外接的数量
 local function QuestRows(dungeon)
     local rows, done, outside = {}, 0, 0
-    local faction = ns.PlayerFaction()
     for _, questID in ipairs(dungeon.quests or {}) do
         local quest = ns.Data.quests[questID]
-        if quest and QuestClassOK(quest) and not (quest.faction and faction and quest.faction ~= faction) then
+        if quest and ns.QuestFits(quest) then
             local status = ns.QuestStatus(questID)
             if status == "active" then
                 local complete = C_QuestLog.IsComplete and C_QuestLog.IsComplete(questID)
@@ -359,13 +354,11 @@ local GROUP_ORDER = { complete = 1, active = 2, ready = 3, chain = 4, low = 5 }
 -- 副本外：返回 { outside = {条目}, inside = {条目} }, 已完成数。条目：{ id, kind, chain, nextStep, doneSteps }
 -- kind：complete（可交）、active（进行中）、ready（现在可接）、chain（先做前置）、low（等级不够）
 local function QuestGroups(dungeon)
-    local faction = ns.PlayerFaction()
     local Classify = Dungeons().Classify
     local list, info = {}, {}
     for _, questID in ipairs(dungeon.quests or {}) do
         local quest = ns.Data.quests[questID]
-        if quest and not info[questID] and QuestClassOK(quest)
-            and not (quest.faction and faction and quest.faction ~= faction) then
+        if quest and not info[questID] and ns.QuestFits(quest) then
             local kind, chain, nextStep, doneSteps = Classify(questID)
             -- 额外与外部关联任务只在已接时追踪
             if (not quest.extra and not quest.relatedExternal) or kind == "active" then
@@ -471,7 +464,7 @@ local function TrackTarget(stepID, dungeonIndex)
         end
         return quest.finish, "finish"
     end
-    return quest.start, "start"
+    return ns.QuestStart(quest), "start"
 end
 Module.TrackTarget = TrackTarget -- 供测试使用
 
